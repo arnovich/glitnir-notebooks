@@ -1,0 +1,8 @@
+.lake/
+.venv/
+__pycache__/
+node_modules/
+_site/
+.gallery-cache/
+recheck-report/
+walkthroughs/_originals/

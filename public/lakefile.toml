@@ -1,0 +1,26 @@
+name = "atlas_notebooks"
+version = "0.1.0"
+defaultTargets = ["ScalarDecay", "LinearCircuitFibonacci", "LinearCircuitJordan"]
+
+[[require]]
+name = "atlas"
+git = "https://github.com/arnovich/atlas-lean.git"
+rev = "32fefd1605bf1ec9ac2c64c32d08349dd3dfb6ef"
+
+[[require]]
+name = "glitnir_extension"
+git = "https://github.com/arnovich/glitnir.git"
+rev = "v0.2.0"
+subDir = "lean-extension"
+
+[[lean_lib]]
+name = "ScalarDecay"
+srcDir = "examples/basics"
+
+[[lean_lib]]
+name = "LinearCircuitFibonacci"
+srcDir = "examples/circuits"
+
+[[lean_lib]]
+name = "LinearCircuitJordan"
+srcDir = "examples/circuits"

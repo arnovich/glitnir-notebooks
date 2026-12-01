@@ -1,0 +1,159 @@
+{
+  "claims": [
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "fce8cfca2fea9dccb38aafd4bbcdd4153fedfa0b19195dbba6917623eb913843",
+      "end_line": 53,
+      "name": "Notebook.LinearCircuitFibonacci.fibonacci_scaled_prefix",
+      "prefix_sha256": "5c07a195f8141e807bfb9f8144024a5845c09155bc2e7fec6582368b2fbce79c",
+      "proposition_sha256": "c10bb9a8a5bbac3d50acceba634734600e582414d74f97f6ee592713da85d82f",
+      "start_line": 47,
+      "status": "checked",
+      "type": "\u2200 (r : Real) (n : Nat),\n  instLTNat.lt n (instHAdd.hAdd 2 3) \u2192\n    Eq\n      (Notebook.LinearCircuitFibonacci.fibonacci.observation (Matrix.vecCons 0 (Matrix.vecCons r Matrix.vecEmpty))\n        (Matrix.vecCons 1 (Matrix.vecCons 0 Matrix.vecEmpty)) n)\n      (Notebook.LinearCircuitFibonacci.extendedFibonacci.observation\n        (Matrix.vecCons r (Matrix.vecCons 0 (Matrix.vecCons r Matrix.vecEmpty)))\n        (Matrix.vecCons 0 (Matrix.vecCons 1 (Matrix.vecCons 0 Matrix.vecEmpty))) n)",
+      "type_sha256": "fced6b8b048c8db42a0583188331ee1390d154d98bea88ab8bcd0afb6e3b5c17",
+      "uses": []
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "3ff318cf2bae40c55d01187868b88e4edeff0d0c5626e75fd8fea9be658fd97e",
+      "end_line": 67,
+      "name": "Notebook.LinearCircuitFibonacci.fibonacci_scaled_equivalent",
+      "prefix_sha256": "45514a80ef0b5dc9fd29a6c61606cdb3fc399535227245f305508c5461a6500e",
+      "proposition_sha256": "f87d2859797399811b4006c3291e37287e59fd80cd4cb402ef16e9ee885b5758",
+      "start_line": 62,
+      "status": "checked",
+      "type": "\u2200 (r : Real) (n : Nat),\n  Eq\n    (Notebook.LinearCircuitFibonacci.fibonacci.observation (Matrix.vecCons 0 (Matrix.vecCons r Matrix.vecEmpty))\n      (Matrix.vecCons 1 (Matrix.vecCons 0 Matrix.vecEmpty)) n)\n    (Notebook.LinearCircuitFibonacci.extendedFibonacci.observation\n      (Matrix.vecCons r (Matrix.vecCons 0 (Matrix.vecCons r Matrix.vecEmpty)))\n      (Matrix.vecCons 0 (Matrix.vecCons 1 (Matrix.vecCons 0 Matrix.vecEmpty))) n)",
+      "type_sha256": "a37250d3b4aaffc9bf5fc37fb238bf813edc6550c3f9145a28132a42a44a70b4",
+      "uses": [
+        {
+          "in_notebook": true,
+          "module": "LinearCircuitFibonacci",
+          "name": "Notebook.LinearCircuitFibonacci.fibonacci_scaled_prefix"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "6fb9d78e8f303146f6255af3ac31fb0e33cd98616d6607635f03dee66d2fa2d0",
+      "end_line": 72,
+      "name": "Notebook.LinearCircuitFibonacci.fibonacci_equivalent",
+      "prefix_sha256": "e48496f4aa64d92fa62540d8f56e4a8814006e0f685e99a349748aa0dca3abf0",
+      "proposition_sha256": "5d4a92db2be81f856f8b3e114c9578c60127c91a935cf1bcf7a4bc4c25853e9e",
+      "start_line": 69,
+      "status": "checked",
+      "type": "\u2200 (n : Nat),\n  Eq\n    (Notebook.LinearCircuitFibonacci.fibonacci.observation (Matrix.vecCons 0 (Matrix.vecCons 1 Matrix.vecEmpty))\n      (Matrix.vecCons 1 (Matrix.vecCons 0 Matrix.vecEmpty)) n)\n    (Notebook.LinearCircuitFibonacci.extendedFibonacci.observation\n      (Matrix.vecCons 1 (Matrix.vecCons 0 (Matrix.vecCons 1 Matrix.vecEmpty)))\n      (Matrix.vecCons 0 (Matrix.vecCons 1 (Matrix.vecCons 0 Matrix.vecEmpty))) n)",
+      "type_sha256": "72b3c8f253764a4243fa4871cfee24a6d87a893d0a784f9b1e8aa73c9ce62078",
+      "uses": [
+        {
+          "in_notebook": true,
+          "module": "LinearCircuitFibonacci",
+          "name": "Notebook.LinearCircuitFibonacci.fibonacci_scaled_equivalent"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "c6558aad53153d2be0d3277a39cb4f4b162fe46949c946343fe074387adb7736",
+      "end_line": 87,
+      "name": "Notebook.LinearCircuitFibonacci.permutation_prefix",
+      "prefix_sha256": "c9ec529cbefe8bb1c7ddcbb6530694a4c3fb80566a244ad60e61eec405a5554d",
+      "proposition_sha256": "2c3bee406fd71665799032dfc1bd4ce80541908a0024db70fffa9941b352aa5d",
+      "start_line": 81,
+      "status": "checked",
+      "type": "\u2200 (n : Nat),\n  instLTNat.lt n (instHAdd.hAdd 2 2) \u2192\n    Eq\n      (Notebook.LinearCircuitFibonacci.fibonacci.observation (Matrix.vecCons 0 (Matrix.vecCons 1 Matrix.vecEmpty))\n        (Matrix.vecCons 1 (Matrix.vecCons 0 Matrix.vecEmpty)) n)\n      (Notebook.LinearCircuitFibonacci.permutedFibonacci.observation\n        (Matrix.vecCons 1 (Matrix.vecCons 0 Matrix.vecEmpty)) (Matrix.vecCons 0 (Matrix.vecCons 1 Matrix.vecEmpty)) n)",
+      "type_sha256": "b3c7db4ad397b717a6e908a8a7c412f7569b5f458117a8a3cf0b328b9a119fcd",
+      "uses": []
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "a67d0564064c318508cb0de19f25765204f524c97201a145e980eb087e59a88c",
+      "end_line": 92,
+      "name": "Notebook.LinearCircuitFibonacci.permutation_equivalent",
+      "prefix_sha256": "70879ccf86c70d66b17cce9e27c5c1efb56f52504fbdd22b890f113c67c20acc",
+      "proposition_sha256": "e29c3e954b69ab63259f67c59032fb02b6583ef104eafde0a94722b143884c67",
+      "start_line": 89,
+      "status": "checked",
+      "type": "\u2200 (n : Nat),\n  Eq\n    (Notebook.LinearCircuitFibonacci.fibonacci.observation (Matrix.vecCons 0 (Matrix.vecCons 1 Matrix.vecEmpty))\n      (Matrix.vecCons 1 (Matrix.vecCons 0 Matrix.vecEmpty)) n)\n    (Notebook.LinearCircuitFibonacci.permutedFibonacci.observation (Matrix.vecCons 1 (Matrix.vecCons 0 Matrix.vecEmpty))\n      (Matrix.vecCons 0 (Matrix.vecCons 1 Matrix.vecEmpty)) n)",
+      "type_sha256": "5acb1bb3a1c81bbb10144e71522c3b9b03720462c4d7bfe774daaf51b1276490",
+      "uses": [
+        {
+          "in_notebook": true,
+          "module": "LinearCircuitFibonacci",
+          "name": "Notebook.LinearCircuitFibonacci.permutation_prefix"
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "check": "81dea5f1f7e8a01526c150620bae0fc113ac16baab1557a3549d93f5af7679f4",
+    "fingerprint": "a21ad4a2304fb1fa138e82f9eb0c38570ff84537a0ec7ed4045953e2e4cfb7f3"
+  },
+  "format": "glitnir.project-checks/v2",
+  "source_sha256": "994792fc2937e528561a875ef0a9d34d7cb2c031599129aa6d6da043e5f5d27f",
+  "withheld": null
+}

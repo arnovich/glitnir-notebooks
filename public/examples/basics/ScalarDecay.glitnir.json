@@ -1,0 +1,145 @@
+{
+  "claims": [
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "fe4ef9f7ef3257a1f6055f46ba589ec63904ce6a1d1104d96d77ff93ed81dbca",
+      "end_line": 42,
+      "name": "Notebook.ScalarDecay.k_pos",
+      "prefix_sha256": "2aaea8b4abea6426cebe188f074a0e468dc56f548347b29a147191e67b6a4f04",
+      "proposition_sha256": "2aec1b58e2c3c3bf476a226524776ecad200281ca6d5a291616476b504c2101b",
+      "start_line": 39,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "Real.instLT.1 0 Notebook.ScalarDecay.k",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "Real.instLT.lt 0 Notebook.ScalarDecay.k",
+      "type_sha256": "12d613809a66e41149b0627228bd524b4cca2536f113d309603b3182bc8145db",
+      "uses": []
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "4ef3a38d0c26c10b00ca2e6fa764ffd8d6f879869b6e24872bd4726986f2c74a",
+      "end_line": 57,
+      "name": "Notebook.ScalarDecay.energy_rate_nonpositive",
+      "prefix_sha256": "12300d721d8aad21cfc6483303ca4e9ff33385b30e1e068fe5ab329a78d6e685",
+      "proposition_sha256": "81829555b60383500889afd6e137ee75d67d92968a0b014561af7718fee101ba",
+      "start_line": 53,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 (x : Real),\n  Real.instLE.1 (instHMul.hMul (instHMul.hMul 2 x) (instHMul.hMul (Real.instNeg.neg Notebook.ScalarDecay.k) x)) 0",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 (x : Real),\n  Real.instLE.le (instHMul.hMul (instHMul.hMul 2 x) (instHMul.hMul (Real.instNeg.neg Notebook.ScalarDecay.k) x)) 0",
+      "type_sha256": "62c79206d639658d5db4229fb00b06263cb0533816445482ae4cb48e678d9767",
+      "uses": [
+        {
+          "in_notebook": true,
+          "module": "ScalarDecay",
+          "name": "Notebook.ScalarDecay.k_pos"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "29e95696111dd1f2987b9c159b32a8ac9edbd4a5960212ec04a8be7964f2bd17",
+      "end_line": 75,
+      "name": "Notebook.ScalarDecay.energy_nonneg",
+      "prefix_sha256": "47267de17424086bee8ca44cafabfd7498c815337a88e53050990fa519c76e43",
+      "proposition_sha256": "a67c82853e9c9863de9b01f248ee83f2cb3f6258f114d032c99a9ac1b0fbc948",
+      "start_line": 73,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 (x : Real), Real.instLE.1 0 (instHPow.hPow x 2)",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 (x : Real), Real.instLE.le 0 (instHPow.hPow x 2)",
+      "type_sha256": "5fd610a5d0c1db09d4bae1881b4b6953bcd2f1605c56ba11be635801b347e26f",
+      "uses": []
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "sorryAx"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "fdae25388065aba6738a417f901db2d41f0f5eaba3e201ec89336e4c49c278f4",
+      "end_line": 93,
+      "name": "Notebook.ScalarDecay.energy_above_floor",
+      "prefix_sha256": "c477aa1d3ce6ad840f7478fdbb2ed5a8c83c0c13f0be359bf4406befedddf4cc",
+      "proposition_sha256": "6f760476eab198a0a03eb17ec81445d636b39efe18d21e8f4dd41f2ccf45f869",
+      "start_line": 91,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 (x : Real), Real.instLE.1 (1 / 4) (instHPow.hPow x 2)",
+        "truncated": false
+      },
+      "status": "admitted",
+      "type": "\u2200 (x : Real), Real.instLE.le (1 / 4) (instHPow.hPow x 2)",
+      "type_sha256": "e040edf063b9d911b5e5b0f2a88b88c8362ed1815fcc8ef7a52b9cca8bc2e2b5",
+      "uses": []
+    }
+  ],
+  "environment": {
+    "check": "c06976d3018a1135262e00d8d8d16738a3dad7950a3217187a62be66f63cd014",
+    "fingerprint": "7746e4b42ca7b17c26802528f5c49016ce360a35c56b0c770a54ff93d44b286e"
+  },
+  "format": "glitnir.project-checks/v2",
+  "source_sha256": "f91bd184e505bdf1f1fcb344dfb747bdd5e93603073c712068c1375ebc755b03",
+  "withheld": null
+}
