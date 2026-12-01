@@ -19,7 +19,7 @@
       "end_line": 42,
       "name": "Notebook.ScalarDecay.k_pos",
       "prefix_sha256": "2aaea8b4abea6426cebe188f074a0e468dc56f548347b29a147191e67b6a4f04",
-      "proposition_sha256": "2aec1b58e2c3c3bf476a226524776ecad200281ca6d5a291616476b504c2101b",
+      "proposition_sha256": "dda063a999af9ae4540ae08fd4854827e47bfa619449f88f0620bcd806247690",
       "start_line": 39,
       "statement_expansion": {
         "kind": "definition",
@@ -50,7 +50,7 @@
       "end_line": 57,
       "name": "Notebook.ScalarDecay.energy_rate_nonpositive",
       "prefix_sha256": "12300d721d8aad21cfc6483303ca4e9ff33385b30e1e068fe5ab329a78d6e685",
-      "proposition_sha256": "81829555b60383500889afd6e137ee75d67d92968a0b014561af7718fee101ba",
+      "proposition_sha256": "c83df3de054fee16c717e03aa21ce5d72dbce007a81d4578bce7683485a4c88e",
       "start_line": 53,
       "statement_expansion": {
         "kind": "definition",
@@ -87,7 +87,7 @@
       "end_line": 75,
       "name": "Notebook.ScalarDecay.energy_nonneg",
       "prefix_sha256": "47267de17424086bee8ca44cafabfd7498c815337a88e53050990fa519c76e43",
-      "proposition_sha256": "a67c82853e9c9863de9b01f248ee83f2cb3f6258f114d032c99a9ac1b0fbc948",
+      "proposition_sha256": "175b88a4b72a9c9b4d82d372cd58694a3ec061afb8c33550520b34436c41f6d5",
       "start_line": 73,
       "statement_expansion": {
         "kind": "definition",
@@ -122,7 +122,7 @@
       "end_line": 93,
       "name": "Notebook.ScalarDecay.energy_above_floor",
       "prefix_sha256": "c477aa1d3ce6ad840f7478fdbb2ed5a8c83c0c13f0be359bf4406befedddf4cc",
-      "proposition_sha256": "6f760476eab198a0a03eb17ec81445d636b39efe18d21e8f4dd41f2ccf45f869",
+      "proposition_sha256": "0d44060c2c68377e60fdd19fc1e014a070186b8206355e74aa92fe8d4e481362",
       "start_line": 91,
       "statement_expansion": {
         "kind": "definition",
@@ -136,8 +136,8 @@
     }
   ],
   "environment": {
-    "check": "c06976d3018a1135262e00d8d8d16738a3dad7950a3217187a62be66f63cd014",
-    "fingerprint": "7746e4b42ca7b17c26802528f5c49016ce360a35c56b0c770a54ff93d44b286e"
+    "check": "c71011a68d510f21db3f427975dd616ccd403e20a356b58b575a2de5381b9137",
+    "fingerprint": "cd7d5a3b4669fd79d2dda93fac36d9455314096d19356ea3a2409840c743e085"
   },
   "format": "glitnir.project-checks/v2",
   "source_sha256": "f91bd184e505bdf1f1fcb344dfb747bdd5e93603073c712068c1375ebc755b03",
