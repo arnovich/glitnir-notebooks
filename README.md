@@ -23,34 +23,35 @@ Start with the [notebook gallery](https://notebooks.gimlelabs.com/). Its HTML
 snapshots can be read without installing Lean or Glitnir. Saved results are
 shown as recorded; viewing a page does not run a new proof check.
 
-To read the source interactively, install
-[Glitnir — Lean Notebooks](https://marketplace.visualstudio.com/items?itemName=gimle.glitnir)
-and the Lean 4 extension in VS Code. See
-[Glitnir's guide](https://github.com/arnovich/glitnir/blob/main/docs/guide.md)
-for opening notebooks and understanding claim status.
+Glitnir is being prepared for a new public release at
+`github.com/gimlelabs/glitnir`. The old Marketplace listing has been removed.
+Until the new repository is live, read the saved notebook snapshots in the
+gallery.
 
-**Three notebooks build with public dependencies.** ScalarDecay, Fibonacci and
-Jordan live in the independent [`public/`](public/) Lake project, pinned to
-[Atlas-lean](https://github.com/arnovich/atlas-lean). From that directory, run
-`lake exe cache get` and `lake build`, then use Glitnir's **Check saved file**.
+**Three notebooks have recorded checking results.** ScalarDecay, Fibonacci and
+Jordan live in the independent [`public/`](public/) Lake project, alongside a
+public [Atlas-lean](https://github.com/arnovich/atlas-lean) dependency. Its
+Glitnir Lean dependency still points to the original, now-private repository,
+so a fresh public Lake build cannot run until that pin is updated.
 ScalarDecay intentionally includes one unproved claim. The Fibonacci and Jordan
 notebooks prove matrix observation results, not compiled-circuit contracts.
 
 ScalarDecay and Fibonacci also show Glitnir 0.2's optional `explain` tactic in
 one proof step each. The authored explanation appears with the proof in Glitnir
 0.2; it does not change Lean's theorem or Glitnir's independent claim status.
-The public Lake project pins the extension source at `v0.2.0`. The gallery uses
-Glitnir backend release `v0.2.1`.
+The saved gallery was exported with Glitnir backend release `v0.2.1`. The
+public Lake project still pins the original extension source at `v0.2.0`.
+Gallery builds and rechecks are paused until the new repository provides a
+compatible Lean extension, walkthrough helper and reviewed backend release.
 
-Automated Lean builds and rechecks cover these three examples. The gallery
-exports their saved results and does not fetch private dependencies.
+The existing gallery pages remain readable. Future automated builds and
+rechecks will cover these examples after the public dependencies are repinned.
 
 The two walkthroughs below use separate public formalizations. They are
 readable independently, but their Lean project templates remain untested and
 the walkthroughs are explicitly unchecked.
 
-For coding-agent assistance, see
-[Glitnir's agent setup](https://github.com/arnovich/glitnir#coding-agents).
+The Glitnir authoring skill will return with the new public release.
 
 ## Examples
 

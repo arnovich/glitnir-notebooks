@@ -23,7 +23,7 @@ import urllib.request
 from collections.abc import Callable
 from pathlib import Path
 
-REPOSITORY = "arnovich/glitnir"
+REPOSITORY = "gimlelabs/glitnir"
 TAG = re.compile(r"v(\d+\.\d+\.\d+)")
 SHA256 = re.compile(r"[0-9a-f]{64}")
 #: (pip project, wheel file name) of the public backend wheel.
