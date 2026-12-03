@@ -1,7 +1,7 @@
 name: Notebook recheck
 
-# Rechecks public notebooks with Glitnir v0.2.1, or the one a
-# dispatch names, and uploads what it
+# Rechecks public notebooks with the reviewed Glitnir release named by the
+# GLITNIR_TAG repository variable, or the one a dispatch names, and uploads what it
 # records: each <Notebook>.glitnir.json (claims, refreshed decisions and
 # evidence, saved drawings), any decision block it accepted again, a patch of
 # all of it and a per-notebook report. It never pushes; commit the uploaded
@@ -26,7 +26,7 @@ on:
         required: false
         default: ''
       glitnir_tag:
-        description: Glitnir release tag to use (default v0.2.1)
+        description: Glitnir release tag to use (default repository variable GLITNIR_TAG)
         required: false
         default: ''
   pull_request:
@@ -101,9 +101,10 @@ jobs:
         id: glitnir
         env:
           GH_TOKEN: ${{ github.token }}
-          GLITNIR_TAG: ${{ inputs.glitnir_tag }}
+          GLITNIR_TAG: ${{ inputs.glitnir_tag || vars.GLITNIR_TAG }}
         run: |
-          tag=$(python -m scripts.glitnir_release --tag "${GLITNIR_TAG:-v0.2.1}" --output "$RUNNER_TEMP/glitnir-requirements.txt")
+          : "${GLITNIR_TAG:?Set the reviewed Glitnir release in GLITNIR_TAG before enabling this workflow}"
+          tag=$(python -m scripts.glitnir_release --tag "$GLITNIR_TAG" --output "$RUNNER_TEMP/glitnir-requirements.txt")
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "All notebook jobs will use Glitnir $tag" >> "$GITHUB_STEP_SUMMARY"
 
@@ -129,7 +130,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GLITNIR_TAG: ${{ needs.select.outputs.glitnir_tag }}
         run: |
-          tag=$(python -m scripts.glitnir_release --tag "${GLITNIR_TAG:-v0.2.1}" --output "$RUNNER_TEMP/glitnir-requirements.txt")
+          : "${GLITNIR_TAG:?The select job must provide a reviewed Glitnir release tag}"
+          tag=$(python -m scripts.glitnir_release --tag "$GLITNIR_TAG" --output "$RUNNER_TEMP/glitnir-requirements.txt")
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "Glitnir release $tag"
       - name: Install that release and Z3

@@ -18,15 +18,15 @@ SUMS = (
 )
 
 
-def fake_fetch(latest: dict, sums: str = SUMS):
+def fake_fetch(latest: dict, sums: str = SUMS, repository: str = REPOSITORY):
     """A fetch that serves the release API and SHA256SUMS, remembering its calls."""
     calls: list[str] = []
 
     def fetch(url: str) -> bytes:
         calls.append(url)
-        if url == f"https://api.github.com/repos/{REPOSITORY}/releases/latest":
+        if url == f"https://api.github.com/repos/{repository}/releases/latest":
             return json.dumps(latest).encode()
-        if url == f"https://github.com/{REPOSITORY}/releases/download/v0.1.9/SHA256SUMS":
+        if url == f"https://github.com/{repository}/releases/download/v0.1.9/SHA256SUMS":
             return sums.encode()
         raise AssertionError(f"unexpected fetch of {url}")
 
@@ -88,6 +88,18 @@ class LatestTagTest(unittest.TestCase):
 
 
 class ResolveTest(unittest.TestCase):
+    def test_default_repository_uses_the_future_public_release(self) -> None:
+        repository = "gimlelabs/glitnir"
+        fetch = fake_fetch(
+            {"tag_name": "v0.1.9", "draft": False, "prerelease": False},
+            repository=repository,
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "glitnir-requirements.txt"
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(main(["--output", str(output)], fetch), 0)
+            self.assertIn(f"github.com/{repository}/releases/download/", output.read_text())
+
     def test_a_named_tag_skips_the_release_api(self) -> None:
         fetch = fake_fetch({"tag_name": "v9.9.9", "draft": False, "prerelease": False})
         tag, text = resolve(REPOSITORY, "v0.1.9", fetch)
