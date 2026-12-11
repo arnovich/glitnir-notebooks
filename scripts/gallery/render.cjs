@@ -226,7 +226,7 @@ function galleryIndex(manifest, entries) {
 
 async function copyGalleryAssets(output) {
   await fs.mkdir(path.join(output, 'assets'), {recursive: true});
-  for (const asset of ['gimle.svg', 'favicon.svg', 'inter-regular.ttf', 'inter-medium.ttf', 'LICENSE-Inter.txt']) {
+  for (const asset of ['gimle.svg', 'favicon.svg', 'inter-regular.ttf', 'inter-medium.ttf', 'LICENSE-Inter.txt', 'page-analytics.js']) {
     await fs.copyFile(path.join(ROOT, 'gallery/assets', asset), path.join(output, 'assets', asset));
   }
 }

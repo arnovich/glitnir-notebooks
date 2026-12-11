@@ -91,7 +91,8 @@ test('gallery provides related-product navigation without losing notebook entry 
     assert.ok(doc.querySelector('.intro-note').textContent.includes('marked unchecked'));
     assert.ok(doc.querySelector('.intro-note').textContent.includes('without installing Lean or Glitnir'));
     assert.ok(!doc.querySelector('.intro-note').textContent.includes('public dependencies'));
-    assert.equal(doc.querySelectorAll('script').length, 0);
+    assert.equal(doc.querySelectorAll('script').length, 1);
+    assert.ok(doc.querySelector('script[src="assets/page-analytics.js"][defer]'));
   } finally { dom.window.close(); }
 });
 
@@ -102,7 +103,7 @@ test('gallery packages its local fonts, marks and font license for offline hosti
   const output = await fs.mkdtemp(path.join(os.tmpdir(), 'glitnir-gallery-assets-'));
   try {
     await copyGalleryAssets(output);
-    for (const asset of ['gimle.svg', 'favicon.svg', 'inter-regular.ttf', 'inter-medium.ttf', 'LICENSE-Inter.txt']) {
+    for (const asset of ['gimle.svg', 'favicon.svg', 'inter-regular.ttf', 'inter-medium.ttf', 'LICENSE-Inter.txt', 'page-analytics.js']) {
       const source = await fs.readFile(path.join(__dirname, '../gallery/assets', asset));
       assert.deepEqual(await fs.readFile(path.join(output, 'assets', asset)), source);
     }
