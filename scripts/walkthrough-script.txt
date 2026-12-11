@@ -1,6 +1,6 @@
 # Glitnir's walkthrough helper, skills/glitnir-notebooks/scripts/walkthrough.py,
-# at this commit of arnovich/glitnir. scripts/fetch_originals.py downloads it
+# at Glitnir v1.0.4 in gimlelabs/glitnir. scripts/fetch_originals.py downloads it
 # and keeps it only with this SHA-256; scripts/check_walkthroughs.py verifies
 # the hash again before every run.
-commit bd1826120eaa59e452502767bd799b254e803c4b
-sha256 5525c41611be61bd8857fdcc080ff58400018426555ceb0066e1cb9e4263427b
+commit 947fec59ac41e6d84445ac98ab1f513197f34e69
+sha256 1ecf0db7d1e5e927bd40ab4fe1b4ba24a90644f190d79be18dcedee919290776
