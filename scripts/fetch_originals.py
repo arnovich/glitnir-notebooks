@@ -40,7 +40,7 @@ WALKTHROUGHS = "walkthroughs"
 ORIGINALS = "_originals"
 HELPER_PIN = Path("scripts/walkthrough-script.txt")
 HELPER_URL = (
-    "https://raw.githubusercontent.com/arnovich/glitnir/{commit}"
+    "https://raw.githubusercontent.com/gimlelabs/glitnir/{commit}"
     "/skills/glitnir-notebooks/scripts/walkthrough.py"
 )
 #: Set to 1 to allow file:// repositories: for the tests' local fixtures only.
