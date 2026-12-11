@@ -38,6 +38,7 @@ from typing import Any
 from urllib.parse import quote
 
 from scripts.check_bundles import (
+    PUBLIC_NOTEBOOK_PROJECTS,
     check_bundles,
     check_results,
     notebook_paths,
@@ -56,27 +57,38 @@ DRAWING_INPUTS = (
     "lean-toolchain",
 )
 TOOLCHAIN_LIBRARIES = {"Init", "Std", "Lean", "Lake"}
-#: The folders of notebook inputs: sources, saved results, figures and maps.
-INPUTS = ("examples", "public/examples", "walkthroughs")
+#: Notebook inputs: sources, saved results, figures, maps and the new Lake pins.
+INPUTS = (
+    "examples",
+    "public/examples",
+    "lean436/examples",
+    "lean436/lakefile.toml",
+    "lean436/lake-manifest.json",
+    "lean436/lean-toolchain",
+    "walkthroughs",
+)
 #: Fetched originals and the helper: inputs of the text check, not of export.
 FETCHED = "walkthroughs/_originals"
+
+
+def public_notebook_paths(root: Path) -> list[Path]:
+    """Return checked sources from the gallery's approved Lake projects."""
+    projects = {root.resolve() / name for name in PUBLIC_NOTEBOOK_PROJECTS}
+    public = []
+    for path in notebook_paths(root):
+        project = notebook_project_root(root, path)
+        if project not in projects:
+            continue
+        if path.parent.parent != project / "examples":
+            raise ValueError(f"Public gallery notebook must be under examples/<topic>/: {path}")
+        public.append(path)
+    return public
 
 
 def inventory(root: Path, only: list[str] | None = None) -> list[Path]:
     """Validate all bundles, then publish only independent public notebooks."""
     check_bundles(root, only)
-    public = [
-        path for path in notebook_paths(root)
-        if notebook_project_root(root, path) == root.resolve() / "public"
-    ]
-    outside = [path for path in public if path.parent.parent != root.resolve() / "public/examples"]
-    if outside:
-        raise ValueError(f"Public gallery notebook must be under public/examples/<topic>/: {outside[0]}")
-    paths = sorted(
-        path
-        for path in public
-        if only is None or path.stem in only
-    )
+    paths = [path for path in public_notebook_paths(root) if only is None or path.stem in only]
     if only and set(only) != {path.stem for path in paths}:
         raise ValueError("Only public notebooks can be selected for gallery export")
     return [root / path.relative_to(root.resolve()) for path in paths]
@@ -101,8 +113,12 @@ def notebook_hashes(root: Path) -> dict[str, str]:
     The fetched originals are pruned from the walk: they are no export input.
     """
     files: list[Path] = []
-    for folder in INPUTS:
-        for directory, subdirectories, names in os.walk(root / folder):
+    for relative in INPUTS:
+        path = root / relative
+        if path.is_file():
+            files.append(path)
+            continue
+        for directory, subdirectories, names in os.walk(path):
             here = Path(directory)
             subdirectories[:] = sorted(
                 name for name in subdirectories if here / name != root / FETCHED
@@ -349,10 +365,8 @@ def main() -> None:
         # Needs only the inventory: the build may come before results exist.
         paths = [
             path
-            for path in notebook_paths(root)
-            if notebook_project_root(root, path) == root.resolve() / "public"
-            and path.parent.parent == root.resolve() / "public/examples"
-            and (args.only is None or path.stem in args.only)
+            for path in public_notebook_paths(root)
+            if args.only is None or path.stem in args.only
         ]
         print(" ".join(diagram_imports(root, paths)))
         return

@@ -1,0 +1,66 @@
+{
+  "claims": [
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        }
+      ],
+      "declaration_sha256": "c7045a8b1e7d2dca4b687514dbb7c641b8971b538620dfcaeeebf12de7ce2fc7",
+      "end_line": 36,
+      "name": "BitParity.parity_flip_first",
+      "prefix_sha256": "c49822d481a09ed0f703295a7963f22d56192dcffca6ae994bfe4a53705daec8",
+      "proposition_sha256": "1eadba3693ba25108d1623cb9758708b3b49fcf85f01a8e142cdd89fca6f89a5",
+      "start_line": 33,
+      "status": "checked",
+      "type": "\u2200 (bit : Bool) (rest : List Bool),\n  Eq (BitParity.parity (List.cons bit.not rest)) (BitParity.parity (List.cons bit rest)).not",
+      "type_sha256": "b1ef396c344be867c4ab862652ff876b6849bf8c4e19fe61e28e310e0b82feec",
+      "uses": []
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        }
+      ],
+      "declaration_sha256": "759051356b874368a1e31d10c2c817adaa738fe9a98d418212ac6a3215999162",
+      "end_line": 58,
+      "name": "BitParity.parity_flip",
+      "prefix_sha256": "2f52c93456cbc66c9d87b07bac376e5b39d5fa72362ef418a3094090e1f74044",
+      "proposition_sha256": "375fe450888d7116f901e6f60c37d72436a9d298a69d24a9df621df4e7ff7c6e",
+      "start_line": 48,
+      "status": "checked",
+      "type": "\u2200 (before : List Bool) (bit : Bool) (suffix : List Bool),\n  Eq (BitParity.parity (instHAppendOfAppend.hAppend before (List.cons bit.not suffix)))\n    (BitParity.parity (instHAppendOfAppend.hAppend before (List.cons bit suffix))).not",
+      "type_sha256": "8015c3e55dd221998d2135e7166f7d415cf24c0ba5ca3b041e563e865988e1ab",
+      "uses": [
+        {
+          "in_notebook": true,
+          "module": "Parity",
+          "name": "BitParity.parity_flip_first"
+        }
+      ]
+    },
+    {
+      "axioms": [],
+      "declaration_sha256": "be7d1c760508337537ebb37621d6410182e481372bc5fc8c2acc83bffd432204",
+      "end_line": 67,
+      "name": "BitParity.two_flips_can_agree",
+      "prefix_sha256": "ac0c081e3db00f5460ed6858f6ef99f10aa82c6c30e115144ea568cc88c9ee9d",
+      "proposition_sha256": "5a04627337d3905cee1f41037b6e3d4c360c06f7d39ba9cc3c6c62db35bc4f36",
+      "start_line": 65,
+      "status": "checked",
+      "type": "Eq (BitParity.parity (List.cons Bool.true (List.cons Bool.true List.nil)))\n  (BitParity.parity (List.cons Bool.false (List.cons Bool.false List.nil)))",
+      "type_sha256": "98023757c2edaedca31167a02ad2abb6a90c69b00b8aa0554748bbf5f2234e7f",
+      "uses": []
+    }
+  ],
+  "environment": {
+    "check": "be146d59f91c1c75170b50dc2b5437c82a28141ec1aa7fbc232b426f6556ec7a",
+    "fingerprint": "c61dc879680cadca59ea2c8f42695d2ff597550c92832ae62796aa9c773c202e"
+  },
+  "format": "glitnir.project-checks/v2",
+  "source_sha256": "cc0f8034ef7a60a63f2307b50eacd05b063de0b910ebedb7b0f4878d2ab44a89",
+  "withheld": null
+}

@@ -12,12 +12,14 @@ const NOTEBOOK_NAVIGATION_CSS = readFileSync(path.join(ROOT, 'gallery/notebook-n
 const RECORDED = 'Saved results, shown as recorded';
 const escape = value => String(value).replace(/[&<>"']/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
 const TOPICS = {
-  basics: ['Start here', 'A small model introduces claims and saved checking results.'],
+  basics: ['Start here', 'Follow short proofs and explore their saved checking results.'],
   circuits: ['Linear systems', 'Matrix observations and equivalent streams.'],
 };
 // Short reading guides, keyed by the stable exported path rather than the title.
 const DESCRIPTIONS = {
-  'basics/ScalarDecay.html': 'Start with a damped variable: check its energy-rate calculation and see how an intentionally unfinished claim appears beside checked ones.',
+  'basics/Parity.html': 'Follow an induction proof that flipping a bit changes parity, then see what happens when two bits flip.',
+  'basics/Starter.html': 'See how a proof reuses facts across nested cases. Open the source in Glitnir to explore Steps and Tree.',
+  'basics/ScalarDecay.html': 'Follow a damped variable: read its energy-rate calculation and see how an intentionally unfinished claim appears beside checked ones.',
   'circuits/LinearCircuitFibonacci.html': 'Two different linear systems generate the same Fibonacci stream. See why checking a finite prefix can establish agreement at every step.',
   'circuits/LinearCircuitJordan.html': 'Compare equivalent damped Jordan chains, with concrete initial states, finite checks and separate numerical controls.',
 };
@@ -210,8 +212,11 @@ async function renderNotebook(manifest, entry) {
 }
 
 function galleryIndex(manifest, entries) {
+  const order = Object.keys(DESCRIPTIONS);
   const groups = Object.entries(TOPICS).map(([topic, [title, description]]) => {
-    const notebooks = entries.filter(entry => entry.html.startsWith(topic + '/'));
+    const notebooks = entries
+      .filter(entry => entry.html.startsWith(topic + '/'))
+      .sort((a, b) => order.indexOf(a.html) - order.indexOf(b.html));
     return `<section id="${topic}" class="topic"><header><h2>${title}</h2><p>${description}</p></header><ul>${notebooks.map(entry => `<li><a class="notebook-title" href="${escape(entry.html)}">${escape(entry.title)}</a><p class="notebook-description">${escape(DESCRIPTIONS[entry.html] || '')}</p></li>`).join('')}</ul></section>`;
   }).join('\n');
   // Only an edition that exports walkthroughs lists them.

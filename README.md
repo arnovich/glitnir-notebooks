@@ -1,11 +1,10 @@
 # Glitnir notebooks
 
 Worked mathematical notebooks in Lean, presented with [Glitnir](https://glitnir.gimlelabs.com/).
-The public gallery presents scalar decay and linear algebra through readable
-explanations and saved checking results.
+The gallery covers parity, proof by cases, scalar decay and linear systems.
 
 Each notebook is a `.lean` file with Markdown prose in Lean comments. The
-[notebook gallery](https://notebooks.gimlelabs.com/) presents three worked
+[notebook gallery](https://notebooks.gimlelabs.com/) presents five worked
 notebooks with saved checking results and two unchecked walkthroughs. You can
 read all of them without installing Lean or Glitnir.
 
@@ -15,16 +14,17 @@ read all of them without installing Lean or Glitnir.
 
 ## Getting started
 
-To build and check a notebook locally, start with the
-[Glitnir starter notebook](https://github.com/gimlelabs/glitnir/tree/main/examples/starter).
-It uses Lean 4.36.0 and has no Lake package dependencies. The starter walks
-through installing **Glitnir Notebooks**, setting up its backend, checking a
-notebook, and exploring proof steps.
+Start with [Why one flipped bit changes parity](https://notebooks.gimlelabs.com/basics/Parity.html),
+then try [Reusing facts in nested branches](https://notebooks.gimlelabs.com/basics/Starter.html).
+Both use the [Lean 4.36.0 project](lean436/) with no Lake package dependencies.
+With Lean installed through Elan, run `cd lean436 && lake build` from this
+checkout. Open the `lean436` folder in VS Code to check either notebook and
+explore its proof steps with [Glitnir Notebooks](https://marketplace.visualstudio.com/items?itemName=gimle.glitnirvs).
 
 ScalarDecay, Fibonacci, and Jordan are saved HTML snapshots exported with
 Glitnir 0.2.1. Their archived [Lake project](public/) still uses Lean 4.35.0
-and a private Glitnir 0.2.0 dependency. Use the starter for a fresh public
-build. ScalarDecay includes one intentionally unproved claim. The Fibonacci
+and a private Glitnir 0.2.0 dependency. ScalarDecay includes one intentionally
+unproved claim. The Fibonacci
 and Jordan notebooks prove matrix observation results.
 
 For notebook authoring with agents, see
@@ -34,6 +34,8 @@ For notebook authoring with agents, see
 
 | Notebooks | Explore |
 | --- | --- |
+| [Parity](lean436/examples/basics/Parity.lean) | Prove that one flipped bit changes parity and see why two flips can go undetected |
+| [Starter](lean436/examples/basics/Starter.lean) | Follow nested cases and see how a proof reuses facts |
 | [ScalarDecay](public/examples/basics/ScalarDecay.lean) | Basic claim and saved checking result |
 | [Fibonacci](public/examples/circuits/LinearCircuitFibonacci.lean), [Jordan](public/examples/circuits/LinearCircuitJordan.lean) | Linear observations using Atlas |
 

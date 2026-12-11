@@ -72,7 +72,7 @@ jobs:
       - name: Verify every exported page and create preview images
         run: npm run gallery:check -- _site
       - name: Ensure no source or metadata was changed
-        run: git diff --exit-code -- public/examples walkthroughs
+        run: git diff --exit-code -- public/examples lean436 walkthroughs
       - name: Upload browsable preview
         uses: actions/upload-artifact@v6
         with:

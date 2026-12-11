@@ -1,0 +1,43 @@
+{
+  "claims": [
+    {
+      "axioms": [],
+      "declaration_sha256": "9a7a0d6aae670397ca597086a2714dd4f71f1502d7bd4a846e6248f25bd783f6",
+      "end_line": 8,
+      "name": "keep_left",
+      "prefix_sha256": "819263f643fd7e5035fc2cb7f0aceea40e6f23e8cf7c60be65c0d248318336c6",
+      "proposition_sha256": "4a6d751d17c794e1b0368aa1d8ac1139e46c1de26fb15aada4c3f27bd6e27321",
+      "start_line": 8,
+      "status": "checked",
+      "type": "\u2200 {P Q : Prop}, And P Q \u2192 P",
+      "type_sha256": "6d11534fb83deee2066c9b2d9c891fc96b40d7aa9b3e3844acfb86e6c5340e2d",
+      "uses": []
+    },
+    {
+      "axioms": [],
+      "declaration_sha256": "4cb293e9c548806c3a73fb0a4c433be805865ff9b7a08956416e5f7e62c7d582",
+      "end_line": 35,
+      "name": "distribute_cases",
+      "prefix_sha256": "ba40d05831dfd0f484190db8df6ef451eb6267f51f4061ce5828554d973960a5",
+      "proposition_sha256": "ebbd900d1e09f135738de533939d70cf9e87dfa2b1675df728246ae54011bcc7",
+      "start_line": 10,
+      "status": "checked",
+      "type": "\u2200 {P Q R S : Prop}, P \u2192 Q \u2192 Or R S \u2192 And (Or (And P R) (And P S)) (Or (And Q R) (And Q S))",
+      "type_sha256": "b1773b81ea9238395d5ac3b034e44a133a00922904f7167e30c7f2a5042b8548",
+      "uses": [
+        {
+          "in_notebook": true,
+          "module": "Starter",
+          "name": "keep_left"
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "check": "1e35df6646ce6c76ef5c04e7c4b0c8ec177b680222316e710e9b4831374cf668",
+    "fingerprint": "c15d4e959df49d010574d139d7bc33d707b56aeb2aa04ae8aaec400446e21242"
+  },
+  "format": "glitnir.project-checks/v2",
+  "source_sha256": "59cfb5db364575069b9577d10738e39c9907e729dc123ab4485094ed100e0cd8",
+  "withheld": null
+}

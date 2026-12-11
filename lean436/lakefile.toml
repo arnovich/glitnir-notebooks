@@ -1,0 +1,10 @@
+name = "glitnir_gallery_examples"
+defaultTargets = ["Parity", "Starter"]
+
+[[lean_lib]]
+name = "Parity"
+srcDir = "examples/basics"
+
+[[lean_lib]]
+name = "Starter"
+srcDir = "examples/basics"
