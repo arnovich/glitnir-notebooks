@@ -333,6 +333,43 @@ def prepare_notebook(
         }
 
 
+def insertion_derivation_preview(notebook: Path, source_sha256: str) -> dict[str, Any]:
+    """Project one source-matched proof recording into the local gallery preview."""
+    from glitnir.notebook.proof_observations import load_observation, validate_observation
+
+    claim = "InsertionSort.insert_sorted"
+    trace = load_observation(notebook)
+    if trace is None:
+        raise ValueError("No readable proof recording beside the preview notebook")
+    if trace["source_sha256"] != source_sha256:
+        raise ValueError("Proof recording does not match the exported source")
+    observation = validate_observation(notebook, trace)
+    if observation is None or observation["status"] != "ready":
+        raise ValueError("Preview requires a complete proof recording matching its Lean source")
+    steps = []
+    for node in observation["nodes"]:
+        if node["declaration"] != claim:
+            continue
+        branch = node["kind"] == "Lean.cdot"
+        if not branch and not node["kind"].startswith(("Lean.Parser.Tactic.", "«tactic")):
+            continue
+        steps.append({
+            "id": node["id"],
+            "parent": node["parent"],
+            "line": node["range"]["start"]["line"],
+            "text": node["text"],
+            "branch": branch,
+            "before": node["before"],
+            "after": node["after"],
+        })
+    if not steps:
+        raise ValueError(f"No recorded tactics for {claim}")
+    step_ids = {step["id"] for step in steps}
+    if any(step["parent"] is not None and step["parent"] not in step_ids for step in steps):
+        raise ValueError("A displayed tactic has a parent outside the preview")
+    return {"claim": claim, "steps": steps}
+
+
 def main() -> None:
     """Build a complete gallery into a new output directory, leaving inputs intact."""
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
@@ -358,6 +395,12 @@ def main() -> None:
         "--list-diagram-imports",
         action="store_true",
         help="print the modules to build before drawing diagrams, then exit",
+    )
+    parser.add_argument(
+        "--preview-derivation",
+        type=Path,
+        metavar="NOTEBOOK",
+        help="preview the recorded insertion sort derivation using the recording beside NOTEBOOK",
     )
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
@@ -406,6 +449,15 @@ def main() -> None:
             ] + [prepare_walkthrough(p, root) for p in guided]
             for notebook in notebooks:
                 notebook["source_url"] = source_url(args.repository, revision, notebook["path"])
+            if args.preview_derivation:
+                for notebook in notebooks:
+                    if notebook["html"] == "basics/InsertionSort.html":
+                        notebook["derivation"] = insertion_derivation_preview(
+                            args.preview_derivation, notebook["snapshot"]["sha256"]
+                        )
+                        break
+                else:
+                    parser.error("--preview-derivation requires exporting insertion sort")
             manifest = {
                 "repository": args.repository,
                 "revision": revision,
