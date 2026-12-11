@@ -41,7 +41,11 @@ class PublicBoundaryTests(unittest.TestCase):
         project = ROOT / "lean436"
         self.assertEqual(
             {path.relative_to(project).as_posix() for path in project.glob("examples/*/*.lean")},
-            {"examples/basics/Parity.lean", "examples/basics/Starter.lean"},
+            {
+                "examples/basics/InsertionSort.lean",
+                "examples/basics/Parity.lean",
+                "examples/basics/Starter.lean",
+            },
         )
         self.assertEqual(
             (project / "lean-toolchain").read_text().strip(), "leanprover/lean4:v4.36.0"
@@ -50,10 +54,8 @@ class PublicBoundaryTests(unittest.TestCase):
         self.assertEqual(json.loads((project / "lake-manifest.json").read_text())["packages"], [])
 
     def test_lean436_notebooks_are_checked_gallery_inputs(self) -> None:
-        """Both saved bundles are exportable without entering the legacy recheck."""
-        self.assertEqual(
-            [path.stem for path in inventory(ROOT, only=["Parity", "Starter"])],
-            ["Parity", "Starter"],
-        )
-        self.assertEqual(select_notebooks(["lean436/lean-toolchain"], ROOT), ["Parity", "Starter"])
-        self.assertNotIn("Parity", recheck_matrix("all", ROOT, public_only=True)["notebook"])
+        """The saved bundles are exportable without entering the legacy recheck."""
+        names = ["InsertionSort", "Parity", "Starter"]
+        self.assertEqual([path.stem for path in inventory(ROOT, only=names)], names)
+        self.assertEqual(select_notebooks(["lean436/lean-toolchain"], ROOT), names)
+        self.assertTrue(set(names).isdisjoint(recheck_matrix("all", ROOT, public_only=True)["notebook"]))

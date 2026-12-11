@@ -209,7 +209,7 @@ test('every published notebook has a description and every topic has navigation'
   try {
     const d = dom.window.document;
     assert.deepEqual([...d.querySelectorAll('#basics .notebook-title')].map(a => a.getAttribute('href')),
-      ['basics/Parity.html', 'basics/Starter.html', 'basics/ScalarDecay.html']);
+      ['basics/Parity.html', 'basics/Starter.html', 'basics/InsertionSort.html', 'basics/ScalarDecay.html']);
     for (const item of d.querySelectorAll('.topic li')) {
       assert.ok(item.querySelector('p')?.textContent.length > 30, item.textContent);
     }

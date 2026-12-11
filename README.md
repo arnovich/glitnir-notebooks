@@ -1,10 +1,10 @@
 # Glitnir notebooks
 
 Worked mathematical notebooks in Lean, presented with [Glitnir](https://glitnir.gimlelabs.com/).
-The gallery covers parity, proof by cases, scalar decay and linear systems.
+The gallery covers parity, proof by cases, insertion sort, scalar decay and linear systems.
 
 Each notebook is a `.lean` file with Markdown prose in Lean comments. The
-[notebook gallery](https://notebooks.gimlelabs.com/) presents five worked
+[notebook gallery](https://notebooks.gimlelabs.com/) presents six worked
 notebooks with saved checking results and two unchecked walkthroughs. You can
 read all of them without installing Lean or Glitnir.
 
@@ -16,9 +16,11 @@ read all of them without installing Lean or Glitnir.
 
 Start with [Why one flipped bit changes parity](https://notebooks.gimlelabs.com/basics/Parity.html),
 then try [Reusing facts in nested branches](https://notebooks.gimlelabs.com/basics/Starter.html).
-Both use the [Lean 4.36.0 project](lean436/) with no Lake package dependencies.
+Try [Why insertion sort is correct](https://notebooks.gimlelabs.com/basics/InsertionSort.html)
+for a longer proof with two chains of lemmas.
+These notebooks use the [Lean 4.36.0 project](lean436/) with no Lake package dependencies.
 With Lean installed through Elan, run `cd lean436 && lake build` from this
-checkout. Open the `lean436` folder in VS Code to check either notebook and
+checkout. Open the `lean436` folder in VS Code to check a notebook and
 explore its proof steps with [Glitnir Notebooks](https://marketplace.visualstudio.com/items?itemName=gimle.glitnirvs).
 
 ScalarDecay, Fibonacci, and Jordan are saved HTML snapshots exported with
@@ -36,6 +38,7 @@ For notebook authoring with agents, see
 | --- | --- |
 | [Parity](lean436/examples/basics/Parity.lean) | Prove that one flipped bit changes parity and see why two flips can go undetected |
 | [Starter](lean436/examples/basics/Starter.lean) | Follow nested cases and see how a proof reuses facts |
+| [Insertion sort](lean436/examples/basics/InsertionSort.lean) | Follow the separate proofs of sortedness and permutation |
 | [ScalarDecay](public/examples/basics/ScalarDecay.lean) | Basic claim and saved checking result |
 | [Fibonacci](public/examples/circuits/LinearCircuitFibonacci.lean), [Jordan](public/examples/circuits/LinearCircuitJordan.lean) | Linear observations using Atlas |
 
