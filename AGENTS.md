@@ -1,6 +1,6 @@
 # Public Glitnir notebooks
 
-This repository publishes five saved notebooks and two unchecked walkthroughs.
+This repository publishes six saved notebooks and two unchecked walkthroughs.
 The original Glitnir Lake dependency is temporarily private during the release
 transition. Keep proprietary examples, certificates, provider
 packages and their saved results in the private notebook repository. Do not
@@ -9,7 +9,7 @@ copy them into this repository, its workflows or release artifacts.
 ## Notebook sources
 
 Keep each checked `.lean` source with its matching `.glitnir.json` record.
-Parity and Starter live under `lean436/examples/`. Run `lake build` from
+Parity, Starter and InsertionSort live under `lean436/examples/`. Run `lake build` from
 `lean436/` after changing a Lean source or Lake pin. This project uses Lean
 4.36.0 and has no Lake package dependencies.
 The three archived notebooks under `public/examples/` use a separate Lake
@@ -33,7 +33,7 @@ python3 scripts/check_bundles.py
 npm test
 ```
 
-The `Notebook gallery` workflow builds the public pages from the five saved
+The `Notebook gallery` workflow builds the public pages from the six saved
 notebook results and two walkthroughs. It must not fetch private dependencies
 or publish a private source. The gallery's custom domain is
 `notebooks.gimlelabs.com`; keep that domain on the public Pages repository.

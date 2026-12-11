@@ -1,0 +1,159 @@
+{
+  "claims": [
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "54a4cfeb11af7f24570f9d8cb26e3a5844150808669f9f45574aa9a374491127",
+      "end_line": 45,
+      "name": "InsertionSort.insert_preserves_bound",
+      "prefix_sha256": "4ebb03d59d36bfd50905780e75afe4a8fd3018c32cbaf5f7d27912106fd53fb1",
+      "proposition_sha256": "160cd1e373e0d06052577e9648c2b1fc35ff1cad53af864d118be0c42a7c8993",
+      "start_line": 35,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 (lo x : Nat) (xs : List Nat),\n  instLENat.le lo x \u2192\n    (\u2200 (z : Nat), List.instMembership.mem xs z \u2192 instLENat.le lo z) \u2192\n      \u2200 (z : Nat), List.instMembership.mem (InsertionSort.insert x xs) z \u2192 instLENat.1 lo z",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 (lo x : Nat) (xs : List Nat),\n  instLENat.le lo x \u2192\n    (\u2200 (z : Nat), List.instMembership.mem xs z \u2192 instLENat.le lo z) \u2192\n      \u2200 (z : Nat), List.instMembership.mem (InsertionSort.insert x xs) z \u2192 instLENat.le lo z",
+      "type_sha256": "434bf41d0547bcb4ce94232eabec1c4acb8a4054d80b8c091412d4742d55f1e8",
+      "uses": []
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "33483a7b906be678caa63123ea6c7bafa20c81031b4b927dd579b3aa17f5cb6d",
+      "end_line": 68,
+      "name": "InsertionSort.insert_sorted",
+      "prefix_sha256": "9422a24047b5caaa792ad3a2808bee4dbbb1b471ab4d1fb241d2130057b29d53",
+      "proposition_sha256": "b603b7dd7541c882ac556c15c4c2007532f7bccacb300f5c0265d2248d235489",
+      "start_line": 47,
+      "status": "checked",
+      "type": "\u2200 (x : Nat) (xs : List Nat),\n  List.Pairwise (fun x1 x2 => instLENat.le x1 x2) xs \u2192\n    List.Pairwise (fun x1 x2 => instLENat.le x1 x2) (InsertionSort.insert x xs)",
+      "type_sha256": "33a7f94a7bfe1ff8efd5c1061a0eb8276de3f986847cf2010644aee698e00eee",
+      "uses": [
+        {
+          "in_notebook": true,
+          "module": "InsertionSort",
+          "name": "InsertionSort.insert_preserves_bound"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "2f8574519c0b131adc2f8362d565549ab5fc1a3bc92cfd839fe4d5d406027431",
+      "end_line": 76,
+      "name": "InsertionSort.insertion_sort_sorted",
+      "prefix_sha256": "e40580cb4a5acd0881e32457f23e3ac1c521cb64684a7e937ff5cd6eedc62984",
+      "proposition_sha256": "8d19e1fe6f6b3062126696b53612b7d155934d144a5b654e023c46ce1749297b",
+      "start_line": 70,
+      "status": "checked",
+      "type": "\u2200 (xs : List Nat), List.Pairwise (fun x1 x2 => instLENat.le x1 x2) (InsertionSort.insertionSort xs)",
+      "type_sha256": "53ca30b25462ed30939ef403b63b1414d4fd9eaead1185e610facf3176f35c36",
+      "uses": [
+        {
+          "in_notebook": true,
+          "module": "InsertionSort",
+          "name": "InsertionSort.insert_sorted"
+        }
+      ]
+    },
+    {
+      "axioms": [],
+      "declaration_sha256": "15f2ad4a18626d1858455dcf4de1e908611ba25441db1ae853a6ad536f066a10",
+      "end_line": 97,
+      "name": "InsertionSort.insert_perm",
+      "prefix_sha256": "e724ac0dfacafc3d195866c4a48f50c125360005047c6eaf9b2ec170321fbabb",
+      "proposition_sha256": "5dff1a72386838faf6c7598857baad2769c7bcf46d26463772f51e8bbdcfcda7",
+      "start_line": 88,
+      "status": "checked",
+      "type": "\u2200 (x : Nat) (xs : List Nat), (InsertionSort.insert x xs).Perm (List.cons x xs)",
+      "type_sha256": "5ac315d332bbcab07c6e85e301ffec220328d8b6ff591b11c420e7b793baa6eb",
+      "uses": []
+    },
+    {
+      "axioms": [],
+      "declaration_sha256": "d75dafa311eefcef6692dda59f7046d5dd622b0274c67ec2507d436c8534d270",
+      "end_line": 104,
+      "name": "InsertionSort.insertion_sort_perm",
+      "prefix_sha256": "aa7945e277a13fdb18fa7d6ce0532a09e043d3690cef80d0cad372ab0a041963",
+      "proposition_sha256": "2bfa5b04b6f82d5dfbf95fc415ca7090c095a0357e5cbe39dde9901b309ed9ce",
+      "start_line": 99,
+      "status": "checked",
+      "type": "\u2200 (xs : List Nat), (InsertionSort.insertionSort xs).Perm xs",
+      "type_sha256": "33bab1f729239f66cebea0db3b0a8b2f7b4f9efaceb5492d9886b11e29f9cef6",
+      "uses": [
+        {
+          "in_notebook": true,
+          "module": "InsertionSort",
+          "name": "InsertionSort.insert_perm"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "29d0ebdebb826c806ea7819673abab5fa5d8239a43041c14a7b35e365a2039fc",
+      "end_line": 124,
+      "name": "InsertionSort.insertion_sort_correct",
+      "prefix_sha256": "f50f9a06036a10a2bffbb605c4a1b3e96d2a5bc2a1bac1c9a5ed9a9964fdd65e",
+      "proposition_sha256": "bbd27355ae41765e540ce99fde4e3c2d6809947448e1bd6366c99f6ece9e5c3e",
+      "start_line": 119,
+      "status": "checked",
+      "type": "\u2200 (xs : List Nat),\n  And (List.Pairwise (fun x1 x2 => instLENat.le x1 x2) (InsertionSort.insertionSort xs))\n    ((InsertionSort.insertionSort xs).Perm xs)",
+      "type_sha256": "1ae1e26804175bce13191ee6e32767bd00d36e07ca40a702603e5f03f38ae877",
+      "uses": [
+        {
+          "in_notebook": true,
+          "module": "InsertionSort",
+          "name": "InsertionSort.insertion_sort_perm"
+        },
+        {
+          "in_notebook": true,
+          "module": "InsertionSort",
+          "name": "InsertionSort.insertion_sort_sorted"
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "check": "1891420c8b75d9e0d903e9fd1bb52b6e34ed08ff511eed572a25ce71ff93b425",
+    "fingerprint": "8a174b342dd3bd4da54bda302da04588a3096ac2ebc9456fe02c47252d8f4524"
+  },
+  "format": "glitnir.project-checks/v2",
+  "source_sha256": "42a0595db1e508a15ccec06c49852ac54e65d4cc56aa4583d35a0026e9b8caf7",
+  "withheld": null
+}

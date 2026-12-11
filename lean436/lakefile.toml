@@ -1,5 +1,5 @@
 name = "glitnir_gallery_examples"
-defaultTargets = ["Parity", "Starter"]
+defaultTargets = ["Parity", "Starter", "InsertionSort"]
 
 [[lean_lib]]
 name = "Parity"
@@ -7,4 +7,8 @@ srcDir = "examples/basics"
 
 [[lean_lib]]
 name = "Starter"
+srcDir = "examples/basics"
+
+[[lean_lib]]
+name = "InsertionSort"
 srcDir = "examples/basics"

@@ -19,6 +19,7 @@ const TOPICS = {
 const DESCRIPTIONS = {
   'basics/Parity.html': 'Follow an induction proof that flipping a bit changes parity, then see what happens when two bits flip.',
   'basics/Starter.html': 'See how a proof reuses facts across nested cases. Open the source in Glitnir to explore Steps and Tree.',
+  'basics/InsertionSort.html': 'Follow two chains of lemmas to prove that insertion sort orders a list and keeps every element, including duplicates.',
   'basics/ScalarDecay.html': 'Follow a damped variable: read its energy-rate calculation and see how an intentionally unfinished claim appears beside checked ones.',
   'circuits/LinearCircuitFibonacci.html': 'Two different linear systems generate the same Fibonacci stream. See why checking a finite prefix can establish agreement at every step.',
   'circuits/LinearCircuitJordan.html': 'Compare equivalent damped Jordan chains, with concrete initial states, finite checks and separate numerical controls.',
