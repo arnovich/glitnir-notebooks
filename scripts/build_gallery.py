@@ -492,6 +492,7 @@ def main() -> None:
             for notebook in notebooks:
                 notebook["source_url"] = source_url(args.repository, revision, notebook["path"])
                 if notebook["path"] == INSERTION_SORT_NOTEBOOK:
+                    notebook["claim_graph"] = True
                     digest = notebook["snapshot"]["sha256"]
                     notebook["derivation"] = (
                         insertion_derivation_preview(args.preview_derivation, digest)
