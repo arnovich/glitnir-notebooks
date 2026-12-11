@@ -62,6 +62,39 @@ async function checkInsertionDerivation(page, url) {
   console.log('Browser checked insertion sort Derivation at desktop and mobile widths');
 }
 
+async function checkInsertionClaimGraph(page, url) {
+  const targets = [
+    'insert_preserves_bound', 'insert_sorted', 'insertion_sort_sorted',
+    'insert_perm', 'insertion_sort_perm', 'insertion_sort_correct',
+  ].map(name => `#cell-InsertionSort.${name}`).sort();
+  for (const width of [1100, 390, 320]) {
+    const diagram = width > 740;
+    await page.setViewportSize({width, height: 760});
+    await page.goto(url);
+    const graph = page.locator('#claim-graph');
+    await page.getByRole('link', {name: 'Claim graph', exact: true}).press('Enter');
+    assert.equal(new URL(page.url()).hash, '#claim-graph');
+    assert.equal(await graph.locator('svg').isVisible(), diagram);
+    assert.equal(await graph.locator('.proof-edge').count(), 5);
+    assert.equal(await graph.locator('.claim-graph-uses a').count(), 5);
+    const selector = diagram ? 'svg a' : '.claim-graph-list li > a';
+    const links = await graph.locator(selector).evaluateAll(anchors =>
+      anchors.map(anchor => anchor.getAttribute('href')).sort());
+    assert.deepEqual(links, targets);
+    for (const target of targets) {
+      const link = graph.locator(`${selector}[href="${target}"]`);
+      await link.press('Enter');
+      assert.equal(new URL(page.url()).hash, target);
+      assert.equal(await page.evaluate(() => document.activeElement?.id), target.slice(1));
+      assert.ok(await page.locator(':target .claim').isVisible());
+      await page.goBack();
+    }
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+  await page.setViewportSize({width: 1100, height: 760});
+  console.log('Browser checked insertion sort Claim graph at desktop and mobile widths');
+}
+
 async function main() {
   const root = path.resolve(process.argv[2] || '_site');
   const manifest = JSON.parse(await fs.readFile(path.join(root, 'manifest.json'), 'utf8'));
@@ -96,7 +129,9 @@ async function main() {
         await page.screenshot({path: path.join(root, 'previews', path.basename(entry.html, '.html') + '.png')});
       }
       if (entry.html === 'basics/InsertionSort.html') {
-        await checkInsertionDerivation(page, pathToFileURL(path.join(root, entry.html)).href);
+        const insertionSort = pathToFileURL(path.join(root, entry.html)).href;
+        await checkInsertionDerivation(page, insertionSort);
+        await checkInsertionClaimGraph(page, insertionSort);
       }
       console.log(`Browser checked ${entry.html}`);
     }
@@ -124,4 +159,5 @@ async function main() {
   } finally { await browser.close(); }
 }
 
-main().catch(error => { console.error(error); process.exitCode = 1; });
+module.exports = {checkInsertionClaimGraph};
+if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });
