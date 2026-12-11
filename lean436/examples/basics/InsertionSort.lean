@@ -47,10 +47,9 @@ theorem insert_preserves_bound (lo x : Nat) (xs : List Nat) (hx : lo ≤ x)
 /-- Inserting a number into an ordered list keeps it ordered. -/
 theorem insert_sorted (x : Nat) (xs : List Nat) (h : xs.Pairwise (· ≤ ·)) :
     (insert x xs).Pairwise (· ≤ ·) := by
-  induction xs with
-  | nil =>
-    simp [insert]
-  | cons y ys ih =>
+  induction xs
+  · simp [insert]
+  · rename_i y ys ih
     obtain ⟨hy, hys⟩ := List.pairwise_cons.mp h
     by_cases hxy : x ≤ y
     · rw [insert, ite_eq_left hxy]
