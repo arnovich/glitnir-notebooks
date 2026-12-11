@@ -4,14 +4,10 @@ Worked mathematical notebooks in Lean, presented with [Glitnir](https://glitnir.
 The public gallery presents scalar decay and linear algebra through readable
 explanations and saved checking results.
 
-Each notebook is an ordinary `.lean` file, with Markdown prose in Lean comments.
-The three independent examples can be read in the gallery or opened in Glitnir
-to inspect their source and recorded claims. Saved observations are shown as
-recorded; simulations are evidence.
-
-In the [notebook gallery](https://notebooks.gimlelabs.com/) you can read the
-three examples that build with public dependencies, without installing Lean
-or Glitnir.
+Each notebook is a `.lean` file with Markdown prose in Lean comments. The
+[notebook gallery](https://notebooks.gimlelabs.com/) presents three worked
+notebooks with saved checking results and two unchecked walkthroughs. You can
+read all of them without installing Lean or Glitnir.
 
 | Matching Fibonacci streams | Comparing Jordan chains |
 | --- | --- |
@@ -19,39 +15,20 @@ or Glitnir.
 
 ## Getting started
 
-Start with the [notebook gallery](https://notebooks.gimlelabs.com/). Its HTML
-snapshots can be read without installing Lean or Glitnir. Saved results are
-shown as recorded; viewing a page does not run a new proof check.
+To build and check a notebook locally, start with the
+[Glitnir starter notebook](https://github.com/gimlelabs/glitnir/tree/main/examples/starter).
+It uses Lean 4.36.0 and has no Lake package dependencies. The starter walks
+through installing **Glitnir Notebooks**, setting up its backend, checking a
+notebook, and exploring proof steps.
 
-Glitnir is being prepared for a new public release at
-`github.com/gimlelabs/glitnir`. The old Marketplace listing has been removed.
-Until the new repository is live, read the saved notebook snapshots in the
-gallery.
+ScalarDecay, Fibonacci, and Jordan are saved HTML snapshots exported with
+Glitnir 0.2.1. Their archived [Lake project](public/) still uses Lean 4.35.0
+and a private Glitnir 0.2.0 dependency. Use the starter for a fresh public
+build. ScalarDecay includes one intentionally unproved claim. The Fibonacci
+and Jordan notebooks prove matrix observation results.
 
-**Three notebooks have recorded checking results.** ScalarDecay, Fibonacci and
-Jordan live in the independent [`public/`](public/) Lake project, alongside a
-public [Atlas-lean](https://github.com/arnovich/atlas-lean) dependency. Its
-Glitnir Lean dependency still points to the original, now-private repository,
-so a fresh public Lake build cannot run until that pin is updated.
-ScalarDecay intentionally includes one unproved claim. The Fibonacci and Jordan
-notebooks prove matrix observation results, not compiled-circuit contracts.
-
-ScalarDecay and Fibonacci also show Glitnir 0.2's optional `explain` tactic in
-one proof step each. The authored explanation appears with the proof in Glitnir
-0.2; it does not change Lean's theorem or Glitnir's independent claim status.
-The saved gallery was exported with Glitnir backend release `v0.2.1`. The
-public Lake project still pins the original extension source at `v0.2.0`.
-Gallery builds and rechecks are paused until the new repository provides a
-compatible Lean extension, walkthrough helper and reviewed backend release.
-
-The existing gallery pages remain readable. Future automated builds and
-rechecks will cover these examples after the public dependencies are repinned.
-
-The two walkthroughs below use separate public formalizations. They are
-readable independently, but their Lean project templates remain untested and
-the walkthroughs are explicitly unchecked.
-
-The Glitnir authoring skill will return with the new public release.
+For notebook authoring with agents, see
+[Glitnir’s coding agent setup](https://github.com/gimlelabs/glitnir/blob/main/docs/guide.md#coding-agents).
 
 ## Examples
 

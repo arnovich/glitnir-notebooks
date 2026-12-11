@@ -78,6 +78,7 @@ test('gallery provides related-product navigation without losing notebook entry 
     assert.ok(doc.querySelector('nav[aria-label="Main navigation"] a[href="https://glitnir.gimlelabs.com/"]'));
     assert.ok(doc.querySelector('a[href="https://gimlelabs.com/"]'));
     assert.ok(doc.querySelector('a.start[href="basics/ScalarDecay.html"]'));
+    assert.equal(doc.querySelector('a.setup').href, 'https://github.com/gimlelabs/glitnir/tree/main/examples/starter');
     assert.ok(doc.querySelector('a[href="circuits/LinearCircuitFibonacci.html"]'));
     assert.ok(doc.querySelector('a[href="circuits/LinearCircuitJordan.html"]'));
     assert.equal(doc.querySelector('.triptych'), null);
