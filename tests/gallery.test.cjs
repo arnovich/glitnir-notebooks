@@ -218,3 +218,26 @@ test('every published notebook has a description and every topic has navigation'
     }
   } finally { dom.window.close(); }
 });
+
+test('offline derivation nests recorded branches and links to the source line', () => {
+  const {addDerivation} = require('../scripts/gallery/derivation.cjs');
+  const dom = new JSDOM('<section id="cell-InsertionSort.insert_sorted"></section><div id="source-L50"></div><div id="source-L53"></div>');
+  try {
+    const doc = dom.window.document;
+    addDerivation(doc, {claim: 'InsertionSort.insert_sorted', steps: [
+      {id: 0, parent: null, line: 50, text: 'induction xs', before: ['⊢ P'], after: ['⊢ Q', '⊢ R']},
+      {id: 1, parent: null, branch: true, line: 51, before: ['case cons\n⊢ Q']},
+      {id: 2, parent: 1, branch: true, line: 52, before: ['case pos\n⊢ Q']},
+      {id: 3, parent: 2, line: 53, text: 'exact h', before: ['⊢ <img onerror=alert(1)>'], after: []},
+    ]});
+    const derivation = doc.querySelector('#cell-InsertionSort\\.insert_sorted > details');
+    assert.ok(derivation);
+    assert.equal(derivation.open, false);
+    assert.match(derivation.textContent, /Recorded goals/);
+    const nested = derivation.querySelector('.derivation-branch .derivation-branch .derivation-step');
+    assert.match(nested.textContent, /Goals before.*⊢ <img onerror=alert\(1\)>/s);
+    assert.match(nested.textContent, /Goals after.*No goals remain/s);
+    assert.equal(nested.querySelector('a').getAttribute('href'), '#source-L53');
+    assert.equal(doc.querySelectorAll('script,img,[onerror]').length, 0);
+  } finally { dom.window.close(); }
+});

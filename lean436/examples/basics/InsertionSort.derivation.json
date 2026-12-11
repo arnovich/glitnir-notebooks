@@ -1,0 +1,343 @@
+{
+  "source_sha256": "856413d658a057d0a2516ca2dae4e5aee24e669960b71c96013731b487b4a983",
+  "claim": "InsertionSort.insert_sorted",
+  "steps": [
+    {
+      "id": 10,
+      "parent": null,
+      "line": 50,
+      "text": "induction xs",
+      "branch": false,
+      "before": [
+        "x : Nat\nxs : List Nat\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) xs\n⊢ List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x xs)"
+      ],
+      "after": [
+        "case nil\nx : Nat\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) []\n⊢ List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x [])",
+        "case cons\nx head✝ : Nat\ntail✝ : List Nat\ntail_ih✝ : List.Pairwise (fun x1 x2 => x1 ≤ x2) tail✝ → List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x tail✝)\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) (head✝ :: tail✝)\n⊢ List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x (head✝ :: tail✝))"
+      ]
+    },
+    {
+      "id": 11,
+      "parent": null,
+      "line": 51,
+      "text": "",
+      "branch": true,
+      "before": [
+        "case nil"
+      ],
+      "after": []
+    },
+    {
+      "id": 12,
+      "parent": 11,
+      "line": 51,
+      "text": "simp [insert]",
+      "branch": false,
+      "before": [
+        "case nil\nx : Nat\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) []\n⊢ List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x [])"
+      ],
+      "after": []
+    },
+    {
+      "id": 13,
+      "parent": null,
+      "line": 52,
+      "text": "",
+      "branch": true,
+      "before": [
+        "case cons"
+      ],
+      "after": []
+    },
+    {
+      "id": 14,
+      "parent": 13,
+      "line": 52,
+      "text": "rename_i y ys ih",
+      "branch": false,
+      "before": [
+        "case cons\nx head✝ : Nat\ntail✝ : List Nat\ntail_ih✝ : List.Pairwise (fun x1 x2 => x1 ≤ x2) tail✝ → List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x tail✝)\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) (head✝ :: tail✝)\n⊢ List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x (head✝ :: tail✝))"
+      ],
+      "after": [
+        "case cons\nx y : Nat\nys : List Nat\nih : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys → List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: ys)\n⊢ List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x (y :: ys))"
+      ]
+    },
+    {
+      "id": 15,
+      "parent": 13,
+      "line": 53,
+      "text": "obtain ⟨hy, hys⟩ := List.pairwise_cons.mp h",
+      "branch": false,
+      "before": [
+        "case cons\nx y : Nat\nys : List Nat\nih : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys → List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: ys)\n⊢ List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x (y :: ys))"
+      ],
+      "after": [
+        "case cons\nx y : Nat\nys : List Nat\nih : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys → List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: ys)\nhy : ∀ (a' : Nat), a' ∈ ys → y ≤ a'\nhys : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys\n⊢ List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x (y :: ys))"
+      ]
+    },
+    {
+      "id": 16,
+      "parent": 13,
+      "line": 54,
+      "text": "by_cases hxy : x ≤ y",
+      "branch": false,
+      "before": [
+        "case cons\nx y : Nat\nys : List Nat\nih : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys → List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: ys)\nhy : ∀ (a' : Nat), a' ∈ ys → y ≤ a'\nhys : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys\n⊢ List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x (y :: ys))"
+      ],
+      "after": [
+        "case pos\nx y : Nat\nys : List Nat\nih : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys → List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: ys)\nhy : ∀ (a' : Nat), a' ∈ ys → y ≤ a'\nhys : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys\nhxy : x ≤ y\n⊢ List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x (y :: ys))",
+        "case neg\nx y : Nat\nys : List Nat\nih : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys → List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: ys)\nhy : ∀ (a' : Nat), a' ∈ ys → y ≤ a'\nhys : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys\nhxy : ¬x ≤ y\n⊢ List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x (y :: ys))"
+      ]
+    },
+    {
+      "id": 17,
+      "parent": 13,
+      "line": 55,
+      "text": "",
+      "branch": true,
+      "before": [
+        "case pos"
+      ],
+      "after": []
+    },
+    {
+      "id": 18,
+      "parent": 17,
+      "line": 55,
+      "text": "rw [insert, ite_eq_left hxy]",
+      "branch": false,
+      "before": [
+        "case pos\nx y : Nat\nys : List Nat\nih : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys → List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: ys)\nhy : ∀ (a' : Nat), a' ∈ ys → y ≤ a'\nhys : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys\nhxy : x ≤ y\n⊢ List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x (y :: ys))"
+      ],
+      "after": [
+        "case pos\nx y : Nat\nys : List Nat\nih : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys → List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: ys)\nhy : ∀ (a' : Nat), a' ∈ ys → y ≤ a'\nhys : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys\nhxy : x ≤ y\n⊢ List.Pairwise (fun x1 x2 => x1 ≤ x2) (x :: y :: ys)"
+      ]
+    },
+    {
+      "id": 20,
+      "parent": 17,
+      "line": 56,
+      "text": "apply List.pairwise_cons.mpr",
+      "branch": false,
+      "before": [
+        "case pos\nx y : Nat\nys : List Nat\nih : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys → List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: ys)\nhy : ∀ (a' : Nat), a' ∈ ys → y ≤ a'\nhys : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys\nhxy : x ≤ y\n⊢ List.Pairwise (fun x1 x2 => x1 ≤ x2) (x :: y :: ys)"
+      ],
+      "after": [
+        "case pos\nx y : Nat\nys : List Nat\nih : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys → List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: ys)\nhy : ∀ (a' : Nat), a' ∈ ys → y ≤ a'\nhys : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys\nhxy : x ≤ y\n⊢ (∀ (a' : Nat), a' ∈ y :: ys → x ≤ a') ∧ List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: ys)"
+      ]
+    },
+    {
+      "id": 21,
+      "parent": 17,
+      "line": 57,
+      "text": "constructor",
+      "branch": false,
+      "before": [
+        "case pos\nx y : Nat\nys : List Nat\nih : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys → List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: ys)\nhy : ∀ (a' : Nat), a' ∈ ys → y ≤ a'\nhys : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys\nhxy : x ≤ y\n⊢ (∀ (a' : Nat), a' ∈ y :: ys → x ≤ a') ∧ List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: ys)"
+      ],
+      "after": [
+        "case pos.left\nx y : Nat\nys : List Nat\nih : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys → List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: ys)\nhy : ∀ (a' : Nat), a' ∈ ys → y ≤ a'\nhys : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys\nhxy : x ≤ y\n⊢ ∀ (a' : Nat), a' ∈ y :: ys → x ≤ a'",
+        "case pos.right\nx y : Nat\nys : List Nat\nih : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys → List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: ys)\nhy : ∀ (a' : Nat), a' ∈ ys → y ≤ a'\nhys : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys\nhxy : x ≤ y\n⊢ List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: ys)"
+      ]
+    },
+    {
+      "id": 22,
+      "parent": 17,
+      "line": 58,
+      "text": "",
+      "branch": true,
+      "before": [
+        "case pos.left"
+      ],
+      "after": []
+    },
+    {
+      "id": 23,
+      "parent": 22,
+      "line": 58,
+      "text": "intro z hz",
+      "branch": false,
+      "before": [
+        "case pos.left\nx y : Nat\nys : List Nat\nih : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys → List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: ys)\nhy : ∀ (a' : Nat), a' ∈ ys → y ≤ a'\nhys : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys\nhxy : x ≤ y\n⊢ ∀ (a' : Nat), a' ∈ y :: ys → x ≤ a'"
+      ],
+      "after": [
+        "case pos.left\nx y : Nat\nys : List Nat\nih : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys → List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: ys)\nhy : ∀ (a' : Nat), a' ∈ ys → y ≤ a'\nhys : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys\nhxy : x ≤ y\nz : Nat\nhz : z ∈ y :: ys\n⊢ x ≤ z"
+      ]
+    },
+    {
+      "id": 25,
+      "parent": 22,
+      "line": 59,
+      "text": "rcases List.mem_cons.mp hz with rfl | hz",
+      "branch": false,
+      "before": [
+        "case pos.left\nx y : Nat\nys : List Nat\nih : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys → List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: ys)\nhy : ∀ (a' : Nat), a' ∈ ys → y ≤ a'\nhys : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys\nhxy : x ≤ y\nz : Nat\nhz : z ∈ y :: ys\n⊢ x ≤ z"
+      ],
+      "after": [
+        "case pos.left.inl\nx : Nat\nys : List Nat\nih : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys → List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)\nhys : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys\nz : Nat\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) (z :: ys)\nhy : ∀ (a' : Nat), a' ∈ ys → z ≤ a'\nhxy : x ≤ z\nhz : z ∈ z :: ys\n⊢ x ≤ z",
+        "case pos.left.inr\nx y : Nat\nys : List Nat\nih : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys → List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: ys)\nhy : ∀ (a' : Nat), a' ∈ ys → y ≤ a'\nhys : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys\nhxy : x ≤ y\nz : Nat\nhz✝ : z ∈ y :: ys\nhz : z ∈ ys\n⊢ x ≤ z"
+      ]
+    },
+    {
+      "id": 26,
+      "parent": 22,
+      "line": 60,
+      "text": "",
+      "branch": true,
+      "before": [
+        "case pos.left.inl"
+      ],
+      "after": []
+    },
+    {
+      "id": 27,
+      "parent": 26,
+      "line": 60,
+      "text": "exact hxy",
+      "branch": false,
+      "before": [
+        "case pos.left.inl\nx : Nat\nys : List Nat\nih : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys → List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)\nhys : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys\nz : Nat\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) (z :: ys)\nhy : ∀ (a' : Nat), a' ∈ ys → z ≤ a'\nhxy : x ≤ z\nhz : z ∈ z :: ys\n⊢ x ≤ z"
+      ],
+      "after": []
+    },
+    {
+      "id": 28,
+      "parent": 22,
+      "line": 61,
+      "text": "",
+      "branch": true,
+      "before": [
+        "case pos.left.inr"
+      ],
+      "after": []
+    },
+    {
+      "id": 29,
+      "parent": 28,
+      "line": 61,
+      "text": "exact Nat.le_trans hxy (hy z hz)",
+      "branch": false,
+      "before": [
+        "case pos.left.inr\nx y : Nat\nys : List Nat\nih : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys → List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: ys)\nhy : ∀ (a' : Nat), a' ∈ ys → y ≤ a'\nhys : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys\nhxy : x ≤ y\nz : Nat\nhz✝ : z ∈ y :: ys\nhz : z ∈ ys\n⊢ x ≤ z"
+      ],
+      "after": []
+    },
+    {
+      "id": 30,
+      "parent": 17,
+      "line": 62,
+      "text": "",
+      "branch": true,
+      "before": [
+        "case pos.right"
+      ],
+      "after": []
+    },
+    {
+      "id": 31,
+      "parent": 30,
+      "line": 62,
+      "text": "exact h",
+      "branch": false,
+      "before": [
+        "case pos.right\nx y : Nat\nys : List Nat\nih : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys → List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: ys)\nhy : ∀ (a' : Nat), a' ∈ ys → y ≤ a'\nhys : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys\nhxy : x ≤ y\n⊢ List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: ys)"
+      ],
+      "after": []
+    },
+    {
+      "id": 32,
+      "parent": 13,
+      "line": 63,
+      "text": "",
+      "branch": true,
+      "before": [
+        "case neg"
+      ],
+      "after": []
+    },
+    {
+      "id": 33,
+      "parent": 32,
+      "line": 63,
+      "text": "rw [insert, ite_eq_right hxy]",
+      "branch": false,
+      "before": [
+        "case neg\nx y : Nat\nys : List Nat\nih : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys → List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: ys)\nhy : ∀ (a' : Nat), a' ∈ ys → y ≤ a'\nhys : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys\nhxy : ¬x ≤ y\n⊢ List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x (y :: ys))"
+      ],
+      "after": [
+        "case neg\nx y : Nat\nys : List Nat\nih : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys → List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: ys)\nhy : ∀ (a' : Nat), a' ∈ ys → y ≤ a'\nhys : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys\nhxy : ¬x ≤ y\n⊢ List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: insert x ys)"
+      ]
+    },
+    {
+      "id": 35,
+      "parent": 32,
+      "line": 64,
+      "text": "apply List.pairwise_cons.mpr",
+      "branch": false,
+      "before": [
+        "case neg\nx y : Nat\nys : List Nat\nih : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys → List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: ys)\nhy : ∀ (a' : Nat), a' ∈ ys → y ≤ a'\nhys : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys\nhxy : ¬x ≤ y\n⊢ List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: insert x ys)"
+      ],
+      "after": [
+        "case neg\nx y : Nat\nys : List Nat\nih : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys → List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: ys)\nhy : ∀ (a' : Nat), a' ∈ ys → y ≤ a'\nhys : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys\nhxy : ¬x ≤ y\n⊢ (∀ (a' : Nat), a' ∈ insert x ys → y ≤ a') ∧ List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)"
+      ]
+    },
+    {
+      "id": 36,
+      "parent": 32,
+      "line": 65,
+      "text": "constructor",
+      "branch": false,
+      "before": [
+        "case neg\nx y : Nat\nys : List Nat\nih : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys → List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: ys)\nhy : ∀ (a' : Nat), a' ∈ ys → y ≤ a'\nhys : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys\nhxy : ¬x ≤ y\n⊢ (∀ (a' : Nat), a' ∈ insert x ys → y ≤ a') ∧ List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)"
+      ],
+      "after": [
+        "case neg.left\nx y : Nat\nys : List Nat\nih : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys → List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: ys)\nhy : ∀ (a' : Nat), a' ∈ ys → y ≤ a'\nhys : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys\nhxy : ¬x ≤ y\n⊢ ∀ (a' : Nat), a' ∈ insert x ys → y ≤ a'",
+        "case neg.right\nx y : Nat\nys : List Nat\nih : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys → List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: ys)\nhy : ∀ (a' : Nat), a' ∈ ys → y ≤ a'\nhys : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys\nhxy : ¬x ≤ y\n⊢ List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)"
+      ]
+    },
+    {
+      "id": 37,
+      "parent": 32,
+      "line": 66,
+      "text": "",
+      "branch": true,
+      "before": [
+        "case neg.left"
+      ],
+      "after": []
+    },
+    {
+      "id": 38,
+      "parent": 37,
+      "line": 66,
+      "text": "exact insert_preserves_bound y x ys (Nat.le_of_lt (Nat.lt_of_not_ge hxy)) hy",
+      "branch": false,
+      "before": [
+        "case neg.left\nx y : Nat\nys : List Nat\nih : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys → List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: ys)\nhy : ∀ (a' : Nat), a' ∈ ys → y ≤ a'\nhys : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys\nhxy : ¬x ≤ y\n⊢ ∀ (a' : Nat), a' ∈ insert x ys → y ≤ a'"
+      ],
+      "after": []
+    },
+    {
+      "id": 39,
+      "parent": 32,
+      "line": 67,
+      "text": "",
+      "branch": true,
+      "before": [
+        "case neg.right"
+      ],
+      "after": []
+    },
+    {
+      "id": 40,
+      "parent": 39,
+      "line": 67,
+      "text": "exact ih hys",
+      "branch": false,
+      "before": [
+        "case neg.right\nx y : Nat\nys : List Nat\nih : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys → List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)\nh : List.Pairwise (fun x1 x2 => x1 ≤ x2) (y :: ys)\nhy : ∀ (a' : Nat), a' ∈ ys → y ≤ a'\nhys : List.Pairwise (fun x1 x2 => x1 ≤ x2) ys\nhxy : ¬x ≤ y\n⊢ List.Pairwise (fun x1 x2 => x1 ≤ x2) (insert x ys)"
+      ],
+      "after": []
+    }
+  ]
+}
