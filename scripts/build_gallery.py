@@ -69,6 +69,8 @@ INPUTS = (
 )
 #: Fetched originals and the helper: inputs of the text check, not of export.
 FETCHED = "walkthroughs/_originals"
+INSERTION_SORT_NOTEBOOK = "lean436/examples/basics/InsertionSort.lean"
+INSERTION_SORT_CLAIM = "InsertionSort.insert_sorted"
 
 
 def public_notebook_paths(root: Path) -> list[Path]:
@@ -337,7 +339,6 @@ def insertion_derivation_preview(notebook: Path, source_sha256: str) -> dict[str
     """Project one source-matched proof recording into the local gallery preview."""
     from glitnir.notebook.proof_observations import load_observation, validate_observation
 
-    claim = "InsertionSort.insert_sorted"
     trace = load_observation(notebook)
     if trace is None:
         raise ValueError("No readable proof recording beside the preview notebook")
@@ -348,26 +349,63 @@ def insertion_derivation_preview(notebook: Path, source_sha256: str) -> dict[str
         raise ValueError("Preview requires a complete proof recording matching its Lean source")
     steps = []
     for node in observation["nodes"]:
-        if node["declaration"] != claim:
+        if node["declaration"] != INSERTION_SORT_CLAIM:
             continue
         branch = node["kind"] == "Lean.cdot"
         if not branch and not node["kind"].startswith(("Lean.Parser.Tactic.", "«tactic")):
             continue
+        before = node["before"]
         steps.append({
             "id": node["id"],
             "parent": node["parent"],
             "line": node["range"]["start"]["line"],
-            "text": node["text"],
+            "text": "" if branch else node["text"].split("\n", 1)[0],
             "branch": branch,
-            "before": node["before"],
-            "after": node["after"],
+            "before": [before[0].split("\n", 1)[0]] if branch and before else before,
+            "after": [] if branch else node["after"],
         })
     if not steps:
-        raise ValueError(f"No recorded tactics for {claim}")
+        raise ValueError(f"No recorded tactics for {INSERTION_SORT_CLAIM}")
     step_ids = {step["id"] for step in steps}
     if any(step["parent"] is not None and step["parent"] not in step_ids for step in steps):
         raise ValueError("A displayed tactic has a parent outside the preview")
-    return {"claim": claim, "steps": steps}
+    return {"source_sha256": source_sha256, "claim": INSERTION_SORT_CLAIM, "steps": steps}
+
+
+def load_insertion_derivation(notebook: Path, source_sha256: str) -> dict[str, Any]:
+    """Load the reviewed display data without a local Lean recording."""
+    record = json.loads(notebook.with_suffix(".derivation.json").read_text(encoding="utf-8"))
+    if record.get("source_sha256") != source_sha256:
+        raise ValueError("Gallery derivation does not match the exported source")
+    steps = record.get("steps")
+    if record.get("claim") != INSERTION_SORT_CLAIM or not isinstance(steps, list) or not steps:
+        raise ValueError("Missing or incorrect insertion sort derivation")
+    source_lines = saved_text(notebook).splitlines()
+    seen: set[int] = set()
+    for step in steps:
+        if not isinstance(step, dict):
+            raise ValueError("Invalid gallery derivation step")
+        step_id, parent, line = step.get("id"), step.get("parent"), step.get("line")
+        if type(step_id) is not int or step_id in seen or (
+            parent is not None and (type(parent) is not int or parent not in seen)
+        ):
+            raise ValueError("Invalid gallery derivation step or parent")
+        if type(line) is not int or not 1 <= line <= len(source_lines):
+            raise ValueError("Invalid gallery derivation source line")
+        source = source_lines[line - 1].lstrip()
+        branch = step.get("branch")
+        if branch is True:
+            matches_source = source.startswith("· ")
+        else:
+            matches_source = branch is False and step.get("text") == source.removeprefix("· ").lstrip()
+        if not matches_source:
+            raise ValueError(f"Gallery derivation tactic does not match source line {line}")
+        for field in ("before", "after"):
+            goals = step.get(field)
+            if not isinstance(goals, list) or not all(isinstance(goal, str) for goal in goals):
+                raise ValueError("Invalid gallery derivation goals")
+        seen.add(step_id)
+    return record
 
 
 def main() -> None:
@@ -447,17 +485,19 @@ def main() -> None:
                 prepare_notebook(p, root, args.diagram_cache, args.allow_diagram_errors)
                 for p in paths
             ] + [prepare_walkthrough(p, root) for p in guided]
+            if args.preview_derivation and not any(
+                notebook["path"] == INSERTION_SORT_NOTEBOOK for notebook in notebooks
+            ):
+                parser.error("--preview-derivation requires exporting insertion sort")
             for notebook in notebooks:
                 notebook["source_url"] = source_url(args.repository, revision, notebook["path"])
-            if args.preview_derivation:
-                for notebook in notebooks:
-                    if notebook["html"] == "basics/InsertionSort.html":
-                        notebook["derivation"] = insertion_derivation_preview(
-                            args.preview_derivation, notebook["snapshot"]["sha256"]
-                        )
-                        break
-                else:
-                    parser.error("--preview-derivation requires exporting insertion sort")
+                if notebook["path"] == INSERTION_SORT_NOTEBOOK:
+                    digest = notebook["snapshot"]["sha256"]
+                    notebook["derivation"] = (
+                        insertion_derivation_preview(args.preview_derivation, digest)
+                        if args.preview_derivation
+                        else load_insertion_derivation(root / INSERTION_SORT_NOTEBOOK, digest)
+                    )
             manifest = {
                 "repository": args.repository,
                 "revision": revision,

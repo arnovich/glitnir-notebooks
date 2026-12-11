@@ -30,6 +30,38 @@ async function checkMap(browser, file) {
   } finally { await context.close(); }
 }
 
+async function checkInsertionDerivation(page, url) {
+  for (const width of [1100, 390, 320]) {
+    await page.setViewportSize({width, height: 760});
+    await page.goto(url);
+    const section = page.locator('#insertion-sort-derivation');
+    assert.equal(await section.evaluate(node => node.open), false);
+    await page.getByRole('link', {name: 'Derivation', exact: true}).click();
+    assert.equal(new URL(page.url()).hash, '#insertion-sort-derivation');
+    await section.locator(':scope > summary').press('Enter');
+    assert.ok(await section.getByText('Empty list', {exact: true}).isVisible());
+    await section.getByText('Nonempty list', {exact: true}).press('Enter');
+
+    const comparison = section.locator('.derivation-step').filter({hasText: 'by_cases hxy : x ≤ y'});
+    await comparison.locator('summary').press('Enter');
+    assert.match(await comparison.innerText(), /Goals before[\s\S]*Goals after[\s\S]*hxy : x ≤ y[\s\S]*hxy : ¬x ≤ y/);
+    await section.getByText('Insert before the head (x ≤ y)', {exact: true}).press('Enter');
+    assert.ok(await section.getByText('Show that x is a lower bound', {exact: true}).isVisible());
+    await section.getByText('Insert into the tail (¬ (x ≤ y))', {exact: true}).press('Enter');
+    assert.ok(await section.getByText('The new tail stays ordered', {exact: true}).isVisible());
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+
+    const link = comparison.getByRole('link', {name: 'View Lean line 54', exact: true});
+    await link.click();
+    assert.equal(new URL(page.url()).hash, '#source-L54');
+    const sourceLine = page.locator('#source-L54');
+    assert.ok(await sourceLine.isVisible(), 'The source link must reveal the Lean line');
+    assert.match(await sourceLine.innerText(), /by_cases hxy : x ≤ y/);
+  }
+  await page.setViewportSize({width: 1100, height: 760});
+  console.log('Browser checked insertion sort Derivation at desktop and mobile widths');
+}
+
 async function main() {
   const root = path.resolve(process.argv[2] || '_site');
   const manifest = JSON.parse(await fs.readFile(path.join(root, 'manifest.json'), 'utf8'));
@@ -62,6 +94,9 @@ async function main() {
       }
       if (['circuits/LinearCircuitFibonacci.html', 'circuits/LinearCircuitJordan.html'].includes(entry.html)) {
         await page.screenshot({path: path.join(root, 'previews', path.basename(entry.html, '.html') + '.png')});
+      }
+      if (entry.html === 'basics/InsertionSort.html') {
+        await checkInsertionDerivation(page, pathToFileURL(path.join(root, entry.html)).href);
       }
       console.log(`Browser checked ${entry.html}`);
     }

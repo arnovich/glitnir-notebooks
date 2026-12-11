@@ -15,6 +15,15 @@ Parity, Starter and InsertionSort live under `lean436/examples/`. Run `lake buil
 The three archived notebooks under `public/examples/` use a separate Lake
 project. The paused Notebook recheck workflow is for that archived project.
 
+Insertion sort includes reviewed display data in `InsertionSort.derivation.json`.
+When its source changes, use **Show proof steps** or **Refresh** on
+`insert_sorted` in Glitnir. Run `scripts.build_gallery` with
+`--preview-derivation` pointing to the recorded notebook to review the update
+locally. Regenerate the display data with
+`scripts.build_gallery.insertion_derivation_preview` using the new source SHA.
+Keep the raw observation file and its environment metadata out of the public
+repository.
+
 The walkthroughs under `walkthroughs/` explain external formalizations. They
 are explicitly unchecked and have no Glitnir result file. Keep their source,
 outline, maps and attribution together.
