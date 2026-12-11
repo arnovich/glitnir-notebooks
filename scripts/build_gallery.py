@@ -440,6 +440,11 @@ def main() -> None:
         metavar="NOTEBOOK",
         help="preview the recorded insertion sort derivation using the recording beside NOTEBOOK",
     )
+    parser.add_argument(
+        "--preview-claim-graph",
+        action="store_true",
+        help="preview links from the insertion sort Claim graph to its theorem cards",
+    )
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     if args.list_diagram_imports:
@@ -485,13 +490,15 @@ def main() -> None:
                 prepare_notebook(p, root, args.diagram_cache, args.allow_diagram_errors)
                 for p in paths
             ] + [prepare_walkthrough(p, root) for p in guided]
-            if args.preview_derivation and not any(
+            if (args.preview_derivation or args.preview_claim_graph) and not any(
                 notebook["path"] == INSERTION_SORT_NOTEBOOK for notebook in notebooks
             ):
-                parser.error("--preview-derivation requires exporting insertion sort")
+                parser.error("The proof previews require exporting insertion sort")
             for notebook in notebooks:
                 notebook["source_url"] = source_url(args.repository, revision, notebook["path"])
                 if notebook["path"] == INSERTION_SORT_NOTEBOOK:
+                    if args.preview_claim_graph:
+                        notebook["claim_graph_preview"] = True
                     digest = notebook["snapshot"]["sha256"]
                     notebook["derivation"] = (
                         insertion_derivation_preview(args.preview_derivation, digest)

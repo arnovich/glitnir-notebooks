@@ -241,3 +241,37 @@ test('offline derivation nests recorded branches and links to the source line', 
     assert.equal(doc.querySelectorAll('script,img,[onerror]').length, 0);
   } finally { dom.window.close(); }
 });
+
+test('the offline claim graph links visual nodes and listed dependencies to exact theorem cards', () => {
+  const {linkClaimGraph} = require('../scripts/gallery/claim-graph.cjs');
+  const dom = new JSDOM(`<div id="preview">
+    <section class="proof-graph-export"><header><h2>Recorded proof graph</h2><p>Arrows point up.</p></header>
+      <svg class="proof-map" role="img">
+        <path class="proof-edge" d="M500,250 C500,166 380,166 380,85"></path>
+        <g class="proof-node" data-graph-name="Sort.helper"><circle class="proof-node-status"></circle></g>
+        <g class="proof-node" data-graph-name="Sort.correct"></g>
+      </svg>
+    </section>
+    <section id="cell-Sort.helper"></section><section id="cell-Sort.correct"></section>
+  </div>`);
+  try {
+    const doc = dom.window.document;
+    const helper = {id: 'local:Sort.helper', name: 'Sort.helper', label: 'helper'};
+    const correct = {id: 'local:Sort.correct', name: 'Sort.correct', label: 'correct'};
+    linkClaimGraph(doc.getElementById('preview'), {
+      byId: new Map([[helper.id, helper], [correct.id, correct]]),
+      dependencies: new Map([[helper.id, []], [correct.id, [helper.id]]]),
+    });
+    const graph = doc.getElementById('claim-graph');
+    assert.equal(graph.querySelector('h2').textContent, 'Claim graph');
+    assert.equal(graph.querySelector('svg').getAttribute('role'), 'group');
+    assert.match(graph.querySelector('.proof-edge').getAttribute('d'), /^M500,250 V137 .* V85$/);
+    assert.equal(graph.querySelectorAll('.proof-node-status').length, 0);
+    const links = [...graph.querySelectorAll('svg a')];
+    assert.deepEqual(links.map(link => link.getAttribute('href')), ['#cell-Sort.helper', '#cell-Sort.correct']);
+    assert.equal(links[1].getAttribute('aria-description'), 'Uses helper');
+    const direct = graph.querySelector('.claim-graph-list li:last-child');
+    assert.equal(direct.querySelector('.claim-graph-uses a').getAttribute('href'), '#cell-Sort.helper');
+    assert.equal(doc.querySelectorAll('script,[onclick]').length, 0);
+  } finally { dom.window.close(); }
+});

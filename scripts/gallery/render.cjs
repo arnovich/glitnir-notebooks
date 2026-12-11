@@ -9,6 +9,7 @@ const {JSDOM} = require('jsdom');
 const ROOT = path.resolve(__dirname, '../..');
 const NOTEBOOK_NAVIGATION_CSS = readFileSync(path.join(ROOT, 'gallery/notebook-navigation.css'), 'utf8');
 // Glitnir's own words for saved results that were not compared with any environment.
+const {finalizeClaimGraph, linkClaimGraph} = require('./claim-graph.cjs');
 const {addDerivation} = require('./derivation.cjs');
 
 const RECORDED = 'Saved results, shown as recorded';
@@ -118,8 +119,9 @@ function addNotebookNavigation(doc, entry) {
   const index = '../'.repeat(Math.max(1, (entry.html || '').split('/').length - 1)) + 'index.html';
   const source = `<a class="gallery-source" href="${escape(entry.source_url)}" title="View ${escape(entry.snapshot.file)} on GitHub"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 5-5 5 5 5m6-10 5 5-5 5"/></svg><span>Lean source</span></a>`;
   const map = entry.walkthrough ? `<a class="gallery-source gallery-map" href="${escape(path.posix.basename(entry.walkthrough.map))}" title="The clickable map of the proof"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="4" r="2"/><circle cx="4" cy="16" r="2"/><circle cx="16" cy="16" r="2"/><path d="m9 6-4 8m6-8 4 8"/></svg><span>Map</span></a>` : '';
+  const claimGraph = entry.claim_graph_preview ? '<a class="gallery-source" href="#claim-graph">Claim graph</a>' : '';
   const derivation = entry.derivation ? '<a class="gallery-source" href="#insertion-sort-derivation">Derivation</a>' : '';
-  nav.innerHTML = `<a class="gallery-back" href="${index}" aria-label="Back to notebook gallery"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m11 5-5 5 5 5M6 10h10"/></svg><span>Gallery</span></a>${map || derivation ? `<span class="gallery-actions">${map}${derivation}${source}</span>` : source}`;
+  nav.innerHTML = `<a class="gallery-back" href="${index}" aria-label="Back to notebook gallery"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m11 5-5 5 5 5M6 10h10"/></svg><span>Gallery</span></a>${map || claimGraph || derivation ? `<span class="gallery-actions">${map}${claimGraph}${derivation}${source}</span>` : source}`;
   app.prepend(nav);
   const style = doc.createElement('style');
   style.textContent = NOTEBOOK_NAVIGATION_CSS;
@@ -183,6 +185,10 @@ async function renderNotebook(manifest, entry) {
       // Glitnir drops live-editor URLs. Translate only known corpus references
       // through an inert HTTPS marker, then make them relative after export.
       rewriteReferences(options.content, manifest.notebooks);
+      if (entry.claim_graph_preview) {
+        const model = window.glitnirWorkbench.claimGraphModel(entry.snapshot, null, null, false);
+        linkClaimGraph(options.content, model);
+      }
       return originalExport(options);
     };
     const deadline = Date.now() + 120_000;
@@ -209,6 +215,7 @@ async function renderNotebook(manifest, entry) {
       const snapshot = doc.querySelector('.snapshot');
       snapshot.textContent = snapshot.textContent.replace(' · exported ', ' · source revision dated ');
       addNotebookNavigation(doc, entry);
+      if (entry.claim_graph_preview) finalizeClaimGraph(doc);
       if (entry.derivation) addDerivation(doc, entry.derivation);
       const html = '<!doctype html>\n' + doc.documentElement.outerHTML;
       validateExport(html, entry);
