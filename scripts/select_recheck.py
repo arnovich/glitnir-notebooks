@@ -27,7 +27,7 @@ import tomllib
 from collections.abc import Iterable
 from pathlib import Path
 
-from scripts.check_bundles import notebook_project_roots
+from scripts.check_bundles import PUBLIC_NOTEBOOK_PROJECTS, notebook_project_roots
 
 ALL = "all"
 
@@ -114,22 +114,25 @@ def select_notebooks(changed: Iterable[str], root: Path) -> str | list[str]:
     sources = notebook_sources(root)
     by_path = {source.as_posix(): name for name, source in sources.items()}
     selected: set[str] = set()
-    public = {name for name, source in sources.items() if source.parts[0] == "public"}
+    projects = {
+        project: {name for name, source in sources.items() if source.parts[0] == project}
+        for project in PUBLIC_NOTEBOOK_PROJECTS
+    }
     pins = {"lean-toolchain", "lake-manifest.json", "lakefile.toml"}
     for path in changed:
         path = path.strip().removeprefix("./")
-        if path in {f"public/{pin}" for pin in pins}:
-            selected.update(public)
+        project, _, relative = path.partition("/")
+        changed_example = relative.startswith("examples/") and path.endswith(".lean")
+        if project in projects and (relative in pins or (changed_example and path not in by_path)):
+            selected.update(projects[project])
             continue
-        if public and path in pins:
-            selected.update(set(sources) - public)
+        if path in pins and any(projects.values()):
+            selected.update(set(sources) - set().union(*projects.values()))
             continue
         if path in EVERYTHING:
             return ALL
         if path in by_path:
             selected.add(by_path[path])
-        elif path.startswith("public/examples/") and path.endswith(".lean"):
-            selected.update(public)
         elif path.startswith("examples/") and path.endswith(".lean"):
             # A deleted, moved or helper source: no notebook to blame.
             return ALL
@@ -145,7 +148,7 @@ def select_notebooks(changed: Iterable[str], root: Path) -> str | list[str]:
 def recheck_matrix(
     selection: str, root: Path, public_only: bool = False
 ) -> dict[str, list[str]]:
-    """Give each selected notebook its own bounded CI job, with no omissions."""
+    """Build the requested matrix. The archived recheck workflow only runs public/."""
     sources = notebook_sources(root)
     known = set(sources)
     names = known if selection == ALL else set(selection.split())
@@ -168,7 +171,8 @@ def main() -> int:
         sources = notebook_sources(Path.cwd())
         if args.project not in sources:
             parser.error(f"Unknown notebook: {args.project}")
-        print("public" if sources[args.project].parts[0] == "public" else ".")
+        project = sources[args.project].parts[0]
+        print(project if project in PUBLIC_NOTEBOOK_PROJECTS else ".")
     elif args.matrix:
         try:
             print(json.dumps(recheck_matrix(args.only, Path.cwd(), args.public_only)))

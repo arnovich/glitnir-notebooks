@@ -179,13 +179,16 @@ def check_results(notebook: Path, path: Path | None = None) -> dict[str, Any]:
     return records
 
 
+PUBLIC_NOTEBOOK_PROJECTS = ("public", "lean436")
+
+
 def notebook_project_roots(directory: Path) -> list[Path]:
     """Return each configured notebook project in this checkout."""
     root = directory.resolve()
-    public = root / "public"
-    if public.is_symlink():
+    candidates = [root, *(root / name for name in PUBLIC_NOTEBOOK_PROJECTS)]
+    if any(project.is_symlink() for project in candidates):
         raise ValueError("Linked public notebook project")
-    projects = [project for project in (root, public) if (project / "lakefile.toml").is_file()]
+    projects = [project for project in candidates if (project / "lakefile.toml").is_file()]
     if not projects:
         raise ValueError("No notebook Lake project found")
     return projects
@@ -236,6 +239,8 @@ def _project_notebook_paths(directory: Path) -> list[Path]:
         for package in manifest["packages"]
     ):
         raise ValueError("Dependencies must use portable Git pins")
+    if root.name == "lean436" and (config.get("require") or manifest["packages"]):
+        raise ValueError("The Lean 4.36 notebook project must remain dependency-free")
     if root.name == "public":
         for package in manifest["packages"]:
             url = package.get("url", "").rstrip("/").removesuffix(".git")

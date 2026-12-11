@@ -77,7 +77,7 @@ test('gallery provides related-product navigation without losing notebook entry 
     const doc = dom.window.document;
     assert.ok(doc.querySelector('nav[aria-label="Main navigation"] a[href="https://glitnir.gimlelabs.com/"]'));
     assert.ok(doc.querySelector('a[href="https://gimlelabs.com/"]'));
-    assert.ok(doc.querySelector('a.start[href="basics/ScalarDecay.html"]'));
+    assert.ok(doc.querySelector('a.start[href="basics/Parity.html"]'));
     assert.equal(doc.querySelector('a.setup').href, 'https://github.com/gimlelabs/glitnir/tree/main/examples/starter');
     assert.ok(doc.querySelector('a[href="circuits/LinearCircuitFibonacci.html"]'));
     assert.ok(doc.querySelector('a[href="circuits/LinearCircuitJordan.html"]'));
@@ -199,14 +199,17 @@ test('the gallery index has no walkthrough section when none was exported', () =
 
 test('every published notebook has a description and every topic has navigation', () => {
   const {readdirSync} = require('node:fs');
-  const entries = readdirSync(path.join(__dirname, '../public/examples'), {withFileTypes: true})
-    .filter(item => item.isDirectory()).flatMap(item =>
-      readdirSync(path.join(__dirname, '../public/examples', item.name))
-        .filter(file => file.endsWith('.lean'))
-        .map(file => ({html: `${item.name}/${file.replace('.lean', '.html')}`, title: file})));
+  const entries = ['public/examples', 'lean436/examples'].flatMap(folder =>
+    readdirSync(path.join(__dirname, '..', folder), {withFileTypes: true})
+      .filter(item => item.isDirectory()).flatMap(item =>
+        readdirSync(path.join(__dirname, '..', folder, item.name))
+          .filter(file => file.endsWith('.lean'))
+          .map(file => ({html: `${item.name}/${file.replace('.lean', '.html')}`, title: file}))));
   const dom = new JSDOM(galleryIndex({repository: 'owner/examples', revision: 'abc'}, entries));
   try {
     const d = dom.window.document;
+    assert.deepEqual([...d.querySelectorAll('#basics .notebook-title')].map(a => a.getAttribute('href')),
+      ['basics/Parity.html', 'basics/Starter.html', 'basics/ScalarDecay.html']);
     for (const item of d.querySelectorAll('.topic li')) {
       assert.ok(item.querySelector('p')?.textContent.length > 30, item.textContent);
     }

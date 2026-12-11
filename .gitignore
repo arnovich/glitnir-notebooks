@@ -6,3 +6,5 @@ _site/
 .gallery-cache/
 recheck-report/
 walkthroughs/_originals/
+lean436/**/*.glitnir-inputs.json
+lean436/**/.*.glitnir.json.lock
