@@ -275,3 +275,29 @@ test('the offline claim graph links visual nodes and listed dependencies to exac
     assert.equal(doc.querySelectorAll('script,[onclick]').length, 0);
   } finally { dom.window.close(); }
 });
+
+test('native export tabs keep the reviewed insertion sort derivation and one linked graph', () => {
+  const {addDerivation} = require('../scripts/gallery/derivation.cjs');
+  const {linkClaimGraph} = require('../scripts/gallery/claim-graph.cjs');
+  const dom = new JSDOM(`<div class="app">
+    <nav class="export-tabs"><a href="#claim-graph">Claim graph</a><a href="#source-view">Source</a></nav>
+    <section class="proof-graph-export" id="claim-graph">
+      <svg class="proof-map"><a href="#cell-Sort.sorted"><g class="proof-node"></g></a></svg>
+      <ul class="export-dependencies"></ul>
+    </section>
+    <main class="document-pane"><section id="cell-Sort.sorted"></section></main>
+  </div>`);
+  try {
+    const doc = dom.window.document;
+    linkClaimGraph(doc.querySelector('.app'), {});
+    addNotebookNavigation(doc, {source_url: 'https://example.com', snapshot: {file: 'Sort.lean'}, claim_graph: true, derivation: {}});
+    addDerivation(doc, {claim: 'Sort.sorted', steps: []});
+    assert.equal(doc.querySelectorAll('svg a').length, 1);
+    assert.equal(doc.querySelectorAll('a[href="#claim-graph"]').length, 1);
+    assert.equal(doc.querySelectorAll('nav a[href="#insertion-sort-derivation"]').length, 1);
+    assert.ok(doc.querySelector('.alternate-pane #insertion-sort-derivation'));
+    assert.ok(doc.getElementById('insertion-sort-derivation').open);
+    assert.ok(doc.querySelector('.derivation-body a[href="#cell-Sort.sorted"]'));
+    assert.ok(doc.querySelector('main a[href="#insertion-sort-derivation"]'));
+  } finally { dom.window.close(); }
+});

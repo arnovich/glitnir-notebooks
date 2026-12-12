@@ -35,10 +35,17 @@ async function checkInsertionDerivation(page, url) {
     await page.setViewportSize({width, height: 760});
     await page.goto(url);
     const section = page.locator('#insertion-sort-derivation');
-    assert.equal(await section.evaluate(node => node.open), false);
+    const nativeTabs = await page.locator('#derivation-tab').count() > 0;
+    assert.equal(await section.evaluate(node => node.open), nativeTabs);
     await page.getByRole('link', {name: 'Derivation', exact: true}).click();
     assert.equal(new URL(page.url()).hash, '#insertion-sort-derivation');
-    await section.locator(':scope > summary').press('Enter');
+    if (nativeTabs) {
+      await section.getByRole('link', {name: 'Read insert_sorted in Notebook'}).click();
+      assert.ok(await page.locator(':target .claim').isVisible());
+      await page.getByRole('link', {name: 'Derivation', exact: true}).click();
+    } else {
+      await section.locator(':scope > summary').press('Enter');
+    }
     assert.ok(await section.getByText('Empty list', {exact: true}).isVisible());
     await section.getByText('Nonempty list', {exact: true}).press('Enter');
 
@@ -67,17 +74,17 @@ async function checkInsertionClaimGraph(page, url) {
     'insert_preserves_bound', 'insert_sorted', 'insertion_sort_sorted',
     'insert_perm', 'insertion_sort_perm', 'insertion_sort_correct',
   ].map(name => `#cell-InsertionSort.${name}`).sort();
-  for (const width of [1100, 390, 320]) {
-    const diagram = width > 740;
+  for (const width of [1100, 800, 390, 320]) {
     await page.setViewportSize({width, height: 760});
     await page.goto(url);
     const graph = page.locator('#claim-graph');
+    const diagram = width > (await graph.locator('.export-dependencies').count() ? 850 : 740);
     await page.getByRole('link', {name: 'Claim graph', exact: true}).press('Enter');
     assert.equal(new URL(page.url()).hash, '#claim-graph');
     assert.equal(await graph.locator('svg').isVisible(), diagram);
     assert.equal(await graph.locator('.proof-edge').count(), 5);
-    assert.equal(await graph.locator('.claim-graph-uses a').count(), 5);
-    const selector = diagram ? 'svg a' : '.claim-graph-list li > a';
+    assert.equal(await graph.locator('.claim-graph-uses a, .export-dependencies li div a').count(), 5);
+    const selector = diagram ? 'svg a' : ':is(.claim-graph-list,.export-dependencies) li > a';
     const links = await graph.locator(selector).evaluateAll(anchors =>
       anchors.map(anchor => anchor.getAttribute('href')).sort());
     assert.deepEqual(links, targets);
@@ -114,12 +121,18 @@ async function main() {
       assert.equal(drawn, entry.diagrams - (entry.unavailable_diagrams || 0), `Undrawn diagrams: ${entry.html}`);
       assert.equal(await page.locator('.claim').count(), entry.claims);
       assert.equal(await page.locator('.katex-error,.view-wait,script').count(), 0);
-      assert.ok(await page.locator('body').innerText().then(text => text.includes(entry.source_sha256)));
+      const details = page.locator('.heading details:has(.snapshot)');
+      if (await details.count()) {
+        if (entry.walkthrough) assert.ok((await page.locator('.heading').innerText()).includes(entry.unchecked_notice));
+        await details.locator('summary').click();
+      }
+      assert.ok((await page.locator('.snapshot').innerText()).includes(entry.source_sha256));
       if (entry.walkthrough) {
         // Unchecked: the page says so and links its clickable map, published beside it.
         assert.ok((await page.locator('.snapshot').innerText()).includes(entry.unchecked_notice), `Walkthrough not shown as unchecked: ${entry.html}`);
         await checkMap(browser, path.join(root, entry.walkthrough.map));
       }
+      if (await details.count()) await details.locator('summary').click();
       const imagesOK = await page.locator('img').evaluateAll(images => images.every(image => image.complete && image.naturalWidth > 0));
       assert.ok(imagesOK, `Unloaded images: ${entry.html}`);
       for (const href of await page.locator('a[href]').evaluateAll(links => links.map(link => link.getAttribute('href')))) {

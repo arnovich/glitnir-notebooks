@@ -100,7 +100,29 @@ function addDerivation(doc, derivation) {
   body.append(element('p', 'derivation-note',
     'Recorded goals from this saved Lean source. Open a branch or tactic to follow the proof.'), renderList(null));
   detail.append(element('summary', '', 'Derivation'), body);
-  claim.append(detail);
+  const tabs = doc.querySelector('.export-tabs');
+  if (tabs?.querySelector('a[href="#claim-graph"]')) {
+    const tab = element('a', 'derivation-tab', 'Derivation');
+    tab.id = 'derivation-tab';
+    tab.href = '#' + detail.id;
+    tabs.querySelector('a[href="#source-view"]').before(tab);
+    const pane = element('section', 'export-pane alternate-pane');
+    pane.id = 'derivation';
+    pane.setAttribute('aria-labelledby', tab.id);
+    pane.append(detail);
+    doc.querySelector('.document-pane').before(pane);
+    const link = element('a', 'inspect', 'View derivation →');
+    link.href = '#' + detail.id;
+    claim.append(link);
+    detail.open = true;
+    const name = derivation.claim.split('.').at(-1);
+    detail.querySelector('summary').textContent = 'Derivation · ' + name;
+    const back = element('a', 'inspect', 'Read ' + name + ' in Notebook');
+    back.href = '#' + claim.id;
+    body.prepend(back);
+  } else {
+    claim.append(detail);
+  }
   doc.head.append(element('style', '', CSS));
 }
 

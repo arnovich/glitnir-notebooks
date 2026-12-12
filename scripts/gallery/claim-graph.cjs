@@ -37,6 +37,8 @@ const CSS = `
 function linkClaimGraph(content, model) {
   const section = content.querySelector('.proof-graph-export');
   assert.ok(section, 'Missing the recorded Claim graph');
+  // Glitnir 1.1 already links the diagram and supplies a mobile list.
+  if (section.querySelector('.export-dependencies')) return;
   const doc = content.ownerDocument;
   const svg = section.querySelector('.proof-map');
   assert.ok(svg, 'Missing the Claim graph drawing');
@@ -114,6 +116,7 @@ function finalizeClaimGraph(doc) {
     assert.ok(card, 'The exported Claim graph has a broken theorem link');
     card.tabIndex = -1;
   }
+  if (section.querySelector('.export-dependencies')) return;
   const style = doc.createElement('style');
   style.textContent = CSS;
   doc.head.append(style);
