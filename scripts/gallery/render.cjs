@@ -119,8 +119,9 @@ function addNotebookNavigation(doc, entry) {
   const index = '../'.repeat(Math.max(1, (entry.html || '').split('/').length - 1)) + 'index.html';
   const source = `<a class="gallery-source" href="${escape(entry.source_url)}" title="View ${escape(entry.snapshot.file)} on GitHub"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 5-5 5 5 5m6-10 5 5-5 5"/></svg><span>Lean source</span></a>`;
   const map = entry.walkthrough ? `<a class="gallery-source gallery-map" href="${escape(path.posix.basename(entry.walkthrough.map))}" title="The clickable map of the proof"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="4" r="2"/><circle cx="4" cy="16" r="2"/><circle cx="16" cy="16" r="2"/><path d="m9 6-4 8m6-8 4 8"/></svg><span>Map</span></a>` : '';
-  const claimGraph = entry.claim_graph ? '<a class="gallery-source" href="#claim-graph">Claim graph</a>' : '';
-  const derivation = entry.derivation ? '<a class="gallery-source" href="#insertion-sort-derivation">Derivation</a>' : '';
+  const nativeTabs = doc.querySelector('.export-tabs a[href="#claim-graph"]');
+  const claimGraph = entry.claim_graph && !nativeTabs ? '<a class="gallery-source" href="#claim-graph">Claim graph</a>' : '';
+  const derivation = entry.derivation && !nativeTabs ? '<a class="gallery-source" href="#insertion-sort-derivation">Derivation</a>' : '';
   nav.innerHTML = `<a class="gallery-back" href="${index}" aria-label="Back to notebook gallery"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m11 5-5 5 5 5M6 10h10"/></svg><span>Gallery</span></a>${map || claimGraph || derivation ? `<span class="gallery-actions">${map}${claimGraph}${derivation}${source}</span>` : source}`;
   app.prepend(nav);
   const style = doc.createElement('style');
