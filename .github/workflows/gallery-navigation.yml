@@ -1,0 +1,52 @@
+name: Publish gallery navigation
+on: workflow_dispatch
+
+# Refresh only the index of the last verified public edition. Neither the
+# notebook export nor the paused Lean dependency workflows run here.
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main' && !github.event.repository.private
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22.22.2'
+      - name: Restore the reviewed public artifact from run 48983399817
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16620726819/zip" > public.zip
+          echo '65ac91b22abcc700e35f2dc099991c4863bb27bffff2431f9fe841cea80ced43  public.zip' | sha256sum -c -
+          unzip -q public.zip -d _site
+      - name: Update the gallery index and check the published files
+        run: |
+          npm ci --ignore-scripts
+          npm test
+          find _site -type f ! -path _site/index.html ! -path _site/gallery.css -exec sha256sum {} + > unchanged
+          node <<'JS'
+          const fs = require('node:fs');
+          const {galleryIndex, copyGalleryAssets} = require('./scripts/gallery/render.cjs');
+          const manifest = require('./_site/manifest.json');
+          fs.writeFileSync('_site/index.html', galleryIndex(manifest, manifest.notebooks));
+          fs.copyFileSync('gallery/gallery.css', '_site/gallery.css');
+          copyGalleryAssets('_site').catch(error => { console.error(error); process.exitCode = 1; });
+          JS
+          sha256sum -c unchanged
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+  deploy:
+    needs: prepare
+    environment: github-pages
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/deploy-pages@v5

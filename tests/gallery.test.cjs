@@ -75,7 +75,7 @@ test('gallery provides related-product navigation without losing notebook entry 
   const dom = new JSDOM(html);
   try {
     const doc = dom.window.document;
-    assert.ok(doc.querySelector('nav[aria-label="Main navigation"] a[href="https://glitnir.gimlelabs.com/"]'));
+    assert.ok(doc.querySelector('nav[aria-label="Main navigation"] a[href="https://glitnir.gimlelabs.com/ide/"]'));
     assert.ok(doc.querySelector('a[href="https://gimlelabs.com/"]'));
     assert.ok(doc.querySelector('a.start[href="basics/Parity.html"]'));
     assert.equal(doc.querySelector('a.setup').href, 'https://github.com/gimlelabs/glitnir/tree/main/examples/starter');
@@ -91,7 +91,7 @@ test('gallery provides related-product navigation without losing notebook entry 
     assert.ok(doc.querySelector('.intro-note').textContent.includes('marked unchecked'));
     assert.ok(doc.querySelector('.intro-note').textContent.includes('without installing Lean or Glitnir'));
     assert.ok(!doc.querySelector('.intro-note').textContent.includes('public dependencies'));
-    assert.equal(doc.querySelectorAll('script').length, 1);
+    assert.equal(doc.querySelectorAll('script').length, 2);
     assert.ok(doc.querySelector('script[src="assets/page-analytics.js"][defer]'));
   } finally { dom.window.close(); }
 });
@@ -103,7 +103,7 @@ test('gallery packages its local fonts, marks and font license for offline hosti
   const output = await fs.mkdtemp(path.join(os.tmpdir(), 'glitnir-gallery-assets-'));
   try {
     await copyGalleryAssets(output);
-    for (const asset of ['gimle.svg', 'favicon.svg', 'inter-regular.ttf', 'inter-medium.ttf', 'LICENSE-Inter.txt', 'page-analytics.js']) {
+    for (const asset of ['gimle.svg', 'favicon.svg', 'inter-regular.ttf', 'inter-medium.ttf', 'LICENSE-Inter.txt', 'page-analytics.js', 'public-nav.css', 'public-nav.js', 'glitnir.webp', 'verify-worker.webp', 'odin.webp']) {
       const source = await fs.readFile(path.join(__dirname, '../gallery/assets', asset));
       assert.deepEqual(await fs.readFile(path.join(output, 'assets', asset)), source);
     }
@@ -299,5 +299,16 @@ test('native export tabs keep the reviewed insertion sort derivation and one lin
     assert.ok(doc.getElementById('insertion-sort-derivation').open);
     assert.ok(doc.querySelector('.derivation-body a[href="#cell-Sort.sorted"]'));
     assert.ok(doc.querySelector('main a[href="#insertion-sort-derivation"]'));
+  } finally { dom.window.close(); }
+});
+
+test('gallery header includes the public product and account destinations', () => {
+  const dom = new JSDOM(galleryIndex({repository: 'owner/examples', revision: 'abc'}, []));
+  try {
+    const nav = dom.window.document.querySelector('#public-nav');
+    assert.ok(nav);
+    for (const url of ['glitnir.gimlelabs.com/ide/', 'glitnir.gimlelabs.com/verify/', 'app.gimlelabs.com/odin', 'app.gimlelabs.com/signin', 'gimlelabs.com/about/']) {
+      assert.ok(nav.querySelector(`a[href="https://${url}"]`));
+    }
   } finally { dom.window.close(); }
 });
