@@ -7,17 +7,33 @@
   <title>Glitnir notebooks — Mathematical examples in Lean</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="assets/public-nav.css">
+  <script defer src="assets/public-nav.js"></script>
   <script src="assets/page-analytics.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#notebooks">Skip to notebooks</a>
-  <header class="masthead">
-    <a class="brand" href="index.html" aria-label="Glitnir notebook gallery home"><img src="assets/gimle.svg" width="31" height="31" alt=""><span>Glitnir</span></a>
-    <nav aria-label="Main navigation"><a href="#notebooks">Notebooks</a><a href="https://glitnir.gimlelabs.com/">Workbench</a><a href="https://github.com/{{repository}}">GitHub <span aria-hidden="true">↗</span></a></nav>
-  </header>
+<header id="public-nav">
+  <nav aria-label="Main navigation">
+    <a class="wordmark" href="https://gimlelabs.com/" aria-label="Gimle home"><img src="assets/gimle.svg" width="32" height="32" alt="">Gimle</a>
+    <a class="mobile" href="https://app.gimlelabs.com/signin">Sign in</a>
+    <details>
+      <summary class="active"><span class="desktop">Products</span><span class="mobile" role="img" aria-label="Menu"><i></i></span></summary>
+      <div class="choices">
+        <a href="https://glitnir.gimlelabs.com/ide/"><img src="assets/glitnir.webp" alt=""><span>Glitnir IDE<small>Work with agents in VS Code</small></span></a>
+        <a href="https://glitnir.gimlelabs.com/verify/"><img src="assets/verify-worker.webp" alt=""><span>Glitnir Verify<small>Check Lean proofs in parallel</small></span></a>
+        <a href="https://app.gimlelabs.com/odin"><img src="assets/odin.webp" alt=""><span>Odin<small>Explore proofs with teams of agents</small></span></a>
+        <a class="guides" href="https://app.gimlelabs.com/getting-started">Getting started</a>
+        <a class="mobile" href="https://gimlelabs.com/about/">About</a>
+      </div>
+    </details>
+    <a class="desktop" href="https://gimlelabs.com/about/">About</a>
+    <a class="desktop" href="https://app.gimlelabs.com/signin">Sign in</a>
+  </nav>
+</header>
   <main>
     <section class="introduction" aria-labelledby="gallery-title">
-      <a class="byline" href="https://gimlelabs.com/">By Gimle Labs</a>
+      <a class="byline" href="#notebooks">Browse notebooks ↓</a>
       <h1 id="gallery-title">Glitnir notebooks.</h1>
       <div class="introduction-bottom">
         <div><p class="lead">Read the argument, inspect the Lean, and see what Glitnir checked.</p><p class="intro-note">Six worked notebooks have saved check results. Two guided walkthroughs are marked unchecked. Read them online without installing Lean or Glitnir.</p></div>
@@ -33,6 +49,6 @@
       <div class="topics">{{topics}}</div>
     </div>
   </main>
-  <footer><div><a class="footer-brand" href="https://glitnir.gimlelabs.com/">Made with Glitnir</a><p><a href="https://gimlelabs.com/">Gimle Labs</a><span aria-hidden="true"> · </span><a href="LICENSE">MIT License</a></p></div><a href="https://github.com/{{repository}}/tree/{{revision}}">Source for this edition <span aria-hidden="true">↗</span></a></footer>
+  <footer><div><a class="footer-brand" href="https://glitnir.gimlelabs.com/ide/">Made with Glitnir IDE</a><p><a href="https://gimlelabs.com/">Gimle Labs</a><span aria-hidden="true"> · </span><a href="LICENSE">MIT License</a></p></div><a href="https://github.com/{{repository}}/tree/{{revision}}">Source for this edition <span aria-hidden="true">↗</span></a></footer>
 </body>
 </html>
