@@ -1,0 +1,161 @@
+body.static-notebook {
+  background: white;
+  padding: 0;
+  color: #181d25;
+  font-family: Inter, sans-serif;
+}
+body.static-notebook .app {
+  max-width: 1120px;
+  width: calc(100% - 48px);
+  margin: auto;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+body .app .gallery-nav {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #dee4eb;
+  border-radius: 0;
+  padding: 12px 0;
+  margin: 0 0 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.app .gallery-nav a {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #0066c9;
+  font: 500 15px Inter;
+  min-height: 44px;
+}
+.app .gallery-source svg {
+  display: none;
+}
+.app .gallery-actions {
+  gap: 20px;
+}
+body .app .heading {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0 0 16px;
+}
+body.static-notebook .app .heading h1 {
+  font: 550 clamp(30px, 4vw, 48px) / 1.12 Inter;
+  letter-spacing: -0.05em;
+  color: #15171a;
+  margin: 0 0 14px;
+  max-width: 950px;
+}
+body .heading details summary,
+.jump summary {
+  font: 500 15px/1.5 Inter;
+  color: #435b70;
+  padding: 10px 0;
+  cursor: pointer;
+}
+body .app .export-tabs {
+  display: flex;
+  gap: 26px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid #d6dee7;
+  background: white;
+  margin: 0 0 28px;
+}
+body .app .export-tabs a {
+  font: 500 16px/1.35 Inter;
+  padding: 12px 0;
+  min-height: 44px;
+  white-space: nowrap;
+}
+body .app .export-layout .doc-inner {
+  max-width: 760px;
+  padding-top: 12px;
+}
+body .app .prose p {
+  font: 400 18px/1.7 Inter;
+  color: #293545;
+}
+body .app .export-outline {
+  font-family: Inter;
+}
+.jump {
+  display: none;
+}
+@media (max-width: 800px) {
+  body.static-notebook .app {
+    width: calc(100% - 36px);
+  }
+  body .app .gallery-nav {
+    margin-bottom: 26px;
+    padding: 7px 0;
+  }
+  .app .gallery-nav a {
+    font-size: 13px;
+  }
+  .app .gallery-actions {
+    gap: 12px;
+  }
+  body.static-notebook .app .heading h1 {
+    margin-bottom: 6px;
+  }
+  body .app .heading {
+    margin-bottom: 4px;
+  }
+  body .heading details summary {
+    font-size: 14px;
+  }
+  body .app .export-tabs {
+    gap: 18px;
+    margin-bottom: 4px;
+  }
+  body .app .export-tabs a {
+    font-size: 14px;
+  }
+  body .app .export-layout {
+    display: block;
+  }
+  body .app .export-layout .doc-inner {
+    padding: 0;
+  }
+  body .app .export-layout > .export-outline {
+    display: none;
+  }
+  .jump {
+    display: block;
+    margin: 0 0 12px;
+  }
+  .jump summary {
+    color: #0066c9;
+    min-height: 44px;
+  }
+  body .app .jump .export-outline {
+    display: grid;
+    max-height: 42vh;
+    overflow: auto;
+    position: static;
+  }
+  .jump a {
+    padding: 10px 0;
+  }
+  body .app .prose p {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+}
+
+body .app .export-tabs {
+  overflow-x: auto;
+}
+@media print {
+  body .app .gallery-nav,
+  .jump {
+    display: none;
+  }
+}

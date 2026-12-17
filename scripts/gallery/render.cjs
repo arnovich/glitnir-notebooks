@@ -297,6 +297,7 @@ async function main(inputs, output) {
   await fs.copyFile(path.join(ROOT, 'LICENSE'), path.join(output, 'LICENSE'));
   await fs.writeFile(path.join(output, '.nojekyll'), '');
   await fs.writeFile(path.join(output, 'manifest.json'), JSON.stringify({repository: manifest.repository, revision: manifest.revision, notebooks: entries}, null, 2) + '\n');
+  require('./reader.cjs').applyReader(output);
 }
 
 module.exports = {copyGalleryAssets, addNotebookNavigation, validateExport, galleryIndex, linkMarkdown, renderNotebook, rendererScripts, rewriteReferences, WALKTHROUGHS};
