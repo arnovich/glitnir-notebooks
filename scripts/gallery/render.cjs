@@ -14,25 +14,27 @@ const {addDerivation} = require('./derivation.cjs');
 
 const RECORDED = 'Saved results, shown as recorded';
 const escape = value => String(value).replace(/[&<>"']/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
-const TOPICS = {
-  basics: ['Start here', 'Follow short proofs and explore their saved checking results.'],
-  circuits: ['Linear systems', 'Matrix observations and equivalent streams.'],
+const TOPICS = {basics: 'Short proofs', circuits: 'Linear systems'};
+const FEATURED = 'basics/Parity.html';
+const TITLES = {
+  'basics/Starter.html': 'Reusing a fact',
+  'basics/InsertionSort.html': 'Why insertion sort works',
+  'basics/ScalarDecay.html': 'Staying within bounds',
+  'circuits/LinearCircuitFibonacci.html': 'Two ways to get Fibonacci',
+  'circuits/LinearCircuitJordan.html': 'Comparing Jordan chains',
+  'walkthroughs/3sum-apsp/ThreeSumApspWalkthrough.html': '3SUM and shortest paths',
+  'walkthroughs/eth/EthWalkthrough.html': 'A proposed 3-SAT algorithm',
 };
-// Short reading guides, keyed by the stable exported path rather than the title.
 const DESCRIPTIONS = {
-  'basics/Parity.html': 'Follow an induction proof that flipping a bit changes parity, then see what happens when two bits flip.',
-  'basics/Starter.html': 'See how a proof reuses facts across nested cases. Open the source in Glitnir to explore Steps and Tree.',
-  'basics/InsertionSort.html': 'Follow two chains of lemmas to prove that insertion sort orders a list and keeps every element, including duplicates.',
-  'basics/ScalarDecay.html': 'Follow a damped variable: read its energy-rate calculation and see how an intentionally unfinished claim appears beside checked ones.',
-  'circuits/LinearCircuitFibonacci.html': 'Two different linear systems generate the same Fibonacci stream. See why checking a finite prefix can establish agreement at every step.',
-  'circuits/LinearCircuitJordan.html': 'Compare equivalent damped Jordan chains, with concrete initial states, finite checks and separate numerical controls.',
+  'basics/Starter.html': 'See how one fact helps prove two different cases.',
+  'basics/InsertionSort.html': 'Prove that sorting keeps every element, including duplicates.',
+  'basics/ScalarDecay.html': 'Follow a decaying quantity and spot the claim left unproved.',
+  'circuits/LinearCircuitFibonacci.html': 'Why do two different systems produce the same sequence forever?',
+  'circuits/LinearCircuitJordan.html': 'See how two damped systems can give identical observations.',
 };
-// Walkthroughs of other people's Lean projects, by folder under walkthroughs/: unchecked.
-const WALKTHROUGHS_TITLE = 'Walkthroughs of existing formalizations';
-const WALKTHROUGHS_INTRO = 'Guided readings of Lean projects that Glitnir cannot check. Unchecked: each claim is compared with the original only as text, and nothing here was compiled.';
 const WALKTHROUGHS = {
-  eth: 'A 2^o(n)-time algorithm for 3-SAT and the failure of the Exponential Time Hypothesis, through the Lean project eth of anthropics/formal-math.',
-  '3sum-apsp': 'Truly subquadratic 3SUM and truly subcubic APSP through triangles in sparse lopsided graphs, through the Lean project 3sum-apsp of anthropics/formal-math.',
+  eth: 'Explore the argument and its implications for the Exponential Time Hypothesis.',
+  '3sum-apsp': 'Trace the connection between finding triples and computing shortest paths.',
 };
 
 function rewriteReferences(content, notebooks) {
@@ -225,20 +227,37 @@ async function renderNotebook(manifest, entry) {
   } finally { window.close(); }
 }
 
+function galleryItem(entry) {
+  const title = escape(TITLES[entry.html] || entry.title);
+  const guide = entry.walkthrough;
+  const description = guide ? WALKTHROUGHS[guide.name] : DESCRIPTIONS[entry.html];
+  const map = guide
+    ? `<a class="walkthrough-map" href="${escape(guide.map)}" aria-label="Proof map for ${title}">Proof map →</a>`
+    : '';
+  return `<li><a class="notebook-title" href="${escape(entry.html)}">${title}</a><p>${escape(description || '')}</p>${map}</li>`;
+}
+
 function galleryIndex(manifest, entries) {
+  const featured = entries.some(entry => entry.html === FEATURED)
+    ? `<a class="start notebook-title" href="${FEATURED}">Start with parity <span aria-hidden="true">→</span></a>`
+    : '';
   const order = Object.keys(DESCRIPTIONS);
-  const groups = Object.entries(TOPICS).map(([topic, [title, description]]) => {
+  const groups = Object.entries(TOPICS).map(([topic, title]) => {
     const notebooks = entries
-      .filter(entry => entry.html.startsWith(topic + '/'))
+      .filter(entry => entry.html !== FEATURED && entry.html.startsWith(topic + '/'))
       .sort((a, b) => order.indexOf(a.html) - order.indexOf(b.html));
-    return `<section id="${topic}" class="topic"><header><h2>${title}</h2><p>${description}</p></header><ul>${notebooks.map(entry => `<li><a class="notebook-title" href="${escape(entry.html)}">${escape(entry.title)}</a><p class="notebook-description">${escape(DESCRIPTIONS[entry.html] || '')}</p></li>`).join('')}</ul></section>`;
-  }).join('\n');
-  // Only an edition that exports walkthroughs lists them.
+    if (!notebooks.length) return '';
+    return `<section id="${topic}" class="topic"><h2>${title}</h2><ul role="list">${notebooks.map(galleryItem).join('')}</ul></section>`;
+  });
   const guided = entries.filter(entry => entry.walkthrough);
-  const walkthroughs = !guided.length ? '' : `<section id="walkthroughs" class="topic walkthroughs"><header><h2>${WALKTHROUGHS_TITLE}</h2><p>${WALKTHROUGHS_INTRO}</p></header><ul>${guided.map(entry => `<li class="walkthrough"><a class="notebook-title" href="${escape(entry.html)}">${escape(entry.title)}</a><p>${escape(WALKTHROUGHS[entry.walkthrough.name])}</p><a class="walkthrough-map" href="${escape(entry.walkthrough.map)}">Map of the proof</a></li>`).join('')}</ul></section>`;
+  if (guided.length) {
+    groups.push(`<section id="walkthroughs" class="topic walkthroughs">
+      <header><h2>Walkthroughs</h2><p class="note">Unchecked by Glitnir. Based on Lean projects from anthropics/formal-math.</p></header>
+      <ul role="list">${guided.map(galleryItem).join('')}</ul></section>`);
+  }
   return readFileSync(path.join(ROOT, 'gallery/index.html'), 'utf8')
-    .replace('{{topics}}', groups + (walkthroughs && '\n' + walkthroughs))
-    .replace('{{walkthroughs-nav}}', guided.length ? '<a href="#walkthroughs">Walkthroughs</a>' : '')
+    .replace('{{featured}}', featured)
+    .replace('{{topics}}', () => groups.join('\n'))
     .replaceAll('{{repository}}', escape(manifest.repository))
     .replaceAll('{{revision}}', escape(manifest.revision));
 }
@@ -258,7 +277,7 @@ async function main(inputs, output) {
     if (entry.walkthrough) assert.ok(WALKTHROUGHS[entry.walkthrough.name], `Undescribed walkthrough: ${entry.html}`);
     else {
       assert.ok(TOPICS[entry.html.split('/')[0]], `Unknown gallery topic: ${entry.html}`);
-      assert.ok(DESCRIPTIONS[entry.html], `Undescribed notebook: ${entry.html}`);
+      assert.ok(entry.html === FEATURED || DESCRIPTIONS[entry.html], `Undescribed notebook: ${entry.html}`);
     }
     const rendered = await renderNotebook(manifest, entry);
     const destination = path.join(output, entry.html);

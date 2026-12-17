@@ -31,24 +31,20 @@
     <a class="desktop" href="https://app.gimlelabs.com/signin">Sign in</a>
   </nav>
 </header>
-  <main>
-    <section class="introduction" aria-labelledby="gallery-title">
-      <a class="byline" href="#notebooks">Browse notebooks ↓</a>
-      <h1 id="gallery-title">Glitnir notebooks.</h1>
-      <div class="introduction-bottom">
-        <div><p class="lead">Read the argument, inspect the Lean, and see what Glitnir checked.</p><p class="intro-note">Six worked notebooks have saved check results. Two guided walkthroughs are marked unchecked. Read them online without installing Lean or Glitnir.</p></div>
-        <div class="introduction-actions"><a class="start" href="basics/Parity.html">Start with parity</a><a class="setup" href="https://github.com/gimlelabs/glitnir/tree/main/examples/starter">Try the starter notebook <span aria-hidden="true">↗</span></a></div>
-      </div>
+  <main id="notebooks">
+    <section class="hero" aria-labelledby="gallery-title">
+      <h1 id="gallery-title">Glitnir notebooks<span>.</span></h1>
+      <p>Follow a proof step by step and inspect the Lean code as you go. No installation needed.</p>
+      {{featured}}
+      <img src="assets/glitnir.webp" alt="">
     </section>
-    <section class="previews" aria-label="A look inside the notebooks">
-      <a href="circuits/LinearCircuitFibonacci.html"><div class="preview-image"><img src="previews/LinearCircuitFibonacci.png" width="1100" height="760" alt="A rendered Fibonacci notebook with mathematical prose and saved claims"></div><span>Matching Fibonacci streams <small>Fibonacci</small></span></a>
-      <a href="circuits/LinearCircuitJordan.html"><div class="preview-image"><img src="previews/LinearCircuitJordan.png" width="1100" height="760" alt="A rendered Jordan notebook with mathematical prose and saved claims"></div><span>Comparing Jordan chains <small>Jordan</small></span></a>
-    </section>
-    <div class="catalog" id="notebooks">
-      <nav aria-label="Topics"><h2>Explore the notebooks</h2><a href="#basics">Start here</a><a href="#circuits">Linear systems</a>{{walkthroughs-nav}}</nav>
-      <div class="topics">{{topics}}</div>
-    </div>
+    <div class="catalog">{{topics}}</div>
   </main>
-  <footer><div><a class="footer-brand" href="https://glitnir.gimlelabs.com/ide/">Made with Glitnir IDE</a><p><a href="https://gimlelabs.com/">Gimle Labs</a><span aria-hidden="true"> · </span><a href="LICENSE">MIT License</a></p></div><a href="https://github.com/{{repository}}/tree/{{revision}}">Source for this edition <span aria-hidden="true">↗</span></a></footer>
+  <footer>
+    <a href="https://glitnir.gimlelabs.com/ide/"><img src="assets/gimle.svg" width="21" alt=""> Made with Glitnir IDE</a>
+    <a class="setup" href="https://github.com/gimlelabs/glitnir/tree/main/examples/starter">Starter files ↗</a>
+    <a href="LICENSE">MIT License</a>
+    <a href="https://github.com/{{repository}}/tree/{{revision}}">Source for this edition ↗</a>
+  </footer>
 </body>
 </html>

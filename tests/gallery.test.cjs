@@ -71,26 +71,26 @@ test('notebook navigation preserves gallery and exact source links without chang
 
 
 test('gallery provides related-product navigation without losing notebook entry points', () => {
-  const html = galleryIndex({repository: 'owner/examples', revision: 'a'.repeat(40)}, []);
+  const html = galleryIndex({repository: 'owner/examples', revision: 'a'.repeat(40)}, [
+    {html: 'basics/Parity.html'}, {html: 'circuits/LinearCircuitFibonacci.html'},
+    {html: 'circuits/LinearCircuitJordan.html'},
+  ]);
   const dom = new JSDOM(html);
   try {
     const doc = dom.window.document;
     assert.ok(doc.querySelector('nav[aria-label="Main navigation"] a[href="https://glitnir.gimlelabs.com/ide/"]'));
     assert.ok(doc.querySelector('a[href="https://gimlelabs.com/"]'));
     assert.ok(doc.querySelector('a.start[href="basics/Parity.html"]'));
-    assert.equal(doc.querySelector('a.setup').href, 'https://github.com/gimlelabs/glitnir/tree/main/examples/starter');
+    assert.equal(doc.querySelector('footer a.setup').href, 'https://github.com/gimlelabs/glitnir/tree/main/examples/starter');
     assert.ok(doc.querySelector('a[href="circuits/LinearCircuitFibonacci.html"]'));
     assert.ok(doc.querySelector('a[href="circuits/LinearCircuitJordan.html"]'));
-    assert.equal(doc.querySelector('.triptych'), null);
-    assert.ok(doc.querySelector('nav[aria-label="Topics"] a[href="#circuits"]'));
+    assert.equal(doc.querySelectorAll('.hero a').length, 1);
+    assert.ok(doc.querySelector('.hero img[src="assets/glitnir.webp"]'));
+    assert.equal(doc.querySelector('.previews, .byline, nav[aria-label="Topics"]'), null);
     assert.ok(doc.querySelector('link[rel="icon"][href="assets/favicon.svg"]'));
     assert.equal(doc.querySelectorAll('h1').length, 1);
     assert.equal(doc.querySelector('h1').textContent, 'Glitnir notebooks.');
-    assert.equal(doc.querySelector('.lead').textContent, 'Read the argument, inspect the Lean, and see what Glitnir checked.');
-    assert.ok(doc.querySelector('.intro-note').textContent.includes('saved check results'));
-    assert.ok(doc.querySelector('.intro-note').textContent.includes('marked unchecked'));
-    assert.ok(doc.querySelector('.intro-note').textContent.includes('without installing Lean or Glitnir'));
-    assert.ok(!doc.querySelector('.intro-note').textContent.includes('public dependencies'));
+    assert.match(doc.querySelector('.hero p').textContent, /No installation needed/);
     assert.equal(doc.querySelectorAll('script').length, 2);
     assert.ok(doc.querySelector('script[src="assets/page-analytics.js"][defer]'));
   } finally { dom.window.close(); }
@@ -172,15 +172,15 @@ test('the gallery index lists walkthroughs in their own section with their maps'
   try {
     const doc = dom.window.document;
     const section = doc.getElementById('walkthroughs');
-    assert.equal(section.querySelector('h2').textContent, 'Walkthroughs of existing formalizations');
+    assert.equal(section.querySelector('h2').textContent, 'Walkthroughs');
     assert.ok(section.querySelector('header p').textContent.includes('Unchecked'));
     const title = section.querySelector('a.notebook-title');
     assert.equal(title.getAttribute('href'), 'walkthroughs/eth/EthWalkthrough.html');
-    assert.equal(title.textContent, 'ETH <walkthrough>');
+    assert.equal(title.textContent, 'A proposed 3-SAT algorithm');
     assert.equal(section.querySelector('li p').textContent, WALKTHROUGHS.eth);
     assert.equal(section.querySelector('a.walkthrough-map').getAttribute('href'), 'walkthroughs/eth/map.html');
     assert.equal(doc.querySelectorAll('.topic:not(.walkthroughs) a[href^="walkthroughs/"]').length, 0);
-    assert.ok(doc.querySelector('nav[aria-label="Topics"] a[href="#walkthroughs"]'));
+    assert.match(section.querySelector('a.walkthrough-map').getAttribute('aria-label'), /3-SAT/);
     assert.equal(doc.querySelectorAll('.notebook-title').length, 2);
   } finally { dom.window.close(); }
 });
@@ -191,13 +191,13 @@ test('the gallery index has no walkthrough section when none was exported', () =
     const doc = dom.window.document;
     assert.equal(doc.getElementById('walkthroughs'), null);
     assert.equal(doc.querySelector('nav[aria-label="Topics"] a[href="#walkthroughs"]'), null);
-    assert.ok(doc.querySelector('nav[aria-label="Topics"] a[href="#circuits"]'));
+    assert.equal(doc.querySelector('.start, #circuits'), null);
     assert.ok(!doc.documentElement.outerHTML.includes('{{'));
   } finally { dom.window.close(); }
 });
 
 
-test('every published notebook has a description and every topic has navigation', () => {
+test('each published notebook appears once, with parity featured separately', () => {
   const {readdirSync} = require('node:fs');
   const entries = ['public/examples', 'lean436/examples'].flatMap(folder =>
     readdirSync(path.join(__dirname, '..', folder), {withFileTypes: true})
@@ -208,13 +208,15 @@ test('every published notebook has a description and every topic has navigation'
   const dom = new JSDOM(galleryIndex({repository: 'owner/examples', revision: 'abc'}, entries));
   try {
     const d = dom.window.document;
+    assert.equal(d.querySelectorAll('.notebook-title').length, entries.length);
+    assert.equal(d.querySelectorAll('a[href="basics/Parity.html"]').length, 1);
     assert.deepEqual([...d.querySelectorAll('#basics .notebook-title')].map(a => a.getAttribute('href')),
-      ['basics/Parity.html', 'basics/Starter.html', 'basics/InsertionSort.html', 'basics/ScalarDecay.html']);
+      ['basics/Starter.html', 'basics/InsertionSort.html', 'basics/ScalarDecay.html']);
     for (const item of d.querySelectorAll('.topic li')) {
       assert.ok(item.querySelector('p')?.textContent.length > 30, item.textContent);
     }
     for (const topic of d.querySelectorAll('.topic')) {
-      assert.ok(d.querySelector(`.catalog nav a[href="#${topic.id}"]`), topic.id);
+      assert.ok(topic.querySelector('h2'), topic.id);
     }
   } finally { dom.window.close(); }
 });
