@@ -25,6 +25,17 @@ async function checkMap(browser, file) {
     await box.click();
     const data = JSON.parse(await page.locator('#walkthrough-data').textContent());
     assert.equal(await page.locator('#detail h1').textContent(), data.nodes.find(node => node.id === id).label, `Map does not show a statement: ${file}`);
+    await page.setViewportSize({width: 390, height: 844});
+    const before = await page.locator('#map svg').evaluate(svg => svg.clientWidth);
+    await page.locator('#plus').click();
+    assert.ok(await page.locator('#map svg').evaluate(svg => svg.clientWidth) > before);
+    await page.locator('#choose').selectOption(data.nodes[1].id);
+    assert.equal(await page.locator('#detail h1').innerText(), data.nodes[1].label);
+    const current = page.locator('#map [aria-pressed="true"][tabindex="0"]');
+    await current.press('ArrowLeft');
+    assert.equal(await current.getAttribute('data-id'), data.nodes[0].id);
+    await page.locator('#fit').click();
+    assert.ok(await page.locator('#map').evaluate(map => map.scrollWidth <= map.clientWidth + 1));
     assert.deepEqual(errors, [], `Script error in ${file}`);
     assert.deepEqual(requests.filter(url => !MAP_KATEX.test(url)), [], `Map requests more than KaTeX: ${file}`);
   } finally { await context.close(); }
@@ -123,7 +134,7 @@ async function main() {
       assert.equal(await page.locator('.katex-error,.view-wait,script').count(), 0);
       const details = page.locator('.heading details:has(.snapshot)');
       if (await details.count()) {
-        if (entry.walkthrough) assert.ok((await page.locator('.heading').innerText()).includes(entry.unchecked_notice));
+        if (entry.walkthrough) assert.equal(await details.locator('summary').innerText(), 'Unchecked walkthrough');
         await details.locator('summary').click();
       }
       assert.ok((await page.locator('.snapshot').innerText()).includes(entry.source_sha256));

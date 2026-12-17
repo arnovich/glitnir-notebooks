@@ -314,3 +314,40 @@ test('gallery header includes the public product and account destinations', () =
     }
   } finally { dom.window.close(); }
 });
+
+test('reader preserves proof content and saved evidence while shortening the heading', () => {
+  const {reader} = require('../scripts/gallery/reader.cjs');
+  const body = '<div class="doc-inner"><p>Original &amp; proof</p></div>';
+  const page = '<head></head><body><header class="heading"><div class="export-brand">File</div><h1>Test</h1>' +
+    '<div class="export-status">3 proofs passed the last kernel check · Saved results</div>' +
+    '<details><summary>Export details</summary><p class="snapshot">Saved results</p></details></header>' +
+    '<nav class="export-outline"><h2>Contents</h2><a href="#x">x</a></nav>' + body + '</body>';
+  const html = reader(page);
+  assert.ok(html.includes(body));
+  const doc = new JSDOM(html).window.document;
+  assert.equal(doc.querySelector('.heading summary').textContent, 'Saved check · 3 proofs passed');
+  assert.equal(doc.querySelector('.snapshot').textContent, 'Saved results');
+  assert.equal(doc.querySelector('.jump a').getAttribute('href'), '#x');
+  assert.equal(doc.querySelector('script'), null);
+  assert.throws(() => reader(html));
+  const incomplete = page.replace(body, '<span class="pill" data-tone="amber">Contains sorry</span>');
+  assert.match(reader(incomplete), /<summary>Saved results · Includes an unfinished claim<\/summary>/);
+  assert.match(reader(page.replace('3 proofs passed the last kernel check', 'Unchecked walkthrough.')), /<summary>Unchecked walkthrough<\/summary>/);
+});
+
+test('both proof maps keep their graph, data, and links back to their own walkthrough', () => {
+  const {proofMap} = require('../scripts/gallery/reader.cjs');
+  const {readFileSync} = require('node:fs');
+  for (const name of ['eth', '3sum-apsp']) {
+    const original = readFileSync(path.join(__dirname, '..', 'walkthroughs', name, 'map.html'), 'utf8');
+    const page = proofMap(original, name, 'Example.html');
+    for (const pattern of [/<svg [\s\S]*?<\/svg>/, /<script type="application\/json"[\s\S]*?<\/script>/]) {
+      assert.ok(page.includes(original.match(pattern)[0]));
+    }
+    const doc = new JSDOM(page).window.document;
+    assert.ok(doc.querySelector('nav a[href="Example.html"]'));
+    assert.ok(doc.querySelector('select[aria-label]'));
+    assert.match(doc.querySelector('header').textContent, /Unchecked/);
+    assert.throws(() => proofMap(page, name, 'Example.html'));
+  }
+});

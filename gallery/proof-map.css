@@ -1,0 +1,191 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  background: #f6f7f9;
+  font:
+    16px/1.55 Inter,
+    Arial;
+  color: #17191e;
+  width: min(1240px, 100% - 48px);
+  margin: auto;
+}
+nav,
+.tools,
+.zoom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+nav {
+  padding: 12px 0;
+  border-bottom: 1px solid #dfe5ec;
+}
+nav a,
+.zoom button,
+select {
+  min-height: 44px;
+  color: #0066c9;
+  font: 500 15px Inter;
+  background: none;
+  border: 0;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+nav a:hover {
+  text-decoration: underline;
+}
+header h1 {
+  font: 550 clamp(34px, 4vw, 48px) / 1.14 Inter;
+  letter-spacing: -0.05em;
+  margin: 36px 0 12px;
+}
+header p {
+  margin: 0;
+  color: #526174;
+}
+main {
+  padding: 0;
+  margin: 32px 0;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1.8fr) minmax(330px, 1fr);
+}
+.graph,
+aside {
+  min-width: 0;
+  background: white;
+  border: 1px solid #dae1eb;
+  border-radius: 10px;
+  overflow: hidden;
+  align-self: start;
+}
+.tools {
+  border-bottom: 1px solid #dee5ec;
+  padding: 8px 14px;
+  gap: 8px;
+}
+select {
+  max-width: 65%;
+  min-width: 0;
+  color: #25344a;
+  padding: 0 6px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.zoom button {
+  min-width: 44px;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 21px;
+  border-radius: 6px;
+}
+.zoom button:hover {
+  background: #f1f6fc;
+}
+#fit {
+  font-size: 14px;
+}
+#map {
+  height: 495px;
+  overflow: auto;
+  cursor: grab;
+  overscroll-behavior-x: contain;
+}
+#map svg {
+  display: block;
+  max-width: none;
+  user-select: none;
+}
+#map .chosen rect {
+  fill: #0667cb;
+  stroke: #004f9f;
+  stroke-width: 2;
+}
+#map .chosen text {
+  fill: white;
+}
+#map g[data-id]:focus rect {
+  stroke: #1166bc;
+  stroke-width: 3;
+}
+#detail {
+  position: static;
+  padding: 24px;
+  overflow-wrap: anywhere;
+}
+#detail h1 {
+  font: 550 28px/1.2 Inter;
+  letter-spacing: -0.04em;
+}
+#detail h2 {
+  color: #17191e;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  font: 550 18px Inter;
+  margin: 22px 0 6px;
+}
+#detail p {
+  margin: 0;
+  color: #404d60;
+}
+#detail a {
+  color: #0066c9;
+}
+.graph > p {
+  margin: 0;
+  padding: 13px 20px;
+  font-size: 14px;
+  border-top: 1px solid #dee5ec;
+  color: #526174;
+}
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: 1fr;
+    margin-top: 22px;
+    gap: 16px;
+  }
+  body {
+    width: calc(100% - 32px);
+  }
+  #map {
+    height: clamp(225px, 32vh, 360px);
+  }
+  header h1 {
+    font-size: 30px;
+    margin: 24px 0 10px;
+  }
+  header p {
+    font-size: 14px;
+  }
+  .tools {
+    padding: 4px 6px;
+  }
+  .zoom button {
+    min-width: 44px;
+  }
+  #detail {
+    padding: 18px;
+  }
+  #detail h1 {
+    font-size: 24px;
+  }
+  .graph > p {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  nav a {
+    font-size: 14px;
+  }
+  nav {
+    padding: 6px 0;
+  }
+}
+#map svg > text[y='36'],
+#map svg > text[y='56'] {
+  display: none;
+}
+#detail p,
+#detail .katex-display {
+  overflow-x: auto;
+}
