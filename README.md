@@ -4,7 +4,7 @@ Worked mathematical notebooks in Lean, presented with [Glitnir](https://glitnir.
 The collection covers parity, proof by cases, insertion sort, scalar decay, linear systems and the Navier–Stokes equations.
 
 Each notebook is a `.lean` file with Markdown prose in Lean comments. The
-[notebook gallery](https://notebooks.gimlelabs.com/) brings together ten
+[notebook gallery](https://notebooks.gimlelabs.com/) brings together eleven
 notebooks with saved checks and two unchecked walkthroughs. Read the
 explanations, explore the claim graphs or inspect the Lean source without
 installing any software. The [Navier–Stokes notebooks](#navierstokes) also
@@ -39,7 +39,7 @@ lake exe cache get
 lake build
 ```
 
-Expect one warning for the deliberate `sorry` in ScalarDecay. All ten
+Expect one warning for the deliberate `sorry` in ScalarDecay. All eleven
 notebooks build independently of Glitnir. Glitnir renders the notebooks and
 records the results of proof checks.
 
@@ -63,7 +63,7 @@ to its rendered notebook and exact Lean source revision.
 
 Each notebook starts with a mathematical question. Expand a proof to read the
 Lean, use the claim graph to trace dependencies, or open the source view.
-The four results concern periodic flows and Fourier estimates. Global regularity
+The five results concern periodic flows and Fourier estimates. Global regularity
 for arbitrary smooth data in three dimensions remains open.
 
 | Result | Read online | Files |
@@ -72,9 +72,10 @@ for arbitrary smooth data in three dimensions remains open.
 | [How many corrections does a proof need?](https://gimlelabs.com/research-notes/verification-orders/) | [Glitnir notebook](https://gimlelabs.com/research-notes/verification-orders/notebook.html) | [Lean](research/PeriodicFlow/OrderGapNotebook.lean) · [HTML](research/html/OrderGapNotebook.html) |
 | [A staircase through Fourier space](https://gimlelabs.com/research-notes/octave-staircase/) | [Glitnir notebook](https://gimlelabs.com/research-notes/octave-staircase/notebook.html) | [Lean](research/PeriodicFlow/OctaveStaircaseNotebook.lean) · [HTML](research/html/OctaveStaircaseNotebook.html) |
 | [A necessary condition for blowup](https://gimlelabs.com/research-notes/transfer-ratio/) | [Glitnir notebook](https://gimlelabs.com/research-notes/transfer-ratio/notebook.html) | [Lean](research/PeriodicFlow/TransferRatioNotebook.lean) · [HTML](research/html/TransferRatioNotebook.html) |
+| [How many Fourier transfers would a singularity require?](https://gimlelabs.com/research-notes/crowded-transfers/) | [Glitnir notebook](https://gimlelabs.com/research-notes/crowded-transfers/notebook.html) | [Lean](research/PeriodicFlow/CrowdedTransfersNotebook.lean) · [HTML](research/html/CrowdedTransfersNotebook.html) |
 
 The HTML files open offline after download. Each links to the source revision
-and the individual Lean project. To check all four together, open the
+and the individual Lean project. To check all five together, open the
 [research project](research/) in VS Code or run the following from this checkout.
 
 ```sh

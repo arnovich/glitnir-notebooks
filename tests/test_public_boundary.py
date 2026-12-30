@@ -103,9 +103,10 @@ class PublicBoundaryTests(unittest.TestCase):
         self.assertEqual(select_notebooks(["lean436/lean-toolchain"], ROOT), names)
         self.assertTrue(set(names).isdisjoint(recheck_matrix("all", ROOT, public_only=True)["notebook"]))
 
-    def test_four_research_notebooks_share_one_library(self) -> None:
+    def test_research_notebooks_share_one_library(self) -> None:
         """Only approved modules get pages, while all proofs are gallery inputs."""
         names = [
+            "CrowdedTransfersNotebook",
             "OctaveStaircaseNotebook",
             "OrderGapNotebook",
             "ThreeWavesNotebook",
@@ -114,7 +115,7 @@ class PublicBoundaryTests(unittest.TestCase):
         paths = [ROOT / f"research/PeriodicFlow/{name}.lean" for name in names]
         project = ROOT / "research"
         self.assertEqual([p for p in inventory(ROOT) if p.is_relative_to(project)], paths)
-        self.assertEqual(check_bundles(ROOT, only=names), (4, 24))
+        self.assertEqual(check_bundles(ROOT, only=names), (5, 31))
         hashes = notebook_hashes(ROOT)
         for pin in ("lakefile.toml", "lake-manifest.json", "lean-toolchain"):
             self.assertIn(f"research/{pin}", hashes)
@@ -132,7 +133,7 @@ class PublicBoundaryTests(unittest.TestCase):
         self.assertFalse(any(path.startswith("research/.lake/") for path in hashes))
 
     def test_research_rechecks_are_separate_from_atlas_notebooks(self) -> None:
-        """Shared Lean modules and pins invalidate only the four research notebooks."""
+        """Shared Lean modules and pins invalidate only the research notebooks."""
         names = sorted(p.stem for p in ROOT.glob("research/PeriodicFlow/*Notebook.lean"))
         for path in (
             "research/lakefile.toml",

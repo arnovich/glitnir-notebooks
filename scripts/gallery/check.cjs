@@ -114,7 +114,11 @@ async function checkInsertionClaimGraph(page, url) {
 }
 
 async function checkReader(page, entry) {
-  const count = {'ThreeWavesNotebook.html': 2, 'OctaveStaircaseNotebook.html': 4};
+  const count = {
+    'ThreeWavesNotebook.html': 2,
+    'OctaveStaircaseNotebook.html': 4,
+    'CrowdedTransfersNotebook.html': 2,
+  };
   assert.equal(await page.locator('#reader-style').count(), 1);
   assert.equal(await page.locator('.gallery-nav a[href="' + entry.source_url + '"]').count(), 1);
   const label = await page.locator('.heading details:has(.snapshot) summary').innerText();

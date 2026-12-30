@@ -8,7 +8,7 @@ Reads the changed paths (``git diff --name-only <base>...<head>``) and decides:
   ``.lean`` file under ``examples/`` that is no configured notebook;
 * otherwise the sorted names of the notebooks whose ``.lean`` source changed,
   plus every notebook that imports one of them (transitively). A shared Lean
-  source change under ``research/`` selects all four PeriodicFlow notebooks;
+  source change under ``research/`` selects all PeriodicFlow notebooks;
 * an empty list when nothing needs rechecking: results files
   (``*.glitnir.json``), docs and everything else do not.
 

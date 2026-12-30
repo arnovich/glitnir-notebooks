@@ -1,0 +1,310 @@
+{
+  "claims": [
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "3517e6f77d24e250be032a2242a8badbb064e220db3cd41e5a213bda9bc5b37d",
+      "end_line": 84,
+      "name": "PeriodicFlow.Notebooks.transfers_rate",
+      "prefix_sha256": "3662cff284759b9eabcddc02d16e5d8a211a73bdab7335aa5ac868aa1f0400e4",
+      "proposition_sha256": "b9356a67febcd473d930de93e683fd0b3acfd657838a02205f34dfd82bac01c3",
+      "start_line": 73,
+      "status": "checked",
+      "type": "\u2200 {n : Nat} {z g : Real \u2192 PeriodicFlow.Spectrum} {Z : PeriodicFlow.Spectrum} {t T : Real},\n  PeriodicFlow.LogCut (instHPow.hPow 2 n) T Z z g \u2192\n    PeriodicFlow.PhysicalData Z \u2192\n      Set.instMembership.mem (Set.Icc 0 T) t \u2192\n        have V := PeriodicFlow.velocity PeriodicFlow.frequency (z t);\n        And\n          (Real.instLE.le (instHPow.hPow (PeriodicFlow.fanAbs (instHPow.hPow 2 n) (PeriodicFlow.crowdActive Z V) V) 2)\n            (instHMul.hMul\n              (instHMul.hMul (instHMul.hMul 4 (PeriodicFlow.residenceViscosity (instHPow.hPow 2 n) z t))\n                (PeriodicFlow.viscRate (instHPow.hPow 2 n) z t))\n              (PeriodicFlow.crowdLoad (instHPow.hPow 2 n) (PeriodicFlow.crowdActive Z V) V)))\n          (Real.instLE.le\n            (PeriodicFlow.fanAbs (instHPow.hPow 2 n)\n              (fun k q => And (PeriodicFlow.crowdPositive V k q) (Not (PeriodicFlow.crowdActive Z V k q))) V)\n            (instHMul.hMul (1 / 400) (PeriodicFlow.residenceViscosity (instHPow.hPow 2 n) z t)))",
+      "type_sha256": "d133c1515b04c1e39bcdb3695995b8e02a1b6dc14b358ce33e9845cb89de7b24",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.CrowdActive",
+          "name": "PeriodicFlow.crowd_omitted"
+        },
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.FanBudget",
+          "name": "PeriodicFlow.fan_absorb_rule"
+        },
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.CrowdActive",
+          "name": "PeriodicFlow.crowd_active_order"
+        },
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.CrowdRate",
+          "name": "PeriodicFlow.crowd_rate"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "581e4e776da8699f38744e01e1497f796538ef9302b06cb86413f4d9cdacec04",
+      "end_line": 123,
+      "name": "PeriodicFlow.Notebooks.transfers_criterion",
+      "prefix_sha256": "bfbea3b0938e401919f5d35931d7743270510338ee0be2b512cf1edf7280e26e",
+      "proposition_sha256": "77f84a215758ff8c55919b1cd3d73b524a0b83107db69aee8515ad59004e1f38",
+      "start_line": 118,
+      "status": "checked",
+      "type": "\u2200 {T B : Real} {Z : PeriodicFlow.Spectrum} {u f : Nat \u2192 Real \u2192 PeriodicFlow.Spectrum},\n  (\u2200 (i : Nat), PeriodicFlow.LogCut (instHPow.hPow 2 i) T Z (u i) (f i)) \u2192\n    PeriodicFlow.PhysicalData Z \u2192\n      Real.instLT.lt 0 T \u2192\n        Real.instLE.le 0 B \u2192\n          Iff (PeriodicFlow.LogRegular Z T)\n            (Exists fun C =>\n              Filter.Frequently\n                (fun n =>\n                  Real.instLE.le\n                    (intervalIntegral (fun t => PeriodicFlow.crowdCost Z (instHPow.hPow 2 n) B (u n) t) 0 T\n                      Real.measureSpace.volume)\n                    C)\n                Filter.atTop)",
+      "type_sha256": "fa7d8eb005c556a0ec809cf5799aa324cbf1c18c6765436f876aa4f9f2686a27",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.FanBudget",
+          "name": "PeriodicFlow.fan_absorb_rule"
+        },
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.CrowdBudget",
+          "name": "PeriodicFlow.crowd_reserve_rule"
+        },
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.CrowdCost",
+          "name": "PeriodicFlow.crowd_cost_iff"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "cfec8646f0775362d11d2ddf33f937d751d0f06f0ab0498c4ff6f6850cf8d951",
+      "end_line": 142,
+      "name": "PeriodicFlow.Notebooks.transfers_within_allowance",
+      "prefix_sha256": "47d1e55af6899405ae79384ba63fd9ee220e71046b43a2a8bf9fa950fe4e320e",
+      "proposition_sha256": "a2799b2b01e851397fe503dc81b959bde4e63f01458339c1511a3f0da64a26cb",
+      "start_line": 132,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 {T B : Real} {Z : PeriodicFlow.Spectrum} {u f : Nat \u2192 Real \u2192 PeriodicFlow.Spectrum},\n  (\u2200 (i : Nat), PeriodicFlow.LogCut (instHPow.hPow 2 i) T Z (u i) (f i)) \u2192\n    PeriodicFlow.PhysicalData Z \u2192\n      Real.instLT.lt 0 T \u2192\n        Real.instLE.le 0 B \u2192\n          Filter.Frequently\n              (fun n =>\n                \u2200 (t : Real),\n                  Set.instMembership.mem (Set.Icc 0 T) t \u2192\n                    \u2200 (q : PeriodicFlow.RefGrid),\n                      SetLike.instMembership.mem \u22ef.toFinset q \u2192\n                        Real.instLE.le\n                          (PeriodicFlow.crowdDegree (instHPow.hPow 2 n)\n                            (PeriodicFlow.crowdActive Z (PeriodicFlow.velocity PeriodicFlow.frequency (u n t))) q)\n                          (instHMul.hMul B\n                            (instHMul.hMul (instHPow.hPow (PeriodicFlow.frequency q) 2)\n                              (Real.log (instHAdd.hAdd 1 (instHPow.hPow (PeriodicFlow.frequency q) 2))))))\n              Filter.atTop \u2192\n            Exists fun S =>\n              And (GT.gt S T) (Exists fun v => Exists fun p => PeriodicFlow.LogSlab (PeriodicFlow.field Z) S v p)",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 {T B : Real} {Z : PeriodicFlow.Spectrum} {u f : Nat \u2192 Real \u2192 PeriodicFlow.Spectrum},\n  (\u2200 (i : Nat), PeriodicFlow.LogCut (instHPow.hPow 2 i) T Z (u i) (f i)) \u2192\n    PeriodicFlow.PhysicalData Z \u2192\n      Real.instLT.lt 0 T \u2192\n        Real.instLE.le 0 B \u2192\n          Filter.Frequently\n              (fun n =>\n                \u2200 (t : Real),\n                  Set.instMembership.mem (Set.Icc 0 T) t \u2192\n                    \u2200 (q : PeriodicFlow.RefGrid),\n                      SetLike.instMembership.mem \u22ef.toFinset q \u2192\n                        Real.instLE.le\n                          (PeriodicFlow.crowdDegree (instHPow.hPow 2 n)\n                            (PeriodicFlow.crowdActive Z (PeriodicFlow.velocity PeriodicFlow.frequency (u n t))) q)\n                          (instHMul.hMul B\n                            (instHMul.hMul (instHPow.hPow (PeriodicFlow.frequency q) 2)\n                              (Real.log (instHAdd.hAdd 1 (instHPow.hPow (PeriodicFlow.frequency q) 2))))))\n              Filter.atTop \u2192\n            PeriodicFlow.LogRegular Z T",
+      "type_sha256": "ebecb31976f55bb8717acc83b72e7b5f592f5a35c9aa4b7f609cfe88ee681a05",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.CrowdSmooth",
+          "name": "PeriodicFlow.crowd_cost_int"
+        },
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.LogFinite",
+          "name": "PeriodicFlow.log_finite"
+        },
+        {
+          "in_notebook": true,
+          "module": "PeriodicFlow.CrowdedTransfersNotebook",
+          "name": "PeriodicFlow.Notebooks.transfers_criterion"
+        },
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.CrowdExcess",
+          "name": "PeriodicFlow.crowd_excess_zero"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "ae31bf438d4ac46dda71ee75909196e59b1fd057231fe58c244e5e0a21c6e5ca",
+      "end_line": 165,
+      "name": "PeriodicFlow.Notebooks.transfers_together",
+      "prefix_sha256": "28753ef59fba07614f51b038fea8958af489245829ec2eae534e49bc6ac87220",
+      "proposition_sha256": "670f8ef101e0c86519757b68aec795c547394997fa2c57eb7e74c669695a853d",
+      "start_line": 158,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 {T B : Real} {Z : PeriodicFlow.Spectrum} {u f : Nat \u2192 Real \u2192 PeriodicFlow.Spectrum},\n  (\u2200 (i : Nat), PeriodicFlow.LogCut (instHPow.hPow 2 i) T Z (u i) (f i)) \u2192\n    PeriodicFlow.PhysicalData Z \u2192\n      Real.instLT.lt 0 T \u2192\n        Not (PeriodicFlow.LogRegular Z T) \u2192\n          \u2200 {s : Real},\n            Real.instLT.lt 0 s \u2192\n              Real.instLT.lt s (PeriodicFlow.firstObstruction Z) \u2192\n                Real.instLE.le 0 B \u2192\n                  \u2200 (H : Real) {K : Real},\n                    Real.instLE.le 0 K \u2192\n                      Filter.instMembership.mem Filter.atTop\n                        { Mem := fun x => (fun n => PeriodicFlow.CrowdBarrier Z u s B H K n) x }",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 {T B : Real} {Z : PeriodicFlow.Spectrum} {u f : Nat \u2192 Real \u2192 PeriodicFlow.Spectrum},\n  (\u2200 (i : Nat), PeriodicFlow.LogCut (instHPow.hPow 2 i) T Z (u i) (f i)) \u2192\n    PeriodicFlow.PhysicalData Z \u2192\n      Real.instLT.lt 0 T \u2192\n        Not (PeriodicFlow.LogRegular Z T) \u2192\n          \u2200 {s : Real},\n            Real.instLT.lt 0 s \u2192\n              Real.instLT.lt s (PeriodicFlow.firstObstruction Z) \u2192\n                Real.instLE.le 0 B \u2192\n                  \u2200 (H : Real) {K : Real},\n                    Real.instLE.le 0 K \u2192\n                      Filter.Eventually (fun n => PeriodicFlow.CrowdBarrier Z u s B H K n) Filter.atTop",
+      "type_sha256": "68455243da44aa8e4db8657d045694bbce3929b333ee2d72ae3e9925452ca12c",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.FanBudget",
+          "name": "PeriodicFlow.fan_absorb_rule"
+        },
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.CrowdBudget",
+          "name": "PeriodicFlow.crowd_reserve_rule"
+        },
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.CrowdBudget",
+          "name": "PeriodicFlow.crowd_pay_rule"
+        },
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.CrowdBarrier",
+          "name": "PeriodicFlow.crowd_first_barrier"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "9d16f6e7acf82c8a23a07ecbf505e90d06539e820221567a4006e21663c82bce",
+      "end_line": 186,
+      "name": "PeriodicFlow.Notebooks.transfers_late_cost",
+      "prefix_sha256": "fe1f783c130c648b57f653f1c9e33cbe79b5fb057722f8eb036bf96491b738da",
+      "proposition_sha256": "168fb2eda7558c0df55eb0b2d4b8bacc804fa8d6c0675323c7374552dff40d79",
+      "start_line": 176,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 {T B : Real} {Z : PeriodicFlow.Spectrum} {u f : Nat \u2192 Real \u2192 PeriodicFlow.Spectrum},\n  (\u2200 (i : Nat), PeriodicFlow.LogCut (instHPow.hPow 2 i) T Z (u i) (f i)) \u2192\n    PeriodicFlow.PhysicalData Z \u2192\n      Real.instLT.lt 0 T \u2192\n        Not (PeriodicFlow.LogRegular Z T) \u2192\n          \u2200 {s : Real},\n            Real.instLT.lt 0 s \u2192\n              Real.instLT.lt s (PeriodicFlow.firstObstruction Z) \u2192\n                Real.instLE.le 0 B \u2192\n                  \u2200 {K : Real},\n                    Real.instLE.le 0 K \u2192\n                      Filter.instMembership.mem Filter.atTop\n                        {\n                          Mem := fun x =>\n                            (fun n =>\n                                And\n                                  (Real.instLT.lt (instHAdd.hAdd (instHMul.hMul (1 / 2) (Real.log n.cast)) K)\n                                    (intervalIntegral (fun t => PeriodicFlow.crowdCost Z (instHPow.hPow 2 n) 0 (u n) t)\n                                      s (PeriodicFlow.firstObstruction Z) Real.measureSpace.volume))\n                                  (Real.instLT.lt\n                                    (instHMul.hMul K\n                                      (instHAdd.hAdd 1\n                                        (PeriodicFlow.viscLoss (instHPow.hPow 2 n) (u n)\n                                          (PeriodicFlow.firstObstruction Z))))\n                                    (intervalIntegral (fun t => PeriodicFlow.crowdCost Z (instHPow.hPow 2 n) B (u n) t)\n                                      s (PeriodicFlow.firstObstruction Z) Real.measureSpace.volume)))\n                              x }",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 {T B : Real} {Z : PeriodicFlow.Spectrum} {u f : Nat \u2192 Real \u2192 PeriodicFlow.Spectrum},\n  (\u2200 (i : Nat), PeriodicFlow.LogCut (instHPow.hPow 2 i) T Z (u i) (f i)) \u2192\n    PeriodicFlow.PhysicalData Z \u2192\n      Real.instLT.lt 0 T \u2192\n        Not (PeriodicFlow.LogRegular Z T) \u2192\n          \u2200 {s : Real},\n            Real.instLT.lt 0 s \u2192\n              Real.instLT.lt s (PeriodicFlow.firstObstruction Z) \u2192\n                Real.instLE.le 0 B \u2192\n                  \u2200 {K : Real},\n                    Real.instLE.le 0 K \u2192\n                      Filter.Eventually\n                        (fun n =>\n                          And\n                            (Real.instLT.lt (instHAdd.hAdd (instHMul.hMul (1 / 2) (Real.log n.cast)) K)\n                              (intervalIntegral (fun t => PeriodicFlow.crowdCost Z (instHPow.hPow 2 n) 0 (u n) t) s\n                                (PeriodicFlow.firstObstruction Z) Real.measureSpace.volume))\n                            (Real.instLT.lt\n                              (instHMul.hMul K\n                                (instHAdd.hAdd 1\n                                  (PeriodicFlow.viscLoss (instHPow.hPow 2 n) (u n) (PeriodicFlow.firstObstruction Z))))\n                              (intervalIntegral (fun t => PeriodicFlow.crowdCost Z (instHPow.hPow 2 n) B (u n) t) s\n                                (PeriodicFlow.firstObstruction Z) Real.measureSpace.volume)))\n                        Filter.atTop",
+      "type_sha256": "8eb9a3b0701553932e75bc91da661119e8337b378f239df92119ab82ca864330",
+      "uses": [
+        {
+          "in_notebook": true,
+          "module": "PeriodicFlow.CrowdedTransfersNotebook",
+          "name": "PeriodicFlow.Notebooks.transfers_together"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "4b904a420d49cd2d13614232fccab3e1e49cf078cadf375da512447f8e43d3aa",
+      "end_line": 212,
+      "name": "PeriodicFlow.Notebooks.transfers_after_deletion",
+      "prefix_sha256": "fa7a6dd34729be48eeca0f96642a4b7ab9f789190726b98a11916c38f200131e",
+      "proposition_sha256": "cb05fb3bb48a5a53a980c0c1a0e51001bdc9fd2677d2de4d09914999d46f144c",
+      "start_line": 201,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 {T B : Real} {Z : PeriodicFlow.Spectrum} {u f : Nat \u2192 Real \u2192 PeriodicFlow.Spectrum},\n  (\u2200 (i : Nat), PeriodicFlow.LogCut (instHPow.hPow 2 i) T Z (u i) (f i)) \u2192\n    PeriodicFlow.PhysicalData Z \u2192\n      Real.instLT.lt 0 T \u2192\n        Not (PeriodicFlow.LogRegular Z T) \u2192\n          \u2200 {s : Real},\n            Real.instLT.lt 0 s \u2192\n              Real.instLT.lt s (PeriodicFlow.firstObstruction Z) \u2192\n                Real.instLE.le 0 B \u2192\n                  \u2200 (H : Real),\n                    Filter.instMembership.mem Filter.atTop\n                      {\n                        Mem := fun x =>\n                          (fun n =>\n                              Exists fun a =>\n                                Exists fun b =>\n                                  And (Real.instLT.lt s a)\n                                    (And (Real.instLT.lt a b)\n                                      (And (Real.instLT.lt b (PeriodicFlow.firstObstruction Z))\n                                        (\u2200 (t : Real),\n                                          Set.instMembership.mem (Set.Icc a b) t \u2192\n                                            \u2200 (A : PeriodicFlow.Fan),\n                                              PeriodicFlow.CrowdSparse (instHPow.hPow 2 n) B A \u2192\n                                                have V := PeriodicFlow.velocity PeriodicFlow.frequency (u n t);\n                                                Real.instLT.lt\n                                                  (instHMul.hMul (99 / 100)\n                                                    (PeriodicFlow.residenceViscosity (instHPow.hPow 2 n) (u n) t))\n                                                  (PeriodicFlow.fanAbs (instHPow.hPow 2 n)\n                                                    (fun k q =>\n                                                      And (PeriodicFlow.crowdDense (instHPow.hPow 2 n) B H Z V k q)\n                                                        (Not (A k q)))\n                                                    V)))))\n                            x }",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 {T B : Real} {Z : PeriodicFlow.Spectrum} {u f : Nat \u2192 Real \u2192 PeriodicFlow.Spectrum},\n  (\u2200 (i : Nat), PeriodicFlow.LogCut (instHPow.hPow 2 i) T Z (u i) (f i)) \u2192\n    PeriodicFlow.PhysicalData Z \u2192\n      Real.instLT.lt 0 T \u2192\n        Not (PeriodicFlow.LogRegular Z T) \u2192\n          \u2200 {s : Real},\n            Real.instLT.lt 0 s \u2192\n              Real.instLT.lt s (PeriodicFlow.firstObstruction Z) \u2192\n                Real.instLE.le 0 B \u2192\n                  \u2200 (H : Real),\n                    Filter.Eventually\n                      (fun n =>\n                        Exists fun a =>\n                          Exists fun b =>\n                            And (Real.instLT.lt s a)\n                              (And (Real.instLT.lt a b)\n                                (And (Real.instLT.lt b (PeriodicFlow.firstObstruction Z))\n                                  (\u2200 (t : Real),\n                                    Set.instMembership.mem (Set.Icc a b) t \u2192\n                                      \u2200 (A : PeriodicFlow.Fan),\n                                        PeriodicFlow.CrowdSparse (instHPow.hPow 2 n) B A \u2192\n                                          have V := PeriodicFlow.velocity PeriodicFlow.frequency (u n t);\n                                          Real.instLT.lt\n                                            (instHMul.hMul (99 / 100)\n                                              (PeriodicFlow.residenceViscosity (instHPow.hPow 2 n) (u n) t))\n                                            (PeriodicFlow.fanAbs (instHPow.hPow 2 n)\n                                              (fun k q =>\n                                                And (PeriodicFlow.crowdDense (instHPow.hPow 2 n) B H Z V k q)\n                                                  (Not (A k q)))\n                                              V)))))\n                      Filter.atTop",
+      "type_sha256": "abe4c279f8b8f087116a34808a0d344a257b9694e7fc999e83b14141706feaf8",
+      "uses": [
+        {
+          "in_notebook": true,
+          "module": "PeriodicFlow.CrowdedTransfersNotebook",
+          "name": "PeriodicFlow.Notebooks.transfers_together"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "c218c01365527ae699fe043a85e70b670b0c0ba3cc60c20efc6addf70f483e4b",
+      "end_line": 234,
+      "name": "PeriodicFlow.Notebooks.transfers_scalar",
+      "prefix_sha256": "ffb72e7f3c4a9d716a146ed28b8fe462c3ddc938d734d007f05fdd9cc008057e",
+      "proposition_sha256": "eed687adda184dce8787c5c645ac01c89dd65d50103c25e5e35193ac43e16562",
+      "start_line": 230,
+      "status": "checked",
+      "type": "\u2200 (B : Real),\n  And (\u2200 (n : Nat), Real.instLE.le ((Finset.range n).sum fun j => PeriodicFlow.crowdLedgerDissipation j) 2)\n    (Filter.Tendsto (fun n => (Finset.range n).sum fun j => PeriodicFlow.crowdLedgerExcess B j) Filter.atTop\n      Filter.atTop)",
+      "type_sha256": "8e3a531c80d119b7eca88653802ce381efebea66aa9ee1cd8db186cf81013b46",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.CrowdLedger",
+          "name": "PeriodicFlow.crowd_ledger"
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "check": "97ae7b30f5b15c5f6e6cabe55e1b8c979d512524306c5e0ea67ad2385b9a5ff6",
+    "fingerprint": "7d0cb45e9ee033c7b86d08d3f4232bfbdd949c51efd529c0de1bffe1d08da6a3"
+  },
+  "format": "glitnir.project-checks/v2",
+  "source_sha256": "9aff08e2d3930ce4a26d7e3d89385308ca3a554102f73ea23242759e0a05467c",
+  "withheld": null
+}

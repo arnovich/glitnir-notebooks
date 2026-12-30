@@ -197,10 +197,11 @@ test('the gallery index has no walkthrough section when none was exported', () =
 });
 
 
-test('the four fluid notebooks form a topic with research and exact source links', () => {
+test('the fluid notebooks form a topic with research and exact source links', () => {
   const cases = [
     ['ThreeWaves', 'three-waves'], ['OrderGap', 'verification-orders'],
     ['TransferRatio', 'transfer-ratio'], ['OctaveStaircase', 'octave-staircase'],
+    ['CrowdedTransfers', 'crowded-transfers'],
   ];
   const entries = cases.map(([name]) => ({html: 'navier-stokes/' + name + 'Notebook.html'}));
   const index = new JSDOM(galleryIndex({repository: 'owner/examples', revision: 'abc'}, entries));

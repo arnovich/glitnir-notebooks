@@ -1,6 +1,6 @@
 # Public Glitnir notebooks
 
-This repository contains ten saved notebooks and two unchecked walkthroughs.
+This repository contains eleven saved notebooks and two unchecked walkthroughs.
 Keep proprietary examples, certificates, provider packages and their saved
 results in the private notebook repository. Do not copy them into this
 repository, its workflows or release artifacts.
@@ -18,7 +18,7 @@ Use the public Glitnir wheel to refresh records from the repository root
 with `python -m scripts.recheck --no-runs --only ScalarDecay LinearCircuitFibonacci LinearCircuitJordan`.
 Keep the records alongside the source and exclude local input and observation files.
 
-The four Navier–Stokes notebooks share the independent Mathlib project under
+The five Navier–Stokes notebooks share the independent Mathlib project under
 `research/`. Keep its Lean and HTML editions together. Follow the
 [research export instructions](research/README.md) after checking the project
 with `lake --wfail build` and `lake env lean -DwarningAsError=true Audit.lean`.
@@ -56,7 +56,7 @@ python3 scripts/check_bundles.py
 npm test
 ```
 
-The `Notebook gallery` workflow builds the public pages from the ten saved
+The `Notebook gallery` workflow builds the public pages from the eleven saved
 notebook results and two walkthroughs. It must not fetch private dependencies
 or publish a private source. The gallery's custom domain is
 `notebooks.gimlelabs.com`; keep that domain on the public Pages repository.

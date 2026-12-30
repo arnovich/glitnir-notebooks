@@ -1,4 +1,4 @@
-// Presentation for the four Mathlib notebooks, in the gallery and as standalone files.
+// Presentation for the Mathlib notebooks, in the gallery and as standalone files.
 const assert = require('node:assert/strict');
 const {createHash} = require('node:crypto');
 const fs = require('node:fs');
@@ -9,6 +9,7 @@ const RESEARCH = {
   'navier-stokes/OrderGapNotebook.html': {slug: 'verification-orders', archive: 'orders'},
   'navier-stokes/TransferRatioNotebook.html': {slug: 'transfer-ratio', archive: 'transfer'},
   'navier-stokes/OctaveStaircaseNotebook.html': {slug: 'octave-staircase', archive: 'triad_chains'},
+  'navier-stokes/CrowdedTransfersNotebook.html': {slug: 'crowded-transfers', archive: 'cumulative_transfers'},
 };
 
 // Glitnir 1.1 stops its preview at the first :=, including a local definition.

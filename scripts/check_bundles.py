@@ -186,6 +186,7 @@ RESEARCH_NOTEBOOKS = (
     Path("PeriodicFlow/OrderGapNotebook.lean"),
     Path("PeriodicFlow/TransferRatioNotebook.lean"),
     Path("PeriodicFlow/OctaveStaircaseNotebook.lean"),
+    Path("PeriodicFlow/CrowdedTransfersNotebook.lean"),
 )
 # The reviewed Lean 4.36 / Mathlib v4.36.0 project, including every transitive
 # Git URL and commit. Review both files together before updating these hashes.

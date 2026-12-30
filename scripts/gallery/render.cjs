@@ -27,6 +27,7 @@ const TITLES = {
   'navier-stokes/OrderGapNotebook.html': 'How many corrections does a proof need?',
   'navier-stokes/TransferRatioNotebook.html': 'A necessary condition for blowup',
   'navier-stokes/OctaveStaircaseNotebook.html': 'A staircase through Fourier space',
+  'navier-stokes/CrowdedTransfersNotebook.html': 'How many outputs can one Fourier mode feed?',
   'walkthroughs/3sum-apsp/ThreeSumApspWalkthrough.html': '3SUM and shortest paths',
   'walkthroughs/eth/EthWalkthrough.html': 'A proposed 3-SAT algorithm',
 };
@@ -40,6 +41,7 @@ const DESCRIPTIONS = {
   'navier-stokes/OrderGapNotebook.html': 'Compare two tests for smoothness and see why one needs exponentially more terms.',
   'navier-stokes/TransferRatioNotebook.html': 'See why the transfer ratio for exact Galerkin solutions cannot tend to one half as the Fourier cutoff grows.',
   'navier-stokes/OctaveStaircaseNotebook.html': 'Double the frequency in 100 steps while every selected exchange reaches at least 99.99% of its bound.',
+  'navier-stokes/CrowdedTransfersNotebook.html': 'Count the active outputs of each wave and see which transfers must survive deletion near a first singularity.',
 };
 const WALKTHROUGHS = {
   eth: 'Explore the argument and its implications for the Exponential Time Hypothesis.',
