@@ -1,5 +1,4 @@
 import MathlibExt.LinearAlgebra.FiniteObservations
-import Mathlib.Tactic.FinCases
 
 /-!
 # Equivalent damped Jordan chains
@@ -29,11 +28,9 @@ values of $o_A$ exactly.
 
 Six comparisons suffice because the sum of the dimensions is six. We also check
 the one- and two-dimensional versions, with output scalings $1$ and $\tfrac12$.
-These are exact rational matrix calculations. They do not claim compilation
-correctness or a program Hoare judgment; those remain in the private circuit
-examples.
-The proved property is output equality; a decay-rate or stability estimate
-would require a separate theorem.
+These exact rational matrix calculations prove output equality. Compilation,
+program correctness and any decay-rate or stability estimate would require
+separate proofs.
 -/
 namespace Notebook.LinearCircuitJordan
 

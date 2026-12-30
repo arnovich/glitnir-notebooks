@@ -61,6 +61,9 @@ TOOLCHAIN_LIBRARIES = {"Init", "Std", "Lean", "Lake"}
 INPUTS = (
     "examples",
     "public/examples",
+    "public/lakefile.toml",
+    "public/lake-manifest.json",
+    "public/lean-toolchain",
     "lean436/examples",
     "lean436/lakefile.toml",
     "lean436/lake-manifest.json",
@@ -137,7 +140,7 @@ def notebook_hashes(root: Path) -> dict[str, str]:
             subdirectories[:] = sorted(
                 name for name in subdirectories if here / name != root / FETCHED
             )
-            if relative in {"research/PeriodicFlow", "lean436/examples"}:
+            if relative in {"research/PeriodicFlow", "lean436/examples", "public/examples"}:
                 names = [name for name in names if not name.endswith(GLITNIR_TRANSIENT_SUFFIXES)]
             files.extend(here / name for name in names if (here / name).is_file())
     return {

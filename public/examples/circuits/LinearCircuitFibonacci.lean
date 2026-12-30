@@ -2,7 +2,6 @@ import MathlibExt.LinearAlgebra.FiniteObservations
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.NormNum
-import Glitnir
 
 /-!
 # Two linear systems producing the Fibonacci stream
@@ -18,9 +17,9 @@ unobserved: output agreement does not imply bounded or identical states.
 
 Atlas proves that the first five observations determine agreement forever,
 because five is the sum of the dimensions. We apply that theorem to real
-matrices, including every real scaling of the stated starts. These are matrix
-results; compilation and program Hoare judgments belong to the separate private
-circuit examples and are not claims of this notebook.
+matrices, including every real scaling of the stated starts. The claims concern
+matrix observations only. They leave compilation and program correctness outside
+the scope of this notebook.
 -/
 
 namespace Notebook.LinearCircuitFibonacci
@@ -59,12 +58,13 @@ Atlas's Cayley–Hamilton argument turns the finite prefix into equality at all
 natural-number steps. Specialize the real scale to one for the stated stream.
 -/
 
+/-- Atlas's finite-observation theorem extends the checked five-step prefix to
+equality at every natural-number step. -/
 theorem fibonacci_scaled_equivalent (r : ℝ) : ∀ n,
     Matrix.observation fibonacci ![0, r] ![1, 0] n =
       Matrix.observation extendedFibonacci ![r, 0, r] ![0, 1, 0] n := by
-  explain "prefix-to-all" "Atlas's finite-observation theorem extends the checked five-step prefix to equality at every natural-number step." =>
-    exact (Matrix.observation_prefix_iff_all _ _ _ _ _ _).mp
-      (fibonacci_scaled_prefix r)
+  exact (Matrix.observation_prefix_iff_all _ _ _ _ _ _).mp
+    (fibonacci_scaled_prefix r)
 
 theorem fibonacci_equivalent : ∀ n,
     Matrix.observation fibonacci ![0, 1] ![1, 0] n =

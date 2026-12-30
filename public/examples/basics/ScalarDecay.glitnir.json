@@ -16,11 +16,11 @@
         }
       ],
       "declaration_sha256": "fe4ef9f7ef3257a1f6055f46ba589ec63904ce6a1d1104d96d77ff93ed81dbca",
-      "end_line": 42,
+      "end_line": 38,
       "name": "Notebook.ScalarDecay.k_pos",
-      "prefix_sha256": "2aaea8b4abea6426cebe188f074a0e468dc56f548347b29a147191e67b6a4f04",
-      "proposition_sha256": "dda063a999af9ae4540ae08fd4854827e47bfa619449f88f0620bcd806247690",
-      "start_line": 39,
+      "prefix_sha256": "5c6f35fd60fa7c3445b36adeeee16a089e9b5ea8ece35357bf489bc5b4d5bb99",
+      "proposition_sha256": "47411c7dcb8878e8bd1fb7d7a8feeca02d031f1676811f5a8aaa98ce2d30a106",
+      "start_line": 35,
       "statement_expansion": {
         "kind": "definition",
         "text": "Real.instLT.1 0 Notebook.ScalarDecay.k",
@@ -46,12 +46,12 @@
           "name": "Quot.sound"
         }
       ],
-      "declaration_sha256": "4ef3a38d0c26c10b00ca2e6fa764ffd8d6f879869b6e24872bd4726986f2c74a",
-      "end_line": 57,
+      "declaration_sha256": "1ef35413fe148594e81a3f1388607c2ca3c1056cbde4d90b63c06c0a45122786",
+      "end_line": 53,
       "name": "Notebook.ScalarDecay.energy_rate_nonpositive",
-      "prefix_sha256": "12300d721d8aad21cfc6483303ca4e9ff33385b30e1e068fe5ab329a78d6e685",
-      "proposition_sha256": "c83df3de054fee16c717e03aa21ce5d72dbce007a81d4578bce7683485a4c88e",
-      "start_line": 53,
+      "prefix_sha256": "ed4744072fb5605c4501f2d4dd87a1047c16ec06f040809fcfa380dd23f66a93",
+      "proposition_sha256": "dd78a019fc25fc92b82eaa5236a65f41fb9be55791fc4853a9f477ab33701cb9",
+      "start_line": 49,
       "statement_expansion": {
         "kind": "definition",
         "text": "\u2200 (x : Real),\n  Real.instLE.1 (instHMul.hMul (instHMul.hMul 2 x) (instHMul.hMul (Real.instNeg.neg Notebook.ScalarDecay.k) x)) 0",
@@ -84,11 +84,11 @@
         }
       ],
       "declaration_sha256": "29e95696111dd1f2987b9c159b32a8ac9edbd4a5960212ec04a8be7964f2bd17",
-      "end_line": 75,
+      "end_line": 71,
       "name": "Notebook.ScalarDecay.energy_nonneg",
-      "prefix_sha256": "47267de17424086bee8ca44cafabfd7498c815337a88e53050990fa519c76e43",
-      "proposition_sha256": "175b88a4b72a9c9b4d82d372cd58694a3ec061afb8c33550520b34436c41f6d5",
-      "start_line": 73,
+      "prefix_sha256": "faf84a17c06d0fd73f67eb1239eb1efdb20d659337c5f50f1224ec39a58b713b",
+      "proposition_sha256": "0ac55ca93d066ba2901a33161d3c9fc6e1e09a15f0b7cd995b079c21c15ec794",
+      "start_line": 69,
       "statement_expansion": {
         "kind": "definition",
         "text": "\u2200 (x : Real), Real.instLE.1 0 (instHPow.hPow x 2)",
@@ -119,11 +119,11 @@
         }
       ],
       "declaration_sha256": "fdae25388065aba6738a417f901db2d41f0f5eaba3e201ec89336e4c49c278f4",
-      "end_line": 93,
+      "end_line": 88,
       "name": "Notebook.ScalarDecay.energy_above_floor",
-      "prefix_sha256": "c477aa1d3ce6ad840f7478fdbb2ed5a8c83c0c13f0be359bf4406befedddf4cc",
-      "proposition_sha256": "0d44060c2c68377e60fdd19fc1e014a070186b8206355e74aa92fe8d4e481362",
-      "start_line": 91,
+      "prefix_sha256": "71f7afe3c23ef0a739bfc52cc8777ec7b73e39c2f7ecfe4a8b4f1bf0e9409f05",
+      "proposition_sha256": "1aa8f9e04d20098b099276f7098d03f3147f4c66fd4a4196cbf53ae5b5468385",
+      "start_line": 86,
       "statement_expansion": {
         "kind": "definition",
         "text": "\u2200 (x : Real), Real.instLE.1 (1 / 4) (instHPow.hPow x 2)",
@@ -136,10 +136,10 @@
     }
   ],
   "environment": {
-    "check": "c71011a68d510f21db3f427975dd616ccd403e20a356b58b575a2de5381b9137",
-    "fingerprint": "cd7d5a3b4669fd79d2dda93fac36d9455314096d19356ea3a2409840c743e085"
+    "check": "c04cf8117212a8732667574e1e5cb0ea67267d6ab5ffe4257bb063b6f401f26d",
+    "fingerprint": "98f84ce37639bd893bd146e7c57853b733e80116e29d3c702d91525708bcdf01"
   },
   "format": "glitnir.project-checks/v2",
-  "source_sha256": "f91bd184e505bdf1f1fcb344dfb747bdd5e93603073c712068c1375ebc755b03",
+  "source_sha256": "a605aa2de5e028dd4bbd8e63f11ac840b35a0f4d6b3ac7d233fe29977088dc2f",
   "withheld": null
 }

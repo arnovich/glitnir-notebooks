@@ -65,6 +65,32 @@ class PublicProjectTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "public.*depend|Public.*depend"):
             notebook_paths(self.root)
 
+    def test_public_project_rejects_the_retired_extension(self) -> None:
+        """Neither a direct nor a transitive pin can restore the private extension."""
+        config = self.root / "public/lakefile.toml"
+        manifest = self.root / "public/lake-manifest.json"
+        for path, replacement in (
+            (config, config.read_text() + '\n[[require]]\nname = "glitnir_extension"\n'),
+            (
+                config,
+                config.read_text()
+                + '\n[[require]]\nname = "old"\ngit = "https://github.com/arnovich/glitnir.git"\n',
+            ),
+            (manifest, manifest.read_text().replace('"mathlib"', '"glitnir_extension"')),
+            (
+                manifest,
+                manifest.read_text().replace(
+                    '"mathlib"', '"old", "url": "https://github.com/arnovich/glitnir"'
+                ),
+            ),
+        ):
+            with self.subTest(path=path, replacement=replacement):
+                original = path.read_text()
+                path.write_text(replacement)
+                with self.assertRaisesRegex(ValueError, "private dependencies"):
+                    notebook_paths(self.root)
+                path.write_text(original)
+
     def test_private_pins_do_not_invalidate_public_notebooks(self) -> None:
         """The two projects have independent dependency environments."""
         self.assertEqual(select_notebooks(["lake-manifest.json"], self.root), ["Example"])

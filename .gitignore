@@ -12,3 +12,6 @@ lean436/**/*.glitnir-observations.json
 research/**/*.glitnir-inputs.json
 research/**/.*.glitnir.json.lock
 research/**/*.glitnir-observations.json
+public/**/*.glitnir-inputs.json
+public/**/.*.glitnir.json.lock
+public/**/*.glitnir-observations.json

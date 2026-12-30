@@ -294,10 +294,11 @@ def _project_notebook_paths(directory: Path) -> list[Path]:
     if root.name == "lean436" and (config.get("require") or manifest["packages"]):
         raise ValueError("The Lean 4.36 notebook project must remain dependency-free")
     if root.name == "public":
-        for package in manifest["packages"]:
-            url = package.get("url", "").rstrip("/").removesuffix(".git")
+        for package in [*config.get("require", []), *manifest["packages"]]:
+            url = package.get("url", package.get("git", "")).rstrip("/").removesuffix(".git")
             if (
-                package["name"] in {"forseti", "asgard", "gimle_lean"}
+                package["name"] in {"forseti", "asgard", "gimle_lean", "glitnir_extension"}
+                or url.casefold().endswith("/arnovich/glitnir")
                 or url.rsplit("/", 1)[-1]
                 in {"forseti-lean", "asgard-lean", "gimle-lean"}
             ):

@@ -1,17 +1,12 @@
 name = "atlas_notebooks"
 version = "0.1.0"
+allowNonModules = true
 defaultTargets = ["ScalarDecay", "LinearCircuitFibonacci", "LinearCircuitJordan"]
 
 [[require]]
 name = "atlas"
-git = "https://github.com/arnovich/atlas-lean.git"
-rev = "32fefd1605bf1ec9ac2c64c32d08349dd3dfb6ef"
-
-[[require]]
-name = "glitnir_extension"
-git = "https://github.com/arnovich/glitnir.git"
-rev = "v0.2.0"
-subDir = "lean-extension"
+git = "https://github.com/facebookresearch/atlas-lean.git"
+rev = "760233f2df034b894c1dfc2cb2530e0a1e388cfb"
 
 [[lean_lib]]
 name = "ScalarDecay"
