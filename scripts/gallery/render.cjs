@@ -23,6 +23,7 @@ const TITLES = {
   'basics/ScalarDecay.html': 'Staying within bounds',
   'circuits/LinearCircuitFibonacci.html': 'Two ways to get Fibonacci',
   'circuits/LinearCircuitJordan.html': 'Comparing Jordan chains',
+  'biochemical/MissingBitNotebook.html': 'Can one missing bit defeat every production schedule?',
   'biochemical/SAIFResources.html': 'Can a feedback loop stay within budget?',
   'navier-stokes/ThreeWavesNotebook.html': 'Large flows that stay smooth',
   'navier-stokes/OrderGapNotebook.html': 'How many corrections does a proof need?',
@@ -38,6 +39,7 @@ const DESCRIPTIONS = {
   'basics/ScalarDecay.html': 'Follow a decaying quantity and spot the claim left unproved.',
   'circuits/LinearCircuitFibonacci.html': 'Why do two different systems produce the same sequence forever?',
   'circuits/LinearCircuitJordan.html': 'See how two damped systems can give identical observations.',
+  'biochemical/MissingBitNotebook.html': 'Compare two possible demands on a metabolite. Why does one fixed schedule fail where feedback succeeds?',
   'biochemical/SAIFResources.html': 'Bound both inputs over 100 time units, no matter when new binding sites become available.',
   'navier-stokes/ThreeWavesNotebook.html': 'Build large flows from widely separated waves and prove smoothness under a fixed disturbance bound.',
   'navier-stokes/OrderGapNotebook.html': 'Compare two tests for smoothness and see why one needs exponentially more terms.',
@@ -230,17 +232,18 @@ async function renderNotebook(manifest, entry) {
         link.href = path.posix.relative(path.posix.dirname(entry.html), target);
       }
       if (entry.walkthrough) linkMarkdown(doc, doc.querySelector('main'));
-      if (entry.html === 'biochemical/SAIFResources.html') {
-        // Stack the five equations on narrow screens without editing the saved Lean source.
+      const equations = RESEARCH[entry.html]?.equations;
+      if (equations) {
+        // Stack each model's equations for narrow screens without editing the saved Lean source.
         const model = doc.querySelector('.math-display');
         const tex = model.querySelector('annotation').textContent;
         const rows = tex.replaceAll(', & ', ',\\\\ ');
         model.innerHTML = window.katex.renderToString(rows, {displayMode: true, strict: 'error'});
-        assert.equal(model.querySelectorAll('mtr').length, 5);
+        assert.equal(model.querySelectorAll('mtr').length, equations);
       }
       const snapshot = doc.querySelector('.snapshot');
       snapshot.textContent = snapshot.textContent.replace(' · exported ', ' · source revision dated ');
-      if (RESEARCH[entry.html]) showBindings(doc, entry.snapshot.project_claims);
+      if (RESEARCH[entry.html]) showBindings(doc, entry.snapshot.project_claims, RESEARCH[entry.html]);
       addNotebookNavigation(doc, entry);
       if (entry.claim_graph) finalizeClaimGraph(doc);
       if (entry.derivation) addDerivation(doc, entry.derivation);

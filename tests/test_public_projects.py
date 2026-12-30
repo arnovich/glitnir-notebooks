@@ -97,8 +97,17 @@ class PublicProjectTests(unittest.TestCase):
 
     def test_biochemical_inventory_requires_reviewed_sources_and_pins(self) -> None:
         """Forbid extra notebooks, stray saved results and changes to either Lake pin."""
-        project = add_research_corpus(self.root, "biochemical")
-        for name in ("Other.lean", "SAIF/OtherNotebook.lean", "SAIF/Model.glitnir.json"):
+        for directory, library, notebook in (
+            ("biochemical", "SAIF", "SAIFResources.lean"),
+            ("missing-bit", "MissingBit", "MissingBitNotebook.lean"),
+        ):
+            with self.subTest(directory=directory):
+                project = add_research_corpus(self.root, directory)
+                self._check_inventory_guards(project, library, notebook)
+
+    def _check_inventory_guards(self, project: Path, library: str, notebook: str) -> None:
+        """Mutate a disposable copy of a standalone project."""
+        for name in ("Other.lean", f"{library}/OtherNotebook.lean", f"{library}/Model.glitnir.json"):
             with self.subTest(name=name):
                 extra = project / name
                 extra.write_text("")
@@ -113,10 +122,12 @@ class PublicProjectTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "research|Research"):
                     notebook_paths(self.root)
                 pin.write_text(original)
-        source = project / "SAIFResources.lean"
-        source.write_text(source.read_text() + "-- edited\n")
+        source = project / notebook
+        original = source.read_text()
+        source.write_text(original + "-- edited\n")
         with self.assertRaisesRegex(ValueError, "other source"):
             inventory(self.root, only=[source.stem])
+        source.write_text(original)
 
     def test_research_imports_trigger_rechecks(self) -> None:
         """A fully qualified import follows the source notebook on updates."""

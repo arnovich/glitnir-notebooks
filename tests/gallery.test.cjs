@@ -393,6 +393,25 @@ test('research cards show the entire statement after a let binding and retain th
   } finally { dom.window.close(); }
 });
 
+test('the missing bit reader wraps the exact Lean statement even without a let binding', () => {
+  const {RESEARCH, showBindings} = require('../scripts/gallery/research.cjs');
+  const source = 'theorem demo (τ : ℝ) : τ = τ := by\n  rfl';
+  const dom = new JSDOM(`<div class="project-claim"><article class="claim">
+    <dfn><code>demo</code></dfn><div class="claim-statement">Preview</div>
+    <div class="statement-expansion"><div class="formal-expression">Display</div></div>
+    <div class="card-source"><pre>${source}</pre></div></article></div>`);
+  try {
+    const doc = dom.window.document;
+    const claims = [{name: 'Example.demo', statement_expansion: {text: '∀ (τ : Real), Eq τ τ'}}];
+    showBindings(doc, claims, RESEARCH['biochemical/SAIFResources.html']);
+    assert.equal(doc.querySelector('.claim-statement').textContent, 'Preview');
+    showBindings(doc, claims, RESEARCH['biochemical/MissingBitNotebook.html']);
+    assert.equal(doc.querySelector('.signature').textContent, source.split(' := by')[0]);
+    assert.equal(doc.querySelector('.statement-expansion pre').textContent, claims[0].statement_expansion.text);
+    assert.equal(doc.querySelector('.card-source pre').textContent, source);
+  } finally { dom.window.close(); }
+});
+
 test('the portable research reader has pinned source and absolute note and archive links', () => {
   const {portableReader} = require('../scripts/gallery/research.cjs');
   const revision = 'a'.repeat(40);
@@ -435,4 +454,41 @@ test('the biochemical result links the exact source, research note and standalon
     assert.ok(portable.includes('href="' + source_url + '"'));
     assert.throws(() => portableReader(page, {...entry, source_url: source_url.replace('biochemical/', 'research/')}, revision));
   } finally { index.window.close(); dom.window.close(); }
+});
+
+test('both biochemical notebooks retain their own source projects and downloads', () => {
+  const {portableReader, readerPages, RESEARCH} = require('../scripts/gallery/research.cjs');
+  const revision = 'a'.repeat(40);
+  const projects = [
+    ['biochemical', 'SAIFResources', 'saif-resources', 'SAIFResources.zip', 5],
+    ['missing-bit', 'MissingBitNotebook', 'missing-bit', 'MissingBit.zip', 4],
+  ];
+  const entries = projects.map(([folder, stem]) => ({
+    html: 'biochemical/' + stem + '.html',
+    source_url: `https://github.com/arnovich/glitnir-notebooks/blob/${revision}/${folder}/${stem}.lean`,
+    snapshot: {file: stem + '.lean'},
+    source_sha256: 'abc',
+    claims: 2,
+  }));
+  const index = new JSDOM(galleryIndex({repository: 'arnovich/glitnir-notebooks', revision}, entries));
+  try {
+    const links = [...index.window.document.querySelectorAll('#biochemical li a')];
+    assert.deepEqual(links.map(a => a.getAttribute('href')).sort(), entries.map(e => e.html).sort());
+    assert.match(links.find(a => a.getAttribute('href') === entries[1].html).textContent, /missing bit/);
+  } finally { index.window.close(); }
+  for (const [i, [folder, , slug, archive, equations]] of projects.entries()) {
+    const entry = entries[i];
+    assert.deepEqual(readerPages(folder), [entry.html]);
+    assert.equal(RESEARCH[entry.html].equations, equations);
+    const dom = new JSDOM('<div class="app"></div><summary>Saved check · 2 proofs passed</summary><p>source SHA-256 abc</p>');
+    try {
+      addNotebookNavigation(dom.window.document, entry);
+      const html = portableReader(dom.serialize(), entry, revision);
+      const note = 'https://gimlelabs.com/research-notes/' + slug + '/';
+      assert.ok(html.includes('href="' + note + '"'));
+      assert.ok(html.includes('href="' + note + archive + '"'));
+      assert.ok(html.includes('href="' + entry.source_url + '"'));
+      assert.ok(!html.includes(projects[1 - i][3]));
+    } finally { dom.window.close(); }
+  }
 });

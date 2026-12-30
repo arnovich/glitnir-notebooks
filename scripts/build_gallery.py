@@ -85,6 +85,15 @@ INPUTS = (
     "biochemical/lakefile.toml",
     "biochemical/lake-manifest.json",
     "biochemical/lean-toolchain",
+    "missing-bit/MissingBit",
+    "missing-bit/MissingBit.lean",
+    "missing-bit/MissingBitNotebook.lean",
+    "missing-bit/MissingBitNotebook.glitnir.json",
+    "missing-bit/Checks.lean",
+    "missing-bit/Audit.lean",
+    "missing-bit/lakefile.toml",
+    "missing-bit/lake-manifest.json",
+    "missing-bit/lean-toolchain",
     "walkthroughs",
 )
 GLITNIR_TRANSIENT_SUFFIXES = (
@@ -151,7 +160,8 @@ def notebook_hashes(root: Path) -> dict[str, str]:
                 name for name in subdirectories if here / name != root / FETCHED
             )
             if relative in {
-                "research/PeriodicFlow", "biochemical/SAIF", "lean436/examples", "public/examples"
+                "research/PeriodicFlow", "biochemical/SAIF", "missing-bit/MissingBit",
+                "lean436/examples", "public/examples",
             }:
                 names = [name for name in names if not name.endswith(GLITNIR_TRANSIENT_SUFFIXES)]
             files.extend(here / name for name in names if (here / name).is_file())
@@ -322,7 +332,7 @@ def prepare_notebook(
     project = notebook_project_root(root, path)
     if project.name == "research":
         page = Path("navier-stokes") / path.name
-    elif project.name == "biochemical":
+    elif project.name in {"biochemical", "missing-bit"}:
         page = Path("biochemical") / path.name
     else:
         page = path.resolve().relative_to(project / "examples")

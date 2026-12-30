@@ -1,0 +1,162 @@
+{
+  "claims": [
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "cf74225dcef8b77057cf55d5870dd5c88e723ebdb3cb8e692e5b4c114f786427",
+      "end_line": 51,
+      "name": "MissingBit.Notebook.cancellation",
+      "prefix_sha256": "97ee5ac0c47b1a7e6b5b1060f0ebd3f0fd813c546b32cd97ebb242cb3a478c22",
+      "proposition_sha256": "d6413a25491471dfb7fee59315971d35bb49308fa91ebadbfed3345a20f7d32f",
+      "start_line": 47,
+      "status": "checked",
+      "type": "\u2200 (p : MissingBit.Plant) (\u03b1 v : Real) (x y : MissingBit.State),\n  Eq (x 0) (y 0) \u2192\n    Eq (x 2) (y 2) \u2192\n      Eq (instHSub.hSub (MissingBit.field p 0 v x 3) (MissingBit.field p \u03b1 v y 3))\n        (instHSub.hSub (MissingBit.removal p \u03b1 (y 3))\n          (instHMul.hMul (instHAdd.hAdd p.b (MissingBit.growth p y)) (instHSub.hSub (x 3) (y 3))))",
+      "type_sha256": "ca631dcfedaa7c370b9362dc16ea8a17317dabf5c977eba33c34131638dc0220",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "MissingBit.Gap",
+          "name": "MissingBit.gap_identity"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "db5f89d16aebc40adc0046aff9d84c1469ba1828b5d226ed1f43f5bdbdbc3e63",
+      "end_line": 67,
+      "name": "MissingBit.Notebook.gap_budget",
+      "prefix_sha256": "75900e80c3068c79f0489fb3c1a4c87682b6f124238fe3e343ac18ebc75a86e0",
+      "proposition_sha256": "8c0708c00c85e17ec215e30251be5b866b097aa02d1adb69e8d75c2cb65549e2",
+      "start_line": 62,
+      "status": "checked",
+      "type": "And (Eq (instHSub.hSub (1881 / 2600) (instHMul.hMul (instHAdd.hAdd (101 / 100) (13 / 250)) (2 / 5))) (19413 / 65000))\n  (And (Eq (instHMul.hMul (instHSub.hSub 7 4) (19413 / 65000)) (58239 / 65000))\n    (Eq (instHSub.hSub (58239 / 65000) (4 / 5)) (6239 / 65000)))",
+      "type_sha256": "37d25a1c16964389971a5aa4dcba2576ae916855e12584264ce4944a74fb540e",
+      "uses": []
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "e92f5c4bf0603d2cb8ed59ef17260d900cef6015117eba71fc9b38bfcfc0e934",
+      "end_line": 89,
+      "name": "MissingBit.Notebook.back_to_metabolite",
+      "prefix_sha256": "0a1dde6849f8450f77f416a1b7ecb0ff47cf79f769d7c8b1820eb17af20efabc",
+      "proposition_sha256": "b3663458f871874e036a901cc195b6e011d80589c907a2ec7e1aeacffb1607b7",
+      "start_line": 86,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 (m e : Real),\n  Set.instMembership.mem (Set.Icc (49 / 50) (20 / 11)) e \u2192\n    Set.instMembership.mem (Set.Icc (63 / 55) (6931 / 5000)) (instHAdd.hAdd m (instHMul.hMul (19 / 100) e)) \u2192\n      Set.instMembership.1 (Set.Icc (4 / 5) (6 / 5)) m",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 (m e : Real),\n  Set.instMembership.mem (Set.Icc (49 / 50) (20 / 11)) e \u2192\n    Set.instMembership.mem (Set.Icc (63 / 55) (6931 / 5000)) (instHAdd.hAdd m (instHMul.hMul (19 / 100) e)) \u2192\n      Set.instMembership.mem (Set.Icc (4 / 5) (6 / 5)) m",
+      "type_sha256": "005580e8d8f806397f063f4d4681a586cabe1e068549fd5d2f128376d029922c",
+      "uses": []
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "3c84c329212f2f7dfa152b5adb29805d3bd0693ef7f16995acaab9e1bd661af4",
+      "end_line": 125,
+      "name": "MissingBit.Notebook.one_missing_bit",
+      "prefix_sha256": "c85684f7e51449fa29e5506d41c8af069c171ef3023bb6c49d37ce416ea1409f",
+      "proposition_sha256": "9c441d33ab31ebc3257326edd7b164c58142fb1702ed8d8da294053d8cc291d0",
+      "start_line": 105,
+      "status": "checked",
+      "type": "\u2200 (p : MissingBit.Plant) (x\u2080 : MissingBit.State),\n  MissingBit.Initial x\u2080 \u2192\n    \u2200 (\u03b1 \u03c4 : Real),\n      Set.instMembership.mem (Set.Icc (1881 / 2000) (101 / 100)) \u03b1 \u2192\n        Set.instMembership.mem (Set.Icc 1 2) \u03c4 \u2192\n          And (MissingBit.Policy MissingBit.regulator)\n            (And\n              (\u2200 (t : Real),\n                Real.instLT.lt t \u03c4 \u2192 Eq (MissingBit.load \u03b1 \u03c4 Bool.false t) (MissingBit.load \u03b1 \u03c4 Bool.true t))\n              (And\n                (\u2200 (bit : Bool),\n                  And (MissingBit.Demand (MissingBit.load \u03b1 \u03c4 bit))\n                    (Exists fun x =>\n                      And (MissingBit.Run p (MissingBit.load \u03b1 \u03c4 bit) MissingBit.regulator x\u2080 x)\n                        (And (MissingBit.Band x 3 25)\n                          (And\n                            (\u2200 (y : Real \u2192 MissingBit.State),\n                              MissingBit.Run p (MissingBit.load \u03b1 \u03c4 bit) MissingBit.regulator x\u2080 y \u2192\n                                Set.EqOn x y MissingBit.horizon)\n                            (Exists fun v =>\n                              And (MissingBit.Schedule v)\n                                (And (MissingBit.Run p (MissingBit.load \u03b1 \u03c4 bit) (MissingBit.fixed v) x\u2080 x)\n                                  (\u2200 (y : Real \u2192 MissingBit.State),\n                                    MissingBit.Run p (MissingBit.load \u03b1 \u03c4 bit) (MissingBit.fixed v) x\u2080 y \u2192\n                                      Set.EqOn x y MissingBit.horizon)))))))\n                (\u2200 (v : Real \u2192 Real),\n                  MissingBit.Schedule v \u2192\n                    And\n                      (\u2200 (bit : Bool),\n                        Exists fun x =>\n                          And (MissingBit.Run p (MissingBit.load \u03b1 \u03c4 bit) (MissingBit.fixed v) x\u2080 x)\n                            (\u2200 (y : Real \u2192 MissingBit.State),\n                              MissingBit.Run p (MissingBit.load \u03b1 \u03c4 bit) (MissingBit.fixed v) x\u2080 y \u2192\n                                Set.EqOn x y MissingBit.horizon))\n                      (\u2200 (x y : Real \u2192 MissingBit.State),\n                        MissingBit.Run p (MissingBit.load \u03b1 \u03c4 Bool.false) (MissingBit.fixed v) x\u2080 x \u2192\n                          MissingBit.Run p (MissingBit.load \u03b1 \u03c4 Bool.true) (MissingBit.fixed v) x\u2080 y \u2192\n                            Exists fun t =>\n                              And (Set.instMembership.mem (Set.Icc 4 7) t)\n                                (Or (Not (Set.instMembership.mem (Set.Icc (4 / 5) (6 / 5)) (x t 3)))\n                                  (Not (Set.instMembership.mem (Set.Icc (4 / 5) (6 / 5)) (y t 3))))))))",
+      "type_sha256": "1017065609518e098a6ee228e9f3d176737f53319bbf88b3332415d57ccec010",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "MissingBit.Inputs",
+          "name": "MissingBit.Schedule.policy"
+        },
+        {
+          "in_notebook": false,
+          "module": "MissingBit",
+          "name": "MissingBit.incompatible"
+        },
+        {
+          "in_notebook": false,
+          "module": "MissingBit.Inputs",
+          "name": "MissingBit.regulator_policy"
+        },
+        {
+          "in_notebook": false,
+          "module": "MissingBit.Inputs",
+          "name": "MissingBit.demand_load"
+        },
+        {
+          "in_notebook": false,
+          "module": "MissingBit.Solutions",
+          "name": "MissingBit.feedback_and_replay"
+        },
+        {
+          "in_notebook": false,
+          "module": "MissingBit.Solutions",
+          "name": "MissingBit.well_posed"
+        },
+        {
+          "in_notebook": false,
+          "module": "MissingBit.Inputs",
+          "name": "MissingBit.same_past"
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "check": "e0ba081625cca9485553ba6c6924d43d2b8d84aa7ad03c272f4f15f887a6078b",
+    "fingerprint": "8196a44505a804a3d818b9e48b832ff3ffa971759a938297640f6e7eaa934c11"
+  },
+  "format": "glitnir.project-checks/v2",
+  "source_sha256": "e60da754d1f5471250a6fc76fb54c4967755e780929eb00cf39c51de2299c94a",
+  "withheld": null
+}
