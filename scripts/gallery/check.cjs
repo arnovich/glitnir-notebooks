@@ -113,6 +113,29 @@ async function checkInsertionClaimGraph(page, url) {
   console.log('Browser checked insertion sort Claim graph at desktop and mobile widths');
 }
 
+async function checkResearchReader(page, entry) {
+  const count = {'ThreeWavesNotebook.html': 2, 'OctaveStaircaseNotebook.html': 4};
+  assert.equal(await page.locator('.signature').count(), count[path.basename(entry.html)] || 0);
+  assert.equal(await page.locator('.project-claim article.claim').count(), entry.claims);
+  for (const width of [1100, 860, 820, 390, 320]) {
+    await page.setViewportSize({width, height: 760});
+    const contents = page.locator('.jump > summary:visible, .export-layout > .export-outline:visible');
+    assert.equal(await contents.count(), 1, `Missing or duplicate contents at ${width}px`);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    assert.ok(await page.evaluate(() => {
+      const right = selector => document.querySelector(selector).getBoundingClientRect().right;
+      return right('.export-layout .doc-inner') <= right('.app') + 1;
+    }), `Clipped notebook at ${width}px`);
+    assert.ok(await page.locator('.signature, .uses > *').evaluateAll(nodes =>
+      nodes.every(node => node.scrollWidth <= node.clientWidth + 1)), 'Clipped Lean statement or dependency');
+  }
+  await page.locator('#claim-graph-tab').click();
+  assert.ok(await page.locator('.graph-observation-note').evaluateAll(nodes =>
+    nodes.every(node => node.scrollWidth <= node.clientWidth + 1)), 'Clipped claim graph dependency');
+  await page.locator('#document-tab').click();
+  await page.setViewportSize({width: 1100, height: 760});
+}
+
 async function main() {
   const root = path.resolve(process.argv[2] || '_site');
   const manifest = JSON.parse(await fs.readFile(path.join(root, 'manifest.json'), 'utf8'));
@@ -157,6 +180,7 @@ async function main() {
         await checkInsertionDerivation(page, insertionSort);
         await checkInsertionClaimGraph(page, insertionSort);
       }
+      if (entry.html.startsWith('navier-stokes/')) await checkResearchReader(page, entry);
       console.log(`Browser checked ${entry.html}`);
     }
     for (const width of [1100, 390, 320]) {

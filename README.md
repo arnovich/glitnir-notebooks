@@ -1,12 +1,13 @@
 # Glitnir notebooks
 
 Worked mathematical notebooks in Lean, presented with [Glitnir](https://glitnir.gimlelabs.com/).
-The gallery covers parity, proof by cases, insertion sort, scalar decay and linear systems.
+The collection covers parity, proof by cases, insertion sort, scalar decay, linear systems and the Navier–Stokes equations.
 
 Each notebook is a `.lean` file with Markdown prose in Lean comments. The
 [notebook gallery](https://notebooks.gimlelabs.com/) presents six worked
 notebooks with saved checking results and two unchecked walkthroughs. You can
-read all of them without installing Lean or Glitnir.
+read all of them without installing Lean or Glitnir. Four additional
+[Navier–Stokes notebooks](#navierstokes) are available through Gimle Research Notes.
 
 | Matching Fibonacci streams | Comparing Jordan chains |
 | --- | --- |
@@ -44,6 +45,35 @@ For notebook authoring with agents, see
 
 Each [gallery entry](https://notebooks.gimlelabs.com/) links
 to its rendered notebook and exact Lean source revision.
+
+## Navier–Stokes
+
+Each notebook starts with a mathematical question. Expand a proof to read the
+Lean, use the claim graph to trace dependencies, or open the source view.
+The four results concern periodic flows and Fourier estimates. Global regularity
+for arbitrary smooth data in three dimensions remains open.
+
+| Result | Read online | Files |
+| --- | --- | --- |
+| [Large flows that stay smooth](https://gimlelabs.com/research-notes/three-waves/) | [Glitnir notebook](https://gimlelabs.com/research-notes/three-waves/notebook.html) | [Lean](research/PeriodicFlow/ThreeWavesNotebook.lean) · [HTML](research/html/ThreeWavesNotebook.html) |
+| [How many corrections does a proof need?](https://gimlelabs.com/research-notes/verification-orders/) | [Glitnir notebook](https://gimlelabs.com/research-notes/verification-orders/notebook.html) | [Lean](research/PeriodicFlow/OrderGapNotebook.lean) · [HTML](research/html/OrderGapNotebook.html) |
+| [A staircase through Fourier space](https://gimlelabs.com/research-notes/octave-staircase/) | [Glitnir notebook](https://gimlelabs.com/research-notes/octave-staircase/notebook.html) | [Lean](research/PeriodicFlow/OctaveStaircaseNotebook.lean) · [HTML](research/html/OctaveStaircaseNotebook.html) |
+| [A necessary condition for blowup](https://gimlelabs.com/research-notes/transfer-ratio/) | [Glitnir notebook](https://gimlelabs.com/research-notes/transfer-ratio/notebook.html) | [Lean](research/PeriodicFlow/TransferRatioNotebook.lean) · [HTML](research/html/TransferRatioNotebook.html) |
+
+The HTML files open offline after download. Each links to the source revision
+and the individual Lean project. To check all four together, open the
+[research project](research/) in VS Code or run the following from this checkout.
+
+```sh
+cd research
+lake exe cache get
+lake --wfail build
+lake env lean -DwarningAsError=true Audit.lean
+```
+
+The shared library uses Lean 4.36.0 and Mathlib. Glitnir reads the prose,
+mathematics and saved checks alongside the Lean files. The proofs themselves
+compile without Glitnir. For export instructions see [the project guide](research/README.md).
 
 ## Walkthroughs
 

@@ -9,3 +9,6 @@ walkthroughs/_originals/
 lean436/**/*.glitnir-inputs.json
 lean436/**/.*.glitnir.json.lock
 lean436/**/*.glitnir-observations.json
+research/**/*.glitnir-inputs.json
+research/**/.*.glitnir.json.lock
+research/**/*.glitnir-observations.json

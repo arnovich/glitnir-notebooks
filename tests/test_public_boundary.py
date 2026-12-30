@@ -5,8 +5,9 @@ import tomllib
 import unittest
 from pathlib import Path
 
-from scripts.build_gallery import inventory
-from scripts.select_recheck import recheck_matrix, select_notebooks
+from scripts.build_gallery import inventory, notebook_hashes
+from scripts.check_bundles import check_bundles
+from scripts.select_recheck import imported_modules, recheck_matrix, select_notebooks
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,7 +37,7 @@ class PublicBoundaryTests(unittest.TestCase):
             {"ScalarDecay", "LinearCircuitFibonacci", "LinearCircuitJordan"},
         )
 
-    def test_lean436_examples_are_the_only_new_notebooks(self) -> None:
+    def test_lean436_examples_are_dependency_free(self) -> None:
         """Only the approved notebooks and their dependency-free pins are public."""
         project = ROOT / "lean436"
         self.assertEqual(
@@ -59,3 +60,53 @@ class PublicBoundaryTests(unittest.TestCase):
         self.assertEqual([path.stem for path in inventory(ROOT, only=names)], names)
         self.assertEqual(select_notebooks(["lean436/lean-toolchain"], ROOT), names)
         self.assertTrue(set(names).isdisjoint(recheck_matrix("all", ROOT, public_only=True)["notebook"]))
+
+    def test_four_research_notebooks_share_one_library(self) -> None:
+        """Only approved modules get pages, while all proofs are gallery inputs."""
+        names = [
+            "OctaveStaircaseNotebook",
+            "OrderGapNotebook",
+            "ThreeWavesNotebook",
+            "TransferRatioNotebook",
+        ]
+        paths = [ROOT / f"research/PeriodicFlow/{name}.lean" for name in names]
+        project = ROOT / "research"
+        self.assertEqual([p for p in inventory(ROOT) if p.is_relative_to(project)], paths)
+        self.assertEqual(check_bundles(ROOT, only=names), (4, 24))
+        hashes = notebook_hashes(ROOT)
+        for pin in ("lakefile.toml", "lake-manifest.json", "lean-toolchain"):
+            self.assertIn(f"research/{pin}", hashes)
+        modules = set(project.glob("PeriodicFlow/*.lean"))
+        imports = set()
+        for path in modules | set(project.glob("*.lean")):
+            self.assertIn(path.relative_to(ROOT).as_posix(), hashes)
+            for module in imported_modules(path.read_text()):
+                self.assertIn(module.split(".")[0], {"PeriodicFlow", "Mathlib", "Lean"})
+                if module.startswith("PeriodicFlow."):
+                    imports.add(project / (module.replace(".", "/") + ".lean"))
+        self.assertEqual(modules, imports)
+        for name in names:
+            self.assertIn(f"research/PeriodicFlow/{name}.glitnir.json", hashes)
+        self.assertFalse(any(path.startswith("research/.lake/") for path in hashes))
+
+    def test_research_rechecks_are_separate_from_archived_notebooks(self) -> None:
+        """Shared Lean modules and pins invalidate only the four research notebooks."""
+        names = sorted(p.stem for p in ROOT.glob("research/PeriodicFlow/*Notebook.lean"))
+        for path in (
+            "research/lakefile.toml",
+            "research/lake-manifest.json",
+            "research/lean-toolchain",
+            "research/PeriodicFlow.lean",
+            "research/Checks.lean",
+            "research/PeriodicFlow/AxisSynthesis.lean",
+        ):
+            with self.subTest(path=path):
+                self.assertEqual(select_notebooks([path], ROOT), names)
+        source = "research/PeriodicFlow/ThreeWavesNotebook"
+        self.assertEqual(select_notebooks([source + ".lean"], ROOT), ["ThreeWavesNotebook"])
+        self.assertEqual(select_notebooks([source + ".glitnir.json"], ROOT), [])
+        self.assertTrue(set(names).issubset(recheck_matrix("all", ROOT)["notebook"]))
+        self.assertEqual(
+            recheck_matrix("all", ROOT, public_only=True)["notebook"],
+            ["LinearCircuitFibonacci", "LinearCircuitJordan", "ScalarDecay"],
+        )

@@ -65,7 +65,19 @@ INPUTS = (
     "lean436/lakefile.toml",
     "lean436/lake-manifest.json",
     "lean436/lean-toolchain",
+    "research/PeriodicFlow",
+    "research/PeriodicFlow.lean",
+    "research/Checks.lean",
+    "research/Audit.lean",
+    "research/lakefile.toml",
+    "research/lake-manifest.json",
+    "research/lean-toolchain",
     "walkthroughs",
+)
+GLITNIR_TRANSIENT_SUFFIXES = (
+    ".glitnir-inputs.json",
+    ".glitnir-observations.json",
+    ".glitnir.json.lock",
 )
 #: Fetched originals and the helper: inputs of the text check, not of export.
 FETCHED = "walkthroughs/_originals"
@@ -81,7 +93,7 @@ def public_notebook_paths(root: Path) -> list[Path]:
         project = notebook_project_root(root, path)
         if project not in projects:
             continue
-        if path.parent.parent != project / "examples":
+        if project.name != "research" and path.parent.parent != project / "examples":
             raise ValueError(f"Public gallery notebook must be under examples/<topic>/: {path}")
         public.append(path)
     return public
@@ -112,7 +124,7 @@ def walkthrough_inventory(root: Path, only: list[str] | None = None) -> list[Pat
 def notebook_hashes(root: Path) -> dict[str, str]:
     """Fingerprint sources, saved results and assets before and after export.
 
-    The fetched originals are pruned from the walk: they are no export input.
+    Fetched originals, local build products and raw proof recordings are not inputs.
     """
     files: list[Path] = []
     for relative in INPUTS:
@@ -125,6 +137,8 @@ def notebook_hashes(root: Path) -> dict[str, str]:
             subdirectories[:] = sorted(
                 name for name in subdirectories if here / name != root / FETCHED
             )
+            if relative in {"research/PeriodicFlow", "lean436/examples"}:
+                names = [name for name in names if not name.endswith(GLITNIR_TRANSIENT_SUFFIXES)]
             files.extend(here / name for name in names if (here / name).is_file())
     return {
         path.relative_to(root).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
@@ -291,6 +305,10 @@ def prepare_notebook(
 ) -> dict[str, Any]:
     """Read saved results and draw diagrams through Glitnir's static export."""
     project = notebook_project_root(root, path)
+    if project.name == "research":
+        page = Path("navier-stokes") / path.name
+    else:
+        page = path.resolve().relative_to(project / "examples")
     with _saved_notebook(path) as notebook:
         snapshot = saved_snapshot(notebook, path)
         text = saved_text(path)
@@ -327,7 +345,7 @@ def prepare_notebook(
         figures = _figures(notebook, snapshot, path)
         return {
             "path": path.relative_to(root).as_posix(),
-            "html": path.resolve().relative_to(project / "examples").with_suffix(".html").as_posix(),
+            "html": page.with_suffix(".html").as_posix(),
             "snapshot": snapshot,
             "drawings": drawings,
             "diagram_errors": diagram_errors,

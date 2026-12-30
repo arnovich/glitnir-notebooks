@@ -1,0 +1,34 @@
+# Periodic flow
+
+Open this folder as its own Lean project. The four `PeriodicFlow/*Notebook.lean`
+files are the starting points. Each imports the supporting proofs it needs.
+`Checks.lean` collects regression examples and `Audit.lean` prints the axioms
+used by the main results. See the [notebook list and build commands](../README.md#navierstokes).
+
+## Refreshing an export
+
+Use the repository's [Python and Node setup](../AGENTS.md#checks-and-gallery)
+from the repository root. This edition uses the Glitnir 1.1.0 release wheel.
+Refresh any changed proofs with Glitnir and commit the reviewed Lean inputs and
+their matching saved results first. Keep local observations and environment
+files out of version control. The export uses that commit for source links.
+
+Choose a new output directory for each run. These commands render the four
+notebooks from saved checks and test the gallery in Chromium.
+
+```sh
+mkdir -p .gallery-cache
+python -m scripts.glitnir_release --tag v1.1.0 --output .gallery-cache/glitnir.txt
+python -m pip install --require-hashes --only-binary=:all: -r .gallery-cache/glitnir.txt
+python -m scripts.build_gallery --output .gallery-cache/flow \
+  --only ThreeWavesNotebook --only OrderGapNotebook \
+  --only TransferRatioNotebook --only OctaveStaircaseNotebook
+npm run gallery:check -- .gallery-cache/flow
+node scripts/gallery/research.cjs .gallery-cache/flow
+```
+
+The last step writes the portable readers to `research/html/`. These files
+use absolute links back to their Research Notes and ZIP downloads so the same
+files work offline and on the website. Review the saved status, equations,
+claim graph and full source in each reader before publishing. Exporting alone
+does not rerun Lean.

@@ -7,7 +7,8 @@ Reads the changed paths (``git diff --name-only <base>...<head>``) and decides:
   requirements, ``scripts/recheck.py``, this script or the workflow, or a
   ``.lean`` file under ``examples/`` that is no configured notebook;
 * otherwise the sorted names of the notebooks whose ``.lean`` source changed,
-  plus every notebook that imports one of them (transitively);
+  plus every notebook that imports one of them (transitively). A shared Lean
+  source change under ``research/`` selects all four PeriodicFlow notebooks;
 * an empty list when nothing needs rechecking: results files
   (``*.glitnir.json``), docs and everything else do not.
 
@@ -27,7 +28,11 @@ import tomllib
 from collections.abc import Iterable
 from pathlib import Path
 
-from scripts.check_bundles import PUBLIC_NOTEBOOK_PROJECTS, notebook_project_roots
+from scripts.check_bundles import (
+    PUBLIC_NOTEBOOK_PROJECTS,
+    RESEARCH_NOTEBOOKS,
+    notebook_project_roots,
+)
 
 ALL = "all"
 
@@ -56,18 +61,19 @@ def notebook_sources(root: Path) -> dict[str, Path]:
     """Map each configured notebook's name to its source path, relative to ``root``."""
     sources: dict[str, Path] = {}
     for project in notebook_project_roots(root):
-        config = tomllib.loads((project / "lakefile.toml").read_text())
-        for library in config["lean_lib"]:
-            if library.get("srcDir") == "certificates":
-                continue
-            name = library["name"]
-            if name in sources:
-                raise ValueError(f"Duplicate notebook name: {name}")
-            sources[name] = (
-                project.relative_to(root.resolve())
-                / library.get("srcDir", ".")
-                / f"{name}.lean"
+        if project.name == "research":
+            paths = RESEARCH_NOTEBOOKS
+        else:
+            config = tomllib.loads((project / "lakefile.toml").read_text())
+            paths = tuple(
+                Path(library.get("srcDir", ".")) / f"{library['name']}.lean"
+                for library in config["lean_lib"]
+                if library.get("srcDir") != "certificates"
             )
+        for path in paths:
+            if path.stem in sources:
+                raise ValueError(f"Duplicate notebook name: {path.stem}")
+            sources[path.stem] = project.relative_to(root.resolve()) / path
     return sources
 
 
@@ -87,15 +93,21 @@ def imported_modules(text: str) -> set[str]:
 def importers(root: Path, sources: dict[str, Path]) -> dict[str, set[str]]:
     """Map each notebook to the notebooks that import it directly.
 
-    A module ``Name`` or ``Name.Sub`` is the library ``Name``.
+    Research notebooks are individual modules inside the PeriodicFlow library.
+    For other projects a module ``Name`` or ``Name.Sub`` is the library ``Name``.
     """
     result: dict[str, set[str]] = {name: set() for name in sources}
+    research = {
+        "PeriodicFlow." + name: name
+        for name, source in sources.items()
+        if source.parts[0] == "research"
+    }
     for name, source in sources.items():
         path = root / source
         if not path.is_file():
             continue
         for module in imported_modules(path.read_text(encoding="utf-8")):
-            library = module.split(".")[0]
+            library = research.get(module, module.split(".")[0])
             if library in result and library != name:
                 result[library].add(name)
     return result
@@ -122,8 +134,11 @@ def select_notebooks(changed: Iterable[str], root: Path) -> str | list[str]:
     for path in changed:
         path = path.strip().removeprefix("./")
         project, _, relative = path.partition("/")
-        changed_example = relative.startswith("examples/") and path.endswith(".lean")
-        if project in projects and (relative in pins or (changed_example and path not in by_path)):
+        shared_source = path.endswith(".lean") and path not in by_path and (
+            relative.startswith("examples/")
+            or (project == "research" and not relative.startswith(".lake/"))
+        )
+        if project in projects and (relative in pins or shared_source):
             selected.update(projects[project])
             continue
         if path in pins and any(projects.values()):

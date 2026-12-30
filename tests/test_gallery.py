@@ -11,6 +11,7 @@ from conftest import add_public_corpus, make_corpus, make_original, make_walkthr
 
 from scripts.build_gallery import (
     DRAWING_INPUTS,
+    INPUTS,
     diagram_note,
     drawing_key,
     inventory,
@@ -90,6 +91,36 @@ class GalleryTests(unittest.TestCase):
             add_public_corpus(root).with_suffix(".glitnir.json").unlink()
             with self.assertRaisesRegex(ValueError, "missing Glitnir results"):
                 inventory(root)
+
+    def test_research_page_links_to_its_canonical_source(self) -> None:
+        """The public route stays independent of the shared Lake project layout."""
+        root = Path(__file__).resolve().parents[1]
+        source = "research/PeriodicFlow/ThreeWavesNotebook.lean"
+        notebook = FakeNotebook(root / source, {"svg": "<svg/>"})
+        with tempfile.TemporaryDirectory() as cache, mock.patch(
+            "scripts.build_gallery._saved_notebook", return_value=notebook
+        ):
+            entry = prepare_notebook(root / source, root, Path(cache))
+        self.assertEqual(entry["path"], source)
+        self.assertEqual(entry["html"], "navier-stokes/ThreeWavesNotebook.html")
+
+    def test_research_exports_and_local_artifacts_are_not_inputs(self) -> None:
+        """A later commit of generated HTML can still reference the source revision."""
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name in (
+                "research/html/ThreeWavesNotebook.html",
+                "research/README.md",
+                "research/.lake/packages/mathlib/Mathlib.lean",
+                "research/PeriodicFlow/.ThreeWavesNotebook.glitnir.json.lock",
+                "research/PeriodicFlow/ThreeWavesNotebook.glitnir-observations.json",
+                "research/PeriodicFlow/ThreeWavesNotebook.glitnir-inputs.json",
+            ):
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("local")
+            self.assertNotIn("research", INPUTS)
+            self.assertEqual(notebook_hashes(root), {})
 
     def test_hashes_cover_saved_results(self) -> None:
         """The no-write guard covers more than Lean source alone."""

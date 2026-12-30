@@ -1,0 +1,290 @@
+{
+  "claims": [
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "da33688422437c68ca1988bf3e21f9d787b85847761856b8c629d6c750ad8b5b",
+      "end_line": 74,
+      "name": "PeriodicFlow.Notebooks.orders_scales",
+      "prefix_sha256": "9a316dc2cbf456b98fadf0a36bbbce27de45217d7a52e32a06fda740fcab349d",
+      "proposition_sha256": "0e6852001586b3d23f43923bc35f366db01d6834325d9f8e2c29eab3566b086c",
+      "start_line": 66,
+      "status": "checked",
+      "type": "And\n  (Filter.Tendsto\n    (fun a => instHDiv.hDiv (PeriodicFlow.minimumOrder (PeriodicFlow.CoarseAt a 0)).cast (PeriodicFlow.coarseScale a))\n    Filter.atTop (nhds 1))\n  (Filter.Tendsto\n    (fun a => instHDiv.hDiv (PeriodicFlow.minimumOrder (PeriodicFlow.FullAt a 0)).cast (PeriodicFlow.fullScale a))\n    Filter.atTop (nhds 1))",
+      "type_sha256": "ba3dc4c7e9a6c5cbf1e0830355490438491c7ffc64d63726e3231117d4fc51bd",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.FullRadius",
+          "name": "PeriodicFlow.full_uniform_law"
+        },
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.CoarseLaw",
+          "name": "PeriodicFlow.coarse_uniform_law"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "5053ce2c7c8e713d8d876782ae7f6322d3da82fd274d47a5f704474c5b11a440",
+      "end_line": 103,
+      "name": "PeriodicFlow.Notebooks.orders_zero",
+      "prefix_sha256": "0617d5e34361fadafd626b479b7a3f1686d618068af756bed3421401d2d238ab",
+      "proposition_sha256": "8bae5fb0c717b1a94cb7122365a3679d00c8a3c9dd25976fec18c735585d3742",
+      "start_line": 89,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "Filter.instPartialOrder.le\n  (Filter.map\n    (fun a =>\n      instHDiv.hDiv\n        (instHDiv.hDiv (PeriodicFlow.minimumOrder (PeriodicFlow.CoarseAt a 0)).cast\n          (PeriodicFlow.minimumOrder (PeriodicFlow.FullAt a 0)).cast)\n        (instHDiv.hDiv (instHMul.hMul (Real.exp (instHMul.hMul 2 a)) (Real.log a))\n          (instHMul.hMul 12 (instHPow.hPow a 7))))\n    Filter.atTop)\n  (nhds 1)",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "Filter.Tendsto\n  (fun a =>\n    instHDiv.hDiv\n      (instHDiv.hDiv (PeriodicFlow.minimumOrder (PeriodicFlow.CoarseAt a 0)).cast\n        (PeriodicFlow.minimumOrder (PeriodicFlow.FullAt a 0)).cast)\n      (instHDiv.hDiv (instHMul.hMul (Real.exp (instHMul.hMul 2 a)) (Real.log a))\n        (instHMul.hMul 12 (instHPow.hPow a 7))))\n  Filter.atTop (nhds 1)",
+      "type_sha256": "ba8dcc69c0e577b81c420602245a6c6aea57b9759616fd27fea93c0c3914c05b",
+      "uses": [
+        {
+          "in_notebook": true,
+          "module": "PeriodicFlow.OrderGapNotebook",
+          "name": "PeriodicFlow.Notebooks.orders_scales"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "39c6517ecff877f904d561cdfb5d1e6825a6ffdf04c726431177b3c23494778f",
+      "end_line": 121,
+      "name": "PeriodicFlow.Notebooks.orders_shared_radius",
+      "prefix_sha256": "02d58d392ce634a7c162e408e5450e85bdf0d1ba862abb6e414f3c8776eab818",
+      "proposition_sha256": "d633434a31bfd74f2cfac0e2111a3a318f127ff0b2b2a22ec09b46031a74e613",
+      "start_line": 116,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "Filter.instMembership.mem Filter.atTop\n  {\n    Mem := fun x =>\n      (fun a =>\n          And (Real.instLT.lt 0 (PeriodicFlow.coarseRadius a))\n            (Real.instLE.le (PeriodicFlow.coarseRadius a) (PeriodicFlow.fullRadius a)))\n        x }",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "Filter.Eventually\n  (fun a =>\n    And (Real.instLT.lt 0 (PeriodicFlow.coarseRadius a))\n      (Real.instLE.le (PeriodicFlow.coarseRadius a) (PeriodicFlow.fullRadius a)))\n  Filter.atTop",
+      "type_sha256": "a13a272cbeb2302f3ba5ee949df4bd8a1abc0f5efbbd29a350635a22e8abfc22",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.OrderGain",
+          "name": "PeriodicFlow.radius_gain_limit"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "6c4f85143f7d164940763e6ac0e7901ee3b737b7aa91485a0a74c05ce9809fd1",
+      "end_line": 131,
+      "name": "PeriodicFlow.Notebooks.orders_shared_gap",
+      "prefix_sha256": "c309cebcc31c84d25a5cad0d26ac933e315220bbd3e63f6f5dacf70d30da3bed",
+      "proposition_sha256": "54a526d5e6006b71704cf4580b80f6778f24c4555b857b4c9d29d665abc04e86",
+      "start_line": 123,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "Filter.instPartialOrder.le\n  (Filter.map\n    (fun a =>\n      instHDiv.hDiv\n        (instHDiv.hDiv (PeriodicFlow.minimumOrder (PeriodicFlow.CoarseAt a (PeriodicFlow.coarseRadius a))).cast\n          (PeriodicFlow.minimumOrder (PeriodicFlow.FullAt a (PeriodicFlow.coarseRadius a))).cast)\n        (PeriodicFlow.orderGain a))\n    Filter.atTop)\n  (nhds 1)",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "Filter.Tendsto\n  (fun a =>\n    instHDiv.hDiv\n      (instHDiv.hDiv (PeriodicFlow.minimumOrder (PeriodicFlow.CoarseAt a (PeriodicFlow.coarseRadius a))).cast\n        (PeriodicFlow.minimumOrder (PeriodicFlow.FullAt a (PeriodicFlow.coarseRadius a))).cast)\n      (PeriodicFlow.orderGain a))\n  Filter.atTop (nhds 1)",
+      "type_sha256": "95b3faea0fe154526e0ff8269d3573850a4e573bfb40064dc4de74f708285ba8",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.CoarseLaw",
+          "name": "PeriodicFlow.coarse_radius_law"
+        },
+        {
+          "in_notebook": true,
+          "module": "PeriodicFlow.OrderGapNotebook",
+          "name": "PeriodicFlow.Notebooks.orders_shared_radius"
+        },
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.FullRadius",
+          "name": "PeriodicFlow.full_uniform_law"
+        },
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.OrderRatio",
+          "name": "PeriodicFlow.ratio_from_laws"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "faea317ab3794a8c2abd79e3f548aee88cd000cb0f5a380c793cedcef35a803c",
+      "end_line": 140,
+      "name": "PeriodicFlow.Notebooks.orders_exceed",
+      "prefix_sha256": "1d57ec92bd8d42de2b7c4fde277a38698d619202a549f58044b9f210198956ae",
+      "proposition_sha256": "33b9ef325ad959deda538ae2c9b201c64ebddedc59ee1ce0fee99e7bc5f69782",
+      "start_line": 133,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 (factor : Real),\n  Filter.instMembership.mem Filter.atTop\n    {\n      Mem := fun x =>\n        (fun a =>\n            Real.instLT.lt factor\n              (instHDiv.hDiv (PeriodicFlow.minimumOrder (PeriodicFlow.CoarseAt a (PeriodicFlow.coarseRadius a))).cast\n                (PeriodicFlow.minimumOrder (PeriodicFlow.FullAt a (PeriodicFlow.coarseRadius a))).cast))\n          x }",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 (factor : Real),\n  Filter.Eventually\n    (fun a =>\n      Real.instLT.lt factor\n        (instHDiv.hDiv (PeriodicFlow.minimumOrder (PeriodicFlow.CoarseAt a (PeriodicFlow.coarseRadius a))).cast\n          (PeriodicFlow.minimumOrder (PeriodicFlow.FullAt a (PeriodicFlow.coarseRadius a))).cast))\n    Filter.atTop",
+      "type_sha256": "3bee76bc71413463f3b761cb42c54fa4fe79dfce5fdf13f462b92a641e87c3c0",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.OrderRatio",
+          "name": "PeriodicFlow.ratio_diverges"
+        },
+        {
+          "in_notebook": true,
+          "module": "PeriodicFlow.OrderGapNotebook",
+          "name": "PeriodicFlow.Notebooks.orders_shared_gap"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "47dc76791af5aa7d80f0f14274d8e6976e9e3017f416a025bee683174cef0ea1",
+      "end_line": 154,
+      "name": "PeriodicFlow.Notebooks.orders_physical",
+      "prefix_sha256": "55b74e4c6c7858b0f5c3b0cdcb6d10805b0fbd7c339cb7a8b037a668fb32cca6",
+      "proposition_sha256": "e417895caca581cf3e49c40b87d665da7a83a19c5551330fe584705bbc46c0e3",
+      "start_line": 150,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "Filter.instMembership.mem Filter.atTop\n  {\n    Mem := fun x =>\n      (fun a =>\n          \u2200 (w : PeriodicFlow.Wind),\n            PeriodicFlow.SpatialPerturbation\n                (instHDiv.hDiv (Real.exp (instHDiv.hDiv (Real.instNeg.neg (instHPow.hPow a 2)) 4)) 2) w \u2192\n              PeriodicFlow.NoBlowup\n                (instHAdd.hAdd\n                  (instHAdd.hAdd (PeriodicFlow.axisSine 0 1 1 a)\n                    (PeriodicFlow.axisSine 1 2 1 (instHDiv.hDiv 1 (instHPow.hPow a 2))))\n                  w))\n        x }",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "Filter.Eventually\n  (fun a =>\n    \u2200 (w : PeriodicFlow.Wind),\n      PeriodicFlow.SpatialPerturbation\n          (instHDiv.hDiv (Real.exp (instHDiv.hDiv (Real.instNeg.neg (instHPow.hPow a 2)) 4)) 2) w \u2192\n        PeriodicFlow.NoBlowup\n          (instHAdd.hAdd\n            (instHAdd.hAdd (PeriodicFlow.axisSine 0 1 1 a)\n              (PeriodicFlow.axisSine 1 2 1 (instHDiv.hDiv 1 (instHPow.hPow a 2))))\n            w))\n  Filter.atTop",
+      "type_sha256": "da84a20d38ed1be17a146ef508c58073a66f1893669da7580b1a9ce3dac3fa8d",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.FullPhysical",
+          "name": "PeriodicFlow.full_physical"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "766a0a76f2f4105d688ac1d307d8cd352c492e52107a79ff7e1861135ef23337",
+      "end_line": 169,
+      "name": "PeriodicFlow.Notebooks.orders_scalar",
+      "prefix_sha256": "77eacd95450303eaa07ea62f9c060eabc12b27003744315efdc35f3b9bd5d8eb",
+      "proposition_sha256": "8d0d6fd0f74f01491f41b982750661fa539e889b160d848b1f5a8370c52bc2f2",
+      "start_line": 165,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "Filter.instPartialOrder.le\n  (Filter.map (fun a => instHDiv.hDiv (PeriodicFlow.minimumOrder (PeriodicFlow.fourierControl a)).cast a) Filter.atTop)\n  (nhds (instHDiv.hDiv PeriodicFlow.sobolevConstant (Real.log PeriodicFlow.sobolevConstant)))",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "Filter.Tendsto (fun a => instHDiv.hDiv (PeriodicFlow.minimumOrder (PeriodicFlow.fourierControl a)).cast a) Filter.atTop\n  (nhds (instHDiv.hDiv PeriodicFlow.sobolevConstant (Real.log PeriodicFlow.sobolevConstant)))",
+      "type_sha256": "995964164087cb9ed9ac846385a2f26cff83892cc98cf79c15abfcd2b81d6169",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.ExactEstimator",
+          "name": "PeriodicFlow.exact_fourier_law"
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "check": "54f16fec5521e38f7eb39c19f0ddee563a72f4708c1c23f8ae7dc241d5b3df93",
+    "fingerprint": "42c390ef3991d00787346aa3aaea4af67cd73e9f92c65125c86b5310bf72e23c"
+  },
+  "format": "glitnir.project-checks/v2",
+  "source_sha256": "38776a0f46e074fb94e67f667205479c35c393ef8341a197ee264b009cd59a99",
+  "withheld": null
+}

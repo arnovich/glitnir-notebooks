@@ -14,7 +14,8 @@ const {addDerivation} = require('./derivation.cjs');
 
 const RECORDED = 'Saved results, shown as recorded';
 const escape = value => String(value).replace(/[&<>"']/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
-const TOPICS = {basics: 'Short proofs', circuits: 'Linear systems'};
+const TOPICS = {basics: 'Short proofs', circuits: 'Linear systems', 'navier-stokes': 'Navier–Stokes'};
+const {RESEARCH, showBindings} = require('./research.cjs');
 const FEATURED = 'basics/Parity.html';
 const TITLES = {
   'basics/Starter.html': 'Reusing a fact',
@@ -22,6 +23,10 @@ const TITLES = {
   'basics/ScalarDecay.html': 'Staying within bounds',
   'circuits/LinearCircuitFibonacci.html': 'Two ways to get Fibonacci',
   'circuits/LinearCircuitJordan.html': 'Comparing Jordan chains',
+  'navier-stokes/ThreeWavesNotebook.html': 'Large flows that stay smooth',
+  'navier-stokes/OrderGapNotebook.html': 'How many corrections does a proof need?',
+  'navier-stokes/TransferRatioNotebook.html': 'A necessary condition for blowup',
+  'navier-stokes/OctaveStaircaseNotebook.html': 'A staircase through Fourier space',
   'walkthroughs/3sum-apsp/ThreeSumApspWalkthrough.html': '3SUM and shortest paths',
   'walkthroughs/eth/EthWalkthrough.html': 'A proposed 3-SAT algorithm',
 };
@@ -31,6 +36,10 @@ const DESCRIPTIONS = {
   'basics/ScalarDecay.html': 'Follow a decaying quantity and spot the claim left unproved.',
   'circuits/LinearCircuitFibonacci.html': 'Why do two different systems produce the same sequence forever?',
   'circuits/LinearCircuitJordan.html': 'See how two damped systems can give identical observations.',
+  'navier-stokes/ThreeWavesNotebook.html': 'Build large flows from widely separated waves and prove smoothness under a fixed disturbance bound.',
+  'navier-stokes/OrderGapNotebook.html': 'Compare two tests for smoothness and see why one needs exponentially more terms.',
+  'navier-stokes/TransferRatioNotebook.html': 'See why the transfer ratio for exact Galerkin solutions cannot tend to one half as the Fourier cutoff grows.',
+  'navier-stokes/OctaveStaircaseNotebook.html': 'Double the frequency in 100 steps while every selected exchange reaches at least 99.99% of its bound.',
 };
 const WALKTHROUGHS = {
   eth: 'Explore the argument and its implications for the Exponential Time Hypothesis.',
@@ -121,10 +130,12 @@ function addNotebookNavigation(doc, entry) {
   const index = '../'.repeat(Math.max(1, (entry.html || '').split('/').length - 1)) + 'index.html';
   const source = `<a class="gallery-source" href="${escape(entry.source_url)}" title="View ${escape(entry.snapshot.file)} on GitHub"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 5-5 5 5 5m6-10 5 5-5 5"/></svg><span>Lean source</span></a>`;
   const map = entry.walkthrough ? `<a class="gallery-source gallery-map" href="${escape(path.posix.basename(entry.walkthrough.map))}" title="The clickable map of the proof"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="4" r="2"/><circle cx="4" cy="16" r="2"/><circle cx="16" cy="16" r="2"/><path d="m9 6-4 8m6-8 4 8"/></svg><span>Map</span></a>` : '';
+  const slug = RESEARCH[entry.html]?.slug;
+  const note = slug ? `<a class="gallery-source" href="https://gimlelabs.com/research-notes/${slug}/">Research note</a>` : '';
   const nativeTabs = doc.querySelector('.export-tabs a[href="#claim-graph"]');
   const claimGraph = entry.claim_graph && !nativeTabs ? '<a class="gallery-source" href="#claim-graph">Claim graph</a>' : '';
   const derivation = entry.derivation && !nativeTabs ? '<a class="gallery-source" href="#insertion-sort-derivation">Derivation</a>' : '';
-  nav.innerHTML = `<a class="gallery-back" href="${index}" aria-label="Back to notebook gallery"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m11 5-5 5 5 5M6 10h10"/></svg><span>Gallery</span></a>${map || claimGraph || derivation ? `<span class="gallery-actions">${map}${claimGraph}${derivation}${source}</span>` : source}`;
+  nav.innerHTML = `<a class="gallery-back" href="${index}" aria-label="Back to notebook gallery"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m11 5-5 5 5 5M6 10h10"/></svg><span>Gallery</span></a>${note || map || claimGraph || derivation ? `<span class="gallery-actions">${note}${map}${claimGraph}${derivation}${source}</span>` : source}`;
   app.prepend(nav);
   const style = doc.createElement('style');
   style.textContent = NOTEBOOK_NAVIGATION_CSS;
@@ -217,10 +228,13 @@ async function renderNotebook(manifest, entry) {
       if (entry.walkthrough) linkMarkdown(doc, doc.querySelector('main'));
       const snapshot = doc.querySelector('.snapshot');
       snapshot.textContent = snapshot.textContent.replace(' · exported ', ' · source revision dated ');
+      if (RESEARCH[entry.html]) showBindings(doc, entry.snapshot.project_claims);
       addNotebookNavigation(doc, entry);
       if (entry.claim_graph) finalizeClaimGraph(doc);
       if (entry.derivation) addDerivation(doc, entry.derivation);
-      const html = '<!doctype html>\n' + doc.documentElement.outerHTML;
+      let html = '<!doctype html>\n' + doc.documentElement.outerHTML;
+      // The research exports are checked into Git. Drop blank template indentation.
+      if (RESEARCH[entry.html]) html = html.replace(/^[ \t]+$/gm, '');
       validateExport(html, entry);
       return {html, title: doc.title};
     } finally { page.window.close(); }
