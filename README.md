@@ -4,10 +4,11 @@ Worked mathematical notebooks in Lean, presented with [Glitnir](https://glitnir.
 The collection covers parity, proof by cases, insertion sort, scalar decay, linear systems and the Navier–Stokes equations.
 
 Each notebook is a `.lean` file with Markdown prose in Lean comments. The
-[notebook gallery](https://notebooks.gimlelabs.com/) presents six worked
-notebooks with saved checking results and two unchecked walkthroughs. You can
-read all of them without installing Lean or Glitnir. Four additional
-[Navier–Stokes notebooks](#navierstokes) are available through Gimle Research Notes.
+[notebook gallery](https://notebooks.gimlelabs.com/) brings together ten
+notebooks with saved checks and two unchecked walkthroughs. Read the
+explanations, explore the claim graphs or inspect the Lean source without
+installing any software. The [Navier–Stokes notebooks](#navierstokes) also
+accompany the [Gimle Research Notes](https://gimlelabs.com/research-notes/).
 
 | Matching Fibonacci streams | Comparing Jordan chains |
 | --- | --- |
@@ -24,11 +25,23 @@ With Lean installed through Elan, run `cd lean436 && lake build` from this
 checkout. Open the `lean436` folder in VS Code to check a notebook and
 explore its proof steps with [Glitnir Notebooks](https://marketplace.visualstudio.com/items?itemName=gimle.glitnirvs).
 
-ScalarDecay, Fibonacci, and Jordan are saved HTML snapshots exported with
-Glitnir 0.2.1. Their archived [Lake project](public/) still uses Lean 4.35.0
-and a private Glitnir 0.2.0 dependency. ScalarDecay includes one intentionally
-unproved claim. The Fibonacci
-and Jordan notebooks prove matrix observation results.
+The [damping and linear systems project](public/) uses Lean 4.36.0 and
+[Atlas](https://github.com/facebookresearch/atlas-lean) with Mathlib. The
+two linear systems notebooks use Atlas to extend a finite comparison to
+every time step. ScalarDecay uses Mathlib and deliberately leaves one
+false claim admitted to show how it differs from a checked proof.
+
+To reproduce the three notebooks, run these commands from the repository root.
+
+```sh
+cd public
+lake exe cache get
+lake build
+```
+
+Expect one warning for the deliberate `sorry` in ScalarDecay. All ten
+notebooks build independently of Glitnir. Glitnir renders the notebooks and
+records the results of proof checks.
 
 For notebook authoring with agents, see
 [Glitnir’s coding agent setup](https://github.com/gimlelabs/glitnir/blob/main/docs/guide.md#coding-agents).

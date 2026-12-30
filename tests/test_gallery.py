@@ -115,6 +115,9 @@ class GalleryTests(unittest.TestCase):
                 "research/PeriodicFlow/.ThreeWavesNotebook.glitnir.json.lock",
                 "research/PeriodicFlow/ThreeWavesNotebook.glitnir-observations.json",
                 "research/PeriodicFlow/ThreeWavesNotebook.glitnir-inputs.json",
+                "public/examples/basics/.ScalarDecay.glitnir.json.lock",
+                "public/examples/basics/ScalarDecay.glitnir-inputs.json",
+                "public/examples/basics/ScalarDecay.glitnir-observations.json",
             ):
                 path = root / name
                 path.parent.mkdir(parents=True, exist_ok=True)

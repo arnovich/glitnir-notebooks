@@ -37,6 +37,48 @@ class PublicBoundaryTests(unittest.TestCase):
             {"ScalarDecay", "LinearCircuitFibonacci", "LinearCircuitJordan"},
         )
 
+    def test_atlas_project_builds_without_the_glitnir_extension(self) -> None:
+        """Keep the saved checks and presentation separate from Lean imports."""
+        project = ROOT / "public"
+        self.assertEqual((project / "lean-toolchain").read_text().strip(), "leanprover/lean4:v4.36.0")
+        config = tomllib.loads((project / "lakefile.toml").read_text())
+        self.assertEqual({package["name"] for package in config["require"]}, {"atlas"})
+        atlas = config["require"][0]
+        self.assertEqual(atlas["git"].removesuffix(".git"), "https://github.com/facebookresearch/atlas-lean")
+        packages = json.loads((project / "lake-manifest.json").read_text())["packages"]
+        locked = next(p for p in packages if p["name"] == "atlas")
+        self.assertEqual(locked["url"].removesuffix(".git"), atlas["git"].removesuffix(".git"))
+        self.assertEqual(locked["rev"], atlas["rev"])
+        hashes = notebook_hashes(ROOT)
+        for pin in ("lakefile.toml", "lake-manifest.json", "lean-toolchain"):
+            self.assertIn(f"public/{pin}", hashes)
+        for path in project.glob("examples/*/*.lean"):
+            imports = imported_modules(path.read_text())
+            self.assertTrue(imports)
+            self.assertLessEqual({m.split(".")[0] for m in imports}, {"Mathlib", "MathlibExt"})
+
+    def test_only_the_deliberately_false_scalar_claim_is_admitted(self) -> None:
+        """Keep the one educational exception separate from all checked proofs."""
+        expected = {"ScalarDecay": 4, "LinearCircuitFibonacci": 5, "LinearCircuitJordan": 10}
+        claims = []
+        for name, count in expected.items():
+            (source,) = (ROOT / "public/examples").glob(f"*/{name}.glitnir.json")
+            saved = json.loads(source.read_text())["claims"]
+            self.assertEqual(len(saved), count)
+            self.assertEqual(len({claim["name"] for claim in saved}), count)
+            self.assertTrue(all(c["name"].startswith(f"Notebook.{name}.") for c in saved))
+            claims.extend(saved)
+        self.assertEqual(
+            [(c["name"], c["status"]) for c in claims if c["status"] != "checked"],
+            [("Notebook.ScalarDecay.energy_above_floor", "admitted")],
+        )
+        for claim in claims:
+            if claim["status"] == "checked":
+                self.assertLessEqual(
+                    {a["name"] for a in claim["axioms"]},
+                    {"propext", "Classical.choice", "Quot.sound"},
+                )
+
     def test_lean436_examples_are_dependency_free(self) -> None:
         """Only the approved notebooks and their dependency-free pins are public."""
         project = ROOT / "lean436"
@@ -89,7 +131,7 @@ class PublicBoundaryTests(unittest.TestCase):
             self.assertIn(f"research/PeriodicFlow/{name}.glitnir.json", hashes)
         self.assertFalse(any(path.startswith("research/.lake/") for path in hashes))
 
-    def test_research_rechecks_are_separate_from_archived_notebooks(self) -> None:
+    def test_research_rechecks_are_separate_from_atlas_notebooks(self) -> None:
         """Shared Lean modules and pins invalidate only the four research notebooks."""
         names = sorted(p.stem for p in ROOT.glob("research/PeriodicFlow/*Notebook.lean"))
         for path in (

@@ -1,7 +1,6 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
-import Glitnir
 
 /-!
 # Does a damped scalar stay in its band?
@@ -17,9 +16,6 @@ There is no coupling here and nothing driving the system, so the damping is the
 only thing that moves $V$. Because $k$ is positive, the energy should never
 grow. This notebook turns that intuition into claims Lean checks, and marks
 where it is left open.
-
-The same question for three coupled states, where the coupling makes the
-argument less direct, is taken up in [ThreeState](ThreeState.lean).
 
 ## What is modelled, and what is not
 
@@ -50,11 +46,11 @@ This is the whole decay argument, stated for every state the system could be in
 rather than for the particular trajectory.
 -/
 
-/-- The energy rate is never positive, at any state. -/
+/-- The damping rate is positive and every square is nonnegative, so the energy
+rate is nonpositive at every state. -/
 theorem energy_rate_nonpositive (x : ℝ) : 2 * x * (-k * x) ≤ 0 := by
-  explain "damping-sign" "The rate is positive and every square is nonnegative, so the energy rate is nonpositive at every state." =>
-    have hk : 0 < k := k_pos
-    nlinarith [sq_nonneg x]
+  have hk : 0 < k := k_pos
+  nlinarith [sq_nonneg x]
 
 /-!
 ## The energy stays in its band
@@ -80,12 +76,11 @@ theorem energy_nonneg (x : ℝ) : 0 ≤ x ^ 2 := by
 The intuition says no: the damping drives $x$ towards zero, so the energy falls
 below any positive floor eventually. The claim below asserts the opposite, over
 every state rather than just the start, which makes it plainly false — $x = 0$
-refutes it. It is left unproved on purpose, so the notebook shows an open status
-beside the checked ones.
+refutes it. We deliberately leave the proof unfinished with `sorry`. Glitnir
+records the claim as admitted alongside the checked results.
 
-Note what the status does *not* say. `open` means no proof has been checked, not
-that the claim is false; Glitnir would only report it refuted once a proof of its
-negation had itself been checked.
+An admitted claim can be true or false. To check the counterexample in Lean,
+we would need a separate proof that the inequality fails at $x = 0$.
 -/
 
 /-- The energy never falls below a quarter. Unproved, and in fact false. -/
