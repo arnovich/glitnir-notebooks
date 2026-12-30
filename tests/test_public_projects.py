@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from conftest import add_public_corpus, make_corpus
+from conftest import add_public_corpus, add_research_corpus, make_corpus
 
 from scripts.build_gallery import inventory
 from scripts.check_bundles import check_bundles, notebook_paths
@@ -68,6 +68,56 @@ class PublicProjectTests(unittest.TestCase):
     def test_private_pins_do_not_invalidate_public_notebooks(self) -> None:
         """The two projects have independent dependency environments."""
         self.assertEqual(select_notebooks(["lake-manifest.json"], self.root), ["Example"])
+
+    def test_research_imports_trigger_rechecks(self) -> None:
+        """A fully qualified import follows the source notebook on updates."""
+        project = add_research_corpus(self.root)
+        importer = project / "PeriodicFlow/OrderGapNotebook.lean"
+        importer.write_text("import PeriodicFlow.ThreeWavesNotebook\n" + importer.read_text())
+        self.assertEqual(
+            select_notebooks(["research/PeriodicFlow/ThreeWavesNotebook.lean"], self.root),
+            ["OrderGapNotebook", "ThreeWavesNotebook"],
+        )
+
+    def test_research_inventory_refuses_unapproved_notebooks(self) -> None:
+        """A new notebook or a saved result on a support module needs review."""
+        project = add_research_corpus(self.root)
+        for name in ("OtherNotebook.lean", "MultiMargin.glitnir.json"):
+            with self.subTest(name=name):
+                extra = project / "PeriodicFlow" / name
+                extra.write_text("")
+                with self.assertRaisesRegex(ValueError, "inventory"):
+                    inventory(self.root, only=["PublicExample"])
+                extra.unlink()
+
+    def test_research_requires_reviewed_dependency_pins(self) -> None:
+        """Reject local overrides, unreviewed transitive dependencies and mismatched pins."""
+        project = add_research_corpus(self.root)
+        for file, old, new in (
+            ("lakefile.toml", 'scope = "leanprover-community"', 'path = "../local"'),
+            ("lake-manifest.json", "leanprover/lean4-cli", "private/lean4-cli"),
+            ("lake-manifest.json", "fc4f59e5", "abcdef12"),
+            ("lean-toolchain", "4.36.0", "4.35.0"),
+        ):
+            with self.subTest(file=file, replacement=new):
+                pin = project / file
+                original = pin.read_text()
+                self.assertIn(old, original)
+                pin.write_text(original.replace(old, new))
+                with self.assertRaisesRegex(ValueError, "research|Research"):
+                    notebook_paths(self.root)
+                pin.write_text(original)
+
+    def test_research_source_must_match_saved_results(self) -> None:
+        """Editing a notebook invalidates its saved results, even in a shared library."""
+        project = add_research_corpus(self.root)
+        source = project / "PeriodicFlow/ThreeWavesNotebook.lean"
+        source.write_text(source.read_text() + "-- edited\n")
+        with self.assertRaisesRegex(ValueError, "other source"):
+            inventory(self.root, only=[source.stem])
+        source.with_suffix(".glitnir.json").unlink()
+        with self.assertRaisesRegex(ValueError, "missing Glitnir results"):
+            inventory(self.root)
 
     def test_gallery_keeps_existing_topic_routes(self) -> None:
         """A moved source retains its public page URL."""

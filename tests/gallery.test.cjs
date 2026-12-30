@@ -197,6 +197,31 @@ test('the gallery index has no walkthrough section when none was exported', () =
 });
 
 
+test('the four fluid notebooks form a topic with research and exact source links', () => {
+  const cases = [
+    ['ThreeWaves', 'three-waves'], ['OrderGap', 'verification-orders'],
+    ['TransferRatio', 'transfer-ratio'], ['OctaveStaircase', 'octave-staircase'],
+  ];
+  const entries = cases.map(([name]) => ({html: 'navier-stokes/' + name + 'Notebook.html'}));
+  const index = new JSDOM(galleryIndex({repository: 'owner/examples', revision: 'abc'}, entries));
+  try {
+    const topic = index.window.document.querySelector('#navier-stokes');
+    assert.equal(topic?.querySelector('h2').textContent, 'Navier–Stokes');
+    assert.deepEqual([...topic.querySelectorAll('li a')].map(a => a.getAttribute('href')), entries.map(e => e.html));
+    for (const p of topic.querySelectorAll('li p')) assert.ok(p.textContent.length > 30);
+  } finally { index.window.close(); }
+  for (const [i, [name, slug]] of cases.entries()) {
+    const dom = new JSDOM('<div class="app"></div>');
+    try {
+      const file = name + 'Notebook.lean';
+      const source = 'https://github.com/owner/examples/blob/' + 'a'.repeat(40) + '/research/PeriodicFlow/' + file;
+      addNotebookNavigation(dom.window.document, {...entries[i], source_url: source, snapshot: {file}});
+      const links = [...dom.window.document.querySelectorAll('.gallery-nav a')].map(a => a.getAttribute('href'));
+      assert.deepEqual(links, ['../index.html', 'https://gimlelabs.com/research-notes/' + slug + '/', source]);
+    } finally { dom.window.close(); }
+  }
+});
+
 test('each published notebook appears once, with parity featured separately', () => {
   const {readdirSync} = require('node:fs');
   const entries = ['public/examples', 'lean436/examples'].flatMap(folder =>
@@ -350,4 +375,38 @@ test('both proof maps keep their graph, data, and links back to their own walkth
     assert.match(doc.querySelector('header').textContent, /Unchecked/);
     assert.throws(() => proofMap(page, name, 'Example.html'));
   }
+});
+
+test('research cards show the entire statement after a let binding and retain the evidence', () => {
+  const {showBindings} = require('../scripts/gallery/research.cjs');
+  const source = 'theorem demo :\n    let x := 2\n    x = 2 := by\n  rfl';
+  const dom = new JSDOM(`<div class="project-claim"><article class="claim">
+    <dfn><code>demo</code></dfn><div class="claim-statement">let x</div>
+    <div class="card-source"><pre>${source}</pre></div></article></div>`);
+  try {
+    const doc = dom.window.document;
+    showBindings(doc, [{name: 'Example.demo'}]);
+    assert.equal(doc.querySelector('.signature').textContent, source.split(' := by')[0]);
+    assert.equal(doc.querySelector('.card-source pre').textContent, source);
+    assert.throws(() => showBindings(doc, [{name: 'Example.other'}]));
+  } finally { dom.window.close(); }
+});
+
+test('the portable research reader has pinned source and absolute note and archive links', () => {
+  const {portableReader} = require('../scripts/gallery/research.cjs');
+  const revision = 'a'.repeat(40);
+  const html = 'navier-stokes/ThreeWavesNotebook.html';
+  const source_url = `https://github.com/arnovich/glitnir-notebooks/blob/${revision}/research/PeriodicFlow/ThreeWavesNotebook.lean`;
+  const entry = {html, source_url, source_sha256: 'abc', claims: 6};
+  const page = `<html><head></head><body><nav class="gallery-nav"><a class="gallery-back" href="../index.html" aria-label="Back to notebook gallery"><span>Notebooks</span></a><a href="https://gimlelabs.com/research-notes/three-waves/">Research note</a><a href="${source_url}">GitHub ↗</a></nav><summary>Saved check · 6 proofs passed</summary><p class="snapshot">source SHA-256 abc</p></body></html>`;
+  const portable = portableReader(page, entry, revision);
+  assert.ok(portable.includes('name="robots" content="noindex"'));
+  assert.ok(portable.includes('href="https://gimlelabs.com/research-notes/three-waves/PeriodicFlow_example.zip"'));
+  assert.ok(portable.includes('href="https://gimlelabs.com/research-notes/three-waves/"'));
+  assert.ok(portable.includes(source_url));
+  assert.ok(portable.endsWith(page.slice(page.indexOf('<summary>'))));
+  assert.ok(!portable.includes('../index.html'));
+  assert.throws(() => portableReader(page, entry, 'main'));
+  assert.throws(() => portableReader(page, {...entry, source_sha256: 'bad'}, revision));
+  assert.throws(() => portableReader(page, {...entry, claims: 7}, revision));
 });

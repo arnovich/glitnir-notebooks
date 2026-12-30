@@ -179,7 +179,20 @@ def check_results(notebook: Path, path: Path | None = None) -> dict[str, Any]:
     return records
 
 
-PUBLIC_NOTEBOOK_PROJECTS = ("public", "lean436")
+PUBLIC_NOTEBOOK_PROJECTS = ("public", "lean436", "research")
+# PeriodicFlow is a shared proof library. Only these modules are notebooks.
+RESEARCH_NOTEBOOKS = (
+    Path("PeriodicFlow/ThreeWavesNotebook.lean"),
+    Path("PeriodicFlow/OrderGapNotebook.lean"),
+    Path("PeriodicFlow/TransferRatioNotebook.lean"),
+    Path("PeriodicFlow/OctaveStaircaseNotebook.lean"),
+)
+# The reviewed Lean 4.36 / Mathlib v4.36.0 project, including every transitive
+# Git URL and commit. Review both files together before updating these hashes.
+RESEARCH_PINS = {
+    "lakefile.toml": "57b544c2a783f5d17a1af656672616cd5382debb98233e4e43cca718439dfd9f",
+    "lake-manifest.json": "cdb4c7b128c6f6fb21ff83477ca4c0abd3995d5f14f253b687cece097e7d7634",
+}
 
 
 def notebook_project_roots(directory: Path) -> list[Path]:
@@ -188,6 +201,8 @@ def notebook_project_roots(directory: Path) -> list[Path]:
     candidates = [root, *(root / name for name in PUBLIC_NOTEBOOK_PROJECTS)]
     if any(project.is_symlink() for project in candidates):
         raise ValueError("Linked public notebook project")
+    if (root / "research").exists() and not (root / "research/lakefile.toml").is_file():
+        raise ValueError("Missing research Lake configuration")
     projects = [project for project in candidates if (project / "lakefile.toml").is_file()]
     if not projects:
         raise ValueError("No notebook Lake project found")
@@ -198,14 +213,51 @@ def notebook_project_root(root: Path, notebook: Path) -> Path:
     """Find the project owning a canonical notebook, without crossing the repo."""
     path = notebook.resolve()
     for project in reversed(notebook_project_roots(root)):
-        if path.is_relative_to(project / "examples"):
+        if project.name == "research":
+            if path in (project / source for source in RESEARCH_NOTEBOOKS):
+                return project
+        elif path.is_relative_to(project / "examples"):
             return project
-    raise ValueError(f"Notebook outside configured example directories: {notebook}")
+    raise ValueError(f"Notebook outside configured notebook directories: {notebook}")
+
+
+def _research_notebook_paths(root: Path) -> list[Path]:
+    """Keep the saved notebooks distinct from their supporting library and tests."""
+    for name, digest in RESEARCH_PINS.items():
+        if source_sha256(_file(root, Path(name))) != digest:
+            raise ValueError(f"Unreviewed research dependency pins in {name}")
+    if _file(root, Path("lean-toolchain")).read_text().strip() != "leanprover/lean4:v4.36.0":
+        raise ValueError("Research notebooks require Lean 4.36.0")
+    roots = {"PeriodicFlow.lean", "Checks.lean", "Audit.lean"}
+    for name in roots:
+        _file(root, Path(name))
+    notebooks = [_file(root, path) for path in RESEARCH_NOTEBOOKS]
+    results = {results_path(path) for path in notebooks}
+    for directory, subdirs, files in root.walk():
+        if directory == root and ".lake" in subdirs:
+            subdirs.remove(".lake")
+        for name in files:
+            path = directory / name
+            if path.is_symlink():
+                raise ValueError(f"Linked research input: {path}")
+            if name.endswith(RESULTS_SUFFIX):
+                if path not in results:
+                    raise ValueError(f"Unexpected result in research inventory: {path}")
+            elif name.endswith(".lean"):
+                if directory == root and name in roots:
+                    continue
+                if directory != root / "PeriodicFlow" or (
+                    name.endswith("Notebook.lean") and path not in notebooks
+                ):
+                    raise ValueError(f"Unexpected source in research inventory: {path}")
+    return notebooks
 
 
 def _project_notebook_paths(directory: Path) -> list[Path]:
     """Validate one Lake project's complete inventory and portable pins."""
     root = directory.resolve()
+    if root.name == "research":
+        return _research_notebook_paths(root)
     config = tomllib.loads((root / "lakefile.toml").read_text())
     for require in config.get("require", []):
         if Path(require.get("path", ".")).parts[:1] == (WALKTHROUGHS,):

@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -102,6 +103,12 @@ def add_public_corpus(root: Path) -> Path:
     manifest = public / "lake-manifest.json"
     manifest.write_text(manifest.read_text().replace('"forseti"', '"mathlib"'))
     return renamed
+
+
+def add_research_corpus(root: Path) -> Path:
+    """Copy the public research project without local builds for mutation tests."""
+    project = Path(__file__).resolve().parents[1] / "research"
+    return shutil.copytree(project, root / "research", ignore=shutil.ignore_patterns(".lake", "html"))
 
 
 ORIGINAL_SOURCE = """namespace Proj

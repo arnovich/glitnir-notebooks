@@ -1,0 +1,262 @@
+{
+  "claims": [
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "d4e3478623d17aa9e3cb0e38346daa67b8bd1dd25e4b2f3195dd8be6d22ce8eb",
+      "end_line": 39,
+      "name": "PeriodicFlow.Notebooks.waves_interact",
+      "prefix_sha256": "952e848fb6d846a7461aec73e1ceadc732890f913754c291679addb653970b27",
+      "proposition_sha256": "86a6c55ee2d265d80600913e2ee79686680a4f31215342cc412adf400dd176cd",
+      "start_line": 35,
+      "status": "checked",
+      "type": "have k := instHAdd.hAdd (PeriodicFlow.axisKey 0 1) (PeriodicFlow.axisKey 1 32);\nAnd (Eq (PeriodicFlow.multiCenter 3 k) 0)\n  (Ne (PeriodicFlow.flux PeriodicFlow.refDirection (PeriodicFlow.multiCenter 3) k) 0)",
+      "type_sha256": "6e92d43402ec0f4b80b6224793affdca351b208db3b95844dc296e205ab26d41",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.MultiInteraction",
+          "name": "PeriodicFlow.multi_first"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "dd837568264c59662ea6df44b9344b24ce3772a166b99d3511d0fcca7679a56d",
+      "end_line": 63,
+      "name": "PeriodicFlow.Notebooks.waves_squared",
+      "prefix_sha256": "0c8835d67fdce83399688489f40c08bbf86c0482bed1da3c08e631056b76ef06",
+      "proposition_sha256": "d26b4bf85fe47c16d80df7ad687b464895004a4dc382621368c202665c8afa25",
+      "start_line": 56,
+      "status": "checked",
+      "type": "\u2200 {N : Nat}, instLTNat.lt 0 N \u2192 Eq (Finset.univ.sum fun _j => instHPow.hPow (PeriodicFlow.multiSlope N) 2) 4",
+      "type_sha256": "c4f23eed1760741f43e1727afd1a1fa373b313f990c5a0b17d3b5020209da458",
+      "uses": []
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "645997529e2c0df68d71110a52628a9285299fe02f8a015db9538fb4cdcf03d7",
+      "end_line": 84,
+      "name": "PeriodicFlow.Notebooks.waves_margin",
+      "prefix_sha256": "7d7429dd73940d4dfce0f40e34f3b9cc1ec8d774bfb1616286cbdc39b3cc6d1d",
+      "proposition_sha256": "650188e4b9c8cf7c9542f4c8205b0cb5a13854d6101c1c971f6bf75ea0661c74",
+      "start_line": 81,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "Real.instLT.1 (instHMul.hMul (instHAdd.hAdd (3 / 16) (4 / 31)) (Real.exp (instHAdd.hAdd 1 (4 / 31)))) 1",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "Real.instLT.lt (instHMul.hMul (instHAdd.hAdd (3 / 16) (4 / 31)) (Real.exp (instHAdd.hAdd 1 (4 / 31)))) 1",
+      "type_sha256": "0d15b16a009b72469ae67f999824e8fc1cd16154b27c8a8e90e8e71c45eff771",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.ExponentialBounds",
+          "name": "PeriodicFlow.guard_pass"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "0dd4e9b9bf19f66b9d93c7d178723b6bc4afb0ab4f5a23a0e2c94a12ae6b6a50",
+      "end_line": 119,
+      "name": "PeriodicFlow.Notebooks.waves_global",
+      "prefix_sha256": "a1373da4c4d7307687da6cf287e3863553dc10090610cfccbc80886eae0ec4a0",
+      "proposition_sha256": "c6a05a2e4c2fda442ac5c6dfdceeef83ade08fbda450f87a97107f508aaed029",
+      "start_line": 95,
+      "status": "checked",
+      "type": "\u2200 {n : Nat},\n  instLTNat.lt 0 n \u2192\n    have Z := PeriodicFlow.multiCenter (instHMul.hMul 3 n);\n    have k := instHAdd.hAdd (PeriodicFlow.axisKey 0 1) (PeriodicFlow.axisKey 1 32);\n    And (Eq (PeriodicFlow.mass (PeriodicFlow.inverseWeight Z)) (instHMul.hMul 2 (instHMul.hMul 3 n.cast).sqrt))\n      (And (Eq (Z k) 0)\n        (And (Ne (PeriodicFlow.flux PeriodicFlow.refDirection Z k) 0)\n          (\u2200 (w : PeriodicFlow.Wind),\n            PeriodicFlow.SpatialPerturbation (3 / 16) w \u2192\n              PeriodicFlow.NoBlowup (instHAdd.hAdd (PeriodicFlow.field Z) w))))",
+      "type_sha256": "7f12bdd18bdb3f5e95e9f38523091aa51814ab715c9f0aa1b06f8812c3ddebf4",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.MultiAxis",
+          "name": "PeriodicFlow.multi_axis_cancel"
+        },
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.MultiFamily",
+          "name": "PeriodicFlow.multi_pos"
+        },
+        {
+          "in_notebook": true,
+          "module": "PeriodicFlow.ThreeWavesNotebook",
+          "name": "PeriodicFlow.Notebooks.waves_squared"
+        },
+        {
+          "in_notebook": true,
+          "module": "PeriodicFlow.ThreeWavesNotebook",
+          "name": "PeriodicFlow.Notebooks.waves_margin"
+        },
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.AxisData",
+          "name": "PeriodicFlow.axis_size"
+        },
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.MultiInteraction",
+          "name": "PeriodicFlow.multi_first"
+        },
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.UnboundedFamily",
+          "name": "PeriodicFlow.multi_mass"
+        },
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.MultiFamily",
+          "name": "PeriodicFlow.multi_wave_radius"
+        },
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.MultiFamily",
+          "name": "PeriodicFlow.multi_wave_data"
+        },
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.SeparatedShells",
+          "name": "PeriodicFlow.separated_shells"
+        },
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.MultiFamily",
+          "name": "PeriodicFlow.multi_gap"
+        },
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.MultiFamily",
+          "name": "PeriodicFlow.multi_transverse"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "bf8152c4b237d77d431c4001d5df8d01ffe51fe48780bb592ed680cc2fe8de43",
+      "end_line": 139,
+      "name": "PeriodicFlow.Notebooks.waves_unbounded",
+      "prefix_sha256": "6c8bbfa9eaa8e8d706221869158fd0dbf140cf2bd1ab726ba973d8d449f2bbcd",
+      "proposition_sha256": "20b68063520ac79270eff66a561b8c0dd3ad2102b136505a624f0793943512d3",
+      "start_line": 127,
+      "status": "checked",
+      "type": "\u2200 (R : Real),\n  Exists fun n =>\n    And\n      (Real.instLT.lt R (PeriodicFlow.mass (PeriodicFlow.inverseWeight (PeriodicFlow.multiCenter (instHMul.hMul 3 n)))))\n      (\u2200 (w : PeriodicFlow.Wind),\n        PeriodicFlow.SpatialPerturbation (3 / 16) w \u2192\n          PeriodicFlow.NoBlowup (instHAdd.hAdd (PeriodicFlow.field (PeriodicFlow.multiCenter (instHMul.hMul 3 n))) w))",
+      "type_sha256": "55a96ce05f9c1fb0a422081e5a1da62345c05a99a595ff1c28a97408d5a249e9",
+      "uses": [
+        {
+          "in_notebook": true,
+          "module": "PeriodicFlow.ThreeWavesNotebook",
+          "name": "PeriodicFlow.Notebooks.waves_global"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "c9108b607f8dc381bc0c16d8855866d3b3d7ec6f6598ec844332bd23f6819619",
+      "end_line": 154,
+      "name": "PeriodicFlow.Notebooks.waves_distance",
+      "prefix_sha256": "79b0dc779e590b3136a58d3ec37064beff87c1e795d2eddd910ca1f84e9857d5",
+      "proposition_sha256": "3bca810749f12129cc24bc8cedd7ef584bdce14657b447d1c604426f6aee0780",
+      "start_line": 149,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 (n : Nat) {Y P : PeriodicFlow.Spectrum},\n  PeriodicFlow.PhysicalData Y \u2192\n    PeriodicFlow.PhysicalData P \u2192\n      Real.instLE.le\n          (PeriodicFlow.mass\n            (instHSub.hSub (PeriodicFlow.inverseWeight Y)\n              (PeriodicFlow.inverseWeight (PeriodicFlow.multiCenter (instHMul.hMul 3 n)))))\n          (3 / 16) \u2192\n        Or (Not (PeriodicFlow.FullSpan P))\n            (Exists fun d =>\n              \u2200 (k : PeriodicFlow.RefGrid), Ne (P k) 0 \u2192 Eq (instHPow.hPow (PeriodicFlow.frequency k) 2) d) \u2192\n          Real.instLE.1 (instHSub.hSub (instHDiv.hDiv (instHMul.hMul 2 (instHMul.hMul 3 n.cast).sqrt) 3) (3 / 16))\n            (PeriodicFlow.mass (instHSub.hSub (PeriodicFlow.inverseWeight Y) (PeriodicFlow.inverseWeight P)))",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 (n : Nat) {Y P : PeriodicFlow.Spectrum},\n  PeriodicFlow.PhysicalData Y \u2192\n    PeriodicFlow.PhysicalData P \u2192\n      Real.instLE.le\n          (PeriodicFlow.mass\n            (instHSub.hSub (PeriodicFlow.inverseWeight Y)\n              (PeriodicFlow.inverseWeight (PeriodicFlow.multiCenter (instHMul.hMul 3 n)))))\n          (3 / 16) \u2192\n        Or (Not (PeriodicFlow.FullSpan P))\n            (Exists fun d =>\n              \u2200 (k : PeriodicFlow.RefGrid), Ne (P k) 0 \u2192 Eq (instHPow.hPow (PeriodicFlow.frequency k) 2) d) \u2192\n          Real.instLE.le (instHSub.hSub (instHDiv.hDiv (instHMul.hMul 2 (instHMul.hMul 3 n.cast).sqrt) 3) (3 / 16))\n            (PeriodicFlow.mass (instHSub.hSub (PeriodicFlow.inverseWeight Y) (PeriodicFlow.inverseWeight P)))",
+      "type_sha256": "6749b3ce0bfd64322cd20d19f19ad1efda6866b3a181fe033faac2dddf2b5dea",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.MultiMargin",
+          "name": "PeriodicFlow.multi_family_distance"
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "check": "9a52b86687cb8a5dfea6abe4f2a404e3015c3a8d1f925cd21e2ada399ffedd88",
+    "fingerprint": "c8d26504bf8528fb58ca094af39d49594087ed5bdf060b867ea95f1b549e5c54"
+  },
+  "format": "glitnir.project-checks/v2",
+  "source_sha256": "f14c3b199854a4491da3d8971873f714de698a22b5ece6ff2fa836a2149ada71",
+  "withheld": null
+}

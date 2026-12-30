@@ -1,0 +1,206 @@
+{
+  "claims": [
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "cf851e36a8db8b719e88606804ad5159a9aae43ddaba43d16e4ff5cf995cf9e9",
+      "end_line": 66,
+      "name": "PeriodicFlow.Notebooks.ratio_decay",
+      "prefix_sha256": "2ed507d871ec6bddd4e42657f300feef2364f6e6fcfd1c57ae39856719e841f7",
+      "proposition_sha256": "5bc6d05310dfa0ceefdf70a2549690915d785e183f4c5f3d544f5804146cb4d2",
+      "start_line": 62,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 {T : Real} {Z : PeriodicFlow.Spectrum} {u f : Nat \u2192 Real \u2192 PeriodicFlow.Spectrum},\n  (\u2200 (i : Nat), PeriodicFlow.LogCut (instHPow.hPow 2 i) T Z (u i) (f i)) \u2192\n    PeriodicFlow.PhysicalData Z \u2192\n      Real.instLT.lt 0 T \u2192\n        PeriodicFlow.LogRegular Z T \u2192\n          Filter.instPartialOrder.le (Filter.map (PeriodicFlow.transferFraction u T) Filter.atTop) (nhds 0)",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 {T : Real} {Z : PeriodicFlow.Spectrum} {u f : Nat \u2192 Real \u2192 PeriodicFlow.Spectrum},\n  (\u2200 (i : Nat), PeriodicFlow.LogCut (instHPow.hPow 2 i) T Z (u i) (f i)) \u2192\n    PeriodicFlow.PhysicalData Z \u2192\n      Real.instLT.lt 0 T \u2192\n        PeriodicFlow.LogRegular Z T \u2192 Filter.Tendsto (PeriodicFlow.transferFraction u T) Filter.atTop (nhds 0)",
+      "type_sha256": "9c9be4f65dfa9fd8db3502fc174a6d244acb4c454b7770d484835e74bbeab63f",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.TransferFraction",
+          "name": "PeriodicFlow.transfer_fraction_regular"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "33d1f0d924ee1f2499574d32c2f96838ff085c19cc763470becca75ca26c71d3",
+      "end_line": 91,
+      "name": "PeriodicFlow.Notebooks.ratio_rise",
+      "prefix_sha256": "4902863dd072ad163ad68d7a1dd49087a1396fe876933487fd3badf6385b93ea",
+      "proposition_sha256": "ee475048eca9f7cb687b18bb03821746be84a9602eb961779122334e4b505167",
+      "start_line": 79,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 {T : Real} {Z : PeriodicFlow.Spectrum} {u f : Nat \u2192 Real \u2192 PeriodicFlow.Spectrum},\n  (\u2200 (i : Nat), PeriodicFlow.LogCut (instHPow.hPow 2 i) T Z (u i) (f i)) \u2192\n    PeriodicFlow.PhysicalData Z \u2192\n      Real.instLT.lt 0 T \u2192\n        Not (PeriodicFlow.LogRegular Z T) \u2192\n          \u2200 {c : Real},\n            Real.instLT.lt c 1 \u2192\n              Filter.instMembership.mem Filter.atTop\n                { Mem := fun x => (fun n => Real.instLT.lt c (PeriodicFlow.transferFraction u T n)) x }",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 {T : Real} {Z : PeriodicFlow.Spectrum} {u f : Nat \u2192 Real \u2192 PeriodicFlow.Spectrum},\n  (\u2200 (i : Nat), PeriodicFlow.LogCut (instHPow.hPow 2 i) T Z (u i) (f i)) \u2192\n    PeriodicFlow.PhysicalData Z \u2192\n      Real.instLT.lt 0 T \u2192\n        Not (PeriodicFlow.LogRegular Z T) \u2192\n          \u2200 {c : Real},\n            Real.instLT.lt c 1 \u2192\n              Filter.Eventually (fun n => Real.instLT.lt c (PeriodicFlow.transferFraction u T n)) Filter.atTop",
+      "type_sha256": "6b56f64857757c5136757f7bf7448797106f67c4364ba601fb914a2ec148c0f0",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.ReverseEndpoint",
+          "name": "PeriodicFlow.reverse_obstruction"
+        },
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.FarDrain",
+          "name": "PeriodicFlow.far_drain_obstruction"
+        },
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.ReverseSplit",
+          "name": "PeriodicFlow.reverse_split"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "fcfd76c2bc61b0c13461b0a009ed76ca1164e2db7e8e0b3f388ecd5eccd40a69",
+      "end_line": 111,
+      "name": "PeriodicFlow.Notebooks.ratio_no_middle",
+      "prefix_sha256": "f199610d35217041bbe0abbc1db227819b722f01d030f22bf8d71f3e8d1c1c01",
+      "proposition_sha256": "ed1143f48690d252a3f680c9d870cda94a4a08036cc03ecc8a66047e20429e63",
+      "start_line": 101,
+      "status": "checked",
+      "type": "\u2200 {T : Real} {Z : PeriodicFlow.Spectrum} {u f : Nat \u2192 Real \u2192 PeriodicFlow.Spectrum},\n  (\u2200 (i : Nat), PeriodicFlow.LogCut (instHPow.hPow 2 i) T Z (u i) (f i)) \u2192\n    PeriodicFlow.PhysicalData Z \u2192\n      Real.instLT.lt 0 T \u2192\n        \u2200 {c : Real},\n          Real.instLT.lt 0 c \u2192\n            Real.instLT.lt c 1 \u2192 Not (Filter.Tendsto (PeriodicFlow.transferFraction u T) Filter.atTop (nhds c))",
+      "type_sha256": "e75ca88a7e4fbcfd73f578d806a3cfb039549c206756924e5e76aa90bb3f8ab9",
+      "uses": [
+        {
+          "in_notebook": true,
+          "module": "PeriodicFlow.TransferRatioNotebook",
+          "name": "PeriodicFlow.Notebooks.ratio_rise"
+        },
+        {
+          "in_notebook": true,
+          "module": "PeriodicFlow.TransferRatioNotebook",
+          "name": "PeriodicFlow.Notebooks.ratio_decay"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "4e2ca4c0413b142fddb0d67718b23f0cf7a43004a51452100caf5c2c9f3818b1",
+      "end_line": 137,
+      "name": "PeriodicFlow.Notebooks.ratio_sparse",
+      "prefix_sha256": "392c27830a8a461c5bb195dd1d27f445652adcc30c704ecff851520eba3ce6ca",
+      "proposition_sha256": "3cdef9b8e3b33821843ef09e1c356fa23cd50e4920d8e15825983297edba0fea",
+      "start_line": 125,
+      "status": "checked",
+      "type": "\u2200 {T : Real} {Z : PeriodicFlow.Spectrum} {u f : Nat \u2192 Real \u2192 PeriodicFlow.Spectrum},\n  (\u2200 (i : Nat), PeriodicFlow.LogCut (instHPow.hPow 2 i) T Z (u i) (f i)) \u2192\n    PeriodicFlow.PhysicalData Z \u2192\n      Real.instLT.lt 0 T \u2192\n        \u2200 {c : Real},\n          Real.instLT.lt 0 c \u2192\n            Real.instLT.lt c 1 \u2192\n              Iff (PeriodicFlow.LogRegular Z T)\n                (Filter.Frequently (fun n => Real.instLE.le (PeriodicFlow.transferFraction u T n) c) Filter.atTop)",
+      "type_sha256": "fbd8319d69a1e4e5bddaeed1530b4b96e2f26e60735eaf7356900bf350e1b34a",
+      "uses": [
+        {
+          "in_notebook": true,
+          "module": "PeriodicFlow.TransferRatioNotebook",
+          "name": "PeriodicFlow.Notebooks.ratio_rise"
+        },
+        {
+          "in_notebook": true,
+          "module": "PeriodicFlow.TransferRatioNotebook",
+          "name": "PeriodicFlow.Notebooks.ratio_decay"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "028ac4bbf29b0660830285673b8cd71b611cfc214d00e87f50845e12a06bbd35",
+      "end_line": 151,
+      "name": "PeriodicFlow.Notebooks.ratio_test_exists",
+      "prefix_sha256": "53738591c547f1c12aa23eefc77ede7c1207dbe8aa175327bddcba3069e75c84",
+      "proposition_sha256": "86594c834c94c98a10b955d7e71efb48a20d5b67da026ad0730baaed470f8655",
+      "start_line": 146,
+      "status": "checked",
+      "type": "\u2200 {T : Real} {Z : PeriodicFlow.Spectrum},\n  PeriodicFlow.PhysicalData Z \u2192\n    Real.instLT.lt 0 T \u2192\n      Exists fun u =>\n        Exists fun f =>\n          And (\u2200 (n : Nat), PeriodicFlow.LogCut (instHPow.hPow 2 n) T Z (u n) (f n))\n            (Iff (PeriodicFlow.LogRegular Z T)\n              (Filter.Frequently (fun n => Real.instLE.le (PeriodicFlow.transferFraction u T n) (1 / 2)) Filter.atTop))",
+      "type_sha256": "f672af7fd7ad6f77a18837ce4b14b85e65e2b6513bb1d793d5e12ce651e380ce",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.LogExist",
+          "name": "PeriodicFlow.log_exists"
+        },
+        {
+          "in_notebook": true,
+          "module": "PeriodicFlow.TransferRatioNotebook",
+          "name": "PeriodicFlow.Notebooks.ratio_sparse"
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "check": "2035ca88080894a314fa228e07c010516f6430081ba17bc1361727976436d755",
+    "fingerprint": "a529a6ce9057fbb31b594fccb2b9c424fc81f4b2fd9648f49c9716051e1b14b9"
+  },
+  "format": "glitnir.project-checks/v2",
+  "source_sha256": "4314992080096ca269e07d7952177cf886c1fd9502cf0791eb5df956e231e70a",
+  "withheld": null
+}

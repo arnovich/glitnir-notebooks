@@ -75,6 +75,8 @@ body .app .export-tabs a {
   white-space: nowrap;
 }
 body .app .export-layout .doc-inner {
+  width: 100%;
+  min-width: 0;
   max-width: 760px;
   padding-top: 12px;
 }
@@ -85,10 +87,26 @@ body .app .prose p {
 body .app .export-outline {
   font-family: Inter;
 }
+.static-notebook .uses > * {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.static-notebook .signature {
+  margin: 0.35rem 0 0;
+  padding: 0.75rem;
+  font: 13px/1.65 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--sunk);
+}
 .jump {
   display: none;
 }
-@media (max-width: 800px) {
+@media (max-width: 850px) {
   body.static-notebook .app {
     width: calc(100% - 36px);
   }

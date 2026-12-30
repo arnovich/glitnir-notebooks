@@ -1,0 +1,243 @@
+{
+  "claims": [
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "23a1c7d636e77e52cf62019b78b625ce0f12d92e1779beb4065936e4f4b945c6",
+      "end_line": 61,
+      "name": "PeriodicFlow.Notebooks.crossing_losses",
+      "prefix_sha256": "5d26c41d0df5b88fae2851ecd1de0f0a365bcfd13d4087e45937d078c6265d1a",
+      "proposition_sha256": "d02add26b5cbefa8c0dcafa374806c11abd8923ca266a25f551d9e690f08229e",
+      "start_line": 52,
+      "status": "checked",
+      "type": "\u2200 {V : Nat \u2192 PeriodicFlow.Spectrum},\n  (\u2200 (i : Nat), PeriodicFlow.PhysicalData (V i)) \u2192\n    \u2200 (K : Nat \u2192 Real) (q : Nat \u2192 PeriodicFlow.RefGrid) {L : Nat},\n      instLTNat.lt 0 L \u2192\n        Real.instLT.lt 0 (PeriodicFlow.frequency (q 0)) \u2192\n          Real.instLE.le (instHMul.hMul 2 (PeriodicFlow.frequency (q 0))) (PeriodicFlow.frequency (q L)) \u2192\n            have loss := fun j =>\n              instHSub.hSub 1 (PeriodicFlow.triadEfficiency (K j) (V j) (q (instHAdd.hAdd j 1)) (q j));\n            And (Real.instLE.le (instHDiv.hDiv 1 (instHMul.hMul 128 L.cast)) ((Finset.range L).sum fun j => loss j))\n              (Exists fun j =>\n                And (instLTNat.lt j L)\n                  (Real.instLE.le (instHDiv.hDiv 1 (instHMul.hMul 128 (instHPow.hPow L.cast 2))) (loss j)))",
+      "type_sha256": "925d381ebe9506d7014fcd687187dc8529c9f1e54039ca70ec889a4b66a77578",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.TriadCrossing",
+          "name": "PeriodicFlow.triad_octave_gap"
+        },
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.TriadComparable",
+          "name": "PeriodicFlow.triad_comparable_rule"
+        },
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.TriadCrossing",
+          "name": "PeriodicFlow.triad_octave_cost"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "c78a5c1f4cd953e153a6b6f041e44e9ddfeceaaf66af04f8ea86180142f9132a",
+      "end_line": 84,
+      "name": "PeriodicFlow.Notebooks.crossing_straight",
+      "prefix_sha256": "c60a11cc851628bc01441622e0f5849b68a98809144af3567ff2d5881b848e2e",
+      "proposition_sha256": "fa87a716ff6bb2366118d79876bf0e92a6b6cb35927ad2f010ce857123bb72c1",
+      "start_line": 76,
+      "status": "checked",
+      "type": "\u2200 {V : PeriodicFlow.Spectrum},\n  PeriodicFlow.PhysicalData V \u2192\n    \u2200 (K : Real) (q : Nat \u2192 PeriodicFlow.RefGrid) {m : Nat},\n      Real.instLT.lt 0 (PeriodicFlow.frequency (q 0)) \u2192\n        Real.instLE.le (instHMul.hMul 2 (PeriodicFlow.frequency (q 0)))\n            (PeriodicFlow.frequency (q (instHAdd.hAdd m 1))) \u2192\n          (\u2200 (i : Nat),\n              instLTNat.lt i m \u2192\n                Eq (instHSub.hSub (q (instHAdd.hAdd i 2)) (q (instHAdd.hAdd i 1)))\n                  (instHSub.hSub (q (instHAdd.hAdd i 1)) (q i))) \u2192\n            Or (Real.instLE.le (PeriodicFlow.triadEfficiency K V (q 1) (q 0)) (99 / 100))\n              (Real.instLE.le (PeriodicFlow.triadEfficiency K V (q (instHAdd.hAdd m 1)) (q m)) (99 / 100))",
+      "type_sha256": "b8afda7d2e63599e9b759453993f3ca1a3ad2284b5ab7e681705eb68014d0677",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.TriadComparable",
+          "name": "PeriodicFlow.triad_comparable_rule"
+        },
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.TriadShape",
+          "name": "PeriodicFlow.triad_shape_rule"
+        },
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.TriadFixedStep",
+          "name": "PeriodicFlow.triad_fixed_gap"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "e92a42af84ee94777224871e35ab89a706e63a2703dfce8fc62d8658176b24c9",
+      "end_line": 123,
+      "name": "PeriodicFlow.Notebooks.stair_sharp",
+      "prefix_sha256": "6ed56c7787c643eef71b5eec01d175a2ad52a35806327ca37d9bfae786644c0b",
+      "proposition_sha256": "6df65e343b2eb9f1904e711ded9ced6b27695e5b927cd4a29e507490e7046875",
+      "start_line": 108,
+      "status": "checked",
+      "type": "\u2200 {n : Nat},\n  instLTNat.lt 0 n \u2192\n    have q := PeriodicFlow.triadStairMode n;\n    have V := PeriodicFlow.triadStairData n;\n    have K := PeriodicFlow.frequency (q (instHMul.hMul 2 n));\n    And (PeriodicFlow.PhysicalData V)\n      (And (Real.instLT.lt 0 (PeriodicFlow.frequency (q 0)))\n        (And (Eq K (instHMul.hMul 2 (PeriodicFlow.frequency (q 0))))\n          (And\n            (\u2200 (j : Nat),\n              instLTNat.lt j (instHMul.hMul 2 n) \u2192\n                And\n                  (Real.instLE.le (instHSub.hSub 1 (instHDiv.hDiv 1 (instHPow.hPow (instHMul.hMul 2 n.cast) 2)))\n                    (PeriodicFlow.triadEfficiency K V (q (instHAdd.hAdd j 1)) (q j)))\n                  (Real.instLT.lt 0\n                    (instHMul.hMul\n                      (instHSub.hSub (PeriodicFlow.signedWeight K (q (instHAdd.hAdd j 1)))\n                        (PeriodicFlow.signedWeight K (q j)))\n                      (PeriodicFlow.triExchange V (q (instHAdd.hAdd j 1)) (q j)))))\n            (Set.instMembership.mem\n              (Set.Icc (instHDiv.hDiv 1 (instHMul.hMul 128 (instHMul.hMul 2 n.cast)))\n                (instHDiv.hDiv 1 (instHMul.hMul 2 n.cast)))\n              ((Finset.range (instHMul.hMul 2 n)).sum fun j =>\n                instHSub.hSub 1 (PeriodicFlow.triadEfficiency K V (q (instHAdd.hAdd j 1)) (q j)))))))",
+      "type_sha256": "18ddec488ef0531889242889e58d11d1efa4f3a49d02ebc73c376432b89cd0e4",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.TriadStairLaw",
+          "name": "PeriodicFlow.triad_stair_cost"
+        },
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.TriadComparable",
+          "name": "PeriodicFlow.triad_comparable_rule"
+        },
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.TriadStair",
+          "name": "PeriodicFlow.triad_stair_at"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "0143c1a35ef712c0334d127f6fafde6925aa7159116e2637054c9f39cad549e7",
+      "end_line": 143,
+      "name": "PeriodicFlow.Notebooks.stair_hundred",
+      "prefix_sha256": "7faee8d6266e783e05d83541f20c1197a75788e8d713661676a5efde1dd01989",
+      "proposition_sha256": "6c5762814c60cd55140ecc023cacd78d5dfabf33a7d9f39fe8c8cb4d62a59e62",
+      "start_line": 131,
+      "status": "checked",
+      "type": "Exists fun V =>\n  Exists fun K =>\n    Exists fun q =>\n      And (PeriodicFlow.PhysicalData V)\n        (And (Real.instLT.lt 0 (PeriodicFlow.frequency (q 0)))\n          (And (Eq (PeriodicFlow.frequency (q 100)) (instHMul.hMul 2 (PeriodicFlow.frequency (q 0))))\n            (\u2200 (j : Nat),\n              instLTNat.lt j 100 \u2192\n                And (Real.instLE.le (9999 / 10000) (PeriodicFlow.triadEfficiency K V (q (instHAdd.hAdd j 1)) (q j)))\n                  (Real.instLT.lt 0\n                    (instHMul.hMul\n                      (instHSub.hSub (PeriodicFlow.signedWeight K (q (instHAdd.hAdd j 1)))\n                        (PeriodicFlow.signedWeight K (q j)))\n                      (PeriodicFlow.triExchange V (q (instHAdd.hAdd j 1)) (q j)))))))",
+      "type_sha256": "e2658b266f2e54fe1db41c2792821061a671901ef0426f8d93fa7ad16bb43556",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.TriadStair",
+          "name": "PeriodicFlow.triad_stair"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "599c2d31daa374e7e62938e972f61448a853b0d9dbc0ce1bdf8e1ede1ca4045a",
+      "end_line": 163,
+      "name": "PeriodicFlow.Notebooks.stair_work_bounds",
+      "prefix_sha256": "c573ef4c6ba47c23dc72ca23596c2db5d0f41686dd7f0ce16bb955fb31a800ee",
+      "proposition_sha256": "57f4cf584012af85348a3790bccf95708c08eb485a1398f844d332956ec2175c",
+      "start_line": 154,
+      "status": "checked",
+      "type": "\u2200 {n : Nat},\n  instLTNat.lt 0 n \u2192\n    have q := PeriodicFlow.triadStairMode n;\n    have K := PeriodicFlow.frequency (q (instHMul.hMul 2 n));\n    have V := PeriodicFlow.triadStairData n;\n    Set.instMembership.mem (Set.Icc (1 / 512) 1)\n      ((Finset.range (instHMul.hMul 2 n)).sum fun j =>\n        instHSub.hSub (PeriodicFlow.triadCapacity K V (q (instHAdd.hAdd j 1)) (q j))\n          (instHMul.hMul\n            (instHSub.hSub (PeriodicFlow.signedWeight K (q (instHAdd.hAdd j 1))) (PeriodicFlow.signedWeight K (q j)))\n            (PeriodicFlow.triExchange V (q (instHAdd.hAdd j 1)) (q j))))",
+      "type_sha256": "4ac7589de8753bd722aef2444c448ea709705cd3f0c23d98071f2f01454ba58d",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.TriadStairWork",
+          "name": "PeriodicFlow.triad_stair_work"
+        },
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.TriadComparable",
+          "name": "PeriodicFlow.triad_comparable_rule"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "81d76225062bba5237c4618e9c1711a2d8a98d59e31b2ba6fa1e12f2ef220edb",
+      "end_line": 212,
+      "name": "PeriodicFlow.Notebooks.stair_hundred_time",
+      "prefix_sha256": "248e8ba4abd3f7507988b110fc417eb0ad6d729063a1479b2f14171e5b0d3398",
+      "proposition_sha256": "58fb2740a9a63fde4bfd8d03cb77f9da93efd6158809b120d91f4289e435ee50",
+      "start_line": 191,
+      "status": "checked",
+      "type": "\u2200 {M T : Real},\n  Real.instLT.lt 0 M \u2192\n    Real.instLE.le M 1 \u2192\n      Real.instLT.lt 0 T \u2192\n        Real.instLT.lt T (1 / 256) \u2192\n          have q := PeriodicFlow.triadStairMode 50;\n          have K := PeriodicFlow.frequency (q 100);\n          Exists fun \u03b1 =>\n            And (Real.instLT.lt 0 \u03b1)\n              (And (Real.instLE.le (PeriodicFlow.mass (instHSMul.hSMul \u03b1 (PeriodicFlow.triadStairData 50))) M)\n                (Exists fun v =>\n                  Exists fun p =>\n                    And\n                      (PeriodicFlow.LogSlab (PeriodicFlow.field (instHSMul.hSMul \u03b1 (PeriodicFlow.triadStairData 50)))\n                        (PeriodicFlow.window M) v p)\n                      (And\n                        (\u2200 (H : Real),\n                          Real.instLE.le 1 H \u2192\n                            Real.instLE.le (PeriodicFlow.packCost v H 0 T)\n                              (instHMul.hMul (instHMul.hMul (instHPow.hPow (instHAdd.hAdd M 1) 2) (instHPow.hPow M 2))\n                                (instHAdd.hAdd 1 (instHMul.hMul 2 T))))\n                        (\u2200 (t : Real),\n                          Set.instMembership.mem (Set.Icc 0 T) t \u2192\n                            \u2200 (j : Nat),\n                              instLTNat.lt j 100 \u2192\n                                have V := PeriodicFlow.coefficient (v t);\n                                And\n                                  (Real.instLT.lt (9998 / 10000)\n                                    (PeriodicFlow.triadEfficiency K V (q (instHAdd.hAdd j 1)) (q j)))\n                                  (Real.instLT.lt 0\n                                    (instHMul.hMul\n                                      (instHSub.hSub (PeriodicFlow.signedWeight K (q (instHAdd.hAdd j 1)))\n                                        (PeriodicFlow.signedWeight K (q j)))\n                                      (PeriodicFlow.triExchange V (q (instHAdd.hAdd j 1)) (q j))))))))",
+      "type_sha256": "9376c5c0958297d127cc0b40c3fa8d2eeca44103b71a687d27e77c04f01a6d53",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.TriadStairTime",
+          "name": "PeriodicFlow.triad_stair_time_mass"
+        },
+        {
+          "in_notebook": false,
+          "module": "PeriodicFlow.TriadComparable",
+          "name": "PeriodicFlow.triad_comparable_rule"
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "check": "913b7dc60cdf8dc6d2eacbf7f55f423f4b01ab9bec93f6751b9d1ff24bc3347a",
+    "fingerprint": "1e45100f4c8c65d0e708fca127d2079a7fbc5362f4540275a3debe8704b2b617"
+  },
+  "format": "glitnir.project-checks/v2",
+  "source_sha256": "b8c758f33bb5b0f1cca13ba1d309c7d9bb13b55ad8a537189776d609060dc955",
+  "withheld": null
+}
