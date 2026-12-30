@@ -87,6 +87,9 @@ body .app .prose p {
 body .app .export-outline {
   font-family: Inter;
 }
+.static-notebook .graph-observation-note {
+  overflow-wrap: anywhere;
+}
 .static-notebook .uses > * {
   min-width: 0;
   max-width: 100%;

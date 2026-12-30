@@ -129,6 +129,10 @@ async function checkResearchReader(page, entry) {
     assert.ok(await page.locator('.signature, .uses > *').evaluateAll(nodes =>
       nodes.every(node => node.scrollWidth <= node.clientWidth + 1)), 'Clipped Lean statement or dependency');
   }
+  await page.locator('#claim-graph-tab').click();
+  assert.ok(await page.locator('.graph-observation-note').evaluateAll(nodes =>
+    nodes.every(node => node.scrollWidth <= node.clientWidth + 1)), 'Clipped claim graph dependency');
+  await page.locator('#document-tab').click();
   await page.setViewportSize({width: 1100, height: 760});
 }
 
