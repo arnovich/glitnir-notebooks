@@ -393,6 +393,25 @@ test('research cards show the entire statement after a let binding and retain th
   } finally { dom.window.close(); }
 });
 
+test('the missing bit reader wraps the exact Lean statement even without a let binding', () => {
+  const {RESEARCH, showBindings} = require('../scripts/gallery/research.cjs');
+  const source = 'theorem demo (τ : ℝ) : τ = τ := by\n  rfl';
+  const dom = new JSDOM(`<div class="project-claim"><article class="claim">
+    <dfn><code>demo</code></dfn><div class="claim-statement">Preview</div>
+    <div class="statement-expansion"><div class="formal-expression">Display</div></div>
+    <div class="card-source"><pre>${source}</pre></div></article></div>`);
+  try {
+    const doc = dom.window.document;
+    const claims = [{name: 'Example.demo', statement_expansion: {text: '∀ (τ : Real), Eq τ τ'}}];
+    showBindings(doc, claims, RESEARCH['biochemical/SAIFResources.html']);
+    assert.equal(doc.querySelector('.claim-statement').textContent, 'Preview');
+    showBindings(doc, claims, RESEARCH['biochemical/MissingBitNotebook.html']);
+    assert.equal(doc.querySelector('.signature').textContent, source.split(' := by')[0]);
+    assert.equal(doc.querySelector('.statement-expansion pre').textContent, claims[0].statement_expansion.text);
+    assert.equal(doc.querySelector('.card-source pre').textContent, source);
+  } finally { dom.window.close(); }
+});
+
 test('the portable research reader has pinned source and absolute note and archive links', () => {
   const {portableReader} = require('../scripts/gallery/research.cjs');
   const revision = 'a'.repeat(40);

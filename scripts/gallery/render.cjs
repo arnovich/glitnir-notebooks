@@ -243,7 +243,7 @@ async function renderNotebook(manifest, entry) {
       }
       const snapshot = doc.querySelector('.snapshot');
       snapshot.textContent = snapshot.textContent.replace(' · exported ', ' · source revision dated ');
-      if (RESEARCH[entry.html]) showBindings(doc, entry.snapshot.project_claims);
+      if (RESEARCH[entry.html]) showBindings(doc, entry.snapshot.project_claims, RESEARCH[entry.html]);
       addNotebookNavigation(doc, entry);
       if (entry.claim_graph) finalizeClaimGraph(doc);
       if (entry.derivation) addDerivation(doc, entry.derivation);

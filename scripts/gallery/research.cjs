@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const RESEARCH = {
-  'biochemical/MissingBitNotebook.html': {slug: 'missing-bit', archive: 'MissingBit', folder: 'missing-bit', equations: 4},
+  'biochemical/MissingBitNotebook.html': {slug: 'missing-bit', archive: 'MissingBit', folder: 'missing-bit', equations: 4, wrapStatements: true},
   'biochemical/SAIFResources.html': {slug: 'saif-resources', archive: 'SAIFResources', folder: 'biochemical', equations: 5},
   'navier-stokes/ThreeWavesNotebook.html': {slug: 'three-waves', archive: 'PeriodicFlow_example'},
   'navier-stokes/OrderGapNotebook.html': {slug: 'verification-orders', archive: 'PeriodicFlow_orders'},
@@ -16,8 +16,8 @@ const RESEARCH = {
 
 // Glitnir 1.1 stops its preview at the first :=, including a local definition.
 // In this collection only the final assignment ends a line or introduces "by".
-// Use the exact Lean statement in those cards. Keep the saved source intact.
-function showBindings(doc, claims) {
+// Also use the wrapping Lean display for long statements on phones.
+function showBindings(doc, claims, {wrapStatements = false} = {}) {
   const cards = doc.querySelectorAll('.project-claim article.claim');
   assert.equal(cards.length, claims.length);
   for (const card of cards) {
@@ -26,9 +26,10 @@ function showBindings(doc, claims) {
     const start = source.indexOf('theorem ' + name);
     const declaration = source.slice(start);
     const end = declaration.search(/ :=(?: by)?[ \t]*$/m);
-    assert.ok(start >= 0 && end >= 0 && claims.some(c => c.name.endsWith('.' + name)), name);
+    const claim = claims.find(c => c.name.endsWith('.' + name));
+    assert.ok(start >= 0 && end >= 0 && claim, name);
     const signature = declaration.slice(0, end);
-    if (!signature.includes(':=')) continue;
+    if (!wrapStatements && !signature.includes(':=')) continue;
     const heading = doc.createElement('div');
     heading.className = 'field-label';
     heading.textContent = 'Lean statement';
@@ -36,6 +37,12 @@ function showBindings(doc, claims) {
     pre.className = 'signature';
     pre.textContent = signature;
     card.querySelector('.claim-statement').replaceChildren(heading, pre);
+    if (wrapStatements && claim.statement_expansion) {
+      const expansion = doc.createElement('pre');
+      expansion.className = 'signature expansion';
+      expansion.textContent = claim.statement_expansion.text;
+      card.querySelector('.statement-expansion .formal-expression').replaceWith(expansion);
+    }
   }
 }
 

@@ -116,6 +116,7 @@ async function checkInsertionClaimGraph(page, url) {
 
 async function checkReader(page, entry) {
   const count = {
+    'MissingBitNotebook.html': 4,
     'ThreeWavesNotebook.html': 2,
     'OctaveStaircaseNotebook.html': 4,
     'CrowdedTransfersNotebook.html': 2,
@@ -126,7 +127,10 @@ async function checkReader(page, entry) {
   if (entry.walkthrough) assert.equal(label, 'Unchecked walkthrough');
   else if (entry.html === 'basics/ScalarDecay.html') assert.equal(label, 'Saved results · Includes an unfinished claim');
   else assert.equal(label, `Saved check · ${entry.claims} proofs passed`);
-  assert.equal(await page.locator('.signature').count(), count[path.basename(entry.html)] || 0);
+  assert.equal(await page.locator('.claim-statement .signature').count(), count[path.basename(entry.html)] || 0);
+  if (entry.html === 'biochemical/MissingBitNotebook.html') {
+    assert.equal(await page.locator('.statement-expansion .signature').count(), 1);
+  }
   assert.equal(await page.locator('.project-claim article.claim').count(), entry.claims);
   const project = RESEARCH[entry.html];
   for (const width of [1100, 860, 820, 390, 320]) {
