@@ -113,8 +113,14 @@ async function checkInsertionClaimGraph(page, url) {
   console.log('Browser checked insertion sort Claim graph at desktop and mobile widths');
 }
 
-async function checkResearchReader(page, entry) {
+async function checkReader(page, entry) {
   const count = {'ThreeWavesNotebook.html': 2, 'OctaveStaircaseNotebook.html': 4};
+  assert.equal(await page.locator('#reader-style').count(), 1);
+  assert.equal(await page.locator('.gallery-nav a[href="' + entry.source_url + '"]').count(), 1);
+  const label = await page.locator('.heading details:has(.snapshot) summary').innerText();
+  if (entry.walkthrough) assert.equal(label, 'Unchecked walkthrough');
+  else if (entry.html === 'basics/ScalarDecay.html') assert.equal(label, 'Saved results · Includes an unfinished claim');
+  else assert.equal(label, `Saved check · ${entry.claims} proofs passed`);
   assert.equal(await page.locator('.signature').count(), count[path.basename(entry.html)] || 0);
   assert.equal(await page.locator('.project-claim article.claim').count(), entry.claims);
   for (const width of [1100, 860, 820, 390, 320]) {
@@ -130,8 +136,11 @@ async function checkResearchReader(page, entry) {
       nodes.every(node => node.scrollWidth <= node.clientWidth + 1)), 'Clipped Lean statement or dependency');
   }
   await page.locator('#claim-graph-tab').click();
+  assert.ok(await page.locator('#claim-graph').isVisible(), 'Missing claim graph');
   assert.ok(await page.locator('.graph-observation-note').evaluateAll(nodes =>
     nodes.every(node => node.scrollWidth <= node.clientWidth + 1)), 'Clipped claim graph dependency');
+  await page.locator('#source-tab').click();
+  assert.ok(await page.locator('#source-view').isVisible(), 'Missing Lean source');
   await page.locator('#document-tab').click();
   await page.setViewportSize({width: 1100, height: 760});
 }
@@ -175,18 +184,23 @@ async function main() {
       if (['circuits/LinearCircuitFibonacci.html', 'circuits/LinearCircuitJordan.html'].includes(entry.html)) {
         await page.screenshot({path: path.join(root, 'previews', path.basename(entry.html, '.html') + '.png')});
       }
+      await checkReader(page, entry);
       if (entry.html === 'basics/InsertionSort.html') {
         const insertionSort = pathToFileURL(path.join(root, entry.html)).href;
         await checkInsertionDerivation(page, insertionSort);
         await checkInsertionClaimGraph(page, insertionSort);
       }
-      if (entry.html.startsWith('navier-stokes/')) await checkResearchReader(page, entry);
       console.log(`Browser checked ${entry.html}`);
     }
     for (const width of [1100, 390, 320]) {
       await page.setViewportSize({width, height: 850});
       await page.goto(pathToFileURL(path.join(root, 'index.html')).href);
       assert.equal(await page.locator('.notebook-title').count(), manifest.notebooks.length);
+      if (width > 850 && await page.locator('.catalog > .topic').count() === 4) {
+        const columns = await page.locator('#walkthroughs header, #walkthroughs li')
+          .evaluateAll(items => items.map(item => Math.round(item.getBoundingClientRect().left)));
+        assert.equal(new Set(columns).size, Math.min(3, columns.length), 'Walkthroughs should share the desktop row');
+      }
       const galleryImagesOK = await page.locator('img').evaluateAll(images => images.every(image => image.complete && image.naturalWidth > 0));
       assert.ok(galleryImagesOK, 'Gallery image failed to load');
       const fontsOK = await page.evaluate(async () => {

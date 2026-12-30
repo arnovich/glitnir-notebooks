@@ -152,6 +152,21 @@ footer a {
 footer a:first-child {
   margin-right: auto;
 }
+@media (min-width: 851px) {
+  .catalog > .walkthroughs:nth-child(4) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+  }
+  .walkthroughs:nth-child(4) ul {
+    grid-column: 2 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+  }
+  .walkthroughs:nth-child(4) li {
+    margin-top: 0;
+  }
+}
 @media (max-width: 850px) {
   main, footer {
     width: calc(100% - 40px);
