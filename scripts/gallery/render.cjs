@@ -230,6 +230,14 @@ async function renderNotebook(manifest, entry) {
         link.href = path.posix.relative(path.posix.dirname(entry.html), target);
       }
       if (entry.walkthrough) linkMarkdown(doc, doc.querySelector('main'));
+      if (entry.html === 'biochemical/SAIFResources.html') {
+        // Stack the five equations on narrow screens without editing the saved Lean source.
+        const model = doc.querySelector('.math-display');
+        const tex = model.querySelector('annotation').textContent;
+        const rows = tex.replaceAll(', & ', ',\\\\ ');
+        model.innerHTML = window.katex.renderToString(rows, {displayMode: true, strict: 'error'});
+        assert.equal(model.querySelectorAll('mtr').length, 5);
+      }
       const snapshot = doc.querySelector('.snapshot');
       snapshot.textContent = snapshot.textContent.replace(' · exported ', ' · source revision dated ');
       if (RESEARCH[entry.html]) showBindings(doc, entry.snapshot.project_claims);

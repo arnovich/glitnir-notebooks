@@ -129,6 +129,12 @@ async function checkReader(page, entry) {
   assert.equal(await page.locator('.project-claim article.claim').count(), entry.claims);
   for (const width of [1100, 860, 820, 390, 320]) {
     await page.setViewportSize({width, height: 760});
+    if (entry.html === 'biochemical/SAIFResources.html') {
+      const model = page.locator('.math-display').first();
+      assert.equal(await model.locator('mtr').count(), 5, 'Show one model equation per row');
+      assert.ok(await model.evaluate(node => node.scrollWidth <= node.clientWidth + 1),
+        `Five equations must fit at ${width}px`);
+    }
     const contents = page.locator('.jump > summary:visible, .export-layout > .export-outline:visible');
     assert.equal(await contents.count(), 1, `Missing or duplicate contents at ${width}px`);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
