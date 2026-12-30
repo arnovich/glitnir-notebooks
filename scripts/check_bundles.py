@@ -185,6 +185,8 @@ class ResearchProject(NamedTuple):
     library: str
     notebooks: tuple[Path, ...]
     pins: dict[str, str]
+    supporting_libraries: tuple[str, ...] = ()
+    supporting_roots: tuple[str, ...] = ()
 
 
 # These Lean 4.36 projects pin Mathlib v4.36.0 and every transitive Git URL
@@ -219,6 +221,16 @@ RESEARCH_PROJECTS = {
             "lakefile.toml": "58bdfb2f8f77553fe5d71cad28e51d038cc43964e26ee6dc9a68a9cbfecb6519",
             "lake-manifest.json": "f534a95d7c4cba587a0523a491cdfd3c06b061801b3b5a6f14877d0d8b651e73",
         },
+    ),
+    "one-bit": ResearchProject(
+        "OneBit",
+        (Path("OneBitNotebook.lean"),),
+        {
+            "lakefile.toml": "915019537679b8d342fa18b4fce5aedd82a1360653fe4aab79483a0065bee40f",
+            "lake-manifest.json": "26379df6d61548a4274fd9606a69b79ad1178f366a1025698956e9ff2d53fc7c",
+        },
+        supporting_libraries=("MissingBit", "OneBitLimits"),
+        supporting_roots=("MissingBitNotebook.lean", "OneBitChecks.lean", "TestLimits.lean"),
     ),
 }
 PUBLIC_NOTEBOOK_PROJECTS = ("public", "lean436", *RESEARCH_PROJECTS)
@@ -259,7 +271,10 @@ def _research_notebook_paths(root: Path) -> list[Path]:
             raise ValueError(f"Unreviewed research dependency pins in {name}")
     if _file(root, Path("lean-toolchain")).read_text().strip() != "leanprover/lean4:v4.36.0":
         raise ValueError("Research notebooks require Lean 4.36.0")
-    roots = {f"{project.library}.lean", "Checks.lean", "Audit.lean"}
+    libraries = (project.library, *project.supporting_libraries)
+    directories = {root / name for name in libraries}
+    roots = {f"{name}.lean" for name in libraries}
+    roots.update(("Checks.lean", "Audit.lean", *project.supporting_roots))
     for name in roots:
         _file(root, Path(name))
     notebooks = [_file(root, path) for path in project.notebooks]
@@ -277,7 +292,7 @@ def _research_notebook_paths(root: Path) -> list[Path]:
             elif name.endswith(".lean"):
                 if path in notebooks or (directory == root and name in roots):
                     continue
-                if directory != root / project.library or name.endswith("Notebook.lean"):
+                if directory not in directories or name.endswith("Notebook.lean"):
                     raise ValueError(f"Unexpected source in research inventory: {path}")
     return notebooks
 

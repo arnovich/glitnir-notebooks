@@ -1,6 +1,6 @@
 # Public Glitnir notebooks
 
-This repository contains thirteen saved notebooks and two unchecked walkthroughs.
+This repository contains fourteen saved notebooks and two unchecked walkthroughs.
 Keep proprietary examples, certificates, provider packages and their saved
 results in the private notebook repository. Do not copy them into this
 repository, its workflows or release artifacts.
@@ -19,15 +19,18 @@ with `python -m scripts.recheck --no-runs --only ScalarDecay LinearCircuitFibona
 Keep the records alongside the source and exclude local input and observation files.
 
 The biochemical notebooks use separate Lean 4.36 and Mathlib projects.
-Run the checks in the [sAIF project](biochemical/README.md) or the
-[missing bit project](missing-bit/README.md) as appropriate. From the
+Run the checks in the [sAIF project](biochemical/README.md),
+[missing bit project](missing-bit/README.md) or
+[one reading project](one-bit/README.md) as appropriate. From the
 repository root, refresh the saved results with
-`python -m scripts.recheck --no-runs --only SAIFResources` or
-`python -m scripts.recheck --no-runs --only MissingBitNotebook`. Commit
+`python -m scripts.recheck --no-runs --only SAIFResources`,
+`python -m scripts.recheck --no-runs --only MissingBitNotebook` or
+`python -m scripts.recheck --no-runs --only OneBitNotebook`. Commit
 the reviewed sources and saved results before exporting. Use the same
 gallery checks as below, then refresh just the corresponding portable
-reader with `node scripts/gallery/research.cjs .gallery-cache/release biochemical`
-or `node scripts/gallery/research.cjs .gallery-cache/release missing-bit`.
+reader with `node scripts/gallery/research.cjs .gallery-cache/release biochemical`,
+`node scripts/gallery/research.cjs .gallery-cache/release missing-bit` or
+`node scripts/gallery/research.cjs .gallery-cache/release one-bit`.
 
 The five Navier–Stokes notebooks share the independent Mathlib project under
 `research/`. Keep its Lean and HTML editions together. Follow the
@@ -67,7 +70,7 @@ python3 scripts/check_bundles.py
 npm test
 ```
 
-The `Notebook gallery` workflow builds the public pages from the thirteen saved
+The `Notebook gallery` workflow builds the public pages from the fourteen saved
 notebook results and two walkthroughs. It must not fetch private dependencies
 or publish a private source. The gallery's custom domain is
 `notebooks.gimlelabs.com`; keep that domain on the public Pages repository.

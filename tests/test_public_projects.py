@@ -100,6 +100,7 @@ class PublicProjectTests(unittest.TestCase):
         for directory, library, notebook in (
             ("biochemical", "SAIF", "SAIFResources.lean"),
             ("missing-bit", "MissingBit", "MissingBitNotebook.lean"),
+            ("one-bit", "OneBit", "OneBitNotebook.lean"),
         ):
             with self.subTest(directory=directory):
                 project = add_research_corpus(self.root, directory)

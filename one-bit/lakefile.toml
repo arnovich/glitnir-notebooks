@@ -1,0 +1,33 @@
+name = "one_bit"
+version = "0.1.0"
+allowNonModules = true
+defaultTargets = ["MissingBitNotebook", "Checks", "OneBitNotebook", "OneBitChecks", "TestLimits"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "MissingBit"
+
+[[lean_lib]]
+name = "MissingBitNotebook"
+
+[[lean_lib]]
+name = "Checks"
+
+[[lean_lib]]
+name = "OneBit"
+
+[[lean_lib]]
+name = "OneBitNotebook"
+
+[[lean_lib]]
+name = "OneBitChecks"
+
+[[lean_lib]]
+name = "OneBitLimits"
+
+[[lean_lib]]
+name = "TestLimits"

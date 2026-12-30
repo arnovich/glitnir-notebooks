@@ -15,7 +15,7 @@ const {addDerivation} = require('./derivation.cjs');
 const RECORDED = 'Saved results, shown as recorded';
 const escape = value => String(value).replace(/[&<>"']/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
 const TOPICS = {basics: 'Short proofs', circuits: 'Linear systems', biochemical: 'Biochemical systems', 'navier-stokes': 'Navier–Stokes'};
-const {RESEARCH, showBindings} = require('./research.cjs');
+const {RESEARCH, showBindings, stackBounds, stackEquations} = require('./research.cjs');
 const FEATURED = 'basics/Parity.html';
 const TITLES = {
   'basics/Starter.html': 'Reusing a fact',
@@ -24,6 +24,7 @@ const TITLES = {
   'circuits/LinearCircuitFibonacci.html': 'Two ways to get Fibonacci',
   'circuits/LinearCircuitJordan.html': 'Comparing Jordan chains',
   'biochemical/MissingBitNotebook.html': 'Can one missing bit defeat every production schedule?',
+  'biochemical/OneBitNotebook.html': 'How late can one noisy reading still help?',
   'biochemical/SAIFResources.html': 'Can a feedback loop stay within budget?',
   'navier-stokes/ThreeWavesNotebook.html': 'Large flows that stay smooth',
   'navier-stokes/OrderGapNotebook.html': 'How many corrections does a proof need?',
@@ -40,6 +41,7 @@ const DESCRIPTIONS = {
   'circuits/LinearCircuitFibonacci.html': 'Why do two different systems produce the same sequence forever?',
   'circuits/LinearCircuitJordan.html': 'See how two damped systems can give identical observations.',
   'biochemical/MissingBitNotebook.html': 'Compare two possible demands on a metabolite. Why does one fixed schedule fail where feedback succeeds?',
+  'biochemical/OneBitNotebook.html': 'Choose an enzyme production schedule with one yes-or-no answer. How much measurement error can it tolerate?',
   'biochemical/SAIFResources.html': 'Bound both inputs over 100 time units, no matter when new binding sites become available.',
   'navier-stokes/ThreeWavesNotebook.html': 'Build large flows from widely separated waves and prove smoothness under a fixed disturbance bound.',
   'navier-stokes/OrderGapNotebook.html': 'Compare two tests for smoothness and see why one needs exponentially more terms.',
@@ -237,9 +239,14 @@ async function renderNotebook(manifest, entry) {
         // Stack each model's equations for narrow screens without editing the saved Lean source.
         const model = doc.querySelector('.math-display');
         const tex = model.querySelector('annotation').textContent;
-        const rows = tex.replaceAll(', & ', ',\\\\ ');
+        const rows = stackEquations(tex);
         model.innerHTML = window.katex.renderToString(rows, {displayMode: true, strict: 'error'});
         assert.equal(model.querySelectorAll('mtr').length, equations);
+      }
+      if (RESEARCH[entry.html]?.pairedBounds) {
+        const bounds = doc.querySelectorAll('.math-display')[1];
+        const rows = stackBounds(bounds.querySelector('annotation').textContent);
+        bounds.innerHTML = window.katex.renderToString(rows, {displayMode: true, strict: 'error'});
       }
       const snapshot = doc.querySelector('.snapshot');
       snapshot.textContent = snapshot.textContent.replace(' · exported ', ' · source revision dated ');

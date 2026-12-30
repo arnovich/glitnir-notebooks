@@ -1,0 +1,347 @@
+{
+  "claims": [
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "f4d71b44b604ddd63ef44690332d20ce858221aed275d310ef5e5e142884fcd6",
+      "end_line": 54,
+      "name": "OneBit.Notebook.one_reading",
+      "prefix_sha256": "e4e46fce26e6a83fab53227ba97755895e20bb0ff95ec7af8f0f50a871cda2fc",
+      "proposition_sha256": "7519a5436e192ae20bf661c621e15de670f4a7714224103abd5ba1ae21023386",
+      "start_line": 49,
+      "status": "checked",
+      "type": "\u2200 (p : MissingBit.Plant) {x\u2080 : MissingBit.State},\n  MissingBit.Initial x\u2080 \u2192\n    \u2200 {d : Real \u2192 Real},\n      MissingBit.Demand d \u2192\n        \u2200 (s T H c e : Real),\n          Set.instMembership.mem MissingBit.horizon T \u2192\n            Exists fun reply =>\n              Exists fun x =>\n                And (OneBit.PolicyRun p x\u2080 d s T H c e reply x)\n                  (\u2200 (r : Bool) (y : Real \u2192 MissingBit.State),\n                    OneBit.PolicyRun p x\u2080 d s T H c e r y \u2192 And (Eq reply r) (Set.EqOn x y MissingBit.horizon))",
+      "type_sha256": "c19010a3fa75eea5d8d844274d3ea6d6a4026ebba647ab7f278023fc3e46d8d3",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "OneBit.Decision",
+          "name": "OneBit.policy_well_posed"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "39474405beb7f69bdafc75b5c5089a83a76f3f75a18aaa8b0cd3d2d000160685",
+      "end_line": 89,
+      "name": "OneBit.Notebook.late_reading",
+      "prefix_sha256": "2b1a73f522cdcf43042a33ab80861cd5c04c7c93d293cd9b5d01f201fe94ded9",
+      "proposition_sha256": "78f3d8ece7de551ae157d854f65d542279e8e0402fab836de9e49820878ed80c",
+      "start_line": 85,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 (p : MissingBit.Plant) {x\u2080 : MissingBit.State},\n  MissingBit.Initial x\u2080 \u2192\n    \u2200 {\u03b1 \u03c4 : Real},\n      Set.instMembership.mem (Set.Icc (1881 / 2000) (101 / 100)) \u03b1 \u2192\n        Set.instMembership.mem (Set.Icc 1 2) \u03c4 \u2192\n          \u2200 (active : Bool) (e : Real),\n            Real.instLE.le (abs e) 0.14 \u2192\n              Exists fun reply =>\n                Exists fun x =>\n                  And (OneBit.PolicyRun p x\u2080 (MissingBit.load \u03b1 \u03c4 active) 2.47 3.76 4 1.037 e reply x)\n                    (And (Eq reply active)\n                      (And (MissingBit.Band x 4 25)\n                        (\u2200 (r : Bool) (y : Real \u2192 MissingBit.State),\n                          OneBit.PolicyRun p x\u2080 (MissingBit.load \u03b1 \u03c4 active) 2.47 3.76 4 1.037 e r y \u2192\n                            And (Eq reply r) (Set.EqOn x y MissingBit.horizon))))",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 (p : MissingBit.Plant) {x\u2080 : MissingBit.State},\n  MissingBit.Initial x\u2080 \u2192\n    \u2200 {\u03b1 \u03c4 : Real},\n      Set.instMembership.mem (Set.Icc (1881 / 2000) (101 / 100)) \u03b1 \u2192\n        Set.instMembership.mem (Set.Icc 1 2) \u03c4 \u2192 OneBit.Success p x\u2080 \u03b1 \u03c4 2.47 3.76 4 1.037 0.14",
+      "type_sha256": "08b744e19b936ddb8a8a16e904f5018b60eae597c8fa9c89b1c0fdb841962cd3",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "OneBit.Examples",
+          "name": "OneBit.latest_four"
+        },
+        {
+          "in_notebook": false,
+          "module": "OneBit.Guarantee",
+          "name": "OneBit.Settings.guarantee"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "6fc1a3ae2e5fc2202a700f0f50b29e83c59a0dc98775833cac6e3d50e46d4963",
+      "end_line": 96,
+      "name": "OneBit.Notebook.larger_error",
+      "prefix_sha256": "703a14e67f7e3729709bebaace781f5cd9f69f9127378bb82a19f56028ecb1d4",
+      "proposition_sha256": "cd6ee1baa7e49965c30ad2fbbd24bb7fd79d3f2beaf6eafd00e0fb1aefe99163",
+      "start_line": 91,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 (p : MissingBit.Plant) {x\u2080 : MissingBit.State},\n  MissingBit.Initial x\u2080 \u2192\n    \u2200 {\u03b1 \u03c4 : Real},\n      Set.instMembership.mem (Set.Icc (1881 / 2000) (101 / 100)) \u03b1 \u2192\n        Set.instMembership.mem (Set.Icc 1 2) \u03c4 \u2192\n          \u2200 (active : Bool) (e : Real),\n            Real.instLE.le (abs e) 0.285 \u2192\n              Exists fun reply =>\n                Exists fun x =>\n                  And (OneBit.PolicyRun p x\u2080 (MissingBit.load \u03b1 \u03c4 active) 0 3.42 4 1.337 e reply x)\n                    (And (Eq reply active)\n                      (And (MissingBit.Band x 4 25)\n                        (\u2200 (r : Bool) (y : Real \u2192 MissingBit.State),\n                          OneBit.PolicyRun p x\u2080 (MissingBit.load \u03b1 \u03c4 active) 0 3.42 4 1.337 e r y \u2192\n                            And (Eq reply r) (Set.EqOn x y MissingBit.horizon))))",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 (p : MissingBit.Plant) {x\u2080 : MissingBit.State},\n  MissingBit.Initial x\u2080 \u2192\n    \u2200 {\u03b1 \u03c4 : Real},\n      Set.instMembership.mem (Set.Icc (1881 / 2000) (101 / 100)) \u03b1 \u2192\n        Set.instMembership.mem (Set.Icc 1 2) \u03c4 \u2192 OneBit.Success p x\u2080 \u03b1 \u03c4 0 3.42 4 1.337 0.285",
+      "type_sha256": "4c660e8b8faa1531545d2ccee7476792412400e48e17aa97332b5a29eb418f11",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "OneBit.Examples",
+          "name": "OneBit.centered"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "e171a62c22cea68d53f6142ebbf9a9735aba9247fb0c4d9a44b5a20dec8d0436",
+      "end_line": 102,
+      "name": "OneBit.Notebook.earlier_deadline",
+      "prefix_sha256": "50290429c5ad507289de124b9ccffef86ccc860b62609345c1c2b2916b2c7ace",
+      "proposition_sha256": "85718c20e55cb4e9730cec1a4f083245731a889483ee0310f8ba87e2934e6c1a",
+      "start_line": 98,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 (p : MissingBit.Plant) {x\u2080 : MissingBit.State},\n  MissingBit.Initial x\u2080 \u2192\n    \u2200 {\u03b1 \u03c4 : Real},\n      Set.instMembership.mem (Set.Icc (1881 / 2000) (101 / 100)) \u03b1 \u2192\n        Set.instMembership.mem (Set.Icc 1 2) \u03c4 \u2192\n          \u2200 (active : Bool) (e : Real),\n            Real.instLE.le (abs e) 0.115 \u2192\n              Exists fun reply =>\n                Exists fun x =>\n                  And (OneBit.PolicyRun p x\u2080 (MissingBit.load \u03b1 \u03c4 active) 1.47 2.724 3 1.072 e reply x)\n                    (And (Eq reply active)\n                      (And (MissingBit.Band x 3 25)\n                        (\u2200 (r : Bool) (y : Real \u2192 MissingBit.State),\n                          OneBit.PolicyRun p x\u2080 (MissingBit.load \u03b1 \u03c4 active) 1.47 2.724 3 1.072 e r y \u2192\n                            And (Eq reply r) (Set.EqOn x y MissingBit.horizon))))",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 (p : MissingBit.Plant) {x\u2080 : MissingBit.State},\n  MissingBit.Initial x\u2080 \u2192\n    \u2200 {\u03b1 \u03c4 : Real},\n      Set.instMembership.mem (Set.Icc (1881 / 2000) (101 / 100)) \u03b1 \u2192\n        Set.instMembership.mem (Set.Icc 1 2) \u03c4 \u2192 OneBit.Success p x\u2080 \u03b1 \u03c4 1.47 2.724 3 1.072 0.115",
+      "type_sha256": "399cbe1693601da63e036908f043b44d1cc549a815d40efc7c3f59fcdf1a0b34",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "OneBit.Examples",
+          "name": "OneBit.latest_three"
+        },
+        {
+          "in_notebook": false,
+          "module": "OneBit.Guarantee",
+          "name": "OneBit.Settings.guarantee"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "a2c90194805fc0af97456860662d79e11646bf2717c4093bc4e28a29fbe795a6",
+      "end_line": 130,
+      "name": "OneBit.Notebook.calibrated_choices",
+      "prefix_sha256": "28611843078f0a4ec611a22f7021b0c585f6da450c7dc3597af6726dd32d1a72",
+      "proposition_sha256": "f3455759d0a8b82cbb0d1f42c0d7474b3f1ea7000fad466c96540c256e5231a1",
+      "start_line": 124,
+      "status": "checked",
+      "type": "\u2200 (p : MissingBit.Plant) {x\u2080 : MissingBit.State},\n  MissingBit.Initial x\u2080 \u2192\n    And\n      (Exists fun c =>\n        \u2200 (\u03b1 : Real),\n          Set.instMembership.mem (Set.Icc (1881 / 2000) (101 / 100)) \u03b1 \u2192\n            \u2200 (\u03c4 : Real), Set.instMembership.mem (Set.Icc 1 2) \u03c4 \u2192 OneBit.Success p x\u2080 \u03b1 \u03c4 0 3.43 4 c 0.336)\n      (Exists fun c =>\n        \u2200 (\u03b1 : Real),\n          Set.instMembership.mem (Set.Icc (1881 / 2000) (101 / 100)) \u03b1 \u2192\n            \u2200 (\u03c4 : Real), Set.instMembership.mem (Set.Icc 1 2) \u03c4 \u2192 OneBit.Success p x\u2080 \u03b1 \u03c4 0 2.45 3 c 0.20)",
+      "type_sha256": "b1c328e34fd3595ed1c09b855ff263a797c7ea4f0bbb8f5b10d83ac39567e73b",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "OneBit.Calibration",
+          "name": "OneBit.calibrated_three"
+        },
+        {
+          "in_notebook": false,
+          "module": "OneBit.Calibration",
+          "name": "OneBit.calibrated_later"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "0e05c375e29dc954b757cd8dd867a54856b5fa178af1b175637e3f83fa4cc345",
+      "end_line": 160,
+      "name": "OneBit.Notebook.one_bit_iff",
+      "prefix_sha256": "b8c71dcaa6a50f3ec2a6ad27c4682dcbbdb5eabf799fbfb67af506f63c5ee067",
+      "proposition_sha256": "14c864fc4facf490115c5f2cfbd8c7ea981bbfaae958364a868c2bf5ec523936",
+      "start_line": 156,
+      "status": "checked",
+      "type": "\u2200 {p : MissingBit.Plant} {x\u2080 : MissingBit.State} {\u03b1 \u03c4 T \u03b4 H : Real} (P : OneBitLimits.Trial p x\u2080 \u03b1 \u03c4 T),\n  Real.instLE.le H 4 \u2192\n    Real.instLE.le 0 \u03b4 \u2192\n      Iff (Exists fun f => P.Robust \u03b4 f H 25)\n        (And (\u2200 (b : Bool), Exists fun i => MissingBit.Band (P.x b i) H 25)\n          (Real.instLT.lt (instHMul.hMul 2 \u03b4) (instHSub.hSub (P.reading Bool.false) (P.reading Bool.true))))",
+      "type_sha256": "7bafcb6056637d9f0157500c9a2bea6501f46a77e8873a57aff726bc41003094",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "OneBit.Combined",
+          "name": "OneBit.decision_iff"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "fc178f82c738b42dcf13859ba68254d8ede2c5a7cccf050f9b53ea0e3362b447",
+      "end_line": 196,
+      "name": "OneBit.Notebook.tracking_from_four",
+      "prefix_sha256": "1a7a7457ec2801b2545746c79baf57deb8d28b51d6fa86809bbb88b29fee6a9e",
+      "proposition_sha256": "57c2d782a7e271fc39ac009a36730dc112b9be96c2a44df557882713682847ea",
+      "start_line": 185,
+      "status": "checked",
+      "type": "And (OneBitLimits.Uniform 3.76 0.14 4)\n  (And (OneBitLimits.Uniform 3.43 0.336 4)\n    (And\n      (\u2200 (T \u03b4 : Real),\n        Real.instLE.le 0 \u03b4 \u2192\n          OneBitLimits.Uniform T \u03b4 4 \u2192\n            And (Real.instLT.lt 2 T) (And (Real.instLT.lt T 3.90) (Real.instLE.le T 3.43 \u2192 Real.instLT.lt \u03b4 0.3535)))\n      (\u2200 (\u03b4 : Real), Real.instLE.le 0 \u03b4 \u2192 OneBitLimits.AdaptiveTime \u03b4 4 \u2192 Real.instLT.lt \u03b4 0.366)))",
+      "type_sha256": "cd508f3b53eda874f6b3f99136af9a16d3f802f17595de5ade16448161fdbea6",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "OneBit.Examples",
+          "name": "OneBit.latest_four"
+        },
+        {
+          "in_notebook": false,
+          "module": "OneBitLimits",
+          "name": "OneBitLimits.radius_by_343"
+        },
+        {
+          "in_notebook": false,
+          "module": "OneBitLimits",
+          "name": "OneBitLimits.limits"
+        },
+        {
+          "in_notebook": false,
+          "module": "OneBitLimits.Radius",
+          "name": "OneBitLimits.radius"
+        },
+        {
+          "in_notebook": false,
+          "module": "OneBit.Combined",
+          "name": "OneBit.Settings.uniform"
+        },
+        {
+          "in_notebook": false,
+          "module": "OneBit.Combined",
+          "name": "OneBit.uniform_calibrated"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "bb353cc56ced3da7b2f9b5f7490a8672ea09a741e8229c30765aa3f29dacdd0a",
+      "end_line": 209,
+      "name": "OneBit.Notebook.tracking_from_three",
+      "prefix_sha256": "35e65db0cd8be65619b71479ae0087bd7f4e04cd742b5df3a3b4086bd121066b",
+      "proposition_sha256": "ac58850761d5387c492011a9075beeb184405a10f2fcbd8d888f2a33c45fd3ce",
+      "start_line": 198,
+      "status": "checked",
+      "type": "And (OneBitLimits.Uniform 2.724 0.115 3)\n  (And (OneBitLimits.Uniform 2.45 0.20 3)\n    (And\n      (\u2200 (T \u03b4 : Real),\n        Real.instLE.le 0 \u03b4 \u2192\n          OneBitLimits.Uniform T \u03b4 3 \u2192\n            And (Real.instLT.lt 2 T) (And (Real.instLT.lt T 2.935) (Real.instLE.le T 2.45 \u2192 Real.instLT.lt \u03b4 0.2119)))\n      (\u2200 (\u03b4 : Real), Real.instLE.le 0 \u03b4 \u2192 OneBitLimits.AdaptiveTime \u03b4 3 \u2192 Real.instLT.lt \u03b4 0.2895)))",
+      "type_sha256": "cce1fc54123fabec05930ea3de9952952d0eeee56e1ea17e3a53c4390f64d8f7",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "OneBitLimits",
+          "name": "OneBitLimits.radius_by_245"
+        },
+        {
+          "in_notebook": false,
+          "module": "OneBit.Combined",
+          "name": "OneBit.Settings.uniform"
+        },
+        {
+          "in_notebook": false,
+          "module": "OneBitLimits.Radius",
+          "name": "OneBitLimits.radius_early"
+        },
+        {
+          "in_notebook": false,
+          "module": "OneBitLimits",
+          "name": "OneBitLimits.limits_early"
+        },
+        {
+          "in_notebook": false,
+          "module": "OneBit.Combined",
+          "name": "OneBit.uniform_calibrated"
+        },
+        {
+          "in_notebook": false,
+          "module": "OneBit.Examples",
+          "name": "OneBit.latest_three"
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "check": "e121a4a7ae7547a22e751d57d6f04b5ad1c7467ef89defd23386ad58668dfb9b",
+    "fingerprint": "b8080042917a07996a18ebbd910cb07489d51f58a81b5e6bcdc51932491d4921"
+  },
+  "format": "glitnir.project-checks/v2",
+  "source_sha256": "81dcb5966def66b1270e3e9b200d4aef3bef4213ad3b1be66566c2bd6927627e",
+  "withheld": null
+}

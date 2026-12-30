@@ -6,6 +6,7 @@ const path = require('node:path');
 
 const RESEARCH = {
   'biochemical/MissingBitNotebook.html': {slug: 'missing-bit', archive: 'MissingBit', folder: 'missing-bit', equations: 4, wrapStatements: true},
+  'biochemical/OneBitNotebook.html': {slug: 'one-bit', archive: 'OneBit', folder: 'one-bit', equations: 4, wrapStatements: true, pairedBounds: true},
   'biochemical/SAIFResources.html': {slug: 'saif-resources', archive: 'SAIFResources', folder: 'biochemical', equations: 5},
   'navier-stokes/ThreeWavesNotebook.html': {slug: 'three-waves', archive: 'PeriodicFlow_example'},
   'navier-stokes/OrderGapNotebook.html': {slug: 'verification-orders', archive: 'PeriodicFlow_orders'},
@@ -13,6 +14,18 @@ const RESEARCH = {
   'navier-stokes/OctaveStaircaseNotebook.html': {slug: 'octave-staircase', archive: 'PeriodicFlow_triad_chains'},
   'navier-stokes/CrowdedTransfersNotebook.html': {slug: 'crowded-transfers', archive: 'PeriodicFlow_cumulative_transfers'},
 };
+
+// The renderer may collapse line breaks between adjacent equations.
+function stackEquations(tex) {
+  return tex.replace(/, &\s+/g, ',\\\\ ');
+}
+
+// Break only at the horizontal space between the two displayed inequalities.
+function stackBounds(tex) {
+  const pair = tex.trim().split(/\s+\\qquad\s+/);
+  assert.equal(pair.length, 2, 'Expected two comparison inequalities');
+  return '\\begin{gathered}' + pair.join('\\\\') + '\\end{gathered}';
+}
 
 // Glitnir 1.1 stops its preview at the first :=, including a local definition.
 // In this collection only the final assignment ends a line or introduces "by".
@@ -66,7 +79,7 @@ function portableReader(page, entry, revision) {
   return result;
 }
 
-// The biochemical gallery topic contains two independent projects.
+// The biochemical gallery topic contains several independent projects.
 // Refresh one edition without changing the source pin of its neighbour.
 function readerPages(edition) {
   return Object.keys(RESEARCH).filter(html => (RESEARCH[html].folder || 'navier-stokes') === edition);
@@ -90,5 +103,5 @@ function exportReaders(root, edition = 'navier-stokes') {
   }
 }
 
-module.exports = {RESEARCH, showBindings, portableReader, readerPages};
+module.exports = {RESEARCH, showBindings, stackBounds, stackEquations, portableReader, readerPages};
 if (require.main === module) exportReaders(process.argv[2], process.argv[3]);
