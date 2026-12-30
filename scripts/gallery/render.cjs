@@ -244,7 +244,10 @@ async function renderNotebook(manifest, entry) {
         assert.equal(model.querySelectorAll('mtr').length, equations);
       }
       if (RESEARCH[entry.html]?.pairedBounds) {
-        const bounds = doc.querySelectorAll('.math-display')[1];
+        const [, bounds, gap] = doc.querySelectorAll('.math-display');
+        // This stand-alone inequality uses a 23px heading size, unlike the inline displays.
+        // Leave room on narrow phones for font differences across browser platforms.
+        gap.style.fontSize = 'clamp(16px, 5.5vw, 23px)';
         const rows = stackBounds(bounds.querySelector('annotation').textContent);
         bounds.innerHTML = window.katex.renderToString(rows, {displayMode: true, strict: 'error'});
       }

@@ -148,6 +148,11 @@ async function checkReader(page, entry) {
     if (project?.pairedBounds) {
       const displays = page.locator('.math-display');
       assert.equal(await displays.nth(1).locator('mtr').count(), 2);
+      assert.equal(await displays.count(), 3);
+      if (width === 320) {
+        const gapSize = await displays.last().evaluate(node => parseFloat(getComputedStyle(node).fontSize));
+        assert.ok(gapSize >= 16 && gapSize <= 19, 'Keep the gap inequality readable with room for font differences');
+      }
       assert.ok(await displays.evaluateAll(nodes => nodes.every(node =>
         node.scrollWidth <= node.clientWidth + 1)), `Clipped comparison at ${width}px`);
     }
