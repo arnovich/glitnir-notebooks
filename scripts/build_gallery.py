@@ -94,6 +94,22 @@ INPUTS = (
     "missing-bit/lakefile.toml",
     "missing-bit/lake-manifest.json",
     "missing-bit/lean-toolchain",
+    "one-bit/MissingBit",
+    "one-bit/MissingBit.lean",
+    "one-bit/MissingBitNotebook.lean",
+    "one-bit/OneBit",
+    "one-bit/OneBit.lean",
+    "one-bit/OneBitLimits",
+    "one-bit/OneBitLimits.lean",
+    "one-bit/OneBitNotebook.lean",
+    "one-bit/OneBitNotebook.glitnir.json",
+    "one-bit/OneBitChecks.lean",
+    "one-bit/TestLimits.lean",
+    "one-bit/Checks.lean",
+    "one-bit/Audit.lean",
+    "one-bit/lakefile.toml",
+    "one-bit/lake-manifest.json",
+    "one-bit/lean-toolchain",
     "walkthroughs",
 )
 GLITNIR_TRANSIENT_SUFFIXES = (
@@ -161,6 +177,7 @@ def notebook_hashes(root: Path) -> dict[str, str]:
             )
             if relative in {
                 "research/PeriodicFlow", "biochemical/SAIF", "missing-bit/MissingBit",
+                "one-bit/MissingBit", "one-bit/OneBit", "one-bit/OneBitLimits",
                 "lean436/examples", "public/examples",
             }:
                 names = [name for name in names if not name.endswith(GLITNIR_TRANSIENT_SUFFIXES)]
@@ -332,7 +349,7 @@ def prepare_notebook(
     project = notebook_project_root(root, path)
     if project.name == "research":
         page = Path("navier-stokes") / path.name
-    elif project.name in {"biochemical", "missing-bit"}:
+    elif project.name in {"biochemical", "missing-bit", "one-bit"}:
         page = Path("biochemical") / path.name
     else:
         page = path.resolve().relative_to(project / "examples")

@@ -456,12 +456,13 @@ test('the biochemical result links the exact source, research note and standalon
   } finally { index.window.close(); dom.window.close(); }
 });
 
-test('both biochemical notebooks retain their own source projects and downloads', () => {
+test('all biochemical notebooks retain their own source projects and downloads', () => {
   const {portableReader, readerPages, RESEARCH} = require('../scripts/gallery/research.cjs');
   const revision = 'a'.repeat(40);
   const projects = [
     ['biochemical', 'SAIFResources', 'saif-resources', 'SAIFResources.zip', 5],
     ['missing-bit', 'MissingBitNotebook', 'missing-bit', 'MissingBit.zip', 4],
+    ['one-bit', 'OneBitNotebook', 'one-bit', 'OneBit.zip', 4],
   ];
   const entries = projects.map(([folder, stem]) => ({
     html: 'biochemical/' + stem + '.html',
@@ -475,6 +476,7 @@ test('both biochemical notebooks retain their own source projects and downloads'
     const links = [...index.window.document.querySelectorAll('#biochemical li a')];
     assert.deepEqual(links.map(a => a.getAttribute('href')).sort(), entries.map(e => e.html).sort());
     assert.match(links.find(a => a.getAttribute('href') === entries[1].html).textContent, /missing bit/);
+    assert.match(links.find(a => a.getAttribute('href') === entries[2].html).textContent, /one noisy reading/);
   } finally { index.window.close(); }
   for (const [i, [folder, , slug, archive, equations]] of projects.entries()) {
     const entry = entries[i];
@@ -488,7 +490,27 @@ test('both biochemical notebooks retain their own source projects and downloads'
       assert.ok(html.includes('href="' + note + '"'));
       assert.ok(html.includes('href="' + note + archive + '"'));
       assert.ok(html.includes('href="' + entry.source_url + '"'));
-      assert.ok(!html.includes(projects[1 - i][3]));
+      for (const other of projects) {
+        if (other[0] !== folder) assert.ok(!html.includes(other[3]));
+      }
     } finally { dom.window.close(); }
   }
+});
+
+test('stack the paired enzyme and metabolite bounds without changing either inequality', () => {
+  const {stackBounds} = require('../scripts/gallery/research.cjs');
+  const source = String.raw`E'\ge14.4-8.126E, \qquad M'\ge0.99 E-2.066 M.`;
+  assert.equal(stackBounds(source), String.raw`\begin{gathered}E'\ge14.4-8.126E,\\M'\ge0.99 E-2.066 M.\end{gathered}`);
+  assert.throws(() => stackBounds('a single expression'));
+});
+
+test('model equations stack at both spaces and newlines after an alignment mark', () => {
+  const {stackEquations} = require('../scripts/gallery/research.cjs');
+  const model = String.raw`S'&=-gX, & X'&=(g-d)X,\\
+E'&=v-(d_E+g)E, &
+M'&=aE-(b+g)M-\frac{\ell M}{1+kM}.`;
+  const stacked = String.raw`S'&=-gX,\\ X'&=(g-d)X,\\
+E'&=v-(d_E+g)E,\\ M'&=aE-(b+g)M-\frac{\ell M}{1+kM}.`;
+  assert.equal(stackEquations(model), stacked);
+  assert.equal(stackEquations(model.replace('&\n', '& ')), stacked);
 });

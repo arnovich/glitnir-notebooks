@@ -98,6 +98,7 @@ class GalleryTests(unittest.TestCase):
         routes = {
             "research/PeriodicFlow/ThreeWavesNotebook.lean": "navier-stokes/ThreeWavesNotebook.html",
             "biochemical/SAIFResources.lean": "biochemical/SAIFResources.html",
+            "one-bit/OneBitNotebook.lean": "biochemical/OneBitNotebook.html",
             "missing-bit/MissingBitNotebook.lean": "biochemical/MissingBitNotebook.html",
         }
         for source, html in routes.items():
@@ -125,6 +126,14 @@ class GalleryTests(unittest.TestCase):
                 "missing-bit/MissingBitNotebook.glitnir-observations.json",
                 "missing-bit/MissingBitNotebook.glitnir-inputs.json",
                 "missing-bit/MissingBit/Example.glitnir-observations.json",
+                "one-bit/html/OneBitNotebook.html",
+                "one-bit/.lake/packages/mathlib/Mathlib.lean",
+                "one-bit/.OneBitNotebook.glitnir.json.lock",
+                "one-bit/OneBitNotebook.glitnir-inputs.json",
+                "one-bit/OneBitNotebook.glitnir-observations.json",
+                "one-bit/OneBitLimits/Decision.glitnir-observations.json",
+                "one-bit/OneBit/Decision.glitnir-inputs.json",
+                "one-bit/MissingBit/.Model.glitnir.json.lock",
                 "research/html/ThreeWavesNotebook.html",
                 "research/README.md",
                 "research/.lake/packages/mathlib/Mathlib.lean",

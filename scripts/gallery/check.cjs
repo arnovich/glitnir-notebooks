@@ -117,6 +117,7 @@ async function checkInsertionClaimGraph(page, url) {
 async function checkReader(page, entry) {
   const count = {
     'MissingBitNotebook.html': 4,
+    'OneBitNotebook.html': 8,
     'ThreeWavesNotebook.html': 2,
     'OctaveStaircaseNotebook.html': 4,
     'CrowdedTransfersNotebook.html': 2,
@@ -131,6 +132,9 @@ async function checkReader(page, entry) {
   if (entry.html === 'biochemical/MissingBitNotebook.html') {
     assert.equal(await page.locator('.statement-expansion .signature').count(), 1);
   }
+  if (entry.html === 'biochemical/OneBitNotebook.html') {
+    assert.equal(await page.locator('.statement-expansion .signature').count(), 3);
+  }
   assert.equal(await page.locator('.project-claim article.claim').count(), entry.claims);
   const project = RESEARCH[entry.html];
   for (const width of [1100, 860, 820, 390, 320]) {
@@ -140,6 +144,17 @@ async function checkReader(page, entry) {
       assert.equal(await model.locator('mtr').count(), project.equations, 'Show one model equation per row');
       assert.ok(await model.evaluate(node => node.scrollWidth <= node.clientWidth + 1),
         `All model equations must fit at ${width}px`);
+    }
+    if (project?.pairedBounds) {
+      const displays = page.locator('.math-display');
+      assert.equal(await displays.nth(1).locator('mtr').count(), 2);
+      assert.equal(await displays.count(), 3);
+      if (width === 320) {
+        const gapSize = await displays.last().evaluate(node => parseFloat(getComputedStyle(node).fontSize));
+        assert.ok(gapSize >= 16 && gapSize <= 19, 'Keep the gap inequality readable with room for font differences');
+      }
+      assert.ok(await displays.evaluateAll(nodes => nodes.every(node =>
+        node.scrollWidth <= node.clientWidth + 1)), `Clipped comparison at ${width}px`);
     }
     const contents = page.locator('.jump > summary:visible, .export-layout > .export-outline:visible');
     assert.equal(await contents.count(), 1, `Missing or duplicate contents at ${width}px`);

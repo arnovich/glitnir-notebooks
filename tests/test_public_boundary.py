@@ -104,7 +104,9 @@ class PublicBoundaryTests(unittest.TestCase):
         self.assertEqual(select_notebooks(["lean436/lean-toolchain"], ROOT), names)
         self.assertTrue(set(names).isdisjoint(recheck_matrix("all", ROOT, public_only=True)["notebook"]))
 
-    def _checked_project(self, source: Path, library: str) -> set[str]:
+    def _checked_project(
+        self, source: Path, *libraries: str, helpers: tuple[str, ...] = ()
+    ) -> set[str]:
         """Check a standalone project and return its distinct saved claim names."""
         project = source.parent
         self.assertEqual(inventory(ROOT, only=[source.stem]), [source])
@@ -124,15 +126,15 @@ class PublicBoundaryTests(unittest.TestCase):
             )
         hashes = notebook_hashes(ROOT)
         self.assertIn(results.relative_to(ROOT).as_posix(), hashes)
-        modules = set((project / library).glob("*.lean"))
+        modules = {path for lib in libraries for path in (project / lib).glob("*.lean")}
         self.assertTrue(modules)
         sources = modules | set(project.glob("*.lean"))
-        allowed = {library, source.stem, "Checks", "Mathlib", "Lean"}
+        allowed = {*libraries, *helpers, source.stem, "Checks", "Mathlib", "Lean"}
         imports = set()
         for path in sources:
             for module in imported_modules(path.read_text()):
                 self.assertIn(module.split(".")[0], allowed)
-                if module.startswith(library + "."):
+                if module.startswith(tuple(lib + "." for lib in libraries)):
                     imports.add(project / (module.replace(".", "/") + ".lean"))
         self.assertEqual(modules, imports)
         pins = {project / name for name in ("lakefile.toml", "lake-manifest.json", "lean-toolchain")}
@@ -157,6 +159,21 @@ class PublicBoundaryTests(unittest.TestCase):
         expected = {"cancellation", "gap_budget", "back_to_metabolite", "one_missing_bit"}
         self.assertEqual(names, {"MissingBit.Notebook." + n for n in expected})
 
+    def test_one_bit_project_is_self_contained(self) -> None:
+        """Only the new notebook gets a page, with all eight proof checks."""
+        project = ROOT / "one-bit"
+        source = project / "OneBitNotebook.lean"
+        self.assertEqual([p for p in inventory(ROOT) if p.is_relative_to(project)], [source])
+        names = self._checked_project(
+            source, "OneBit", "OneBitLimits", "MissingBit",
+            helpers=("MissingBitNotebook", "OneBitChecks", "TestLimits"),
+        )
+        expected = {
+            "one_reading", "late_reading", "larger_error", "earlier_deadline",
+            "calibrated_choices", "one_bit_iff", "tracking_from_four", "tracking_from_three",
+        }
+        self.assertEqual(names, {"OneBit.Notebook." + n for n in expected})
+
     def test_missing_bit_release_matches_the_saved_check(self) -> None:
         """Bind every Lean helper and Lake pin to the reviewed saved results."""
         inputs = "".join(
@@ -168,6 +185,19 @@ class PublicBoundaryTests(unittest.TestCase):
         self.assertEqual(
             hashlib.sha256(inputs.encode()).hexdigest(),
             "306c6480117290a6d7a310b98ee57128116855411b1abd102a7b2f0e08594ca1",
+        )
+
+    def test_one_bit_release_matches_the_saved_check(self) -> None:
+        """Bind all three proof libraries, top-level sources and pins to the eight checks."""
+        inputs = "".join(
+            f"{path} {digest}\n" for path, digest in sorted(notebook_hashes(ROOT).items())
+            if path.startswith("one-bit/")
+        )
+        self.assertEqual(len(inputs.splitlines()), 54)
+        # Refresh only after rebuilding, auditing and rechecking the complete project.
+        self.assertEqual(
+            hashlib.sha256(inputs.encode()).hexdigest(),
+            "055b8a8cfbbbc828b582311daff19bdb35c8b3d821f7f2ff4cd5d239466f5ca1",
         )
 
     def test_research_notebooks_share_one_library(self) -> None:
