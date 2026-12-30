@@ -4,6 +4,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const {pathToFileURL} = require('node:url');
 const {chromium} = require('playwright');
+const {RESEARCH} = require('./research.cjs');
 
 // A walkthrough's map is the helper's page, published as drawn: it runs a script
 // and loads KaTeX from cdnjs with Subresource Integrity. Load it
@@ -127,13 +128,14 @@ async function checkReader(page, entry) {
   else assert.equal(label, `Saved check · ${entry.claims} proofs passed`);
   assert.equal(await page.locator('.signature').count(), count[path.basename(entry.html)] || 0);
   assert.equal(await page.locator('.project-claim article.claim').count(), entry.claims);
+  const project = RESEARCH[entry.html];
   for (const width of [1100, 860, 820, 390, 320]) {
     await page.setViewportSize({width, height: 760});
-    if (entry.html === 'biochemical/SAIFResources.html') {
+    if (project?.equations) {
       const model = page.locator('.math-display').first();
-      assert.equal(await model.locator('mtr').count(), 5, 'Show one model equation per row');
+      assert.equal(await model.locator('mtr').count(), project.equations, 'Show one model equation per row');
       assert.ok(await model.evaluate(node => node.scrollWidth <= node.clientWidth + 1),
-        `Five equations must fit at ${width}px`);
+        `All model equations must fit at ${width}px`);
     }
     const contents = page.locator('.jump > summary:visible, .export-layout > .export-outline:visible');
     assert.equal(await contents.count(), 1, `Missing or duplicate contents at ${width}px`);
@@ -151,6 +153,13 @@ async function checkReader(page, entry) {
     nodes.every(node => node.scrollWidth <= node.clientWidth + 1)), 'Clipped claim graph dependency');
   await page.locator('#source-tab').click();
   assert.ok(await page.locator('#source-view').isVisible(), 'Missing Lean source');
+  if (project?.folder) {
+    const file = path.basename(entry.html, '.html') + '.lean';
+    const source = await fs.readFile(path.join(__dirname, '../..', project.folder, file), 'utf8');
+    // Glitnir renders an empty source line as a single space.
+    const lines = await page.locator('#source-view table tr td:last-child').allTextContents();
+    assert.deepEqual(lines, source.trimEnd().split('\n').map(line => line || ' '), file);
+  }
   await page.locator('#document-tab').click();
   await page.setViewportSize({width: 1100, height: 760});
 }

@@ -5,7 +5,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const RESEARCH = {
-  'biochemical/SAIFResources.html': {slug: 'saif-resources', archive: 'SAIFResources', folder: 'biochemical'},
+  'biochemical/MissingBitNotebook.html': {slug: 'missing-bit', archive: 'MissingBit', folder: 'missing-bit', equations: 4},
+  'biochemical/SAIFResources.html': {slug: 'saif-resources', archive: 'SAIFResources', folder: 'biochemical', equations: 5},
   'navier-stokes/ThreeWavesNotebook.html': {slug: 'three-waves', archive: 'PeriodicFlow_example'},
   'navier-stokes/OrderGapNotebook.html': {slug: 'verification-orders', archive: 'PeriodicFlow_orders'},
   'navier-stokes/TransferRatioNotebook.html': {slug: 'transfer-ratio', archive: 'PeriodicFlow_transfer'},
@@ -58,11 +59,17 @@ function portableReader(page, entry, revision) {
   return result;
 }
 
-function exportReaders(root, topic = 'navier-stokes') {
+// The biochemical gallery topic contains two independent projects.
+// Refresh one edition without changing the source pin of its neighbour.
+function readerPages(edition) {
+  return Object.keys(RESEARCH).filter(html => (RESEARCH[html].folder || 'navier-stokes') === edition);
+}
+
+function exportReaders(root, edition = 'navier-stokes') {
   const {revision, notebooks} = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
   const project = path.resolve(__dirname, '../..');
-  const pages = Object.keys(RESEARCH).filter(html => html.startsWith(topic + '/'));
-  assert.ok(pages.length, 'Unknown topic ' + topic);
+  const pages = readerPages(edition);
+  assert.ok(pages.length, 'Unknown edition ' + edition);
   for (const html of pages) {
     const folder = RESEARCH[html].folder || 'research/PeriodicFlow';
     const output = path.join(project, folder.split('/')[0], 'html');
@@ -76,5 +83,5 @@ function exportReaders(root, topic = 'navier-stokes') {
   }
 }
 
-module.exports = {RESEARCH, showBindings, portableReader};
+module.exports = {RESEARCH, showBindings, portableReader, readerPages};
 if (require.main === module) exportReaders(process.argv[2], process.argv[3]);

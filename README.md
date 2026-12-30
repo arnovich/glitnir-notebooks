@@ -4,7 +4,7 @@ Worked mathematical notebooks in Lean, presented with [Glitnir](https://glitnir.
 The collection covers parity, proof by cases, insertion sort, scalar decay, linear systems, biochemical feedback and the Navier–Stokes equations.
 
 Each notebook is a `.lean` file with Markdown prose in Lean comments. The
-[notebook gallery](https://notebooks.gimlelabs.com/) brings together twelve
+[notebook gallery](https://notebooks.gimlelabs.com/) brings together thirteen
 notebooks with saved checks and two unchecked walkthroughs. Read the
 explanations, explore the claim graphs or inspect the Lean source without
 installing any software. The [biochemical](#biochemical-systems) and [Navier–Stokes](#navierstokes) notebooks also
@@ -39,7 +39,7 @@ lake exe cache get
 lake build
 ```
 
-Expect one warning for the deliberate `sorry` in ScalarDecay. All twelve
+Expect one warning for the deliberate `sorry` in ScalarDecay. All thirteen
 notebooks build independently of Glitnir. Glitnir renders the notebooks and
 records the results of proof checks.
 
@@ -60,6 +60,13 @@ Each [gallery entry](https://notebooks.gimlelabs.com/) links
 to its rendered notebook and exact Lean source revision.
 
 ## Biochemical systems
+
+[Can one missing bit defeat every production schedule?](https://gimlelabs.com/research-notes/missing-bit/)
+compares a fixed production schedule and a rule that reads the current metabolite level.
+The [Glitnir notebook](https://gimlelabs.com/research-notes/missing-bit/notebook.html)
+shows why the difference between two runs cannot stay small enough.
+Read the [Lean source](missing-bit/MissingBitNotebook.lean) or check the proof with
+the [standalone project](missing-bit/README.md).
 
 [Can a feedback loop stay within budget no matter when the load arrives?](https://gimlelabs.com/research-notes/saif-resources/)
 follows a five-variable model for 100 time units. The [Glitnir notebook](https://gimlelabs.com/research-notes/saif-resources/notebook.html)

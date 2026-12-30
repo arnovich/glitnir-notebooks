@@ -1,5 +1,6 @@
 """Keep restricted notebooks out of the public gallery repository."""
 
+import hashlib
 import json
 import tomllib
 import unittest
@@ -103,19 +104,18 @@ class PublicBoundaryTests(unittest.TestCase):
         self.assertEqual(select_notebooks(["lean436/lean-toolchain"], ROOT), names)
         self.assertTrue(set(names).isdisjoint(recheck_matrix("all", ROOT, public_only=True)["notebook"]))
 
-    def test_biochemical_project_is_self_contained(self) -> None:
-        """Only the annotated notebook is exported. All supporting files are pinned inputs."""
-        project = ROOT / "biochemical"
-        source = project / "SAIFResources.lean"
+    def _checked_project(self, source: Path, library: str) -> set[str]:
+        """Check a standalone project and return its distinct saved claim names."""
+        project = source.parent
         self.assertEqual(inventory(ROOT, only=[source.stem]), [source])
-        self.assertEqual(check_bundles(ROOT, only=[source.stem]), (1, 6))
         results = source.with_suffix(".glitnir.json")
-        claims = json.loads(results.read_text())["claims"]
-        expected = {
-            "output_balance", "combined_balance", "reduced_supply",
-            "synthesis_balance", "loaded_rate", "any_switch",
-        }
-        self.assertEqual({claim["name"] for claim in claims}, {"SAIF.Notebook." + n for n in expected})
+        record = json.loads(results.read_text())
+        self.assertIsNone(record.get("withheld"))
+        claims = record["claims"]
+        self.assertTrue(claims)
+        names = {claim["name"] for claim in claims}
+        self.assertEqual(len(names), len(claims))
+        self.assertEqual(check_bundles(ROOT, only=[source.stem]), (1, len(claims)))
         for claim in claims:
             self.assertEqual(claim["status"], "checked")
             self.assertLessEqual(
@@ -123,15 +123,16 @@ class PublicBoundaryTests(unittest.TestCase):
                 {"propext", "Classical.choice", "Quot.sound"},
             )
         hashes = notebook_hashes(ROOT)
-        self.assertIn("biochemical/SAIFResources.glitnir.json", hashes)
-        modules = set(project.glob("SAIF/*.lean"))
+        self.assertIn(results.relative_to(ROOT).as_posix(), hashes)
+        modules = set((project / library).glob("*.lean"))
+        self.assertTrue(modules)
         sources = modules | set(project.glob("*.lean"))
-        allowed = {"SAIF", "SAIFResources", "Checks", "Mathlib", "Lean"}
+        allowed = {library, source.stem, "Checks", "Mathlib", "Lean"}
         imports = set()
         for path in sources:
             for module in imported_modules(path.read_text()):
                 self.assertIn(module.split(".")[0], allowed)
-                if module.startswith("SAIF."):
+                if module.startswith(library + "."):
                     imports.add(project / (module.replace(".", "/") + ".lean"))
         self.assertEqual(modules, imports)
         pins = {project / name for name in ("lakefile.toml", "lake-manifest.json", "lean-toolchain")}
@@ -139,6 +140,35 @@ class PublicBoundaryTests(unittest.TestCase):
             relative = path.relative_to(ROOT).as_posix()
             self.assertIn(relative, hashes)
             self.assertEqual(select_notebooks([relative], ROOT), [source.stem])
+        return names
+
+    def test_biochemical_project_is_self_contained(self) -> None:
+        """The sAIF project keeps all six checked claims and its own dependencies."""
+        names = self._checked_project(ROOT / "biochemical/SAIFResources.lean", "SAIF")
+        expected = {
+            "output_balance", "combined_balance", "reduced_supply",
+            "synthesis_balance", "loaded_rate", "any_switch",
+        }
+        self.assertEqual(names, {"SAIF.Notebook." + n for n in expected})
+
+    def test_missing_bit_project_is_self_contained(self) -> None:
+        """The second biochemical page has a separate checked project and inputs."""
+        names = self._checked_project(ROOT / "missing-bit/MissingBitNotebook.lean", "MissingBit")
+        expected = {"cancellation", "gap_budget", "back_to_metabolite", "one_missing_bit"}
+        self.assertEqual(names, {"MissingBit.Notebook." + n for n in expected})
+
+    def test_missing_bit_release_matches_the_saved_check(self) -> None:
+        """Bind every Lean helper and Lake pin to the reviewed saved results."""
+        inputs = "".join(
+            f"{path} {digest}\n" for path, digest in sorted(notebook_hashes(ROOT).items())
+            if path.startswith("missing-bit/")
+        )
+        self.assertEqual(len(inputs.splitlines()), 19)
+        # Refresh only after rebuilding, auditing and rechecking the complete project.
+        self.assertEqual(
+            hashlib.sha256(inputs.encode()).hexdigest(),
+            "306c6480117290a6d7a310b98ee57128116855411b1abd102a7b2f0e08594ca1",
+        )
 
     def test_research_notebooks_share_one_library(self) -> None:
         """Only approved modules get pages, while all proofs are gallery inputs."""

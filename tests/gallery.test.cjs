@@ -436,3 +436,40 @@ test('the biochemical result links the exact source, research note and standalon
     assert.throws(() => portableReader(page, {...entry, source_url: source_url.replace('biochemical/', 'research/')}, revision));
   } finally { index.window.close(); dom.window.close(); }
 });
+
+test('both biochemical notebooks retain their own source projects and downloads', () => {
+  const {portableReader, readerPages, RESEARCH} = require('../scripts/gallery/research.cjs');
+  const revision = 'a'.repeat(40);
+  const projects = [
+    ['biochemical', 'SAIFResources', 'saif-resources', 'SAIFResources.zip', 5],
+    ['missing-bit', 'MissingBitNotebook', 'missing-bit', 'MissingBit.zip', 4],
+  ];
+  const entries = projects.map(([folder, stem]) => ({
+    html: 'biochemical/' + stem + '.html',
+    source_url: `https://github.com/arnovich/glitnir-notebooks/blob/${revision}/${folder}/${stem}.lean`,
+    snapshot: {file: stem + '.lean'},
+    source_sha256: 'abc',
+    claims: 2,
+  }));
+  const index = new JSDOM(galleryIndex({repository: 'arnovich/glitnir-notebooks', revision}, entries));
+  try {
+    const links = [...index.window.document.querySelectorAll('#biochemical li a')];
+    assert.deepEqual(links.map(a => a.getAttribute('href')).sort(), entries.map(e => e.html).sort());
+    assert.match(links.find(a => a.getAttribute('href') === entries[1].html).textContent, /missing bit/);
+  } finally { index.window.close(); }
+  for (const [i, [folder, , slug, archive, equations]] of projects.entries()) {
+    const entry = entries[i];
+    assert.deepEqual(readerPages(folder), [entry.html]);
+    assert.equal(RESEARCH[entry.html].equations, equations);
+    const dom = new JSDOM('<div class="app"></div><summary>Saved check · 2 proofs passed</summary><p>source SHA-256 abc</p>');
+    try {
+      addNotebookNavigation(dom.window.document, entry);
+      const html = portableReader(dom.serialize(), entry, revision);
+      const note = 'https://gimlelabs.com/research-notes/' + slug + '/';
+      assert.ok(html.includes('href="' + note + '"'));
+      assert.ok(html.includes('href="' + note + archive + '"'));
+      assert.ok(html.includes('href="' + entry.source_url + '"'));
+      assert.ok(!html.includes(projects[1 - i][3]));
+    } finally { dom.window.close(); }
+  }
+});

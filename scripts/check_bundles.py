@@ -187,7 +187,7 @@ class ResearchProject(NamedTuple):
     pins: dict[str, str]
 
 
-# Both Lean 4.36 projects pin Mathlib v4.36.0 and every transitive Git URL
+# These Lean 4.36 projects pin Mathlib v4.36.0 and every transitive Git URL
 # and commit. Review both files together before updating these hashes.
 RESEARCH_PROJECTS = {
     "research": ResearchProject(
@@ -210,6 +210,14 @@ RESEARCH_PROJECTS = {
         {
             "lakefile.toml": "e0832f9e0e3bac58582e916d8116d2ceed054fadaed98b83e042df334e5e4352",
             "lake-manifest.json": "34fe9f790242095c757bc9b0f66a0408e1f430968d06bf619adc95210675d470",
+        },
+    ),
+    "missing-bit": ResearchProject(
+        "MissingBit",
+        (Path("MissingBitNotebook.lean"),),
+        {
+            "lakefile.toml": "58bdfb2f8f77553fe5d71cad28e51d038cc43964e26ee6dc9a68a9cbfecb6519",
+            "lake-manifest.json": "f534a95d7c4cba587a0523a491cdfd3c06b061801b3b5a6f14877d0d8b651e73",
         },
     ),
 }
