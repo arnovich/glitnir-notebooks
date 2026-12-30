@@ -1,13 +1,13 @@
 # Glitnir notebooks
 
 Worked mathematical notebooks in Lean, presented with [Glitnir](https://glitnir.gimlelabs.com/).
-The collection covers parity, proof by cases, insertion sort, scalar decay, linear systems and the Navier–Stokes equations.
+The collection covers parity, proof by cases, insertion sort, scalar decay, linear systems, biochemical feedback and the Navier–Stokes equations.
 
 Each notebook is a `.lean` file with Markdown prose in Lean comments. The
-[notebook gallery](https://notebooks.gimlelabs.com/) brings together eleven
+[notebook gallery](https://notebooks.gimlelabs.com/) brings together twelve
 notebooks with saved checks and two unchecked walkthroughs. Read the
 explanations, explore the claim graphs or inspect the Lean source without
-installing any software. The [Navier–Stokes notebooks](#navierstokes) also
+installing any software. The [biochemical](#biochemical-systems) and [Navier–Stokes](#navierstokes) notebooks also
 accompany the [Gimle Research Notes](https://gimlelabs.com/research-notes/).
 
 | Matching Fibonacci streams | Comparing Jordan chains |
@@ -39,7 +39,7 @@ lake exe cache get
 lake build
 ```
 
-Expect one warning for the deliberate `sorry` in ScalarDecay. All eleven
+Expect one warning for the deliberate `sorry` in ScalarDecay. All twelve
 notebooks build independently of Glitnir. Glitnir renders the notebooks and
 records the results of proof checks.
 
@@ -58,6 +58,14 @@ For notebook authoring with agents, see
 
 Each [gallery entry](https://notebooks.gimlelabs.com/) links
 to its rendered notebook and exact Lean source revision.
+
+## Biochemical systems
+
+[Can a feedback loop stay within budget no matter when the load arrives?](https://gimlelabs.com/research-notes/saif-resources/)
+follows a five-variable model for 100 time units. The [Glitnir notebook](https://gimlelabs.com/research-notes/saif-resources/notebook.html)
+derives two cumulative bounds for every switch time, including both endpoints.
+Open the [Lean source](biochemical/SAIFResources.lean) or follow the
+[standalone project instructions](biochemical/README.md) to check the proof with Lean and Mathlib.
 
 ## Navier–Stokes
 

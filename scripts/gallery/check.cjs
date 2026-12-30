@@ -129,6 +129,12 @@ async function checkReader(page, entry) {
   assert.equal(await page.locator('.project-claim article.claim').count(), entry.claims);
   for (const width of [1100, 860, 820, 390, 320]) {
     await page.setViewportSize({width, height: 760});
+    if (entry.html === 'biochemical/SAIFResources.html') {
+      const model = page.locator('.math-display').first();
+      assert.equal(await model.locator('mtr').count(), 5, 'Show one model equation per row');
+      assert.ok(await model.evaluate(node => node.scrollWidth <= node.clientWidth + 1),
+        `Five equations must fit at ${width}px`);
+    }
     const contents = page.locator('.jump > summary:visible, .export-layout > .export-outline:visible');
     assert.equal(await contents.count(), 1, `Missing or duplicate contents at ${width}px`);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -200,10 +206,16 @@ async function main() {
       await page.setViewportSize({width, height: 850});
       await page.goto(pathToFileURL(path.join(root, 'index.html')).href);
       assert.equal(await page.locator('.notebook-title').count(), manifest.notebooks.length);
-      if (width > 850 && await page.locator('.catalog > .topic').count() === 4) {
+      if (width > 850 && await page.locator('.catalog > .walkthroughs:nth-child(n+4)').count()) {
         const columns = await page.locator('#walkthroughs header, #walkthroughs li')
           .evaluateAll(items => items.map(item => Math.round(item.getBoundingClientRect().left)));
         assert.equal(new Set(columns).size, Math.min(3, columns.length), 'Walkthroughs should share the desktop row');
+      }
+      if (width > 850 && await page.locator('#biochemical:nth-child(3) + #navier-stokes').count()) {
+        const [systems, feedback] = await page.locator('#circuits, #biochemical')
+          .evaluateAll(items => items.map(item => item.getBoundingClientRect()));
+        assert.equal(feedback.left, systems.left);
+        assert.ok(feedback.top > systems.bottom, 'Each subject needs its own row in the middle column');
       }
       const galleryImagesOK = await page.locator('img').evaluateAll(images => images.every(image => image.complete && image.naturalWidth > 0));
       assert.ok(galleryImagesOK, 'Gallery image failed to load');

@@ -39,6 +39,7 @@ from urllib.parse import quote
 
 from scripts.check_bundles import (
     PUBLIC_NOTEBOOK_PROJECTS,
+    RESEARCH_PROJECTS,
     check_bundles,
     check_results,
     notebook_paths,
@@ -75,6 +76,15 @@ INPUTS = (
     "research/lakefile.toml",
     "research/lake-manifest.json",
     "research/lean-toolchain",
+    "biochemical/SAIF",
+    "biochemical/SAIF.lean",
+    "biochemical/SAIFResources.lean",
+    "biochemical/SAIFResources.glitnir.json",
+    "biochemical/Checks.lean",
+    "biochemical/Audit.lean",
+    "biochemical/lakefile.toml",
+    "biochemical/lake-manifest.json",
+    "biochemical/lean-toolchain",
     "walkthroughs",
 )
 GLITNIR_TRANSIENT_SUFFIXES = (
@@ -96,7 +106,7 @@ def public_notebook_paths(root: Path) -> list[Path]:
         project = notebook_project_root(root, path)
         if project not in projects:
             continue
-        if project.name != "research" and path.parent.parent != project / "examples":
+        if project.name not in RESEARCH_PROJECTS and path.parent.parent != project / "examples":
             raise ValueError(f"Public gallery notebook must be under examples/<topic>/: {path}")
         public.append(path)
     return public
@@ -140,7 +150,9 @@ def notebook_hashes(root: Path) -> dict[str, str]:
             subdirectories[:] = sorted(
                 name for name in subdirectories if here / name != root / FETCHED
             )
-            if relative in {"research/PeriodicFlow", "lean436/examples", "public/examples"}:
+            if relative in {
+                "research/PeriodicFlow", "biochemical/SAIF", "lean436/examples", "public/examples"
+            }:
                 names = [name for name in names if not name.endswith(GLITNIR_TRANSIENT_SUFFIXES)]
             files.extend(here / name for name in names if (here / name).is_file())
     return {
@@ -310,6 +322,8 @@ def prepare_notebook(
     project = notebook_project_root(root, path)
     if project.name == "research":
         page = Path("navier-stokes") / path.name
+    elif project.name == "biochemical":
+        page = Path("biochemical") / path.name
     else:
         page = path.resolve().relative_to(project / "examples")
     with _saved_notebook(path) as notebook:

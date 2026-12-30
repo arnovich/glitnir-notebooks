@@ -411,3 +411,28 @@ test('the portable research reader has pinned source and absolute note and archi
   assert.throws(() => portableReader(page, {...entry, source_sha256: 'bad'}, revision));
   assert.throws(() => portableReader(page, {...entry, claims: 7}, revision));
 });
+
+test('the biochemical result links the exact source, research note and standalone project', () => {
+  const {portableReader} = require('../scripts/gallery/research.cjs');
+  const revision = 'a'.repeat(40);
+  const html = 'biochemical/SAIFResources.html';
+  const file = 'SAIFResources.lean';
+  const source_url = `https://github.com/arnovich/glitnir-notebooks/blob/${revision}/biochemical/${file}`;
+  const entry = {html, source_url, source_sha256: 'abc', claims: 6, snapshot: {file}};
+  const index = new JSDOM(galleryIndex({repository: 'arnovich/glitnir-notebooks', revision}, [entry]));
+  const dom = new JSDOM('<div class="app"></div><summary>Saved check · 6 proofs passed</summary><p>source SHA-256 abc</p>');
+  try {
+    const topic = index.window.document.querySelector('#biochemical');
+    assert.equal(topic?.querySelector('h2').textContent, 'Biochemical systems');
+    assert.equal(topic.querySelector('li a').getAttribute('href'), html);
+    assert.ok(topic.querySelector('li p').textContent.includes('100'));
+    addNotebookNavigation(dom.window.document, entry);
+    const page = dom.serialize();
+    const portable = portableReader(page, entry, revision);
+    const note = 'https://gimlelabs.com/research-notes/saif-resources/';
+    assert.ok(portable.includes('href="' + note + '"'));
+    assert.ok(portable.includes('href="' + note + 'SAIFResources.zip"'));
+    assert.ok(portable.includes('href="' + source_url + '"'));
+    assert.throws(() => portableReader(page, {...entry, source_url: source_url.replace('biochemical/', 'research/')}, revision));
+  } finally { index.window.close(); dom.window.close(); }
+});

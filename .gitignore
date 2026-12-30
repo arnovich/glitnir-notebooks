@@ -6,6 +6,9 @@ _site/
 .gallery-cache/
 recheck-report/
 walkthroughs/_originals/
+biochemical/*.glitnir-inputs.json
+biochemical/.*.glitnir.json.lock
+biochemical/*.glitnir-observations.json
 lean436/**/*.glitnir-inputs.json
 lean436/**/.*.glitnir.json.lock
 lean436/**/*.glitnir-observations.json

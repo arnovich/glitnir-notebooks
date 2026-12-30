@@ -93,22 +93,31 @@ class GalleryTests(unittest.TestCase):
                 inventory(root)
 
     def test_research_page_links_to_its_canonical_source(self) -> None:
-        """The public route stays independent of the shared Lake project layout."""
+        """The public route stays independent of the Lake project layout."""
         root = Path(__file__).resolve().parents[1]
-        source = "research/PeriodicFlow/ThreeWavesNotebook.lean"
-        notebook = FakeNotebook(root / source, {"svg": "<svg/>"})
-        with tempfile.TemporaryDirectory() as cache, mock.patch(
-            "scripts.build_gallery._saved_notebook", return_value=notebook
-        ):
-            entry = prepare_notebook(root / source, root, Path(cache))
-        self.assertEqual(entry["path"], source)
-        self.assertEqual(entry["html"], "navier-stokes/ThreeWavesNotebook.html")
+        routes = {
+            "research/PeriodicFlow/ThreeWavesNotebook.lean": "navier-stokes/ThreeWavesNotebook.html",
+            "biochemical/SAIFResources.lean": "biochemical/SAIFResources.html",
+        }
+        for source, html in routes.items():
+            notebook = FakeNotebook(root / source, {"svg": "<svg/>"})
+            with self.subTest(source=source), tempfile.TemporaryDirectory() as cache, mock.patch(
+                "scripts.build_gallery._saved_notebook", return_value=notebook
+            ):
+                entry = prepare_notebook(root / source, root, Path(cache))
+                self.assertEqual(entry["path"], source)
+                self.assertEqual(entry["html"], html)
 
     def test_research_exports_and_local_artifacts_are_not_inputs(self) -> None:
         """A later commit of generated HTML can still reference the source revision."""
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             for name in (
+                "biochemical/html/SAIFResources.html",
+                "biochemical/.lake/packages/mathlib/Mathlib.lean",
+                "biochemical/.SAIFResources.glitnir.json.lock",
+                "biochemical/SAIFResources.glitnir-observations.json",
+                "biochemical/SAIFResources.glitnir-inputs.json",
                 "research/html/ThreeWavesNotebook.html",
                 "research/README.md",
                 "research/.lake/packages/mathlib/Mathlib.lean",

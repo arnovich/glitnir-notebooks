@@ -1,0 +1,244 @@
+{
+  "claims": [
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "1293112a74c13b1d4f0587eca9cab559478638f5789fad53c36c1ab46fbd3897",
+      "end_line": 41,
+      "name": "SAIF.Notebook.output_balance",
+      "prefix_sha256": "16a4b9704d180efea088a41af19b10fc0864e53164559d49071599d5a62ce4e6",
+      "proposition_sha256": "0a2be430724f4c4dba58c6e4dfcdfbb05ec410749e7ee83db8dabee2cdd4dbac",
+      "start_line": 37,
+      "status": "checked",
+      "type": "\u2200 (p : SAIF.State) (L : Real),\n  Eq (instHAdd.hAdd (SAIF.field L p 1) (SAIF.field L p 4))\n    (instHAdd.hAdd (instHSub.hSub (p 0) (instHAdd.hAdd (p 1) (p 4))) (instHMul.hMul (4 / 5) (p 4)))",
+      "type_sha256": "4f38a0cf5ba9544df4269262ccf8684fd572d11457a29a9c963a533c9537e645",
+      "uses": []
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "8f4397d3d31ac3dda5c72657da8a3c99616dd8885227af6d5a91c139db71eb2d",
+      "end_line": 54,
+      "name": "SAIF.Notebook.combined_balance",
+      "prefix_sha256": "86a6ca034563574706c7ed9c8ae25c2025fe892a2b3a4ccdf9e923d322d689e8",
+      "proposition_sha256": "8afda7dbd143bfeb9a382f3dd0985af968d2e9805b9fb1343ac7aecc8af850ec",
+      "start_line": 49,
+      "status": "checked",
+      "type": "\u2200 (p : SAIF.State) (L : Real),\n  Eq\n    (instHAdd.hAdd (instHAdd.hAdd (SAIF.field L p 0) (instHAdd.hAdd (SAIF.field L p 1) (SAIF.field L p 4)))\n      (instHSub.hSub (SAIF.field L p 3) (SAIF.field L p 2)))\n    (instHSub.hSub (instHSub.hSub (instHSub.hSub (SAIF.control p) 2) (instHDiv.hDiv (p 4) 5))\n      (instHMul.hMul (3 / 100) (instHSub.hSub (p 3) (p 2))))",
+      "type_sha256": "17ed2ab88727f0127ddb43b21615697c6606860ec1eea5a3f989ac13a62663af",
+      "uses": []
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "e34d72b67e1cd20fdde2773a52677dcb31e9f69cc78f9ffd31afea79ad46f205",
+      "end_line": 71,
+      "name": "SAIF.Notebook.reduced_supply",
+      "prefix_sha256": "823a37cb1f828de7c01575e8c967c35f22071aee780be92e6fa892296879a165",
+      "proposition_sha256": "09ceeae0e2ba8d4f23a91cf27554e286a6c294044fc4e574c00564358ab3446d",
+      "start_line": 67,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 (p : SAIF.State), Real.instLE.le (1 / 5) (p 3) \u2192 Real.instLT.1 (SAIF.control p) 2",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 (p : SAIF.State), Real.instLE.le (1 / 5) (p 3) \u2192 Real.instLT.lt (SAIF.control p) 2",
+      "type_sha256": "ec9afee91f255303dfc566aba2e70f9fd6ebe9088d788280ba2db9f1fb454479",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SAIF.Model",
+          "name": "SAIF.kappa_pos"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "724c6b1f85c772263d254ff60dd96946b575603b73bee6d7f815904a52cbbda6",
+      "end_line": 91,
+      "name": "SAIF.Notebook.synthesis_balance",
+      "prefix_sha256": "73e0cbc7ff8e610a363bd9ce05a87a3efeb1eb50e05c5c43b269ebe84d8966e1",
+      "proposition_sha256": "fdb38eb2b611d4ac97211590e0ec8a0504d78fa33e5328e709872ce1275c502b",
+      "start_line": 85,
+      "status": "checked",
+      "type": "\u2200 (p : SAIF.State) (L : Real),\n  Eq\n    (instHSub.hSub (instHSub.hSub (SAIF.field L p 3) (SAIF.field L p 2))\n      (instHMul.hMul (3 / 100) (instHAdd.hAdd (SAIF.field L p 1) (SAIF.field L p 4))))\n    (instHAdd.hAdd\n      (instHSub.hSub (instHSub.hSub (instHMul.hMul (53 / 50) (p 1)) 2)\n        (instHMul.hMul (3 / 100)\n          (instHAdd.hAdd (instHAdd.hAdd (p 0) (instHAdd.hAdd (p 1) (p 4))) (instHSub.hSub (p 3) (p 2)))))\n      (instHMul.hMul (9 / 250) (p 4)))",
+      "type_sha256": "cbb6b49522c7d6baed9dd0ea512a295053456456e200c2bb2c833da001c98b09",
+      "uses": []
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "85a8a23e62968e008bb3dc6ce5261470c36ce7a4dbf7252a02fe5a528fab8676",
+      "end_line": 111,
+      "name": "SAIF.Notebook.loaded_rate",
+      "prefix_sha256": "c6849b40695288487d714d9cb63fc1973d8137d0fc1fdd5d2be3204dcbee6797",
+      "proposition_sha256": "13e5beb64f453b18d38e7f7508585dbbd4efa45384e9e88ff57cc472651b543b",
+      "start_line": 107,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 (p : SAIF.State),\n  Real.instLE.le (instHAdd.hAdd (p 0) (instHMul.hMul (18 / 5) (instHAdd.hAdd (p 1) (p 4)))) (429 / 25) \u2192\n    Real.instLE.1 (SAIF.field 2 p 1) (instHMul.hMul (instHSub.hSub (33 / 5) (p 4)) (instHSub.hSub (13 / 5) (p 1)))",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 (p : SAIF.State),\n  Real.instLE.le (instHAdd.hAdd (p 0) (instHMul.hMul (18 / 5) (instHAdd.hAdd (p 1) (p 4)))) (429 / 25) \u2192\n    Real.instLE.le (SAIF.field 2 p 1) (instHMul.hMul (instHSub.hSub (33 / 5) (p 4)) (instHSub.hSub (13 / 5) (p 1)))",
+      "type_sha256": "fb2443e9ddc52a36de7fbe31e0ecfb69600439873ea569766c1fbc61f19c7974",
+      "uses": []
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "bf95652cf50838693c3f85f4fbefb5c75aa1b8c3aeeb3debbe3381d33ad29cbb",
+      "end_line": 134,
+      "name": "SAIF.Notebook.any_switch",
+      "prefix_sha256": "74b091c196385ca13203eae55897e172816409f02669bb31f4c86b4c417af36b",
+      "proposition_sha256": "f7076f6329f00557893d46e9e79ee2fcc7d4ae4a19e96b99717180896ab15386",
+      "start_line": 120,
+      "status": "checked",
+      "type": "\u2200 (\u03c4 : Real),\n  Set.instMembership.mem (Set.Icc 0 100) \u03c4 \u2192\n    Exists fun X =>\n      And (SAIF.Run \u03c4 X)\n        (And (\u2200 (t : Real), Set.instMembership.mem (Set.Icc 0 100) t \u2192 \u2200 (i : Fin 5), Real.instLE.le 0 (X t i))\n          (And (\u2200 (t : Real), Set.instMembership.mem (Set.Icc 0 100) t \u2192 Real.instLE.le (X t 1) (13 / 5))\n            (And\n              (\u2200 (t : Real),\n                Set.instMembership.mem (Set.Icc 0 100) t \u2192 Real.instLE.le (instHAdd.hAdd (X t 2) (X t 3)) 8)\n              (And (\u2200 (t : Real), Set.instMembership.mem (Set.Icc 0 100) t \u2192 Real.instLE.le (SAIF.control (X t)) 4)\n                (And\n                  (Real.instLE.le (intervalIntegral (fun t => SAIF.control (X t)) 0 100 Real.measureSpace.volume)\n                    (1306 / 5))\n                  (And\n                    (Real.instLE.le (intervalIntegral (fun t => instHAdd.hAdd 2 (X t 1)) 0 100 Real.measureSpace.volume)\n                      420)\n                    (\u2200 (Y : Real \u2192 SAIF.State),\n                      SAIF.Run \u03c4 Y \u2192\n                        (\u2200 (t : Real),\n                            Set.instMembership.mem (Set.Icc 0 100) t \u2192\n                              Real.instLT.lt 0 (instHAdd.hAdd SAIF.kappa (Y t 3))) \u2192\n                          Set.EqOn X Y (Set.Icc 0 100))))))))",
+      "type_sha256": "3ac15b1f6176783278c78adb5dbcbe79af4832cd178e87c60f521160d918a5b7",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SAIF.Resources",
+          "name": "SAIF.ResourceBounds.unique"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.Resources",
+          "name": "SAIF.ResourceBounds.controller"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.Peak",
+          "name": "SAIF.peak"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.Resources",
+          "name": "SAIF.ResourceBounds.nonnegative"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.Resources",
+          "name": "SAIF.ResourceBounds.run"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.Resources",
+          "name": "SAIF.ResourceBounds.synthesis"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.Resources",
+          "name": "SAIF.resources_at"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.Resources",
+          "name": "SAIF.ResourceBounds.after"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.Resources",
+          "name": "SAIF.ResourceBounds.supply"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.Resources",
+          "name": "SAIF.ResourceBounds.before"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.Resources",
+          "name": "SAIF.ResourceBounds.material"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.Resources",
+          "name": "SAIF.ResourceBounds.actuation"
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "check": "c4d8749e3f1631d84e72bd0d24e74faeb5dcb7faa6e9d107e8d7093f3548d683",
+    "fingerprint": "3e9f0fba38b2f4744526d4d3cef79326bc0cc9683fde93d69d7435bd8a91a27f"
+  },
+  "format": "glitnir.project-checks/v2",
+  "source_sha256": "e700c8d99cc460ec21bde0f3252fa350082a2e633f3b20b15e05595be08db562",
+  "withheld": null
+}

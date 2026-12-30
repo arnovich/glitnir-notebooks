@@ -95,6 +95,29 @@ class PublicProjectTests(unittest.TestCase):
         """The two projects have independent dependency environments."""
         self.assertEqual(select_notebooks(["lake-manifest.json"], self.root), ["Example"])
 
+    def test_biochemical_inventory_requires_reviewed_sources_and_pins(self) -> None:
+        """Forbid extra notebooks, stray saved results and changes to either Lake pin."""
+        project = add_research_corpus(self.root, "biochemical")
+        for name in ("Other.lean", "SAIF/OtherNotebook.lean", "SAIF/Model.glitnir.json"):
+            with self.subTest(name=name):
+                extra = project / name
+                extra.write_text("")
+                with self.assertRaisesRegex(ValueError, "inventory"):
+                    notebook_paths(self.root)
+                extra.unlink()
+        for name in ("lakefile.toml", "lake-manifest.json", "lean-toolchain"):
+            with self.subTest(name=name):
+                pin = project / name
+                original = pin.read_text()
+                pin.write_text(original.replace("4.36.0", "4.35.0"))
+                with self.assertRaisesRegex(ValueError, "research|Research"):
+                    notebook_paths(self.root)
+                pin.write_text(original)
+        source = project / "SAIFResources.lean"
+        source.write_text(source.read_text() + "-- edited\n")
+        with self.assertRaisesRegex(ValueError, "other source"):
+            inventory(self.root, only=[source.stem])
+
     def test_research_imports_trigger_rechecks(self) -> None:
         """A fully qualified import follows the source notebook on updates."""
         project = add_research_corpus(self.root)

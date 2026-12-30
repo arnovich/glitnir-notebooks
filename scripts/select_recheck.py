@@ -8,7 +8,7 @@ Reads the changed paths (``git diff --name-only <base>...<head>``) and decides:
   ``.lean`` file under ``examples/`` that is no configured notebook;
 * otherwise the sorted names of the notebooks whose ``.lean`` source changed,
   plus every notebook that imports one of them (transitively). A shared Lean
-  source change under ``research/`` selects all PeriodicFlow notebooks;
+  source change in a research project selects all its notebooks;
 * an empty list when nothing needs rechecking: results files
   (``*.glitnir.json``), docs and everything else do not.
 
@@ -30,7 +30,7 @@ from pathlib import Path
 
 from scripts.check_bundles import (
     PUBLIC_NOTEBOOK_PROJECTS,
-    RESEARCH_NOTEBOOKS,
+    RESEARCH_PROJECTS,
     notebook_project_roots,
 )
 
@@ -61,8 +61,8 @@ def notebook_sources(root: Path) -> dict[str, Path]:
     """Map each configured notebook's name to its source path, relative to ``root``."""
     sources: dict[str, Path] = {}
     for project in notebook_project_roots(root):
-        if project.name == "research":
-            paths = RESEARCH_NOTEBOOKS
+        if project.name in RESEARCH_PROJECTS:
+            paths = RESEARCH_PROJECTS[project.name].notebooks
         else:
             config = tomllib.loads((project / "lakefile.toml").read_text())
             paths = tuple(
@@ -136,7 +136,7 @@ def select_notebooks(changed: Iterable[str], root: Path) -> str | list[str]:
         project, _, relative = path.partition("/")
         shared_source = path.endswith(".lean") and path not in by_path and (
             relative.startswith("examples/")
-            or (project == "research" and not relative.startswith(".lake/"))
+            or (project in RESEARCH_PROJECTS and not relative.startswith(".lake/"))
         )
         if project in projects and (relative in pins or shared_source):
             selected.update(projects[project])
