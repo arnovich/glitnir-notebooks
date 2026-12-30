@@ -200,10 +200,16 @@ async function main() {
       await page.setViewportSize({width, height: 850});
       await page.goto(pathToFileURL(path.join(root, 'index.html')).href);
       assert.equal(await page.locator('.notebook-title').count(), manifest.notebooks.length);
-      if (width > 850 && await page.locator('.catalog > .topic').count() === 4) {
+      if (width > 850 && await page.locator('.catalog > .walkthroughs:nth-child(n+4)').count()) {
         const columns = await page.locator('#walkthroughs header, #walkthroughs li')
           .evaluateAll(items => items.map(item => Math.round(item.getBoundingClientRect().left)));
         assert.equal(new Set(columns).size, Math.min(3, columns.length), 'Walkthroughs should share the desktop row');
+      }
+      if (width > 850 && await page.locator('#biochemical:nth-child(3) + #navier-stokes').count()) {
+        const [systems, feedback] = await page.locator('#circuits, #biochemical')
+          .evaluateAll(items => items.map(item => item.getBoundingClientRect()));
+        assert.equal(feedback.left, systems.left);
+        assert.ok(feedback.top > systems.bottom, 'Each subject needs its own row in the middle column');
       }
       const galleryImagesOK = await page.locator('img').evaluateAll(images => images.every(image => image.complete && image.naturalWidth > 0));
       assert.ok(galleryImagesOK, 'Gallery image failed to load');

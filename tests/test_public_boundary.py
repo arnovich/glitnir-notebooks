@@ -103,6 +103,43 @@ class PublicBoundaryTests(unittest.TestCase):
         self.assertEqual(select_notebooks(["lean436/lean-toolchain"], ROOT), names)
         self.assertTrue(set(names).isdisjoint(recheck_matrix("all", ROOT, public_only=True)["notebook"]))
 
+    def test_biochemical_project_is_self_contained(self) -> None:
+        """Only the annotated notebook is exported. All supporting files are pinned inputs."""
+        project = ROOT / "biochemical"
+        source = project / "SAIFResources.lean"
+        self.assertEqual(inventory(ROOT, only=[source.stem]), [source])
+        self.assertEqual(check_bundles(ROOT, only=[source.stem]), (1, 6))
+        results = source.with_suffix(".glitnir.json")
+        claims = json.loads(results.read_text())["claims"]
+        expected = {
+            "output_balance", "combined_balance", "reduced_supply",
+            "synthesis_balance", "loaded_rate", "any_switch",
+        }
+        self.assertEqual({claim["name"] for claim in claims}, {"SAIF.Notebook." + n for n in expected})
+        for claim in claims:
+            self.assertEqual(claim["status"], "checked")
+            self.assertLessEqual(
+                {a["name"] for a in claim["axioms"]},
+                {"propext", "Classical.choice", "Quot.sound"},
+            )
+        hashes = notebook_hashes(ROOT)
+        self.assertIn("biochemical/SAIFResources.glitnir.json", hashes)
+        modules = set(project.glob("SAIF/*.lean"))
+        sources = modules | set(project.glob("*.lean"))
+        allowed = {"SAIF", "SAIFResources", "Checks", "Mathlib", "Lean"}
+        imports = set()
+        for path in sources:
+            for module in imported_modules(path.read_text()):
+                self.assertIn(module.split(".")[0], allowed)
+                if module.startswith("SAIF."):
+                    imports.add(project / (module.replace(".", "/") + ".lean"))
+        self.assertEqual(modules, imports)
+        pins = {project / name for name in ("lakefile.toml", "lake-manifest.json", "lean-toolchain")}
+        for path in sources | pins:
+            relative = path.relative_to(ROOT).as_posix()
+            self.assertIn(relative, hashes)
+            self.assertEqual(select_notebooks([relative], ROOT), [source.stem])
+
     def test_research_notebooks_share_one_library(self) -> None:
         """Only approved modules get pages, while all proofs are gallery inputs."""
         names = [

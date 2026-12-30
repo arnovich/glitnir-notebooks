@@ -105,10 +105,10 @@ def add_public_corpus(root: Path) -> Path:
     return renamed
 
 
-def add_research_corpus(root: Path) -> Path:
-    """Copy the public research project without local builds for mutation tests."""
-    project = Path(__file__).resolve().parents[1] / "research"
-    return shutil.copytree(project, root / "research", ignore=shutil.ignore_patterns(".lake", "html"))
+def add_research_corpus(root: Path, name: str = "research") -> Path:
+    """Copy a public research project without local builds for mutation tests."""
+    project = Path(__file__).resolve().parents[1] / name
+    return shutil.copytree(project, root / name, ignore=shutil.ignore_patterns(".lake", "html"))
 
 
 ORIGINAL_SOURCE = """namespace Proj

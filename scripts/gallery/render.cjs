@@ -14,7 +14,7 @@ const {addDerivation} = require('./derivation.cjs');
 
 const RECORDED = 'Saved results, shown as recorded';
 const escape = value => String(value).replace(/[&<>"']/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
-const TOPICS = {basics: 'Short proofs', circuits: 'Linear systems', 'navier-stokes': 'Navier–Stokes'};
+const TOPICS = {basics: 'Short proofs', circuits: 'Linear systems', biochemical: 'Biochemical systems', 'navier-stokes': 'Navier–Stokes'};
 const {RESEARCH, showBindings} = require('./research.cjs');
 const FEATURED = 'basics/Parity.html';
 const TITLES = {
@@ -23,6 +23,7 @@ const TITLES = {
   'basics/ScalarDecay.html': 'Staying within bounds',
   'circuits/LinearCircuitFibonacci.html': 'Two ways to get Fibonacci',
   'circuits/LinearCircuitJordan.html': 'Comparing Jordan chains',
+  'biochemical/SAIFResources.html': 'Can a feedback loop stay within budget?',
   'navier-stokes/ThreeWavesNotebook.html': 'Large flows that stay smooth',
   'navier-stokes/OrderGapNotebook.html': 'How many corrections does a proof need?',
   'navier-stokes/TransferRatioNotebook.html': 'A necessary condition for blowup',
@@ -37,6 +38,7 @@ const DESCRIPTIONS = {
   'basics/ScalarDecay.html': 'Follow a decaying quantity and spot the claim left unproved.',
   'circuits/LinearCircuitFibonacci.html': 'Why do two different systems produce the same sequence forever?',
   'circuits/LinearCircuitJordan.html': 'See how two damped systems can give identical observations.',
+  'biochemical/SAIFResources.html': 'Bound both inputs over 100 time units, no matter when new binding sites become available.',
   'navier-stokes/ThreeWavesNotebook.html': 'Build large flows from widely separated waves and prove smoothness under a fixed disturbance bound.',
   'navier-stokes/OrderGapNotebook.html': 'Compare two tests for smoothness and see why one needs exponentially more terms.',
   'navier-stokes/TransferRatioNotebook.html': 'See why the transfer ratio for exact Galerkin solutions cannot tend to one half as the Fourier cutoff grows.',
