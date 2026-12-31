@@ -1,0 +1,89 @@
+<p>In a model of <i>Escherichia coli</i> lipid synthesis, each new phospholipid needs two fatty acid chains. Palmitoyl-CoA, an activated form of palmitate, can donate one of those chains. If we hold its free concentration at 5 µM, the next reaction still has 5 µM available, however much previous reactions have used.</p>
+<p>The <a href="https://doi.org/10.1002/1873-3468.15092">model by van den Berg and colleagues</a> uses this convention deliberately to represent an abundant supply. We can ask how much that assumption buys by giving the model a finite reserve and counting every addition. In both versions we switch off a reaction that supplies the pathway with fresh material. This is a mathematical change to the published model.</p>
+<div class="statement">
+  <p><strong>Amount.</strong> Starting with 5 µM, reaching 90% of the fixed model’s ten-minute production requires at least <strong>586.93599 µM</strong> in additions, plus whatever donor is still free at the end. That’s more than 117 times the starting amount, even if we allow longer than ten minutes.</p>
+  <p><strong>Timing.</strong> For the same target in ten minutes, waiting until after second <strong>575</strong> to add anything makes it impossible, however much arrives later.</p>
+</div>
+
+<h2>Two meanings of 5 µM</h2>
+<p>We start from the published initial concentrations and follow all 69 concentrations in the deposited equations for 8,000 seconds. At the switch, free palmitoyl-CoA rises from zero to 5 µM. We restart the clock and switch off the model’s combined ACC–FabD reaction, which makes malonyl-ACP. The published model retains its original rate law. We retain all the existing intermediates. We make no assumption that the system has reached a steady state.</p>
+<ul>
+  <li><strong>Fixed concentration.</strong> Hold free palmitoyl-CoA at 5 µM. Over the next 600 seconds, gross phospholipid production \(G\) is at least <strong>796.69 µM</strong>. Binding draws more than 1,560 µM from the pool after accounting for release. That’s over 312 times the concentration the model holds fixed.</li>
+  <li><strong>Finite reserve.</strong> Start at 5 µM, allow binding and release, and add nothing. For every finite duration, production falls short of the ten-minute reference by <strong>more than 400 µM</strong> and stays below 65.51% of it.</li>
+</ul>
+<p>Gross production counts every conversion of phosphatidic acid into phospholipid across 16 molecular species. Removing phospholipids later does not undo that production. The quantity called “PL flux” in the deposited file sums the dilution rates, so it answers a different question.</p>
+
+<h2>Count the donor that has left the free pool</h2>
+<p>Now let the finite reserve receive more donor. Write \(B(t)\) for cumulative additions since the switch and \(d(t)\) for the free concentration. Net donor use in µM is</p>
+<div class="equation">\[Z(t)=5+B(t)-d(t).\]</div>
+<p>A donor bound to an enzyme already counts towards net use. If it dissociates, it returns to the free pool. So net use need not equal incorporation into phospholipids.</p>
+<p>Choose any finite time \(T\) after the switch. The target is a fraction of the <em>actual</em> reference output \(G\), which can exceed its proved lower bound. Every successful history must meet both columns in its row.</p>
+<table class="donor-budget">
+  <caption>Necessary amounts in µM for the model’s fixed one-litre compartment</caption>
+  <thead><tr><th scope="col">Target</th><th scope="col">Net use at least</th><th scope="col">Additions at least</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">90%</th><td>591.93599</td><td>586.93599 + \(d(T)\)</td></tr>
+    <tr><th scope="row">100%</th><td>827.03999</td><td>822.03999 + \(d(T)\)</td></tr>
+  </tbody>
+</table>
+<p>These decimals give the exact inequalities for the specified equations. They say nothing about measurement precision. Meeting a bound does not guarantee success.</p>
+
+<h2>Why the last 25 seconds matter</h2>
+<p>Count the chains in lysophosphatidic acid (LPA) and phosphatidic acid (PA) together with those already used to make phospholipids. Only new transfers increase this total. The two transfer enzymes, PlsB and PlsC, can together transfer at most 20.6 µM of chains per second. During the last 25 seconds they can therefore transfer at most \(25\times20.6=515\) µM. Even allowing that much, the chain balance requires at least \(591.93599-515=76.93599\) µM of net donor use by second 575.</p>
+<p>The initial reserve supplies only 5 µM. By that instant additions must already total at least <strong>71.93599 µM plus the donor still free then</strong>. If nothing has arrived through second 575, including at that instant, this is impossible. A jump at that very instant increases additions and free donor equally, so it leaves net use unchanged.</p>
+
+<figure class="supply-figure" aria-labelledby="supply-caption">
+  <figcaption id="supply-caption"><strong>How much must already have been used?</strong> Move the time marker to inspect the necessary net use for 90% by second 600. The line marks a proved lower bound of 591.93599 µM less 20.6 µM for each second remaining. Every point below it rules out the target.</figcaption>
+  <div class="supply-chart" aria-hidden="true">
+    <div>Net donor use required (µM)</div>
+    <div class="supply-plot">
+      <span class="supply-top">600</span><span class="supply-middle">300</span><span class="supply-base">0</span>
+      <svg viewBox="0 0 28 600" preserveAspectRatio="none">
+        <path d="M0 584.86401 L28 8.06401 V600 H0 Z" fill="#eaf2fc"></path>
+        <path d="M0 300 H28" fill="none" stroke="#b3c5db" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"></path>
+        <path d="M0 584.86401 L28 8.06401" fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke"></path>
+      </svg>
+      <span id="cutoff-point" style="left:10.714286%;bottom:12.822665%"></span>
+    </div>
+    <div class="supply-axis"><span>572</span><span>586</span><span>600</span></div>
+    <div class="supply-units">Seconds since the switch</div>
+  </div>
+  <div class="figure-control">
+    <label for="elapsed">Time</label>
+    <input id="elapsed" type="range" min="572" max="600" step="1" value="575" aria-label="Time in seconds since the switch" disabled>
+    <output for="elapsed" id="cutoff-time" aria-live="off">575 s</output>
+  </div>
+  <p role="status" aria-atomic="true">At second <span id="cutoff-second">575</span>, net use must be at least <strong><span id="net-use">76.93599</span> µM</strong>. Cumulative additions must be at least <strong><span id="donor-required">71.93599</span> µM</strong> plus the free concentration at that time.</p>
+</figure>
+<script defer src="../assets/palmitate.js"></script>
+
+<p>This calculation allows the enzymes to work at their combined upper limit for every remaining second. It gives a way to rule out late supply. It does not establish a last time at which replenishment can succeed.</p>
+
+<h2>Where does the amount bound come from?</h2>
+<p>The molecules already partway through synthesis are easy to overlook. Each LPA molecule carries one chain, and each PA molecule carries two. Counting more starting material raises the upper bound on what the finite reserve can produce. It also raises a lower bound on production in the fixed model.</p>
+<details class="contents supply-derivation">
+  <summary>Follow the chain count to 591.93599 µM</summary>
+  <p>Let \(L\) and \(P\) be the total concentrations of LPA and PA at the switch. In two-chain units the head start is \(Q=L/2+P\). The first 8,000 seconds give \(L+P\le737\), so \(Q\le737\).</p>
+  <p>Write \(F\) for gross production in the reserve model by time \(T\). The remaining carrier and partially built chains can contribute at most 50.00001 µM of chain equivalents beyond the LPA and PA pools. Each finished phospholipid costs two chains. Thus</p>
+  <div class="equation">\[2F\le50.00001+2Q+Z(T).\]</div>
+  <p>On the fixed side the proof bounds how fast the PA pool feeds production. Keeping track of both precursor pools gives a second lower bound, \(G\ge438.52+Q\). Unlike the uniform 796.69 bound, this one increases with the size of the head start.</p>
+  <p>To reach \(F\ge0.9G\), combine the two inequalities and use \(Q\le737\).</p>
+  <div class="equation">\[\begin{aligned}
+    Z(T)&amp;\ge 739.33599-0.2Q\\
+        &amp;\ge 591.93599.
+  \end{aligned}\]</div>
+  <p>The timing proof applies the same count at an earlier time, allowing at most 20.6 µM of additional chain transfers for each remaining second.</p>
+</details>
+
+<h2>What the comparison can tell us</h2>
+<p>When comparing two models, check whether a stated concentration is held fixed or can run down. Here that choice alone separates their gross outputs even if the finite reserve gets arbitrarily long to react. To compare a proposed replenishment history with the fixed model, count both the total added and the amount still free.</p>
+<p>The <a href="../../biochemical/PalmitateNotebook.html">checked notebook</a> in <code>PalmitateNotebook.lean</code> treats every nondecreasing cumulative addition with \(B(0)=0\), including continuous supply and jumps. The 69 original concentrations stay continuous. A jump in supply raises both the free concentration and cumulative additions by the same amount. Their difference is the continuous 70th coordinate. For any fixed input the equations have a unique physical solution on the chosen finite interval.</p>
+<p>In the notebook, <code>finite_gap</code> compares the two supply rules. <code>required_use</code> covers every target fraction from zero to one, and <code>quiet_prefix</code> proves the timing obstruction.</p>
+<p>The proof concerns the equations and their stated parameter values. It cannot infer an uptake rate in living cells from the relative lipid signals in the paper. Neither the shutdown nor the alternative supply histories are experimental results.</p>
+<h2>Model and sources</h2>
+
+<p>The <a href="https://github.com/arnovich/glitnir-notebooks/tree/main/research/biochemical-systems/palmitate">Lean project on GitHub</a> includes the equations in <code>model.md</code>. We separately checked the starting state, switch and 93 reaction columns in the original model file. The project includes <code>check_deposit.py</code> to repeat that comparison. Lean verifies the mathematical implications of the reconstructed equations.</p>
+<ul class="references">
+  <li>S. P. H. van den Berg, A. Zoumaro-Djayoon, F. Yang and G. Bokinsky, <a href="https://doi.org/10.1002/1873-3468.15092"><i>FEBS Letters</i> 599, 667–681 (2025)</a>. <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC11891403.1/FEB2-599-667-s001.pdf#page=2">Supplementary Table S1</a> explains the fixed donor assumption. Table S2 gives the reaction parameters.</li>
+  <li>Equations adapted from Gregory Bokinsky and Stefan van den Berg, <a href="https://doi.org/10.6084/m9.figshare.27302661.v1">Data and COPASI codes for van den Berg et al., 2024</a>, Figshare v1 (2025), palmitate model file 49994505, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We use the deterministic concentration equations and add the post-switch ACC–FabD shutdown, depleting reserve and replenishment comparisons.</li>
+</ul>

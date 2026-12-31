@@ -1,0 +1,151 @@
+<p>Imagine eight copies of a feedback loop. Each aims to keep the free concentration of a molecule near 2. New binding sites appear, some a little earlier than others. At one instant, we count how many copies have a free concentration between <strong>1.8 and 2.2</strong>, including the endpoints.</p>
+<p>In one group, <strong>one of eight</strong> is in range. In another, <strong>seven of eight</strong> are. Their reporter signals have exactly the same average and spread. Every member follows the same equations from the same initial state. Only the time when the sites appear varies.</p>
+
+<h2>What the reporter sees</h2>
+<p>Let \(y\) be the free concentration and \(b\) the bound concentration. Suppose a bound molecule contributes 1.5 times as much signal as a free one. With a common calibration and background removed, the signal is \(S=y+1.5b\).</p>
+<p>In the short window we study, an earlier change leaves more molecules bound. At the observation time, a <strong>higher signal means less free output</strong>. Call the signal when \(y=1.8\) the threshold \(S_*\). No free level exceeds 2.2 here, so a signal at or below \(S_*\) puts the member in range.</p>
+<p>The figure shows the offset \(w=S-S_*\). A positive offset means the free level is below 1.8. The proof uses the opposite sign, \(z=S_*-S=-w\), so a nonnegative score means in range.</p>
+
+<link rel="stylesheet" href="../assets/saif-population.css">
+<figure id="population" data-view="points" aria-labelledby="population-title">
+  <div class="figure-heading">
+    <strong id="population-title">Two groups of eight</strong>
+    <fieldset id="population-views" hidden>
+      <legend class="filter-status">Compare individual readings or population summaries</legend>
+      <label><input type="radio" name="population-view" value="points" aria-controls="population-plot" checked><span>Individuals</span></label>
+      <label><input type="radio" name="population-view" value="summary" aria-controls="population-plot"><span>Mean ± SD</span></label>
+    </fieldset>
+  </div>
+  <div class="legend">
+    <span class="individual"><i class="inside"></i>In range</span>
+    <span class="individual"><i class="below"></i>Free below 1.8</span>
+    <span class="summary">Mean and one population standard deviation on each side</span>
+  </div>
+  <div id="population-plot" role="img" aria-label="Signal minus threshold in steps of 0.0025. Zero is the threshold. Group A has one member at minus seven steps and seven at plus one. Group B has seven members at minus one step and one at plus seven. Only the members on the left are in range in this example.">
+    <div class="plot-row" data-group="A">
+      <div class="group"><b>Group A</b><span class="individual">1 of 8 <small>in range</small></span><span class="summary">8 readings</span></div>
+      <div class="track">
+        <svg class="stack" viewBox="0 0 16 118" focusable="false" aria-hidden="true" style="left: 6.25%">
+          <circle data-offset="-7" cx="8" cy="110" r="6"/>
+        </svg>
+        <svg class="stack" viewBox="0 0 16 118" focusable="false" aria-hidden="true" style="left: 56.25%">
+          <path data-offset="1" d="M8 104 l6 6 -6 6 -6 -6 Z"/>
+          <path data-offset="1" d="M8 88 l6 6 -6 6 -6 -6 Z"/>
+          <path data-offset="1" d="M8 72 l6 6 -6 6 -6 -6 Z"/>
+          <path data-offset="1" d="M8 56 l6 6 -6 6 -6 -6 Z"/>
+          <path data-offset="1" d="M8 40 l6 6 -6 6 -6 -6 Z"/>
+          <path data-offset="1" d="M8 24 l6 6 -6 6 -6 -6 Z"/>
+          <path data-offset="1" d="M8 8 l6 6 -6 6 -6 -6 Z"/>
+        </svg>
+        <div class="whisker"></div>
+      </div>
+    </div>
+    <div class="plot-row" data-group="B">
+      <div class="group"><b>Group B</b><span class="individual">7 of 8 <small>in range</small></span><span class="summary">8 readings</span></div>
+      <div class="track">
+        <svg class="stack" viewBox="0 0 16 118" focusable="false" aria-hidden="true" style="left: 43.75%">
+          <circle data-offset="-1" cx="8" cy="110" r="6"/>
+          <circle data-offset="-1" cx="8" cy="94" r="6"/>
+          <circle data-offset="-1" cx="8" cy="78" r="6"/>
+          <circle data-offset="-1" cx="8" cy="62" r="6"/>
+          <circle data-offset="-1" cx="8" cy="46" r="6"/>
+          <circle data-offset="-1" cx="8" cy="30" r="6"/>
+          <circle data-offset="-1" cx="8" cy="14" r="6"/>
+        </svg>
+        <svg class="stack" viewBox="0 0 16 118" focusable="false" aria-hidden="true" style="left: 93.75%">
+          <path data-offset="7" d="M8 104 l6 6 -6 6 -6 -6 Z"/>
+        </svg>
+        <div class="whisker"></div>
+      </div>
+    </div>
+    <div class="ticks"><span>−7<i>d</i></span><span>−<i>d</i></span><span>0</span><span>+<i>d</i></span><span>+7<i>d</i></span></div>
+    <div class="axis">Signal minus threshold, <i>S</i> − <i>S</i><sub>∗</sub></div>
+  </div>
+  <figcaption>
+    <span id="population-caption" role="status" aria-atomic="true">Each mark is one member. Equal signals stack vertically. One member of A and seven of B are in range.</span>
+    The offsets are exact model values in steps of <i>d</i> = 0.0025. Zero marks the threshold.
+  </figcaption>
+</figure>
+<script defer src="../assets/saif-population.js"></script>
+
+<table id="population-offsets">
+  <caption>Signal offsets grouped by free concentration</caption>
+  <thead><tr><th scope="col">Group</th><th scope="col">In range</th><th scope="col">Below 1.8</th><th scope="col">Fraction in range</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">A</th><td>1 at −0.0175</td><td>7 at +0.0025</td><td>1/8</td></tr>
+    <tr><th scope="row">B</th><td>7 at −0.0025</td><td>1 at +0.0175</td><td>7/8</td></tr>
+  </tbody>
+</table>
+
+<h2>Why the two summaries agree</h2>
+<p>Give every member equal weight. In group A, one offset of \(-7d\) cancels seven of \(+d\). Reverse every sign to get group B. Both means equal \(S_*\). Squaring removes the signs, so both population variances are</p>
+<div class="equation">\[\frac{49d^2+7d^2}{8}=7d^2=0.00004375.\]</div>
+<p>The population standard deviation (SD) is \(\sqrt{7}\,d\), about 0.00661. It describes variation across individuals. Interpreting the spread across repeated bulk measurements this way would require a sampling and measurement model.</p>
+<p><strong>One and seven are the extreme counts.</strong> With zero mean offset and positive variance, at least one reading must fall on each side of the threshold. Even knowing that every reading lies between \(d\) and \(7d\) away from it leaves both possibilities open.</p>
+
+<h2>Can these readings actually occur?</h2>
+<p>We use the same five equations as in our <a href="../saif-binding/index.html">binding capacity study</a> of sensor-based antithetic integral feedback (sAIF). All five amounts start at zero. Binding capacity rises once from zero to 2 and stays there. Binding is reversible. All amounts, times and signals are dimensionless.</p>
+<p>The proof establishes a common observation time \(T\) and a window from \(T-0.05\) through \(T\) for the change. As the change moves later in that window, the free level at \(T\) increases strictly and continuously from at most 1.765 to at least 1.835. It stays at or below 2.2. Exactly one change time, called \(c\) in the notebook, gives a free level of 1.8.</p>
+<p>Compare a later change with an earlier one. Let \(D\) be the extra free concentration after the later change and \(G\) the extra signal after the earlier change, both evaluated at \(T\). The equations give</p>
+<div class="equation">\[D^2/14+0.5D\le G\le0.875D.\]</div>
+<p>For a change at either end of the window, the free level at \(T\) differs from 1.8 by at least 0.035. The signal therefore differs from \(S_*\) by at least \(0.5\times0.035=0.0175\). Continuity supplies all four offsets in the figure. The upper bound on \(G\) puts every member shown at least \(0.0025/0.875=1/350\) away from 1.8 in free concentration.</p>
+<p>The proof leaves \(T\), the individual change times and \(S_*\) symbolic. The ordering of the signals depends on the specified family of recent changes.</p>
+<details class="contents population-detail">
+  <summary>The five equations</summary>
+  <p>Let \(x\) be a precursor, \(z_1,z_2\) the controller pools and \(L\) the binding capacity. Supply \(u\) and the net binding rate \(v\) are</p>
+  <div class="equation">\[\begin{aligned}
+    u&amp;=3.16129\,\kappa/(\kappa+z_2),\\
+    \kappa&amp;=0.147261,\\
+    v&amp;=y(L-b)-b.
+  \end{aligned}\]</div>
+  <p>At a time \(\tau\) in \([0,100]\), the capacity jumps from 0 to 2. The state stays continuous. In each phase the rates satisfy</p>
+  <div class="equation">\[\begin{aligned}
+    x'&amp;=u-x,\\
+    y'&amp;=x-y-v,\\
+    b'&amp;=v-0.2b,\\
+    z_1'&amp;=2-8z_1z_2-0.03z_1,\\
+    z_2'&amp;=y-8z_1z_2-0.03z_2.
+  \end{aligned}\]</div>
+  <p>Adding the free and bound equations cancels the binding term. The total \(y+b\) loses its bound component more slowly. The assumed reporter adds a further \(0.5b\) to that total.</p>
+</details>
+
+<h2>Which information would settle the count?</h2>
+<p>Compare each individual signal with \(S_*\) before averaging. Assign one for a signal at or below the threshold and zero otherwise. The average is the fraction in range. For the two groups shown, this works even with an absolute error of up to <strong>0.0005</strong> in each offset, including uncertainty in the threshold. The smallest true distance is 0.0025, so every sign survives.</p>
+<p>The notebook also checks a continuous rule. Members with the same change time share a measured offset \(\hat w\) in this model. Average the individual values of</p>
+<div class="equation">\[r(\hat w)=\max(0,\min(1,-\hat w/0.002)).\]</div>
+<p>Every member in range still has \(\hat w\le-0.002\) and scores one. The others have \(\hat w\ge0.002\) and score zero. This uses the gap around the threshold. The two summaries alone cannot establish that gap.</p>
+<details class="contents population-detail">
+  <summary>What if we measure free concentration directly?</summary>
+  <p>Individual free levels settle the count. Their mean and variance can still hide a large difference. Consider two other groups at the same time \(T\), now with <strong>ten members each</strong>.</p>
+  <ul>
+    <li>Eight at 1.795 and two at 1.825 give two in range.</li>
+    <li>One at 1.765 and nine at 1.805 give nine in range.</li>
+  </ul>
+  <p>Both groups have a mean free concentration of 1.801 and a population SD of 0.012. The notebook proves that both groups can arise in this same model.</p>
+</details>
+
+<h2>When one mean gives a useful bound</h2>
+<p>Suppose only a population mean \(M\) and a reference reading \(F\) are available. The reference has the same start, rates and calibration and stays unloaded through the observation. In this separate test, all members are observed at the same time \(0\le T\le100\). Every change occurs between \(\max(0,T-0.1)\) and \(T\), including either endpoint. The common response per bound molecule is at least 1.5 times the free response.</p>
+<div class="statement">
+  <p><strong>At least 90% in range.</strong> For a finite population, the following conditions suffice if both readings have absolute error at most 0.0002, including sampling and calibration error.</p>
+  <div class="equation">\[\begin{aligned}
+    1.83&amp;\le F\le2.19,\\
+    -0.0004&amp;\le M-F\le0.001.
+  \end{aligned}\]</div>
+</div>
+<p>The true reference lies between 1.8298 and 2.1902. Earlier changes can only lower the free level in this window. Every member outside the band falls below 1.8 and adds at least \(0.5\times0.0298=0.0149\) to its signal above the true reference. No other member reduces the excess. Allowing for both errors, the true mean excess is at most 0.0014. The fraction outside the band is at most \(0.0014/0.0149\), under 10%.</p>
+<p>A difference below −0.0004 contradicts these assumptions. A difference above 0.001 can leave the question open. The mean and the fraction must use the same weights, with equal weights for a count. The error limits are hypothetical.</p>
+
+<h2>Would more averages always work?</h2>
+<p>In the figure, each group has just two change times. Cubing the offsets gives an average of \(-42d^3\) in A and \(+42d^3\) in B. More generally, if at most two change times occur in the original window, the exact averages of \(S\), \(S^2\) and \(S^3\) together determine the fraction in range.</p>
+<p>Now allow any number of change times in that same window, with arbitrary positive real weights that sum to one. Fix a finite number of questions. Each asks for the exact population average of a quantity continuous in the change time, such as a reporter value or its square. A deterministic rule may choose the next question using the earlier answers.</p>
+<p>For every such rule there are two mixtures with <strong>identical answers</strong> and fractions in range arbitrarily close to zero and one. This can happen both for discrete times and for mixtures of uniform distributions on intervals. The pair can depend on the rule and on the desired gap. This result imposes no fixed population size or common margin around the threshold. A direct count uses a discontinuous step and falls outside the result.</p>
+
+<h2>What is checked?</h2>
+<p>The <a href="../../biochemical/PopulationNotebook.html">annotated notebook</a> in <code>PopulationNotebook.lean</code> connects the five equations to the population comparisons. Start with <code>one_or_seven</code> for the eight members, <code>reference_test</code> for the 90% bound and <code>population_limit</code> for the result on mixtures.</p>
+<p>These are mathematical examples. The response ratio, timing variation and binding change are assumptions. We use no experimental traces or time calibration. The count describes one instant and cannot establish sustained recovery.</p>
+<h2>Further reading</h2>
+<ul class="references">
+  <li><a href="https://doi.org/10.1038/nature09145">Tay and colleagues</a> distinguish the fraction of cells responding from average response traces in a study of NF-κB dynamics. <a href="https://doi.org/10.1137/S1052623401399903">Bertsimas and Popescu</a> study the general problem of bounding a probability from moments.</li>
+  <li>Downstream binding can affect a signal through <a href="https://doi.org/10.1038/msb4100204">retroactivity</a>. <a href="https://doi.org/10.1016/j.cels.2025.101512">Filo and colleagues</a> studied sAIF with a fluorescent reporter. See also their <a href="https://doi.org/10.1016/j.cels.2026.101592">published correction</a>. The signal used here is hypothetical.</li>
+</ul>

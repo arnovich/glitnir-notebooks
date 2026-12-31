@@ -1,0 +1,34 @@
+<p>Take three waves in a periodic box. One repeats once across the box, one 32 times and one 1,024 times. Each pushes fluid across the next wave. Their interaction immediately creates a fourth frequency.</p>
+<p>What keeps those interactions under control? Viscosity damps a wave 1,024 times faster when its frequency increases by a factor of 32. The faster wave has little time to interact with the slower one.</p>
+<h2>More waves, the same margin</h2>
+<p>Odin found a rule for adding waves in groups of three. Going from three waves to 300 multiplies the initial size by ten. The guaranteed margin for disturbances stays at 3/16.</p>
+
+<figure class="wave-size">
+  <div class="figure-control">
+    <label for="waves">Starting waves</label>
+    <input id="waves" type="range" min="3" max="36" step="3" value="3" disabled>
+    <output for="waves" id="count">3</output>
+  </div>
+  <div id="bars" aria-hidden="true"><i></i><i></i><i></i></div>
+  <dl aria-live="polite">
+    <div><dt>Per wave</dt><dd id="each">1.155</dd></div>
+    <div><dt>Total size in X</dt><dd id="total">3.464</dd></div>
+    <div><dt>Guaranteed radius in X</dt><dd>0.1875</dd></div>
+  </dl>
+  <figcaption>Each bar shows one wave’s contribution to the weighted Fourier norm X. With N waves, each contributes 2/√N and their sum is 2√N. The slider shows initial values.</figcaption>
+</figure>
+
+<h2>Why viscosity wins</h2>
+<p>Let \(N\) be a positive multiple of three. Cycle through the coordinate vectors with \(e_{j+3}=e_j\), set \(h_j=32^j\) and \(a=2/\sqrt N\), and take</p>
+<div class="equation">\[Z_N(x)=\sum_{j=0}^{N-1}a h_j\sin(h_j e_{j+1}\cdot x)e_{j+2}.\]</div>
+<p>We measure size in the norm X by dividing the magnitude of each Fourier coefficient by its frequency and summing. The result holds for every smooth, real, periodic, divergence-free, mean-zero disturbance of size at most 3/16 in X. It can add infinitely many new frequencies.</p>
+<p>Each wave contributes \(a\) to \(X\), so the total grows as \(2\sqrt N\), while \(Na^2=4\). A wave does not advect itself. For two distinct waves with \(i\lt j\), their overlap under diffusion satisfies</p>
+<div class="equation">\[\int_0^\infty h_i h_j e^{-(h_i^2+h_j^2)t}\,dt
+=\frac{h_i h_j}{h_i^2+h_j^2}\le 32^{-(j-i)}.\]</div>
+<p>At every gap there are at most \(N\) pairs, each weighted by \(a^2\). The interaction bound is \(D=4\sum_{\ell\ge1}32^{-\ell}=4/31\). For any disturbance \(w\) in the allowed range the stability test passes.</p>
+<div class="statement"><div class="equation">\[(X(w)+D)e^{1+D}\le\left(\frac3{16}+\frac4{31}\right)e^{1+4/31}\lt1.\]</div></div>
+<h2>How far from simpler flows?</h2>
+<p>The starting fields can also be arbitrarily far in X from every flow whose frequencies lie in a plane through the origin or on a single sphere centred there. Either restriction misses at least a third of the waves. Even after an allowed disturbance, the distance is at least \(2\sqrt N/3-3/16\).</p>
+<p>The theorem concerns the incompressible Navier–Stokes equations with unit viscosity and no external force. Each of these initial fields gives a global smooth solution. Its velocity is unique among smooth periodic solutions. The theorem covers these families and their stated disturbances. It makes no claim about arbitrary three-dimensional data.</p>
+
+<script defer src="../assets/three-waves.js"></script>

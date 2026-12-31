@@ -1,0 +1,100 @@
+<p>Imagine writing down the production rate of an enzyme for the next 25 time units. The enzyme helps make a metabolite. Your goal is to keep its level between <strong>0.8 and 1.2</strong> at every instant from time 4 through time 7.</p>
+<p>You know the equations, all their parameters and the initial state. Only one bit is missing. Will the extra demand arrive?</p>
+<div class="statement">
+  <p><strong>One schedule cannot cover both cases.</strong> Reveal the answer in advance and each case has a working schedule. With the answer hidden, one feedback rule keeps both runs in range from time 3 through time 25 by reading just the current metabolite level.</p>
+  <p>All three options have the same maximum production rate of <strong>14.4</strong>.</p>
+</div>
+
+<h2>What can the planner choose?</h2>
+<p>A schedule can specify any measurable rate \(v(t)\) between 0 and 14.4. It can jump, pulse or vary continuously. The planner must choose it in advance and use it unchanged in both runs.</p>
+<p>In one run the extra demand \(\ell\) stays at zero. In the other it jumps from zero to \(\alpha\) at time \(\tau\) and stays there. The planner knows the exact values, with \(1\le\tau\le2\) and \(0.9405\le\alpha\le1.01\).</p>
+
+<h2>What cancels between the runs?</h2>
+<p>Write \(S\) for substrate, \(X\) for biomass, \(E\) for the enzyme and \(M\) for the metabolite. The growth rate \(g\) depends on \(S\) and \(E\). The extra demand removes metabolite at rate \(\ell f(M)\). In model units the equations are</p>
+<div class="equation">\[\begin{aligned}
+\dot S &amp;=-gX,\\
+\dot X &amp;=(g-d)X,\\
+\dot E &amp;=v-(d_E+g)E,\\
+\dot M &amp;=aE-(b+g)M-\ell f(M).
+\end{aligned}\]</div>
+<p>The removal factor \(f(M)=M/(1+kM)\) includes linear removal at \(k=0\) and saturation for \(0\lt k\le 0.05\). The state stays continuous even if the input jumps. We use the integral form of the equations, so the rates need only hold almost everywhere.</p>
+<details class="contents">
+  <summary>Growth, parameters and initial values</summary>
+  <div class="equation">\[g=rS\left(1-\theta\frac{E^n}{K^n+E^n}\right).\]</div>
+  <p>Each parameter is fixed throughout both runs. Every endpoint is included.</p>
+  <table>
+    <thead><tr><th scope="col">Parameter</th><th scope="col">Range</th></tr></thead>
+    <tbody>
+      <tr><td>\(a, b, K\)</td><td>0.99 to 1.01</td></tr>
+      <tr><td>\(d_E\)</td><td>7.92 to 8.08</td></tr>
+      <tr><td>\(r\)</td><td>0.049 to 0.051</td></tr>
+      <tr><td>\(d\)</td><td>0 to 0.00001</td></tr>
+      <tr><td>\(\theta\)</td><td>0.19 to 0.21</td></tr>
+      <tr><td>\(n\)</td><td>1.99 to 2.01</td></tr>
+      <tr><td>\(k\)</td><td>0 to 0.05</td></tr>
+    </tbody>
+  </table>
+  <p>Initially, \(S\) lies between 0.899 and 0.901, \(X\) between 0.099 and 0.101, \(E\) between 0.98 and 1.02, and \(M\) between 0.6 and 1.4.</p>
+  <p>We take the real power \(E^n\) for nonnegative \(E\). In the removal term the denominator must stay nonzero. The proof establishes that a unique solution exists on this domain throughout \([0,25]\) for every allowed schedule and for the feedback rule below.</p>
+</details>
+<p>With a fixed schedule, we can solve the first three equations without knowing the metabolite level or the extra demand. The first three equations have a unique solution once the initial values and schedule are fixed. In particular, both runs have exactly the same \(aE\) and \(g\).</p>
+<p>Let \(D=M_0-M_1\), the level with no extra demand minus the level with the step. By time 4 the step is already active. Subtract the last equations and the common production term cancels, leaving</p>
+<div class="equation">\[\dot D=\alpha f(M_1)-(b+g)D.\]</div>
+
+<h2>How much room is there?</h2>
+<p>Suppose both levels stay in the target range. The target range alone allows a gap as large as 1.2 minus 0.8 in either direction. So \(D\) must stay between −0.4 and 0.4. Even allowing a starting value of −0.4 at time 4, it can increase by at most <strong>0.8</strong> by time 7.</p>
+<p>Now look at how fast the gap must grow. Since \(M_1\ge0.8\), the smallest possible removal factor is</p>
+<div class="equation">\[f(M_1)\ge\frac{0.8}{1+0.05(0.8)}=\frac{10}{13}.\]</div>
+<p>Substrate and biomass stay nonnegative. Their sum cannot increase because \(\dot S+\dot X=-dX\le0\). The starting ranges therefore give \(S\le1.01\). Thus \(0\le g\le0.051(1.01)\le0.052\), so \(0\le b+g\le1.062\). Even the largest possible offset from the term \((b+g)D\) leaves a positive rate of change.</p>
+<div class="equation">\[\begin{aligned}
+\dot D &amp;\ge 0.9405\cdot\frac{10}{13}-1.062(0.4)\\
+&amp;=\frac{19413}{65000}.
+\end{aligned}\]</div>
+<p>Integrating over the three time units gives a lower bound of <strong>about 0.896</strong> on the increase.</p>
+<div class="equation">\[D(7)-D(4)\ge\frac{58239}{65000}\gt0.8.\]</div>
+<figure class="gap-comparison">
+  <div class="figure-control">
+    <label for="initial-gap">Gap at time 4</label>
+    <input id="initial-gap" type="range" min="-0.4" max="0.4" step="0.01" value="-0.4" disabled>
+    <output for="initial-gap" id="start-value">-0.40</output>
+  </div>
+  <dl>
+    <div>
+      <dt>Room to increase</dt>
+      <dd id="available-change" aria-live="polite">0.80</dd>
+      <dd class="track" aria-hidden="true"><span id="available-bar" style="width: 80%"></span></dd>
+    </div>
+    <div>
+      <dt>Lower bound on increase</dt>
+      <dd>≈ 0.896</dd>
+      <dd class="track required" aria-hidden="true"><span></span></dd>
+    </div>
+  </dl>
+  <figcaption>Move the slider to vary the starting gap. We allow the whole range from −0.4 to 0.4, even if some starting values cannot occur. Both bars use the same scale. Even the most generous starting gap leaves too little room.</figcaption>
+</figure>
+<script defer src="../assets/missing-bit.js"></script>
+<p>This contradiction rules out every shared schedule. The argument needs both levels to stay in range <em>throughout</em> the interval. Checking only at times 4 and 7 would leave the removal rate in between unknown.</p>
+
+<h2>How does feedback escape the contradiction?</h2>
+<p>Read the current metabolite level. Produce at 14.4 when \(M\le0.96\) and at 8.2 when \(M\ge1.04\). In between, decrease production along the straight line</p>
+<div class="equation">\[v=14.4-77.5(M-0.96).\]</div>
+<p>The rule has an exact, instantaneous reading of the metabolite level. It gets no message about the switch. When the two metabolite levels differ, it can choose different rates. The enzyme levels can then differ too, so the cancellation that defeated a shared schedule no longer applies.</p>
+<details class="contents">
+  <summary>Why the rule keeps the metabolite in range</summary>
+  <p>Enzyme takes time to accumulate. To account for the enzyme already present, track \(R=M+0.19E\). The enzyme equation keeps \(E\) between 0.98 and \(20/11\). At the lower edge minimum production covers the losses. At the upper edge the losses absorb even maximum production.</p>
+  <p>Initially \(0.78\le R\le1.595\). Whenever \(R\lt63/55\), the enzyme bounds imply \(M\lt0.96\), so production is at its maximum. Using the coefficient bounds and substituting the maximum production rate gives</p>
+  <div class="equation">\[\dot R\ge 2.44-2.072R.\]</div>
+  <p>Below 1.02 the rise is at least 0.25 per time unit. So by time 1, \(R\) is at least 1.02. Below \(63/55\) the rise is still at least 0.065 per time unit. Two more units suffice to reach that threshold.</p>
+  <p>Conversely, above 1.3862 the rule sets production to 8.2 and \(R\) falls by at least 0.07 per time unit. Three units suffice even from 1.595. These bounds keep \(R\) inside once it enters. From time 3 through time 25, subtracting \(0.19E\) gives</p>
+  <div class="equation">\[\begin{aligned}
+M &amp;\ge \frac{63}{55}-0.19\cdot\frac{20}{11}=0.8,\\
+M &amp;\le 1.3862-0.19(0.98)=1.2.
+\end{aligned}\]</div>
+</details>
+
+<h2>What changes if the bit is disclosed?</h2>
+<p>For either known case, record the production rate from its successful feedback run. Play that rate back as a fixed schedule with the same initial state and demand. The original trajectory solves the replay equations, and uniqueness gives the same metabolite level at every time.</p>
+<p>Both cases therefore have a working schedule. Knowing the bit tells the planner which recording to play. Feedback can act on the evolving state instead.</p>
+<p>This result concerns a deterministic mathematical model with exact measurements. It gives no guarantee for delayed or noisy measurements or for a biological system outside these equations.</p>
+<p>In the annotated notebook <code>MissingBitNotebook.lean</code>, the theorem <code>MissingBit.Notebook.one_missing_bit</code> brings all three conclusions together.</p>
+<p><a href="../one-bit/index.html">How late can one noisy reading still help?</a> The companion note asks whether a single yes or no answer can replace continuous observation.</p>

@@ -220,6 +220,52 @@ async function checkReader(page, entry) {
   await page.setViewportSize({width: 1100, height: 760});
 }
 
+// Exercise the enhanced index separately so the offline, script-free reader
+// checks above still cover every exported notebook.
+async function checkCollections(browser, root, entries) {
+  const page = await browser.newPage();
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('requestfailed', request => errors.push(request.url()));
+  await page.route(/^https?:/, route => route.abort());
+  const index = pathToFileURL(path.join(root, 'index.html')).href;
+  const stories = entries.filter(entry => RESEARCH[entry.html]);
+  const guides = entries.filter(entry => entry.walkthrough);
+  const examples = entries.length - stories.length - guides.length;
+  for (const width of [1100, 390, 320]) {
+    await page.setViewportSize({width, height: 850});
+    await page.goto(index);
+    for (const [name, count] of [['discoveries', stories.length], ['examples', examples], ['walkthroughs', guides.length]]) {
+      if (!count) continue;
+      await page.locator(`.tabs a[href="#${name}"]`).click();
+      assert.equal(await page.locator('.notebook-title:visible').count(), count, name);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), name);
+      if (name === 'walkthroughs') continue;
+      const options = await page.locator('#subject option').evaluateAll(nodes => nodes.map(node => node.value));
+      for (const [i, topic] of options.entries()) {
+        if (width > 720) await page.locator('.filters button').nth(i).click();
+        else await page.locator('#subject').selectOption({index: i});
+        const labels = await page.locator('li:visible small').allTextContents();
+        assert.ok(labels.length && labels.every(label => !topic || label === topic), topic);
+      }
+    }
+  }
+  for (const entry of stories) {
+    const {slug} = RESEARCH[entry.html];
+    const url = pathToFileURL(path.join(root, 'discoveries', slug, 'index.html')).href;
+    await page.goto(url);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), slug);
+    assert.equal(await page.locator('.katex-error').count(), 0);
+    const book = pathToFileURL(path.join(root, entry.html)).href;
+    assert.equal(await page.locator('.notebook-link').evaluate(a => a.href), book);
+    await page.locator('.notebook-link').click();
+    assert.equal(await page.locator('.gallery-back').evaluate(a => a.href), url);
+    assert.equal(await page.locator('.gallery-source').evaluate(a => a.href), entry.source_url);
+  }
+  assert.deepEqual(errors, []);
+  await page.close();
+}
+
 async function main() {
   const root = path.resolve(process.argv[2] || '_site');
   const manifest = JSON.parse(await fs.readFile(path.join(root, 'manifest.json'), 'utf8'));
@@ -271,29 +317,6 @@ async function main() {
       await page.setViewportSize({width, height: 850});
       await page.goto(pathToFileURL(path.join(root, 'index.html')).href);
       assert.equal(await page.locator('.notebook-title').count(), manifest.notebooks.length);
-      if (width > 850 && await page.locator('.catalog > .walkthroughs:nth-child(n+4)').count()) {
-        const columns = await page.locator('#walkthroughs header, #walkthroughs li')
-          .evaluateAll(items => items.map(item => Math.round(item.getBoundingClientRect().left)));
-        assert.equal(new Set(columns).size, Math.min(3, columns.length), 'Walkthroughs should share the desktop row');
-      }
-      if (width > 850 && await page.locator('#biochemical:nth-child(3) + #navier-stokes').count()) {
-        const [systems, feedback] = await page.locator('#circuits, #biochemical')
-          .evaluateAll(items => items.map(item => item.getBoundingClientRect()));
-        assert.equal(feedback.left, systems.left);
-        assert.ok(feedback.top > systems.bottom, 'Each subject needs its own row in the middle column');
-      }
-      if (width > 850 && await page.locator('#navier-stokes:nth-child(4) + #orbital-mechanics').count()) {
-        const [proofs, orbit] = await page.locator('#basics, #orbital-mechanics')
-          .evaluateAll(items => items.map(item => item.getBoundingClientRect()));
-        assert.equal(orbit.left, proofs.left);
-        assert.ok(orbit.top > proofs.bottom, 'Orbital mechanics should follow the short proofs');
-      }
-      if (width > 850 && await page.locator('#control-theory:nth-child(6) + #stochastic-systems').count()) {
-        const [flow, control, noise] = await page.locator('#navier-stokes, #control-theory, #stochastic-systems')
-          .evaluateAll(items => items.map(item => item.getBoundingClientRect()));
-        assert.equal(noise.left, flow.left);
-        assert.ok(noise.top > flow.bottom && noise.top === control.top, 'Small topics should share the last row');
-      }
       const galleryImagesOK = await page.locator('img').evaluateAll(images => images.every(image => image.complete && image.naturalWidth > 0));
       assert.ok(galleryImagesOK, 'Gallery image failed to load');
       const fontsOK = await page.evaluate(async () => {
@@ -311,6 +334,7 @@ async function main() {
       }
     }
     assert.deepEqual(network, [], 'Exports must be readable offline');
+    await checkCollections(browser, root, manifest.notebooks);
   } finally { await browser.close(); }
 }
 

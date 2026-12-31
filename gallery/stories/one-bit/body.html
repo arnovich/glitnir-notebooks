@@ -1,0 +1,111 @@
+<p>By time 4 the metabolite level must be between <strong>0.8 and 1.2</strong>. It must stay there at every instant through time 25. Make too little enzyme and demand can pull the level below 0.8. Make too much and the enzyme already present can push the level above 1.2, even after production stops.</p>
+<p>In <a href="../missing-bit/index.html">the missing bit problem</a>, no single production schedule works in both cases even from time 4 to time 7. Continuous observation works. What if we get to ask just one question?</p>
+<div class="statement">
+  <p><strong>One bit is enough.</strong> At time <strong>3.76</strong>, ask whether the measured level is below <strong>1.037</strong>. With the production plan below, the answer suffices even if the reading is wrong by as much as <strong>0.14</strong> in either direction.</p>
+  <p>Waiting until <strong>3.90</strong> is too late for a guarantee across this model family, even with a perfect reading.</p>
+</div>
+
+<h2>One question, two schedules</h2>
+<p>Extra demand either stays at zero or switches on once, at a time between 1 and 2, and stays on. We choose both schedules and the reading time in advance. The only information that reaches the controller is the answer to the question.</p>
+<ol>
+  <li><strong>Before the reading</strong>, produce no enzyme until time 2.47. Then produce at the maximum rate of 14.4 until time 3.76.</li>
+  <li><strong>Below 1.037?</strong> Demand has arrived. Keep producing at 14.4 through time 25.</li>
+  <li><strong>At or above 1.037?</strong> Demand has stayed off. Stop production immediately. At time 4 restart at rate 9 and hold it through time 25.</li>
+</ol>
+<p>The errors can be adversarial. Write \(M\) for the true level and \(e\) for the error. The question uses \(M(3.76)+e\), with \(|e|\le 0.14\). The proof puts the true level at the reading time strictly below 0.897 if demand has arrived and at least 1.177 otherwise. Even adding 0.14 to the low case leaves it below 1.037. Subtracting 0.14 in the high case leaves at least 1.037. The rule assigns equality to the pause.</p>
+<p>That leaves only <strong>0.24 time units</strong> before tracking starts. The key is that both schedules began producing earlier. If demand arrived, the enzyme has had 1.53 time units to build up by time 4. Otherwise, the pause makes room for the metabolite that the remaining enzyme will still supply.</p>
+
+<details class="contents">
+  <summary>The equations and the model family</summary>
+  <p>Write \(S\) for substrate, \(X\) for biomass, \(E\) for enzyme and \(v\) for its production rate. Demand \(\ell\) stays at zero or jumps to \(\alpha\) at time \(\tau\), with \(0.9405\le\alpha\le1.01\) and \(1\le\tau\le2\). The model is</p>
+  <div class="equation">\[\begin{aligned}
+    \dot S &amp;=-gX,\\
+    \dot X &amp;=(g-d)X,\\
+    \dot E &amp;=v-(d_E+g)E,\\
+    \dot M &amp;=aE-(b+g)M\\
+            &amp;\quad-\ell M/(1+kM).
+  \end{aligned}\]</div>
+  <div class="equation">\[g=rS\left(1-\theta\frac{E^n}{K^n+E^n}\right).\]</div>
+  <p>Each schedule is a measurable function of time with values from 0 to 14.4. The integral equations give a unique continuous trajectory on \([0,25]\) for each schedule and history, with \(E\ge0\) and \(1+kM\ne0\). The two schedules agree before the observation, so for a given history the level at the observation is independent of which schedule we select.</p>
+  <table>
+    <caption>Fixed parameters, with all endpoints included</caption>
+    <thead><tr><th scope="col">Parameter</th><th scope="col">Range</th></tr></thead>
+    <tbody>
+      <tr><td>\(a,b,K\)</td><td>0.99 to 1.01</td></tr>
+      <tr><td>\(d_E\)</td><td>7.92 to 8.08</td></tr>
+      <tr><td>\(r\)</td><td>0.049 to 0.051</td></tr>
+      <tr><td>\(d\)</td><td>0 to 0.00001</td></tr>
+      <tr><td>\(\theta\)</td><td>0.19 to 0.21</td></tr>
+      <tr><td>\(n\)</td><td>1.99 to 2.01</td></tr>
+      <tr><td>\(k\)</td><td>0 to 0.05</td></tr>
+    </tbody>
+  </table>
+  <p>Initially \(S\) is between 0.899 and 0.901, \(X\) between 0.099 and 0.101, \(E\) between 0.98 and 1.02, and \(M\) between 0.6 and 1.4. Both histories start from the same state with the same parameters. Removal is linear at \(k=0\) and saturating for positive \(k\).</p>
+</details>
+
+<h2>When can one bit distinguish the two cases?</h2>
+<p>Fix the model, starting state, possible step, reading time and two schedules that agree at every time before the reading. For the target from time 4 or earlier through time 25, each history must have at least one continuation that works. If it does, there is just one more condition.</p>
+<p>Let \(U\) be the true level without extra demand and \(V\) the level with it, both at the reading time. The common supply cancels when we subtract the two metabolite equations, and \(U\ge V\). For a maximum absolute error \(\delta\), one bit suffices exactly when</p>
+<div class="equation">\[U-V\gt 2\delta.\]</div>
+<p>If the gap is larger, compare with the midpoint. If it is smaller or equal, the errors can make both readings land exactly on that midpoint. Any decision based on the reading would then send both histories down the same schedule. We already know that every shared schedule fails in at least one history.</p>
+<figure class="gap-comparison reading-ranges">
+  <figcaption>Try two hypothetical true levels, 0.80 and 1.40. Vary the error to see which readings each could produce. The line marks their midpoint, 1.10. This illustrates the comparison alone.</figcaption>
+  <div class="figure-control">
+    <label for="error-radius">Error limit</label>
+    <input id="error-radius" type="range" min="0" max="0.45" step="0.01" value="0.20" disabled>
+    <output for="error-radius" id="radius-value">0.20</output>
+  </div>
+  <dl>
+    <div>
+      <dt>With demand</dt><dd id="step-range">0.60 to 1.00</dd>
+      <dd class="track" aria-hidden="true"><span id="step-interval" style="left: 18.75%; width: 25%"></span></dd>
+    </div>
+    <div>
+      <dt>Without demand</dt><dd id="rest-range">1.20 to 1.60</dd>
+      <dd class="track" aria-hidden="true"><span id="rest-interval" style="left: 56.25%; width: 25%"></span></dd>
+    </div>
+  </dl>
+  <p id="decision-result" role="status">The ranges are separate. A comparison with 1.10 works.</p>
+</figure>
+<script defer src="../assets/one-bit.js"></script>
+
+<h2>What does calibration buy?</h2>
+<p>A fixed threshold works across the whole family. If the exact parameters and starting state are known, we can do better by predicting \(U\) under maximum production from time zero. Set the threshold to \(U-\delta\) in advance. This calculation needs no knowledge of the size or timing of the possible step.</p>
+<p>Each row is a separate plan. Start with production off. At the stated start time produce at 14.4. Keep that rate if the reading is below the cutoff. Otherwise pause until tracking starts, then produce at 9. All times are in model units.</p>
+<table class="reading-plans">
+  <caption>Proved choices for one reading, with errors up to and including the listed limit</caption>
+  <thead><tr><th scope="col">Track from</th><th scope="col">Start</th><th scope="col">Read</th><th scope="col">Cutoff</th><th scope="col">Error</th></tr></thead>
+  <tbody>
+    <tr><td>4</td><td>2.47</td><td>3.76</td><td>1.037</td><td>0.14</td></tr>
+    <tr><td>4</td><td>0</td><td>3.42</td><td>1.337</td><td>0.285</td></tr>
+    <tr><td>4</td><td>0</td><td>3.43</td><td>\(U-\delta\)</td><td>0.336</td></tr>
+    <tr><td>3</td><td>1.47</td><td>2.724</td><td>1.072</td><td>0.115</td></tr>
+    <tr><td>3</td><td>0</td><td>2.45</td><td>\(U-\delta\)</td><td>0.20</td></tr>
+  </tbody>
+</table>
+<p>For a calibrated threshold, the worst negative error without demand gives a tie. Rounding the threshold upward can change the decision. For the two calibrated rows we can instead aim 0.00025 below \(U-\delta\). The proof then allows up to 0.00025 of absolute error in setting that threshold, in addition to the stated reading error.</p>
+
+<details class="contents">
+  <summary>Where the 0.336 guarantee comes from</summary>
+  <p>Write \(M_0\) for the level without extra demand and \(M_1\) for the level with it. Until the decision, the two runs share the same substrate, biomass and enzyme levels. From time 2 until the reading, the step is active in the second run. The gap \(D=M_0-M_1\) satisfies the following bound almost everywhere on that interval.</p>
+  <div class="equation">\[\begin{aligned}
+    \dot D &amp;=\frac{\alpha M_1}{1+kM_1}-(b+g)D\\
+    &amp;\ge0.86M_0-1.916D.
+  \end{aligned}\]</div>
+  <p>The proof bounds \(M_1\) above by 1.86, so demand removes at least \(0.86M_1\) per unit time. Substrate never increases, giving \(g\le0.046\). Replacing \(M_1\) by \(M_0-D\) gives the second line.</p>
+  <p>With maximum production from time zero, integrating this inequality using a lower bound for \(M_0\) gives \(D(3.43)\gt 0.6725\). Half that guaranteed separation covers 0.336 of reading error plus 0.00025 of threshold error. The notebook also checks that both continuations keep the metabolite in range.</p>
+</details>
+
+<h2>How much room is left?</h2>
+<p>The bounds below apply even if the planner knows the exact model and the size and time of the possible step, and can choose any two permitted schedules and any binary decision rule. Only occurrence is hidden.</p>
+<p><strong>Tracking from time 4.</strong> A reading time that works across the family must be strictly after 2 and strictly before 3.90. At or before 3.43, every guaranteed error limit must be below 0.3535. The calibrated plan achieves 0.336 there, leaving less than 0.0175 of possible improvement.</p>
+<p><strong>Tracking from time 3.</strong> A common reading time must be strictly after 2 and strictly before 2.935. At or before 2.45, the error limit must be below 0.2119. The calibrated plan achieves 0.20 there.</p>
+<p>Even if the reading time can vary with the known data, a guaranteed error limit across the family must be below 0.366 for tracking from time 4 and below 0.2895 for tracking from time 3.</p>
+<details class="contents">
+  <summary>Why taking more time can hurt</summary>
+  <p>At time 2 the latest possible step has had no time to change the metabolite level. Waiting helps the two levels separate. But it leaves less time to change the enzyme supply.</p>
+  <p>For a strong early step with linear removal, the proof bounds the enzyme level that both histories share at the decision. By time 3.90, enough enzyme to reach 0.8 with demand would leave too much to stay below 1.2 without it at time 4. The argument allows either schedule to change immediately after the reading.</p>
+  <p>A different case limits the error. With a small late step and saturating removal, the true gap can grow only so fast. It also cannot be too large if both histories are still to reach the target. Combining those bounds limits the separation any successful plan can use.</p>
+</details>
+<p>The optimal times and error limits remain open. The guarantees assume exact command timing and the equations above. They concern the mathematical model and have not been tested here in a biological system.</p>
+<p>In <code>OneBitNotebook.lean</code>, <code>one_bit_iff</code> gives the exact comparison criterion. The theorems <code>tracking_from_four</code> and <code>tracking_from_three</code> collect the achievable plans and the necessary limits.</p>

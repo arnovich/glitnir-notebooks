@@ -1,0 +1,32 @@
+<p>Imagine a box where fluid leaving one face reappears on the opposite face. Fix a time \(T\gt 0\). Can the flow stay smooth past \(T\)?</p>
+<p>Using the Gimle framework, Odin proved that a ratio comparing transfer to viscous loss cannot settle at one half as we resolve finer scales. The theorem excludes every limit strictly between zero and one.</p>
+<h2>One flow at finer resolutions</h2>
+<p>We study the unforced incompressible Navier–Stokes equations with unit viscosity in a three-dimensional periodic box of side \(2\pi\). Keep one smooth, real, divergence-free initial velocity field with zero mean and the time \(T\) fixed.</p>
+<p>Retain the Fourier modes with wave vectors \(|k|\le N\), project the initial field and equations onto these modes, and solve the finite system exactly. Double the cutoff at each step, so \(N=2^n\). Each such Galerkin solution stays smooth.</p>
+<p>On \([0,T]\), let \(F_n\) measure the net contribution to enstrophy from interactions between high frequencies with a specified gap. Let \(P_n\) measure total viscous loss in the enstrophy balance. Set \(R_n=F_n/P_n\) and use zero when \(P_n=0\). The numerator is signed, so the ratio need not lie between zero and one.</p>
+<div class="statement">
+  <p><strong>The two possibilities.</strong> If the full flow continues smoothly past \(T\), then \(R_n\to0\). If it fails to continue smoothly past \(T\), then</p>
+  <div class="equation">\[\liminf_{n\to\infty}R_n\ge1.\]</div>
+  <p>In the second case the ratio eventually exceeds every fixed threshold below one. This leaves open whether the ratio converges.</p>
+</div>
+<h2>What could a simulation tell us?</h2>
+<p>Choose any fixed \(0\lt c\lt1\). The flow continues smoothly past \(T\) if and only if \(R_n\le c\) for arbitrarily large \(n\). A proof that \(R_n\le0.99\) at every hundredth doubling would suffice. The 99 intervening resolutions could be skipped.</p>
+<p>A finite list of numerical runs cannot settle this test. It concerns exact solutions at arbitrarily fine resolutions.</p>
+<h2>What counts as transfer?</h2>
+<p>Write \(v_k(t)\) for the Galerkin velocity coefficients using spatial averages and set \(v_k=0\) outside the cutoff. The integrated palinstrophy is</p>
+<div class="equation">\[P_n=\int_0^T\sum_{|k|\le N}|k|^4 |v_k(t)|^2\,dt.\]</div>
+<p>Among the retained modes, count a pair \((q,k)\) only if \(|q|\gt\sqrt n\) and \(|k|-|q|\gt\sqrt n\). This also forces \(|k-q|\gt\sqrt n\). Orient the pair from the lower to the higher frequency and write</p>
+<div class="equation">\[\begin{aligned}
+X_{kq}&amp;=-\operatorname{Re}\big(i(k\cdot v_{k-q})(\overline{v_k}\cdot v_q)\big),\\
+F_n&amp;=\int_0^T\sum_{(q,k)}(|k|^2-|q|^2)X_{kq}\,dt.
+\end{aligned}\]</div>
+<p>The weight reflects how much more enstrophy the same kinetic energy carries at a higher frequency. Reverse transfers enter with a minus sign.</p>
+<h2>Why the ratio has a gap</h2>
+<p>For smooth continuation, \(M_n(t)=\sum_k|v_k(t)|\) stays below some \(B\) throughout the interval at all sufficiently fine cutoffs. Incompressibility gives \(k\cdot v_{k-q}=q\cdot v_{k-q}\). Using the smaller frequency and pairing the two directions of exchange gives</p>
+<div class="equation">\[2\sqrt n\,|F_n|\le B P_n.\]</div>
+<p>As the gap widens, the ratio tends to zero.</p>
+<p>Suppose instead that continuation fails. For every sufficiently large \(n\) there is a subinterval on which the integral of \(M_n^2\) equals \(n/2\), yet the kinetic energy lost there, \(E_n\), tends to zero. A Fourier estimate gives \((n/2)^2\le C E_nP_n\) with \(C\) independent of \(n\). Thus \(P_n/n^2\to\infty\).</p>
+<p>The enstrophy balance bounds the omitted interactions. For each fixed \(\delta\gt0\),</p>
+<div class="equation">\[F_n\le(1-\delta)P_n\implies P_n\le C_\delta(1+n^2).\]</div>
+<p>The constant is independent of \(n\), so such a shortfall cannot recur at arbitrarily large \(n\) if continuation fails. This establishes a necessary condition for blowup. General regularity remains open.</p>
+<p>For a related criterion using modes below a critical frequency, see <a href="https://arxiv.org/abs/1803.05569">Luo (2018)</a>.</p>

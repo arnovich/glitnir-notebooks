@@ -1,0 +1,44 @@
+<p>A single wave can help many smaller scales grow at once. Using the Gimle framework, Odin proved in Lean how many such interactions we can allow.</p>
+<p>Consider unforced incompressible Navier–Stokes flow with unit viscosity in a periodic cube of side \(2\pi\). Fix a smooth, real, divergence-free initial velocity of mean zero. At each cutoff \(N=2^n\), project this field onto modes of length at most \(N\) and solve the exact Fourier–Galerkin equations. Write \(v_k(t)\) for the velocity coefficient of mode \(k\) at time \(t\).</p>
+
+<h2>A limit for each source</h2>
+<p>At time \(t\), count the distinct <a href="#count">active output modes</a> of source \(q\). Different wavevectors at the same radius count separately. Call this count \(m_q(t)\). For a source of frequency \(y=|q|\), choose any fixed \(B\ge 0\) and allow</p>
+<div class="equation">\[b_B(y)=By^2\log(1+y^2).\]</div>
+<div class="statement">
+  <p><strong>Smooth continuation.</strong> If every source stays within its allowance throughout \([0,T]\) at arbitrarily large dyadic cutoffs, the full equations have a smooth solution past \(T\). Use the same \(B\) for all sources, times and cutoffs in the sequence.</p>
+</div>
+<p>We can also allow exceptions. Weight the positive part of each source’s excess count by the squared norm of its velocity coefficient \(v_q\) to obtain the cost</p>
+<div class="equation">\[C_B(t)=\sum_q |v_q|^2\big(m_q(t)-b_B(|q|)\big)_+.\]</div>
+<p>For each fixed \(B\), smooth continuation past \(T\gt 0\) is <strong>equivalent</strong> to a uniform bound on the integral of this cost from zero to \(T\) along some sequence of cutoffs tending to infinity. A single simulation cannot establish this.</p>
+
+<h2 id="count">Which transfers count?</h2>
+<p>For \(q\to k\), the transporting wave is \(p=k-q\). Set \(x=|k|\), \(d=|p|\) and let \(M\) be the sum of the initial Fourier coefficient norms. With the inner product linear in its second argument, the pair’s enstrophy work is</p>
+<div class="equation">\[W_{kq}=-(x^2-y^2)\operatorname{Re}\big(i\langle k,v_p\rangle\langle v_k,v_q\rangle\big).\]</div>
+<p>An output counts if \(x\gt y\), the work exceeds the output’s relative threshold \(x|v_k|^2/32400\), and both inequalities hold.</p>
+<div class="equation">\[\begin{aligned}
+\frac{y^4}{1200^2\cdot108(1+M^2)}&amp;\lt d^5,\\
+d^2&amp;\lt(1+60000M)y^3.
+\end{aligned}\]</div>
+
+<h2>What would have to survive deletion?</h2>
+<p>Suppose smooth continuation first fails at \(T_*\). Choose any earlier time \(0\lt s\lt T_*\), any frequency floor \(H\) and any fixed allowance coefficient \(B\ge 0\). At every sufficiently large dyadic cutoff, there is an interval of positive length strictly between \(s\) and \(T_*\) with the following property.</p>
+<div class="statement">
+  <p>At each instant, keep only sources above \(H\) whose active output count exceeds their allowance. For each source, omit any terms from the sum up to its full allowance, even the strongest ones. The remaining active pairs together contribute <strong>more than 99% of the palinstrophy</strong> in positive enstrophy work.</p>
+</div>
+<p>Omitting terms leaves the flow unchanged. The palinstrophy \(P=\sum_k |k|^4 |v_k|^2\) is the viscous loss term in the enstrophy balance \(Y'=2(F-P)\). The 99% comparison is between rates. Reverse transfers can reduce the net work \(F\). The same interval works for every deletion at that cutoff, though it may shrink as resolution increases.</p>
+<p>Over the full interval from \(s\) to \(T_*\), the integrated excess cost tends to infinity for every fixed \(B\). With zero allowance, for any fixed \(K\ge 0\) and all sufficiently large \(n\),</p>
+<div class="equation">\[\int_s^{T_*} C_0(t)\,dt\gt\tfrac12\log n+K.\]</div>
+<p>The logarithm acts on the cutoff exponent \(n\), so this lower bound grows doubly logarithmically in \(N\).</p>
+
+<h2>Why the same wave counts more than once</h2>
+<p>Let \(Y=\sum_k |k|^2 |v_k|^2\) be enstrophy and \(W\) the total work of all active pairs. Incompressibility and Cauchy–Schwarz give</p>
+<div class="equation">\[W^2\le 4PY\sum_q |v_q|^2m_q.\]</div>
+<p>Each output contributes another copy of its source weight. At every instant, the positive work of all outward pairs that fail the active tests sums to at most \(P/400\). A logarithmic estimate in the enstrophy balance controls the allowed part using the energy bound on the time integral of \(Y\). The excess is what remains to control.</p>
+<p>The energy bound alone allows a large count to multiply a small source weight. Whether the dynamics can sustain that pattern remains open.</p>
+
+<h2>Related work</h2>
+<p><a href="https://arxiv.org/abs/2110.04927">Cheng and Sakellaris</a> count interactions in a restricted convolution for a near-resonance model of rotating flow. Here the count depends on the evolving velocity in the full Galerkin equations.</p>
+<p><a href="https://arxiv.org/abs/2004.10107">Plunian, Stepanov and Verma</a> explain why hydrodynamic transfers between individual modes depend on a convention. Our count uses the specific pairwise formula above.</p>
+
+<h2>Where to find the theorems</h2>
+<p>The Lean project includes the criterion <code>crowd_cost_iff</code> in <code>CrowdCost.lean</code> and the simultaneous late-time bounds <code>crowd_first_barrier</code> in <code>CrowdBarrier.lean</code>. The README gives build and axiom audit instructions.</p>

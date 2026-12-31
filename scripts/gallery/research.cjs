@@ -121,7 +121,7 @@ function showBindings(doc, claims, {wrapStatements = false, inlineProofs = false
 function portableReader(page, entry, revision) {
   const {slug, folder} = RESEARCH[entry.html];
   const sourceFolder = folder || FLOW + '/PeriodicFlow';
-  const note = `https://gimlelabs.com/research-notes/${slug}/`;
+  const note = `https://notebooks.gimlelabs.com/discoveries/${slug}/`;
   const repository = 'https://github.com/arnovich/glitnir-notebooks';
   const project = `${repository}/tree/main/${folder || FLOW}`;
   const source = path.basename(entry.html, '.html') + '.lean';
@@ -132,11 +132,11 @@ function portableReader(page, entry, revision) {
   assert.ok(page.includes(`<summary>Saved check · ${entry.claims} proofs passed</summary>`));
   const result = page
     .replace('</head>', '<meta name="robots" content="noindex"></head>')
-    .replace('href="../index.html" aria-label="Back to notebook gallery"', `href="${note}" aria-label="Back to research note"`)
-    .replace(/>(?:Gallery|Notebooks)<\/span>/, '>Research note</span>')
-    .replace(/>(?:GitHub ↗|Lean source)<\/span>/, '>Lean file ↗</span>')
-    .replace(`href="${note}">Research note</a>`, `href="${project}">Lean project</a>`);
-  assert.ok(result.includes('aria-label="Back to research note"') && result.includes(`href="${project}">Lean project</a>`));
+    .replace(`href="../discoveries/${slug}/index.html"`, `href="${note}"`)
+    .replaceAll('href="../index.html"', 'href="https://notebooks.gimlelabs.com/"')
+    .replace(/<a class="gallery-source" href=/, `<a class="gallery-source" href="${project}">Lean project</a><a class="gallery-source" href=`)
+    .replace(/>(?:GitHub ↗|Lean source)<\/span>/, '>Lean file ↗</span>');
+  assert.ok(result.includes(`href="${note}"`) && result.includes(`href="${project}">Lean project</a>`));
   return result;
 }
 

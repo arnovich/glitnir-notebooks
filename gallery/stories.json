@@ -1,0 +1,146 @@
+{
+  "palmitate": {
+    "title": "How much supply does a fixed palmitoyl-CoA concentration hide?",
+    "description": "Two models start with 5 µM of the same acyl donor. One holds that concentration fixed. How much must the other receive, and how soon, to make 90% as much phospholipid?",
+    "pdf": "palmitate.pdf",
+    "pages": 2,
+    "order": -4,
+    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/biochemical-systems/palmitate"
+  },
+  "missing-bit": {
+    "title": "Can one missing bit defeat every production schedule?",
+    "description": "A new demand could start drawing off a metabolite. You know exactly when it would start and how strong it would be. Can you plan production without knowing whether it will happen?",
+    "pdf": "missing_bit.pdf",
+    "pages": 2,
+    "order": -2,
+    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/biochemical-systems/missing-bit"
+  },
+  "one-bit": {
+    "title": "How late can one noisy reading still help?",
+    "description": "An enzyme supplies a metabolite. An extra demand may draw it away. Can a single yes or no answer tell us how much enzyme to make for the rest of the run?",
+    "pdf": "one_bit.pdf",
+    "pages": 2,
+    "order": -3,
+    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/biochemical-systems/one-bit"
+  },
+  "saif-binding": {
+    "title": "How much binding can a feedback loop tolerate?",
+    "description": "New binding sites can leave a shortage of free output even as the total rises. How much capacity can appear without taking the free output outside its target range?",
+    "pdf": "saif-binding.pdf",
+    "pages": 2,
+    "order": -6,
+    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/biochemical-systems/saif-binding"
+  },
+  "saif-population": {
+    "title": "One in eight or seven in eight?",
+    "description": "Two populations have exactly the same reporter mean and variance. Can we tell how many members of each group are within 10% of target?",
+    "pdf": "saif-population.pdf",
+    "pages": 2,
+    "order": -11,
+    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/biochemical-systems/saif-population"
+  },
+  "lipid-turnover": {
+    "title": "Do different lipid trajectories mean different turnover?",
+    "description": "Two classes of membrane lipids draw from the same changing supply. If one takes more of its share early and the other late, how much of the difference between them can timing explain?",
+    "pdf": "lipid-turnover.pdf",
+    "pages": 2,
+    "order": -10,
+    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/biochemical-systems/lipid-turnover"
+  },
+  "saif-resources": {
+    "title": "Can a feedback loop stay within budget no matter when the load arrives?",
+    "description": "A feedback loop tries to keep its unbound output near 2. New binding sites can appear at any time and take up some of that output. How much supply will the loop need over the whole run?",
+    "pdf": "saif_resources.pdf",
+    "pages": 2,
+    "order": -1,
+    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/biochemical-systems/saif-resources"
+  },
+  "three-waves": {
+    "title": "Gimle proves global smoothness for a family of large 3D flows",
+    "description": "Using the Gimle framework, Odin found flows that can start arbitrarily large in a weighted Fourier norm. The same margin for disturbances holds at every size.",
+    "pdf": "navier_stokes_example.pdf",
+    "pages": 2,
+    "order": 2,
+    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/navier-stokes"
+  },
+  "verification-orders": {
+    "title": "Gimle proves an exponential gap between two ways to certify a flow",
+    "description": "Odin compared two tests for proving that a flow stays smooth. As the current gets stronger, one test needs exponentially more terms, even with arbitrarily fine time subdivision.",
+    "pdf": "verification_orders.pdf",
+    "pages": 2,
+    "order": 3,
+    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/navier-stokes"
+  },
+  "transfer-ratio": {
+    "title": "Gimle proves a necessary condition for Navier–Stokes blowup",
+    "description": "As resolution increases, a transfer ratio tends to zero for smooth, unforced periodic flows. If smoothness fails, it must eventually exceed every fixed threshold below one.",
+    "pdf": "transfer_ratio.pdf",
+    "pages": 2,
+    "order": 4,
+    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/navier-stokes"
+  },
+  "octave-staircase": {
+    "title": "Gimle proves a sharp law for Fourier transfer efficiency",
+    "description": "Can neighbouring exchanges all approach the theoretical limit? Odin found a path that doubles the frequency in 100 steps. At the initial instant each selected exchange reaches at least 99.99% of its upper bound.",
+    "pdf": "octave_staircase.pdf",
+    "pages": 2,
+    "order": 1,
+    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/navier-stokes"
+  },
+  "crowded-transfers": {
+    "title": "How many Fourier transfers would a singularity require?",
+    "description": "Gimle proves that if a smooth periodic flow breaks down, every sufficiently fine dyadic Galerkin approximation must contain Fourier modes that feed unusually many higher-frequency modes.",
+    "pdf": "crowded_transfers.pdf",
+    "pages": 2,
+    "order": 0,
+    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/navier-stokes"
+  },
+  "a-stronger-link": {
+    "title": "When can a stronger middle link make transfer worse?",
+    "description": "A tenfold increase in coupling costs more than a ninth of the best transfer, even after both pulses are redesigned.",
+    "pdf": "stronger_link.pdf",
+    "pages": 2,
+    "order": -8,
+    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/control-theory/a-stronger-link"
+  },
+  "the-next-mode": {
+    "title": "The next mode rings",
+    "description": "The fastest move that quiets the first two harmonics makes the third ring as loudly as possible. For a distance of π at speed at most one, 5% more time can silence all three.",
+    "pdf": "next_mode.pdf",
+    "pages": 2,
+    "order": -9,
+    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/control-theory/the-next-mode"
+  },
+  "same-freshwater": {
+    "title": "The same freshwater, in a different order",
+    "description": "Two pulses deliver the same total freshwater and spend the same time at each level. In a simple ocean model, one reverses the current and the other lets it recover.",
+    "pdf": "same_freshwater.pdf",
+    "pages": 2,
+    "order": -13,
+    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/ocean-circulation/same-freshwater"
+  },
+  "stopping-the-cubic": {
+    "title": "How likely is a noisy system to reach four?",
+    "description": "An Euler simulation reads one, then five, then zero. Keeping the last reading would hide a crossing. How can we bound the risk of a crossing even between readings?",
+    "pdf": "stopping_the_cubic.pdf",
+    "pages": 2,
+    "order": -12,
+    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/stochastic-systems/stopping-the-cubic"
+  },
+  "full-orbit": {
+    "title": "One orbit is the exact limit for two bursts",
+    "description": "A star loses mass in a hundred separate episodes. Can just two bursts reproduce the same final orbit? The answer depends on how long we watch.",
+    "pdf": "full_orbit.pdf",
+    "pages": 2,
+    "order": -7,
+    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/orbital-mechanics/full-orbit"
+  },
+  "stellar-wind": {
+    "title": "Can reversing two bursts let a planet escape?",
+    "description": "A star loses 60% of its mass in two bursts. For a planet on an initially circular orbit, swapping a short burst and a long one can change the outcome.",
+    "pdf": "stellar_wind.pdf",
+    "pages": 2,
+    "order": -5,
+    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/orbital-mechanics/stellar-wind"
+  }
+}

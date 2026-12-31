@@ -1,0 +1,88 @@
+<p>Imagine a quantity that gets pulled back toward zero. At twice the level, the same random shock has twice the effect. The restoring force grows even faster. What is the chance that the quantity ever reaches four, starting from one?</p>
+<div class="statement">
+  <p><strong>At most one chance in sixteen.</strong> For the continuous solution we construct, the probability of staying strictly between zero and four for the entire future is at least <strong>15/16</strong>. Even a momentary touch of four counts as a crossing.</p>
+</div>
+<p>Our model is the Itô equation</p>
+<div class="equation">\[dX_t=-(X_t+X_t^3)\,dt+X_t\,dB_t.\]</div>
+<p>Here \(B\) is standard Brownian motion. The term \(-X_t^3\) makes the restoring force steep at large values. Yet we can prove the bound using estimates for numerical updates that start inside a fixed interval.</p>
+
+<h2>How a crossing disappears</h2>
+<p>Take one <a href="../../stochastic-systems/FirstExitNotebook.html#cell-FirstExit.Notebook.tick">Euler step</a>. At the current reading \(y\), hold the drift and noise coefficients fixed for a time \(h\). If the Brownian increment is \(d\), the next reading is</p>
+<div class="equation">\[y'=y[1+d-h(1+y^2)].\]</div>
+<p>Try two inputs by hand. Set \(h=1/200\). An input of 4.01 sends the state from one to five. At five, the drift takes 0.13 off the multiplier. An input of −0.87 then makes that multiplier exactly zero.</p>
+
+<figure class="exit-trace">
+  <svg viewBox="0 0 480 224" role="img" aria-labelledby="exit-title exit-desc">
+    <title id="exit-title">A crossing in two Euler steps</title>
+    <desc id="exit-desc">Both readings start at one and jump to five, crossing four. Euler then returns to zero. The stopped comparison keeps five.</desc>
+    <path d="M37 18H453V58H37Z" fill="#f3f6f9"/>
+    <path d="M37 180H453M37 119H453" stroke="var(--border)"/>
+    <path d="M37 58H453" stroke="currentColor" stroke-dasharray="5 6"/>
+    <g text-anchor="end"><text x="24" y="185">0</text><text x="24" y="124">2</text><text x="24" y="63">4</text></g>
+    <g text-anchor="middle"><text x="68" y="210">Start</text><text x="242" y="210">Tick 1</text><text x="416" y="210">Tick 2</text></g>
+    <path fill="none" stroke="var(--accent)" stroke-width="3" d="M68 149.5 242 27.5 416 180"/>
+    <path fill="none" stroke="var(--fg)" stroke-width="3" stroke-dasharray="3 5" d="M242 27.5H416"/>
+    <g fill="var(--accent)"><circle cx="68" cy="149.5" r="5"/><circle cx="242" cy="27.5" r="5"/><circle cx="416" cy="180" r="5"/></g>
+    <rect x="411" y="22.5" width="10" height="10" fill="var(--fg)"/>
+    <g class="exit-label"><text x="48" y="144">1</text><text x="221" y="32">5</text><text x="430" y="32">5</text><text x="430" y="174">0</text></g>
+  </svg>
+  <figcaption><a href="../../stochastic-systems/FirstExitNotebook.html#cell-FirstExit.Notebook.crossing_trace">The checked two-step example.</a> The blue line joins the Euler readings. The dotted line keeps the first reading outside the interval. These are chosen test inputs. The lines simply connect successive readings.</figcaption>
+</figure>
+
+<h2>Why the square is useful</h2>
+<p>Now let the inputs be independent Gaussian increments with mean zero and variance \(h\). Pick a radius \(0\lt r\le4\) and stop recording changes as soon as the magnitude reaches \(r\). We keep the value that crossed, even if it is far beyond the boundary.</p>
+<p>Before that happens, put \(a=h(1+y^2)\). For \(h\le 1/49\) we have \(h\le a\le1\). Averaging the square of the next reading over the new input gives</p>
+<div class="equation">\[\begin{aligned}
+\mathbb E[(Y')^2\mid y]&=y^2((1-a)^2+h)\\
+&\le y^2.
+\end{aligned}\]</div>
+<p>So the stopped square starts at one and its expectation never increases. Every crossing leaves a square of at least \(r^2\) in the final reading. This gives a <a href="../../stochastic-systems/FirstExitNotebook.html#cell-FirstExit.Notebook.prefix_safety">crossing probability of at most \(1/r^2\)</a> for any finite number of ticks. At four, that is \(1/16\).</p>
+
+<h2>What happens between readings?</h2>
+<p>Even checking every tick on a fixed grid leaves time for an excursion. To close that gap, compare Euler with another calculation driven by exactly the same increments. This second calculation first applies the cubic drift and then solves the remaining linear stochastic equation exactly.</p>
+<div class="equation">\[s'=(s-hs^3)e^{d-3h/2}.\]</div>
+<p>Start both at one. As soon as <em>either</em> magnitude reaches four, freeze both readings together for the comparison. Their difference stays fixed from then on. This allows us to bound the error using only starting values inside the interval. The Euler update itself can still run freely.</p>
+<p>For a concrete margin, suppose Euler stays within 3.6 in magnitude and the stopped gap stays below 0.1. Could the second calculation have reached four? At the first such tick its magnitude would have to be below 3.7. This contradiction shows that the comparison never stopped. Allow another 0.1 for the difference between the second calculation and the continuous solution. The solution then stays below 3.8 in magnitude at the ticks.</p>
+<p>A continuous path that touches four must exceed 3.8 at nearby times. Every sufficiently fine grid will see that. As the mesh shrinks, the probability of a large stopped gap tends to zero. Separately, the second calculation converges along almost every path. We then let the inner radius increase toward four. This gives the <a href="../../stochastic-systems/FirstExitNotebook.html#cell-FirstExit.Notebook.continuous_safety">same crossing bound on every finite time interval</a>.</p>
+
+<details class="contents stellar-proof">
+  <summary>Where the two error estimates come from</summary>
+  <p>For \(x,y\) in the box, the cubic secant \(x^2+xy+y^2\) is between zero and 48. The cubic itself has magnitude at most 64. Write \(A=e^{d-3h/2}\). From a common start \(x\) the split step differs from Euler by</p>
+  <div class="equation">\[x(A-1+h-d)+hx^3(1-A).\]</div>
+  <p>The terms share the same random input. We use Gaussian moments and bound the square of a sum by twice the sum of the squares. For \(h\le 1/147\) the <a href="../../stochastic-systems/FirstExitNotebook.html#cell-FirstExit.Notebook.local_moment">local comparison</a> from two starting values \(s,y\) gives</p>
+  <div class="equation">\[\begin{gathered}
+  \mathbb E[(S'-Y')^2]\\
+  \le (1+3h)(s-y)^2+32896h^2.
+  \end{gathered}\]</div>
+  <p>Take \(n\gt0\) steps with \(h=T/n\le 1/147\). For any \(\delta\gt0\), the chance of a <a href="../../stochastic-systems/FirstExitNotebook.html#cell-FirstExit.Notebook.stopped_error">stopped gap of at least \(\delta\)</a> anywhere on the grid is at most</p>
+  <div class="equation">\[\frac{32896\,T^2 e^{3T}}{n\delta^2}.\]</div>
+  <p>This bound can exceed one on a practical grid. Its purpose here is to tend to zero for fixed time and tolerance. It compares just the two grid calculations.</p>
+  <p>The second error has a different explanation. Put \(G_t=e^{B_t-3t/2}\). The <a href="../../stochastic-systems/FirstExitNotebook.html#cell-FirstExit.Notebook.solution">continuous solution</a> is \(X_t=G_t Z_t\), where</p>
+  <div class="equation">\[Z_t=\frac{1}{\sqrt{1+2\int_0^t G_s^2\,ds}}.\]</div>
+  <p>Since \(Z'=-G^2Z^3\), the term \(G\,dZ\) supplies exactly the cubic drift. Dividing the second calculation by \(G\) leaves ordinary Euler for this equation for \(Z\). On each bounded time interval the error at the grid marks vanishes uniformly along almost every path. The required grid size may depend on the path.</p>
+</details>
+
+<h2>Try a different threshold</h2>
+<p>Raising the threshold \(b\) improves the probability bound. It also brings steeper parts of the cubic into the calculation. The proof bounds the secant by \(3b^2\) and the cubic magnitude by \(b^3\). A larger box therefore calls for smaller steps.</p>
+<figure class="exit-calculator" id="exit-calculator" hidden>
+  <div class="figure-control">
+    <label for="exit-radius">Threshold</label>
+    <input id="exit-radius" type="range" min="2" max="6" step="1" value="4" disabled>
+    <output id="exit-value" for="exit-radius">4</output>
+  </div>
+  <dl aria-live="polite" aria-atomic="true">
+    <div><dt>All-time safety at least</dt><dd id="exit-safe">15/16</dd></div>
+    <div><dt>Euler step at most</dt><dd id="exit-prefix">1/49</dd></div>
+    <div><dt>Comparison step at most</dt><dd id="exit-step">1/147</dd></div>
+    <div><dt>Error constant</dt><dd id="exit-cost">32896</dd></div>
+  </dl>
+  <button type="button" id="exit-reset" disabled>Reset to four</button>
+  <figcaption>The calculator evaluates the formulas below. The step sizes suffice for the proof and can be conservative. The continuous solution has no step size.</figcaption>
+</figure>
+<script defer src="../assets/first-exit.js"></script>
+<p>The probability of staying strictly between zero and \(b\) is at least \(1-1/b^2\). The Euler argument uses a step of at most \(1/(1+3b^2)\). The comparison uses a third of that and an error constant of \(8(b^2+b^6)\).</p>
+
+<h2>Why the bound lasts forever</h2>
+<p>Suppose the first crossing happens after a million time units. It is still a crossing before some integer deadline. These events grow as the deadline increases, and each has probability at most \(1/16\). Their union has the same upper bound.</p>
+<p>The continuous solution is positive because both factors in its formula are positive. Euler can change sign. The <a href="../../stochastic-systems/FirstExitNotebook.html#cell-FirstExit.Notebook.realized_safety">all-time guarantee</a> concerns the constructed continuous solution. The actual probability of staying inside may be higher.</p>
+<p>The <a href="../../stochastic-systems/FirstExitNotebook.html">Glitnir gallery edition</a> of <code>FirstExitNotebook.lean</code> collects the eight proofs. The reusable part of the argument is the first-exit comparison. To use it for another model, we still need a bound on the numerical readings and a second calculation that converges to the intended solution.</p>

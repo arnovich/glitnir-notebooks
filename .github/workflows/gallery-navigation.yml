@@ -24,6 +24,17 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16620726819/zip" > public.zip
           echo '65ac91b22abcc700e35f2dc099991c4863bb27bffff2431f9fe841cea80ced43  public.zip' | sha256sum -c -
           unzip -q public.zip -d _site
+          # Never publish a navigation-only refresh over an edition without stories.
+          node <<'JS'
+          const fs = require('node:fs');
+          const {RESEARCH} = require('./scripts/gallery/research.cjs');
+          for (const [file, {slug}] of Object.entries(RESEARCH)) {
+            const story = 'discoveries/' + slug + '/index.html';
+            if (!fs.existsSync('_site/' + story) || !fs.readFileSync('_site/' + file, 'utf8').includes('../' + story)) {
+              throw new Error('Use Notebook gallery to publish a complete edition with discoveries.');
+            }
+          }
+          JS
       - name: Update the gallery index and check the published files
         run: |
           npm ci --ignore-scripts

@@ -1,0 +1,121 @@
+<p>Give the star half the time the planet originally took to complete one orbit. The star loses mass at a constant rate at the start and again at the end. In between, its mass stays fixed. After the second burst the wind stops for good.</p>
+<div class="statement">
+  <p><strong>15% first, then 45%.</strong> The planet stays bound. There is a fixed distance from the star that it never exceeds.</p>
+  <p><strong>45% first, then 15%.</strong> The planet escapes. Its distance from the star tends to infinity.</p>
+</div>
+<p>Both percentages refer to the star’s initial mass. In units where the initial period is \(2\pi\), the short burst lasts 0.15 and the long one lasts 0.45. Both histories have the same rate of loss, the same quiet interval and the same final mass. What changes is the planet’s distance when the star loses most of its mass.</p>
+
+<h2>Try reversing the bursts</h2>
+<p>Losing mass weakens the star’s pull. The planet gains more orbital energy from a given amount of loss when it is closer to the star. A large early burst acts while the planet is still close. A small early burst gives the planet time to move farther out before the larger burst begins.</p>
+<figure class="stellar-wind" id="experiment" hidden>
+  <div class="stellar-controls">
+    <div class="figure-control">
+      <label for="stellar-first">First burst</label>
+      <output for="stellar-first" id="stellar-split">15% then 45%</output>
+    </div>
+    <input id="stellar-first" type="range" min="0" max="60" step="1" value="15" disabled>
+    <div class="stellar-actions">
+      <button id="stellar-reverse" type="button" disabled>Reverse order</button>
+      <button id="stellar-reset" type="button" disabled>Reset to 15% first</button>
+    </div>
+  </div>
+  <div class="stellar-timeline" aria-hidden="true">
+    <div><span>Start</span><span>Half a period</span></div>
+    <div class="stellar-track"><span id="stellar-early"></span><span id="stellar-late"></span></div>
+  </div>
+  <div class="stellar-chart" aria-hidden="true">
+    <div>Twice the final orbital energy</div>
+    <div class="stellar-plot">
+      <div style="top:0%">0.20</div>
+      <div style="top:20%">0.15</div>
+      <div style="top:40%">0.10</div>
+      <div style="top:60%">0.05</div>
+      <div class="stellar-zero" style="top:80%">0</div>
+      <div style="top:100%">−0.05</div>
+      <svg viewBox="0 0 600 250" preserveAspectRatio="none">
+        <polyline id="stellar-curve" fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke" />
+      </svg>
+      <i id="stellar-stem"></i><i id="stellar-point"></i>
+    </div>
+    <div class="stellar-ticks"><span>0%</span><span>15%</span><span>30%</span><span>45%</span><span>60%</span></div>
+    <div class="stellar-axis">Share of initial mass lost in the first burst</div>
+  </div>
+  <p id="stellar-outcome" role="status"></p>
+  <figcaption>Blue bars show when the star loses mass. The curve joins 61 numerical estimates. Among these samples, the energy is negative only when the first burst removes 13% through 38% of the initial mass. It is lowest at 24%. Lean proves the outcomes for 15% first and 45% first independently of the simulation.</figcaption>
+</figure>
+<script defer src="../assets/stellar-wind.js"></script>
+
+<h2>Why two bursts?</h2>
+<p>Imagine watching a star lose mass at a rate that varies continuously, or in a hundred separate episodes. At a fixed time we measure the planet’s distance, its velocity toward or away from the star and the angle it has swept out. Can a much simpler wind reproduce all three measurements exactly?</p>
+<div class="statement">
+  <p><strong>The half-period theorem.</strong> Start with a circular orbit. Fix the time available, the total mass lost and a maximum rate of loss. Up to and including half the initial period, every allowed wind has exactly one equivalent history consisting of <strong>at most two bursts at the maximum rate</strong>.</p>
+  <p>The new history gives the same final radius, signed radial velocity and swept angle. It also gives the same tangential speed, because angular momentum is conserved.</p>
+</div>
+<p>Our <a href="../full-orbit/index.html">follow-up on the full period</a> extends this guarantee to one initial orbit and gives a counterexample at every later deadline.</p>
+<p>The matching bursts can occur anywhere in the time window. The star may wait before the first burst or finish the second early. The experiment above uses just the pairs that touch both ends of the window.</p>
+<p>The uniqueness concerns the simplified history. A steady wind and its matching pair can look identical at the end even though they differed throughout the orbit. In general the final measurements alone cannot identify the original wind.</p>
+
+<h2>The orbit and the clock</h2>
+<p>We treat the planet as a test particle. The star loses mass equally in all directions, so there is no recoil. We ignore other bodies, drag, tides and any delay in the change of the central force. The results describe this idealized model.</p>
+<p>Choose units in which the initial radius, specific angular momentum and gravitational parameter all equal one. The initial orbital period is then \(2\pi\). Half a period means <strong>elapsed time</strong> \(\pi\). The angle swept out can be considerably smaller than \(\pi\) radians.</p>
+<p>Let \(q\) be the fraction of initial mass lost, \(r\) the radius, \(p\) the signed radial velocity and \(\theta\) the angle measured from the starting point. Initially \(r=1\) and \(p=\theta=q=0\). The equations are</p>
+<div class="equation">\[\dot r=p,\quad \dot\theta=\frac{1}{r^2},\quad
+  \dot p=\frac{1}{r^3}-\frac{1-q}{r^2}.\]</div>
+<p>The rate limit \(F\) applies per unit of physical time. A wind is allowed if \(q(T)=Q\) and for every \(0\le s\le t\le T\),</p>
+<div class="equation">\[0\le q(t)-q(s)\le F(t-s).\]</div>
+<p>The theorem covers \(0\le T\le\pi\), \(F\gt0\), \(0\le Q\lt1\) and \(Q\le FT\). The bursts may touch or have zero length. Several descriptions of a single burst then count as the same cumulative history.</p>
+
+<h2>How to prove escape without a simulation</h2>
+<p>In the experiment \(F=1\), \(Q=0.60\) and \(T=\pi\). Write \(a\) for the first loss. The star loses mass on \([0,a]\) and \([\pi-(0.60-a),\pi]\). Twice the planet’s orbital energy per unit mass is</p>
+<div class="equation">\[2E=p^2+\frac{1}{r^2}-\frac{2(1-q)}{r}.\]</div>
+<p>It starts at \(-1\). During a burst it increases at rate \(2/r\). Between bursts it stays constant. For \(0\lt a\lt0.60\), the mean value theorem gives times \(s\) in the first burst and \(t\) in the second for which</p>
+<div class="equation">\[2E(\pi)=-1+2\left(\frac{a}{r(s)}+\frac{0.60-a}{r(t)}\right).\]</div>
+<p><strong>With 45% first</strong>, the inverse radius stays at least 0.98 in the first burst and at least 0.4 in the second. The sum in parentheses is at least \(0.45(0.98)+0.15(0.4)=0.501\). That puts the final energy strictly above zero.</p>
+<p><strong>With 15% first</strong>, the inverse radius is at most one throughout the first burst and strictly below \(7/9\) throughout the second. The sum is strictly below \(0.15+0.45(7/9)=0.50\). The final energy is negative.</p>
+
+<details class="contents stellar-proof">
+  <summary>How to bound the radius during a burst</summary>
+  <p>Write \(x=1/r\) and use the angle as a clock. Then \(dx/d\theta=-p\) and \(dp/d\theta=x-1+q\). These equations describe a forced oscillator. Solving them and integrating by parts gives a formula for the effect of each increment of lost mass.</p>
+  <p>Fix an observation time \(t\) and write \(\delta_s=\theta(t)-\theta(s)\). Then</p>
+  <div class="equation">\[x(t)=1-\int_0^t(1-\cos\delta_s)\,dq(s),\]</div>
+  <div class="equation">\[p(t)=\int_0^t\sin\delta_s\,dq(s).\]</div>
+  <p>For our bursts \(dq(s)=ds\) when the wind blows and zero in between. The formulas give \(x\le1\) and \(|p|\le q\), so the angular speed is at most one.</p>
+  <p>With 45% first, the integrand in the first formula is at most \((t-s)^2/2\). Thus \(x(t)\ge1-t^3/6\gt0.98\) for the first 0.45 units of time. The radial speed is at most 0.45 until the second burst and at most 0.60 thereafter. Even at these speeds the radius grows to at most \(1+0.45(\pi-0.15)+0.60(0.15)\lt2.5\), which gives the lower bound 0.4 for \(x\).</p>
+</details>
+
+<details class="contents stellar-proof">
+  <summary>Why the inverse radius falls below 7/9 with 15% first</summary>
+  <p>By the start of the second burst the planet has swept out at least 2.155 radians. To get this lower bound, write \(z\) for the angle and \(v=0.15(1-\cos z)\). Before that burst the inverse radius formula gives \(1/r\ge1-v\). Up to 2.155 radians, \(v\le1/4\), so</p>
+  <div class="equation">\[\frac{dt}{dz}=r^2\le 1+2v+\frac{40}{9}v^2.\]</div>
+  <p>The integral on the right from 0 to \(z\) equals \(1.45z-0.5\sin z+0.05\sin z\cos z\). At \(z=2.155\) we have \(\sin z\ge0.828\) and \(\cos z\le-0.54\). So the time needed is at most \(2.688394\), less than the available \(\pi-0.45\).</p>
+  <p>Now fix any observation time in the final burst. At time \(s\) in the first burst the angular separation from that observation is between \(\pi/2+0.584-s\) and \(\pi\). Keeping only the loss from the first burst in the inverse radius formula bounds it above by</p>
+  <div class="equation">\[1-0.15-\int_0^{0.15}\sin(0.584-s)\,ds.\]</div>
+  <p>Using \(\sin x\ge x-x^3/6\) for \(x\ge0\) bounds this expression above by \(0.77701838385\lt7/9\). The proof needs no approximate trajectory.</p>
+</details>
+
+<p><strong>After the wind stops</strong>, the remaining gravitational parameter is \(\mu=0.4\). Energy stays fixed. If it is negative, the energy formula bounds the radius above by \(\mu/(-E)\). If it is positive, the product \(rp\) grows at least linearly because</p>
+<div class="equation">\[\frac{d}{dt}(rp)=2E+\frac{\mu}{r}.\]</div>
+<p>The speed bound \(|p|\le0.60\) then forces \(r\) to tend to infinity. The proof constructs a trajectory valid for all future times in each case.</p>
+
+<h2>How to match all three measurements</h2>
+<p>Once the total loss and the rate cap are fixed, the bursts must occupy a total time of \(Q/F\). That leaves three choices. How long does the star wait before the first burst? How much does it lose in that burst? How long does it pause before the second?</p>
+<p>Graph the cumulative loss for two different winds. If one graph always lies on or above the other, the wind that loses mass earlier gives a smaller swept angle. If the graphs exchange order only once, matching the angle forces the radii to differ. With two exchanges, equal angles and radii force the radial velocities to differ.</p>
+<p>Two histories made of at most two full-rate bursts each can exchange order at most twice. That proves uniqueness. For existence, the proof uses continuity to match the angle and then the radius. Among the pairs that match both, it varies the initial wait. The final radial velocity varies continuously between values that bracket the target, allowing equality. Some choice gives all three measurements.</p>
+<p>Why is the half-period endpoint difficult? As the planet moves out, its angular speed decreases. Loss at one time changes the effect of all later loss. In the comparison equations a response to a disturbance can even change sign before the deadline. The proof shows that its weighted integral still has the sign needed to select the matching bursts uniquely.</p>
+
+<details class="contents stellar-proof">
+  <summary>Why a pair of different burst histories cannot match all three measurements</summary>
+  <p>Call the two cumulative losses \(q\) and \(f\), their radii \(r\) and \(R\), and their angles \(\theta\) and \(\phi\). Put \(D=r-R\), \(x=1/r\) and \(y=1/R\). Subtracting the two equations of motion gives exact identities</p>
+  <div class="equation">\[D''+AD=xy(q-f),\]</div>
+  <div class="equation">\[(\phi-\theta)'=CD,\]</div>
+  <p>Here \(C=xy(x+y)\). To compute \(A\), put \(S=x^2+xy+y^2\) and \(L=(1-q)x+(1-f)y\). Then \(A=xy(S-L)\). Both coefficients depend on the actual orbits.</p>
+  <p>Choose a constant \(k\) and a test function satisfying \(w''+Aw=kC\). The terms containing \(A\) and \(C\) cancel when we differentiate</p>
+  <div class="equation">\[B=wD'-w'D+k(\phi-\theta).\]</div>
+  <p>What remains is \(B'=xy\,w(q-f)\). Now suppose all three measurements agree. Then \(B\) starts and ends at zero. If \(w\) has the sign of \(q-f\) wherever the two losses differ, \(B\) can only increase, and must increase somewhere unless the histories are identical.</p>
+  <p>The hard step is finding such a test function. For each orbit the proof bounds the integral of \(\max(q-3(r-1),0)\) by \(1/\sqrt{3}\). This controls how long \(A\) can stay large. A solution of \(H''+AH=0\) starting at zero with positive slope takes more than \(11/5\) time units to return to zero. Polynomial bounds show that any later negative contribution to the integral of \(CH\) is smaller than the earlier positive one through time \(\pi\).</p>
+  <p>That positivity lets us construct \(w\) with up to two prescribed changes of sign. Two histories with at most two full-rate bursts each, the same rate cap and the same total loss can exchange order at most twice. The sign test therefore covers every pair. In the Lean project, see <code>HalfOrbit/Green.lean</code>, <code>HalfOrbit/Sign.lean</code> and <code>HalfOrbit/Compare.lean</code>.</p>
+</details>
+
+<h2>Related work and proof files</h2>
+<p><a href="https://arxiv.org/abs/1107.1239">Veras and colleagues</a> studied ejection under isotropic mass loss. <a href="https://arxiv.org/abs/1303.3841">Adams, Anderson and Bloch</a> analyzed time-dependent loss laws. A mathematical precedent is <a href="https://www.math.unipd.it/~maricond/papers%20pdf/94orientedbangbang.pdf">Cerf and Mariconda’s work</a> on matching fixed linear measurements with full-rate controls. Here the orbit changes with the wind, and the matching result applies to every admissible history in the stated time window.</p>
+<p>In <code>StellarWindNotebook.lean</code>, <a href="../../orbital-mechanics/StellarWindNotebook.html#cell-StellarWind.Notebook.solve"><code>solve</code></a> gives a unique orbit for each wind and <a href="../../orbital-mechanics/StellarWindNotebook.html#cell-StellarWind.Notebook.compress"><code>compress</code></a> gives the half-period theorem. The claims <a href="../../orbital-mechanics/StellarWindNotebook.html#cell-StellarWind.Notebook.short_first"><code>short_first</code></a>, <a href="../../orbital-mechanics/StellarWindNotebook.html#cell-StellarWind.Notebook.long_first"><code>long_first</code></a> and <a href="../../orbital-mechanics/StellarWindNotebook.html#cell-StellarWind.Notebook.reversal"><code>reversal</code></a> give the energy signs and the two long-term outcomes. The claim <a href="../../orbital-mechanics/StellarWindNotebook.html#cell-StellarWind.Notebook.admissible"><code>admissible</code></a> gives solutions valid for all future time.</p>
