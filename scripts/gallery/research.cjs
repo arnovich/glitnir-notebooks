@@ -10,6 +10,8 @@ const RESEARCH = {
   'biochemical/MissingBitNotebook.html': {slug: 'missing-bit', folder: 'research/biochemical-systems/missing-bit', equations: 4, wrapStatements: true},
   'biochemical/OneBitNotebook.html': {slug: 'one-bit', folder: 'research/biochemical-systems/one-bit', equations: 4, wrapStatements: true, pairedBounds: true},
   'biochemical/SAIFBindingNotebook.html': {slug: 'saif-binding', folder: 'research/biochemical-systems/saif-binding', equations: 5, wrapStatements: true, equilibriumPair: true},
+  'biochemical/PopulationNotebook.html': {slug: 'saif-population', folder: 'research/biochemical-systems/saif-population', displayRows: [0, 5, 0], wrapStatements: true},
+  'biochemical/LipidTurnoverNotebook.html': {slug: 'lipid-turnover', folder: 'research/biochemical-systems/lipid-turnover', displayRows: [2, 0, 0, 3, 0], wrapStatements: true},
   'biochemical/SAIFResources.html': {slug: 'saif-resources', folder: 'research/biochemical-systems/saif-resources', equations: 5},
   'navier-stokes/ThreeWavesNotebook.html': {slug: 'three-waves'},
   'navier-stokes/OrderGapNotebook.html': {slug: 'verification-orders'},

@@ -594,6 +594,8 @@ test('each biochemical notebook links to its own current Lean project', () => {
     ['one-bit', 'OneBitNotebook', 'one-bit', 4],
     ['palmitate', 'PalmitateNotebook', 'palmitate', undefined],
     ['saif-binding', 'SAIFBindingNotebook', 'saif-binding', 5],
+    ['saif-population', 'PopulationNotebook', 'saif-population', undefined],
+    ['lipid-turnover', 'LipidTurnoverNotebook', 'lipid-turnover', undefined],
   ];
   const entries = projects.map(([, stem, slug]) => ({
     html: 'biochemical/' + stem + '.html',
@@ -610,6 +612,8 @@ test('each biochemical notebook links to its own current Lean project', () => {
     assert.match(links.find(a => a.getAttribute('href') === entries[2].html).textContent, /one noisy reading/);
     assert.match(links.find(a => a.getAttribute('href') === entries[3].html).textContent, /palmitoyl-CoA/);
     assert.match(links.find(a => a.getAttribute('href') === entries[4].html).textContent, /How much binding/);
+    assert.match(links.find(a => a.getAttribute('href') === entries[5].html).textContent, /One in eight/);
+    assert.match(links.find(a => a.getAttribute('href') === entries[6].html).textContent, /different turnover/);
   } finally { index.window.close(); }
   for (const [i, [folder, , slug, equations]] of projects.entries()) {
     const entry = entries[i];
@@ -674,6 +678,23 @@ test('stack the five palmitoyl-CoA displays without changing any symbol', () => 
     assert.equal(rows.split('\\\\').length, [2, 3, 3, 3, 3][i]);
   }
   assert.throws(() => stackSupply('unknown expression', 2));
+});
+
+test('population and lipid displays keep every factor and comparison when stacked', () => {
+  const {RESEARCH, stackEquations} = require('../scripts/gallery/research.cjs');
+  for (const [stem, counts] of [['Population', [0, 5, 0]], ['LipidTurnover', [2, 0, 0, 3, 0]]]) {
+    const {folder, displayRows} = RESEARCH['biochemical/' + stem + 'Notebook.html'];
+    assert.deepEqual(displayRows, counts);
+    const file = path.join(__dirname, '..', folder, stem + 'Notebook.lean');
+    const displays = readFileSync(file, 'utf8').split('$$').filter((_, i) => i % 2);
+    assert.equal(displays.length, counts.length);
+    const symbols = tex => tex.replace(/\\(?:begin|end)\{gathered\}|\\qquad|\\\\|&|\s/g, '');
+    for (const [i, tex] of displays.entries()) {
+      const shown = stackEquations(tex);
+      assert.equal(symbols(shown), symbols(tex));
+      if (counts[i]) assert.equal(shown.split('\\\\').length, counts[i]);
+    }
+  }
 });
 
 test('the catalogue pairs every gallery route with its Lean file and project guide', () => {
