@@ -98,6 +98,7 @@ class GalleryTests(unittest.TestCase):
         routes = {
             "research/orbital-mechanics/stellar-wind/StellarWindNotebook.lean": "orbital-mechanics/StellarWindNotebook.html",
             "research/control-theory/a-stronger-link/UnequalNotebook.lean": "control-theory/UnequalNotebook.html",
+            "research/control-theory/the-next-mode/SilentMoveNotebook.lean": "control-theory/SilentMoveNotebook.html",
             "research/orbital-mechanics/full-orbit/FullOrbitNotebook.lean": "orbital-mechanics/FullOrbitNotebook.html",
             "research/navier-stokes/PeriodicFlow/ThreeWavesNotebook.lean": "navier-stokes/ThreeWavesNotebook.html",
             "research/biochemical-systems/saif-resources/SAIFResources.lean": "biochemical/SAIFResources.html",

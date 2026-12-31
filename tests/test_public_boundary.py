@@ -175,6 +175,22 @@ class PublicBoundaryTests(unittest.TestCase):
         }
         self.assertEqual(names, {"Chain.UnequalNotebook." + n for n in expected})
 
+    def test_next_mode_project_is_self_contained(self) -> None:
+        """Check the dependencies and all 14 saved control results."""
+        project = ROOT / "research/control-theory/the-next-mode"
+        source = project / "SilentMoveNotebook.lean"
+        self.assertEqual([p for p in inventory(ROOT) if p.is_relative_to(project)], [source])
+        names = self._checked_project(
+            source, "SilentMove",
+            helpers=("TestCurve", "TestDynamics", "TestSharp"),
+        )
+        expected = {
+            "motion", "deadline", "schedule", "loss", "forced_shape",
+            "maximal_next", "measurement", "tradeoff", "third_mass", "one_percent",
+            "bracket", "five_percent", "tradeoff_exact", "full_range",
+        }
+        self.assertEqual(names, {"SilentMove.Notebook." + n for n in expected})
+
     def test_full_orbit_project_is_self_contained(self) -> None:
         """The threshold and obstruction have eight saved proofs."""
         project = ROOT / "research/orbital-mechanics/full-orbit"
@@ -228,6 +244,19 @@ class PublicBoundaryTests(unittest.TestCase):
         self.assertEqual(
             hashlib.sha256(inputs.encode()).hexdigest(),
             "0d17ec66c21fa24895212c09e8a01dbfe5234079a3ab943ef4c7d6abb59c0631",
+        )
+
+    def test_next_mode_release_matches_the_saved_check(self) -> None:
+        """Bind the control proof libraries, top-level sources and pins to the saved checks."""
+        inputs = "".join(
+            f"{path.removeprefix('research/control-theory/')} {digest}\n" for path, digest in sorted(notebook_hashes(ROOT).items())
+            if path.startswith("research/control-theory/the-next-mode/")
+        )
+        self.assertEqual(len(inputs.splitlines()), 30)
+        # Refresh only after rebuilding, auditing and rechecking the complete project.
+        self.assertEqual(
+            hashlib.sha256(inputs.encode()).hexdigest(),
+            "78b51d4c33dfaa5e80f8a4134927aef6c060744f1ab007c99e183b26efbcf3cb",
         )
 
     def test_stellar_release_matches_the_saved_check(self) -> None:

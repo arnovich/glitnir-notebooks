@@ -1,0 +1,499 @@
+{
+  "claims": [
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "38820fda8ff1e63f8efbf5fe2a64a59f0132ee0fa76be7a68c0ff6b8d5a2a96f",
+      "end_line": 34,
+      "name": "SilentMove.Notebook.motion",
+      "prefix_sha256": "e1bcb8dbc4d09a2eefdeb5175fe0f0db6f4c3de45678db428a9cb774f1794ffb",
+      "proposition_sha256": "74e0f719603a19d575da8474407eaf048a7d320606467cbf2065880f68a0b6a0",
+      "start_line": 30,
+      "status": "checked",
+      "type": "\u2200 {T : Real} {u : Real \u2192 Real},\n  SilentMove.Command T u \u2192\n    \u2200 (k : Real),\n      Exists fun x =>\n        Exists fun y =>\n          And (SilentMove.Solution u k x y)\n            (\u2200 (v w : Real \u2192 Real),\n              SilentMove.Solution u k v w \u2192 And (Set.EqOn v x SilentMove.window) (Set.EqOn w y SilentMove.window))",
+      "type_sha256": "2a5b65ea6523e15f2b542960a9ae7b0b664775bc28ac6dfc5363179ad89e19a4",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SilentMove.Dynamics",
+          "name": "SilentMove.Command.integrable"
+        },
+        {
+          "in_notebook": false,
+          "module": "SilentMove.Dynamics",
+          "name": "SilentMove.well_posed"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "8cda05beefc80ac046a0799bd287b6b385ad1ae950cc2ecf374b7c7d6df67f55",
+      "end_line": 52,
+      "name": "SilentMove.Notebook.deadline",
+      "prefix_sha256": "9b2ba3db3ca8a44f05c39dc95d4b5bdd0d3121c91e1f41a681c9e629504857c5",
+      "proposition_sha256": "e71d1607a90259259c0a8623115d2aac8912b90a5873ed1693b869396eeda1c1",
+      "start_line": 49,
+      "status": "checked",
+      "type": "\u2200 {n : Nat} {D : Real},\n  instLTNat.lt 0 n \u2192\n    Real.instLT.lt 0 D \u2192\n      Real.instLE.le D SilentMove.turn \u2192\n        \u2200 (T : Real),\n          Iff (Exists fun u => And (SilentMove.Command T u) (And (SilentMove.Quiet n u) (Eq (SilentMove.distance u) D)))\n            (Real.instLE.le (instHSub.hSub SilentMove.turn (instHDiv.hDiv (instHSub.hSub SilentMove.turn D) n.cast)) T)",
+      "type_sha256": "2cb443728ec367854e2e877c8d4b752bb72a06b37d5d94773a35e74b2bb62436",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SilentMove.Sharp",
+          "name": "SilentMove.minimum_time"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "0606a94ef36b7310c82e3ea3b42142f97390055651fc8f0d63144bb291c4be49",
+      "end_line": 58,
+      "name": "SilentMove.Notebook.schedule",
+      "prefix_sha256": "9bd17e340668990689d0a4c41e02e7228bdf2e0b203a029b6bc099e119c9e115",
+      "proposition_sha256": "93a723e3780de8ae8232b77f17a5dc4396d9a3ef0ffc17aff6088ed4fba7e9bf",
+      "start_line": 54,
+      "status": "checked",
+      "type": "\u2200 {n : Nat} {D : Real},\n  instLTNat.lt 0 n \u2192\n    Real.instLE.le 0 D \u2192\n      Real.instLE.le D SilentMove.turn \u2192\n        And\n          (SilentMove.Command (instHSub.hSub SilentMove.turn (instHDiv.hDiv (instHSub.hSub SilentMove.turn D) n.cast))\n            (SilentMove.comb n (instHDiv.hDiv (instHSub.hSub SilentMove.turn D) 2)))\n          (And (SilentMove.Quiet n (SilentMove.comb n (instHDiv.hDiv (instHSub.hSub SilentMove.turn D) 2)))\n            (Eq (SilentMove.distance (SilentMove.comb n (instHDiv.hDiv (instHSub.hSub SilentMove.turn D) 2))) D))",
+      "type_sha256": "bd30c7e0d7b8f9cafceb801bcbcc439baf9740aec9d8c975febbf62561b87d0e",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SilentMove.Sharp",
+          "name": "SilentMove.attainment"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "d116545bae8d70a366857d9ae5fb211d933f9c15386145004c3e7dbebc832166",
+      "end_line": 82,
+      "name": "SilentMove.Notebook.loss",
+      "prefix_sha256": "016a8ec24766390141961f8b3332c98f84c1ad24f46b08d96cfaee5318c8ca5e",
+      "proposition_sha256": "079d2ac0d7f8bd28105f47b62d37f1cdd634aad1f607435cf727c0fe48a315e5",
+      "start_line": 77,
+      "status": "checked",
+      "type": "\u2200 {n : Nat} {a : Real} {u : Real \u2192 Real},\n  instLTNat.lt 0 n \u2192\n    Real.instLT.lt 0 a \u2192\n      Real.instLT.lt (instHMul.hMul n.cast a) Real.pi \u2192\n        SilentMove.Command (SilentMove.duration a) u \u2192\n          Eq (intervalIntegral (fun t => SilentMove.penalty n a u t) 0 SilentMove.turn Real.measureSpace.volume)\n            (instHSub.hSub\n              (instHMul.hMul (Real.sin (instHMul.hMul n.cast a))\n                (instHSub.hSub (instHSub.hSub SilentMove.turn (instHMul.hMul 2 (instHMul.hMul n.cast a)))\n                  (SilentMove.distance u)))\n              (SilentMove.leakage n a u))",
+      "type_sha256": "1c94cd5ab9f7aad02e65f4dffcfa1fb18e572760143ffdf2c9b732e92d5ea7fb",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SilentMove.Deficit",
+          "name": "SilentMove.deficit"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "f850f316468e37749ca2963b1024a99bff7bf2df03dfe671f56804c3ddc1116d",
+      "end_line": 89,
+      "name": "SilentMove.Notebook.forced_shape",
+      "prefix_sha256": "a835f06c5de94a03699823ff64928f596d9373765cdd4b3017bccc28f3e79726",
+      "proposition_sha256": "4911ff30b25d9a27fd244280ff3bff7c7d42f3d95d27a5659eeef92cb551b2ac",
+      "start_line": 84,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 {n : Nat} {a : Real} {u : Real \u2192 Real},\n  instLTNat.lt 0 n \u2192\n    Real.instLT.lt 0 a \u2192\n      Real.instLT.lt (instHMul.hMul n.cast a) Real.pi \u2192\n        SilentMove.Command (SilentMove.duration a) u \u2192\n          SilentMove.Quiet n u \u2192\n            Eq (SilentMove.distance u) (instHSub.hSub SilentMove.turn (instHMul.hMul 2 (instHMul.hMul n.cast a))) \u2192\n              Filter.Eventually (fun x => Eq (u x) (SilentMove.comb n (instHMul.hMul n.cast a) x))\n                (MeasureTheory.ae (Real.measureSpace.volume.restrict (Set.Icc 0 SilentMove.turn)))",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 {n : Nat} {a : Real} {u : Real \u2192 Real},\n  instLTNat.lt 0 n \u2192\n    Real.instLT.lt 0 a \u2192\n      Real.instLT.lt (instHMul.hMul n.cast a) Real.pi \u2192\n        SilentMove.Command (SilentMove.duration a) u \u2192\n          SilentMove.Quiet n u \u2192\n            Eq (SilentMove.distance u) (instHSub.hSub SilentMove.turn (instHMul.hMul 2 (instHMul.hMul n.cast a))) \u2192\n              (MeasureTheory.ae (Real.measureSpace.volume.restrict (Set.Icc 0 SilentMove.turn))).EventuallyEq u\n                (SilentMove.comb n (instHMul.hMul n.cast a))",
+      "type_sha256": "e971c0394e739a3f46b6fd4b2b6279b3572526be99f2eb6b5a6eb971d2b13ccf",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SilentMove.Sharp",
+          "name": "SilentMove.rigidity"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "d337a9eab5cf5f1fc220fc7693af146109b318a2c1bad6c25cf8a42fb0c95fd1",
+      "end_line": 107,
+      "name": "SilentMove.Notebook.maximal_next",
+      "prefix_sha256": "58e10f36400c5f6464e55b1ca21a65b2645177795ad9b9fe12062368292d3ef1",
+      "proposition_sha256": "06d1fccbed0df21c9c3c11647a49400748c556fa964915a4cea1a7357c7c9ab2",
+      "start_line": 101,
+      "status": "checked",
+      "type": "\u2200 {n : Nat} {u : Real \u2192 Real} {D : Real},\n  instLTNat.lt 0 n \u2192\n    Real.instLT.lt 0 D \u2192\n      Real.instLT.lt D SilentMove.turn \u2192\n        SilentMove.Command (instHSub.hSub SilentMove.turn (instHDiv.hDiv (instHSub.hSub SilentMove.turn D) n.cast)) u \u2192\n          SilentMove.Quiet n u \u2192\n            Eq (SilentMove.distance u) D \u2192\n              And (Eq (SilentMove.residual u n) (instHPow.hPow (instHMul.hMul 2 (Real.sin (instHDiv.hDiv D 2))) 2))\n                (\u2200 (v : Real \u2192 Real),\n                  SilentMove.Command SilentMove.turn v \u2192\n                    Eq (SilentMove.distance v) D \u2192 Real.instLE.le (SilentMove.residual v n) (SilentMove.residual u n))",
+      "type_sha256": "66c9756306aececc4035e8764e0d1ef40b9a91fa17ee5a9370450c95b1a991fd",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SilentMove.Resonance",
+          "name": "SilentMove.next_mode"
+        },
+        {
+          "in_notebook": false,
+          "module": "SilentMove.Resonance",
+          "name": "SilentMove.largest"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "98e6ce92569992660072bfc16d1cfcdd2563364d65b9f5337824efc90b2c616a",
+      "end_line": 112,
+      "name": "SilentMove.Notebook.measurement",
+      "prefix_sha256": "3c08ffadb35d0cf69424b82532018e94c5978e0f398bb08d21321628f49863d9",
+      "proposition_sha256": "b2d82ecca57c056f9d126edeca63f89a90d9a5939d5c02c04d0fb9cb018279e9",
+      "start_line": 109,
+      "status": "checked",
+      "type": "\u2200 {n : Nat} {u x y : Real \u2192 Real},\n  SilentMove.IntegrableSpeed u \u2192\n    SilentMove.Solution u n.cast x y \u2192\n      Eq (instHAdd.hAdd (instHPow.hPow (x SilentMove.turn) 2) (instHPow.hPow (y SilentMove.turn) 2))\n        (SilentMove.residual u n)",
+      "type_sha256": "ec1c871cf8359bfc88df5935b737b8daafaf57a45be6194538246b8ecc1690bd",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SilentMove.Resonance",
+          "name": "SilentMove.physical_residual"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "fa37e13d520ffbae07b3788f2d8642a8f954f055d72815ce2e7188c5a68e2830",
+      "end_line": 128,
+      "name": "SilentMove.Notebook.tradeoff",
+      "prefix_sha256": "064ba4f0c320ca1a031ed785de1faf72ebca82a9e6a745b1065321a8b9c73e41",
+      "proposition_sha256": "3ff87c5c1b1925b7d0a34fd4aff19c6504d19bbfaad33a25a5fd984b21e989e3",
+      "start_line": 124,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 {n : Nat} {a : Real} {u : Real \u2192 Real},\n  instLTNat.lt 0 n \u2192\n    Real.instLT.lt 0 a \u2192\n      Real.instLT.lt (instHMul.hMul n.cast a) Real.pi \u2192\n        SilentMove.Command (SilentMove.duration a) u \u2192\n          SilentMove.Quiet n u \u2192\n            Real.instLE.1\n              (instHMul.hMul (Real.sin a)\n                (instHAdd.hAdd (SilentMove.C u n) (instHMul.hMul 2 (Real.sin (instHMul.hMul n.cast a)))))\n              (instHMul.hMul (SilentMove.price n a)\n                (instHSub.hSub (instHSub.hSub SilentMove.turn (instHMul.hMul 2 (instHMul.hMul n.cast a)))\n                  (SilentMove.distance u)))",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 {n : Nat} {a : Real} {u : Real \u2192 Real},\n  instLTNat.lt 0 n \u2192\n    Real.instLT.lt 0 a \u2192\n      Real.instLT.lt (instHMul.hMul n.cast a) Real.pi \u2192\n        SilentMove.Command (SilentMove.duration a) u \u2192\n          SilentMove.Quiet n u \u2192\n            Real.instLE.le\n              (instHMul.hMul (Real.sin a)\n                (instHAdd.hAdd (SilentMove.C u n) (instHMul.hMul 2 (Real.sin (instHMul.hMul n.cast a)))))\n              (instHMul.hMul (SilentMove.price n a)\n                (instHSub.hSub (instHSub.hSub SilentMove.turn (instHMul.hMul 2 (instHMul.hMul n.cast a)))\n                  (SilentMove.distance u)))",
+      "type_sha256": "71500cb0bf0b9a329515b921d2ee88361d0beb27521158af3f3f46a2de1cb426",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SilentMove.Delay",
+          "name": "SilentMove.delay"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "b3b062b20ff5fa72070fdef47c737da0f28ac2fdc4c9b37ada0e6fbf06a155d5",
+      "end_line": 136,
+      "name": "SilentMove.Notebook.third_mass",
+      "prefix_sha256": "a2900556ae168e078ac0220ee3f14e2534c232e8aea01133597449486e7d2945",
+      "proposition_sha256": "ee5841e3f622449fe1a51ca6039ca322cad120ecd11e139a745230551b3ef3d9",
+      "start_line": 130,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 {u x y : Real \u2192 Real},\n  SilentMove.Command (instHMul.hMul (101 / 100) (instHDiv.hDiv (instHMul.hMul 5 Real.pi) 3)) u \u2192\n    SilentMove.Quiet 3 u \u2192\n      Eq (SilentMove.distance u) Real.pi \u2192\n        SilentMove.Solution u 3 x y \u2192\n          Real.instLE.1 (instHPow.hPow (13 / 10) 2)\n            (instHAdd.hAdd (instHPow.hPow (x SilentMove.turn) 2) (instHPow.hPow (y SilentMove.turn) 2))",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 {u x y : Real \u2192 Real},\n  SilentMove.Command (instHMul.hMul (101 / 100) (instHDiv.hDiv (instHMul.hMul 5 Real.pi) 3)) u \u2192\n    SilentMove.Quiet 3 u \u2192\n      Eq (SilentMove.distance u) Real.pi \u2192\n        SilentMove.Solution u 3 x y \u2192\n          Real.instLE.le (instHPow.hPow (13 / 10) 2)\n            (instHAdd.hAdd (instHPow.hPow (x SilentMove.turn) 2) (instHPow.hPow (y SilentMove.turn) 2))",
+      "type_sha256": "1d66190e903dc9203f7c471e6fd8c4622a0e0d07432ecadd003c681a22b5fe27",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SilentMove.Dynamics",
+          "name": "SilentMove.Command.integrable"
+        },
+        {
+          "in_notebook": false,
+          "module": "SilentMove.Resonance",
+          "name": "SilentMove.physical_residual"
+        },
+        {
+          "in_notebook": false,
+          "module": "SilentMove.Example",
+          "name": "SilentMove.extra_percent"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "ce8713bd5a2bb714a730ef1ea909e9ea6ab38c1a2921888fa8d1389d9a44ec53",
+      "end_line": 150,
+      "name": "SilentMove.Notebook.one_percent",
+      "prefix_sha256": "ff4a5ccade42cdd6102a2c5412fdf4a70fd739c98a198806adb8351efa37c9af",
+      "proposition_sha256": "184e4e1c30faf68251bec9baf395d496d6b93c8dbfcb8d820186b329eb48eb2f",
+      "start_line": 147,
+      "status": "checked",
+      "type": "Eq (SilentMove.residuals 3 Real.pi (instHMul.hMul (101 / 100) (instHDiv.hDiv (instHMul.hMul 5 Real.pi) 3)))\n  (Set.Icc\n    (instHPow.hPow\n      (instHDiv.hDiv (instHMul.hMul 2 (Real.sin (instHDiv.hDiv Real.pi 15)))\n        (Real.sin (instHDiv.hDiv (instHMul.hMul 11 Real.pi) 120)))\n      2)\n    4)",
+      "type_sha256": "355ecd24fa261373fc1572008ef8e24fc6edc921fa355884c3f6e9fcd2504876",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SilentMove.Exact",
+          "name": "SilentMove.one_percent_exact"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "42ba98de3de88be13defb041dc789d25335e51ad1694922395b7cc301e50d820",
+      "end_line": 154,
+      "name": "SilentMove.Notebook.bracket",
+      "prefix_sha256": "89ce05ac085287587a4694dabb87885e8aeaaa401fcdbb90c89bef1ae255343a",
+      "proposition_sha256": "de7ff61f2e625926d4ccfae60152a9c8e7a4b4a5270a936cfd72fa940043f965",
+      "start_line": 152,
+      "status": "checked",
+      "type": "And\n  (Real.instLT.lt 1.464\n    (instHDiv.hDiv (instHMul.hMul 2 (Real.sin (instHDiv.hDiv Real.pi 15)))\n      (Real.sin (instHDiv.hDiv (instHMul.hMul 11 Real.pi) 120))))\n  (Real.instLT.lt\n    (instHDiv.hDiv (instHMul.hMul 2 (Real.sin (instHDiv.hDiv Real.pi 15)))\n      (Real.sin (instHDiv.hDiv (instHMul.hMul 11 Real.pi) 120)))\n    1.465)",
+      "type_sha256": "6ec3722be8d461927ace61deb27143ffc8c4745950391b46f33a5d874ddc77ca",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SilentMove.Exact",
+          "name": "SilentMove.one_percent_bracket"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "95e1288b1bb35b953ca3a67f6ce0b571598bfcdcab00a14c9e9940e14e426b5b",
+      "end_line": 161,
+      "name": "SilentMove.Notebook.five_percent",
+      "prefix_sha256": "fbd9142057932d9093cb03e884f5380ef7658ddc426ab49daa16521296b9cb15",
+      "proposition_sha256": "feedae22492fa93e9517c15ca65cb3ebe77cb272ecdaf40c6f69b5b2e1ab7ee3",
+      "start_line": 156,
+      "status": "checked",
+      "type": "Eq (SilentMove.residuals 3 Real.pi (instHMul.hMul (105 / 100) (instHDiv.hDiv (instHMul.hMul 5 Real.pi) 3)))\n  (Set.Icc 0 4)",
+      "type_sha256": "f5bf36e511d01d69cf8dbec4517fc50ada92415923ba9920e4009deb00ed6c21",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SilentMove.Curve",
+          "name": "SilentMove.range_late"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "94d572f7ac5edf6751d5bed52316f6a29e61b59df39ae53edd9af283fb3bc5c9",
+      "end_line": 193,
+      "name": "SilentMove.Notebook.tradeoff_exact",
+      "prefix_sha256": "20d9617c96478d96b855cd78d83cc9684f6062d5bc3b3e6ff91b719fa121b8f1",
+      "proposition_sha256": "dd757ae72b71b74ea764a3f1a4a6be90a13e8dd7c9634549328f9cad93385a50",
+      "start_line": 186,
+      "status": "checked",
+      "type": "\u2200 {n : Nat} {a A : Real},\n  instLTNat.lt 0 n \u2192\n    Real.instLT.lt (instHMul.hMul n.cast a) A \u2192\n      Real.instLE.le A (instHMul.hMul (instHAdd.hAdd n.cast 1) a) \u2192\n        Real.instLT.lt A Real.pi \u2192\n          Real.instLT.lt 0 A \u2192\n            Eq (SilentMove.residuals n (instHSub.hSub SilentMove.turn (instHMul.hMul 2 A)) (SilentMove.duration a))\n              (Set.Icc\n                (instHPow.hPow\n                  (instHMul.hMul\n                    (instHMul.hMul 2\n                      (instHDiv.hDiv\n                        (Real.sin (instHDiv.hDiv (instHSub.hSub (instHMul.hMul (instHAdd.hAdd n.cast 1) a) A) 2))\n                        (Real.sin (instHDiv.hDiv (instHSub.hSub A (instHMul.hMul (instHSub.hSub n.cast 1) a)) 2))))\n                    (Real.sin A))\n                  2)\n                (instHPow.hPow (instHMul.hMul 2 (Real.sin A)) 2))",
+      "type_sha256": "5699c5ea53e5a45f6fe94e91fd4dc896d347918750610755f7efae741df1c3f8",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SilentMove.Exact",
+          "name": "SilentMove.ratio_sine"
+        },
+        {
+          "in_notebook": false,
+          "module": "SilentMove.Curve",
+          "name": "SilentMove.range_gap"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "1d03e1933a4d86c1a87065c973c8fb81af7312086656bfdc4c203e45afb3bd05",
+      "end_line": 198,
+      "name": "SilentMove.Notebook.full_range",
+      "prefix_sha256": "01b0fbd87d285c34f62d0d84deb19a5915be57f8a3dc2d1dd21c822275bf807f",
+      "proposition_sha256": "ac0b6390fb682d43754ffd8f0011e564c8ba36bb0cece5c820a2f9116ba0a610",
+      "start_line": 195,
+      "status": "checked",
+      "type": "\u2200 {n : Nat} {D T : Real},\n  instLTNat.lt 0 n \u2192\n    Real.instLT.lt 0 D \u2192\n      Real.instLT.lt D SilentMove.turn \u2192\n        Real.instLE.le\n            (instHSub.hSub SilentMove.turn (instHDiv.hDiv (instHSub.hSub SilentMove.turn D) (instHAdd.hAdd n 1).cast))\n            T \u2192\n          Eq (SilentMove.residuals n D T) (Set.Icc 0 (instHPow.hPow (instHMul.hMul 2 (Real.sin (instHDiv.hDiv D 2))) 2))",
+      "type_sha256": "c3c24b109183542d0d6a7bca3b2a332bf2424b54057f6a7af5fe21ea1d82e492",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SilentMove.Curve",
+          "name": "SilentMove.range_late"
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "check": "3d6db1047a723b8aacc5ff3e409011e8f3e7cd2449f4c397163e035520638cf9",
+    "fingerprint": "ee017854076e18b52665c6d720091c4dd1f4b61b883e1b3570cdac6322abe60b"
+  },
+  "format": "glitnir.project-checks/v2",
+  "source_sha256": "e0456d41667de362e4dd26b4b0633ee00cc2f89999e71519107e5d17637c77fe",
+  "withheld": null
+}

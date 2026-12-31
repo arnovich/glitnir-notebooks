@@ -19,6 +19,7 @@ const RESEARCH = {
   'navier-stokes/OctaveStaircaseNotebook.html': {slug: 'octave-staircase'},
   'navier-stokes/CrowdedTransfersNotebook.html': {slug: 'crowded-transfers'},
   'control-theory/UnequalNotebook.html': {slug: 'a-stronger-link', folder: 'research/control-theory/a-stronger-link', equations: 4, wrapStatements: true},
+  'control-theory/SilentMoveNotebook.html': {slug: 'the-next-mode', folder: 'research/control-theory/the-next-mode', equations: 3, wrapStatements: true, inlineProofs: true},
   'orbital-mechanics/FullOrbitNotebook.html': {slug: 'full-orbit', folder: 'research/orbital-mechanics/full-orbit', displayRows: [3, 2, 3], wrapStatements: true},
   'orbital-mechanics/StellarWindNotebook.html': {slug: 'stellar-wind', folder: 'research/orbital-mechanics/stellar-wind', equations: 3, wrapStatements: true},
 };
@@ -78,9 +79,10 @@ function stackSupply(tex, index) {
 }
 
 // Glitnir 1.1 stops its preview at the first :=, including a local definition.
-// In this collection only the final assignment ends a line or introduces "by".
+// The reviewed proof assignments normally end a line or introduce "by".
+// The vibration reader also has inline proof terms with no assignments of their own.
 // Also use the wrapping Lean display for long statements on phones.
-function showBindings(doc, claims, {wrapStatements = false} = {}) {
+function showBindings(doc, claims, {wrapStatements = false, inlineProofs = false} = {}) {
   const cards = doc.querySelectorAll('.project-claim article.claim');
   assert.equal(cards.length, claims.length);
   for (const card of cards) {
@@ -88,7 +90,8 @@ function showBindings(doc, claims, {wrapStatements = false} = {}) {
     const source = card.querySelector('.card-source pre').textContent;
     const start = source.indexOf('theorem ' + name);
     const declaration = source.slice(start);
-    const end = declaration.search(/ :=(?: by)?[ \t]*$/m);
+    let end = declaration.search(/ :=(?: by)?[ \t]*$/m);
+    if (end < 0 && inlineProofs) end = declaration.lastIndexOf(' :=');
     const claim = claims.find(c => c.name.endsWith('.' + name));
     assert.ok(start >= 0 && end >= 0 && claim, name);
     const signature = declaration.slice(0, end);

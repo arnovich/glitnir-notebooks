@@ -61,6 +61,7 @@ Global regularity for arbitrary smooth data in three dimensions remains open.
 
 | Notebook | Lean file | Project | Research Note |
 | --- | --- | --- | --- |
+| [The next mode rings](https://notebooks.gimlelabs.com/control-theory/SilentMoveNotebook.html) | [SilentMoveNotebook.lean](research/control-theory/the-next-mode/SilentMoveNotebook.lean) | [The next mode](research/control-theory/the-next-mode/) | [Read note](https://gimlelabs.com/research-notes/the-next-mode/) |
 | [When can a stronger middle link make transfer worse?](https://notebooks.gimlelabs.com/control-theory/UnequalNotebook.html) | [UnequalNotebook.lean](research/control-theory/a-stronger-link/UnequalNotebook.lean) | [Stronger link](research/control-theory/a-stronger-link/) | [Read note](https://gimlelabs.com/research-notes/a-stronger-link/) |
 
 ## Walkthroughs
