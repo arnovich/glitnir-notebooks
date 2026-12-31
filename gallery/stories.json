@@ -142,5 +142,21 @@
     "pages": 2,
     "order": -5,
     "proof": "https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/orbital-mechanics/stellar-wind"
+  },
+  "the-heavier-line": {
+    "title": "A stronger line can stop a grid from settling",
+    "description": "Four equal power lines carry a load without trouble. Replace any one of them with a line of twice the capacity, and the grid may never settle again.",
+    "pdf": "heavier_line.pdf",
+    "pages": 2,
+    "order": -15,
+    "proof": "https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/control-theory/the-heavier-line"
+  },
+  "when-to-switch": {
+    "title": "How long must a system stay before it can switch?",
+    "description": "Two modes each return to rest, but switching between them too soon can make the system run away. We find the exact minimum stay.",
+    "pdf": "when_to_switch.pdf",
+    "pages": 2,
+    "order": -14,
+    "proof": "https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/control-theory/when-to-switch"
   }
 }

@@ -61,6 +61,8 @@ Global regularity for arbitrary smooth data in three dimensions remains open.
 
 | Notebook | Lean file | Project | Research Note |
 | --- | --- | --- | --- |
+| [A stronger line can stop a grid from settling](https://notebooks.gimlelabs.com/control-theory/GridNotebook.html) | [GridNotebook.lean](research/control-theory/the-heavier-line/GridNotebook.lean) | [Heavier line](research/control-theory/the-heavier-line/) | [Read note](https://notebooks.gimlelabs.com/discoveries/the-heavier-line/) |
+| [How long must a system stay before it can switch?](https://notebooks.gimlelabs.com/control-theory/SwitchNotebook.html) | [SwitchNotebook.lean](research/control-theory/when-to-switch/SwitchNotebook.lean) | [When to switch](research/control-theory/when-to-switch/) | [Read note](https://notebooks.gimlelabs.com/discoveries/when-to-switch/) |
 | [The next mode rings](https://notebooks.gimlelabs.com/control-theory/SilentMoveNotebook.html) | [SilentMoveNotebook.lean](research/control-theory/the-next-mode/SilentMoveNotebook.lean) | [The next mode](research/control-theory/the-next-mode/) | [Read note](https://gimlelabs.com/research-notes/the-next-mode/) |
 | [When can a stronger middle link make transfer worse?](https://notebooks.gimlelabs.com/control-theory/UnequalNotebook.html) | [UnequalNotebook.lean](research/control-theory/a-stronger-link/UnequalNotebook.lean) | [Stronger link](research/control-theory/a-stronger-link/) | [Read note](https://gimlelabs.com/research-notes/a-stronger-link/) |
 

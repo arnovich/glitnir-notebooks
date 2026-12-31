@@ -252,6 +252,12 @@ async function renderNotebook(manifest, entry) {
           display.style.fontSize = 'clamp(16px, 5vw, 21px)';
         });
       }
+      if (entry.html === 'control-theory/SwitchNotebook.html') {
+        // The stretch identity is slightly longer than the other displays.
+        doc.querySelectorAll('.math-display').forEach(display => {
+          display.style.fontSize = 'clamp(14.5px, 4.6vw, 21px)';
+        });
+      }
       if (entry.html === 'control-theory/UnequalNotebook.html') {
         doc.querySelectorAll('.math-display').forEach((display, index) => {
           if (!index) return;
@@ -281,6 +287,7 @@ async function renderNotebook(manifest, entry) {
       addNotebookNavigation(doc, entry);
       if (entry.claim_graph) finalizeClaimGraph(doc);
       if (entry.derivation) addDerivation(doc, entry.derivation);
+      dropUnusedStyles(doc);
       let html = '<!doctype html>\n' + doc.documentElement.outerHTML;
       // The research exports are checked into Git. Drop blank template indentation.
       if (RESEARCH[entry.html]) html = html.replace(/^[ \t]+$/gm, '');
@@ -288,6 +295,20 @@ async function renderNotebook(manifest, entry) {
       return {html, title: doc.title};
     } finally { page.window.close(); }
   } finally { window.close(); }
+}
+
+// The shared style sheet covers every Glitnir view. The exported pages run no
+// scripts, so a rule for a class that a page does not contain can never apply.
+function dropUnusedStyles(doc) {
+  const present = new Set([...doc.querySelectorAll('[class]')].flatMap(node => [...node.classList]));
+  for (const style of doc.querySelectorAll('style')) {
+    style.textContent = style.textContent.replace(/^(\.[^{}@\n]*)\{[^{}\n]*\}\n/gm, (rule, selectors) => {
+      const plain = selectors.replace(/:not\([^()]*\)/g, '');
+      const used = plain.includes('(') || plain.split(',').some(selector =>
+        (selector.match(/\.[A-Za-z_][\w-]*/g) || []).every(name => present.has(name.slice(1))));
+      return used ? rule : '';
+    });
+  }
 }
 
 function galleryItem(entry) {
@@ -387,5 +408,5 @@ async function main(inputs, output) {
   require('./reader.cjs').applyReader(output);
 }
 
-module.exports = {copyGalleryAssets, addNotebookNavigation, validateExport, galleryIndex, linkMarkdown, renderNotebook, rendererScripts, rewriteReferences, WALKTHROUGHS};
+module.exports = {copyGalleryAssets, dropUnusedStyles, addNotebookNavigation, validateExport, galleryIndex, linkMarkdown, renderNotebook, rendererScripts, rewriteReferences, WALKTHROUGHS};
 if (require.main === module) main(...process.argv.slice(2)).catch(error => { console.error(error); process.exitCode = 1; });

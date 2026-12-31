@@ -75,36 +75,35 @@ class PublicProjectTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Duplicate"):
             notebook_paths(self.root)
 
-    def test_private_dependency_is_rejected_in_public_project(self) -> None:
-        """The new project must not inherit the dependency it was split from."""
-        manifest = self.root / "examples/linear-systems/lake-manifest.json"
-        manifest.write_text(manifest.read_text().replace('"mathlib"', '"forseti"'))
-        with self.assertRaisesRegex(ValueError, "public.*depend|Public.*depend"):
-            notebook_paths(self.root)
-
-    def test_public_project_rejects_the_retired_extension(self) -> None:
-        """Neither a direct nor a transitive pin can restore the private extension."""
+    def test_public_project_requires_reviewed_sources(self) -> None:
+        """Neither a direct nor a transitive pin can add a dependency from another owner."""
         config = self.root / "examples/linear-systems/lakefile.toml"
         manifest = self.root / "examples/linear-systems/lake-manifest.json"
         for path, replacement in (
-            (config, config.read_text() + '\n[[require]]\nname = "glitnir_extension"\n'),
+            (config, config.read_text() + '\n[[require]]\nname = "other"\n'),
+            (config, config.read_text() + '\n[[require]]\nname = "other"\nscope = "example"\n'),
             (
                 config,
                 config.read_text()
-                + '\n[[require]]\nname = "old"\ngit = "https://github.com/arnovich/glitnir.git"\n',
+                + '\n[[require]]\nname = "other"\ngit = "https://github.com/example/private.git"\n',
             ),
-            (manifest, manifest.read_text().replace('"mathlib"', '"glitnir_extension"')),
+            (
+                manifest,
+                manifest.read_text().replace("leanprover-community/mathlib4", "example/private"),
+            ),
             (
                 manifest,
                 manifest.read_text().replace(
-                    '"mathlib"', '"old", "url": "https://github.com/arnovich/glitnir"'
+                    "https://github.com/leanprover-community/mathlib4",
+                    "https://example.com/leanprover-community/mathlib4",
                 ),
             ),
         ):
             with self.subTest(path=path, replacement=replacement):
                 original = path.read_text()
+                self.assertNotEqual(original, replacement)
                 path.write_text(replacement)
-                with self.assertRaisesRegex(ValueError, "private dependencies"):
+                with self.assertRaisesRegex(ValueError, "reviewed public dependencies"):
                     notebook_paths(self.root)
                 path.write_text(original)
 
@@ -161,6 +160,16 @@ class PublicProjectTests(unittest.TestCase):
         """Publish only the checked notebook from this control project."""
         project = add_research_corpus(self.root, "research/control-theory/a-stronger-link")
         self._check_inventory_guards(project, "Transfer", "UnequalNotebook.lean")
+
+    def test_switching_inventory_requires_reviewed_sources_and_pins(self) -> None:
+        """Publish only the checked notebook from this control project."""
+        project = add_research_corpus(self.root, "research/control-theory/when-to-switch")
+        self._check_inventory_guards(project, "Switching", "SwitchNotebook.lean")
+
+    def test_grid_inventory_requires_reviewed_sources_and_pins(self) -> None:
+        """Publish only the checked notebook from this control project."""
+        project = add_research_corpus(self.root, "research/control-theory/the-heavier-line")
+        self._check_inventory_guards(project, "Upgrade", "GridNotebook.lean")
 
     def test_next_mode_inventory_requires_reviewed_sources_and_pins(self) -> None:
         """Publish only the checked notebook from this control project."""

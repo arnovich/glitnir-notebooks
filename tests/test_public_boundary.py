@@ -175,6 +175,30 @@ class PublicBoundaryTests(unittest.TestCase):
         }
         self.assertEqual(names, {"Chain.UnequalNotebook." + n for n in expected})
 
+    def test_switching_project_is_self_contained(self) -> None:
+        """Check the dependencies and all 7 saved switching results."""
+        project = ROOT / "research/control-theory/when-to-switch"
+        source = project / "SwitchNotebook.lean"
+        self.assertEqual([p for p in inventory(ROOT) if p.is_relative_to(project)], [source])
+        names = self._checked_project(source, "Switching")
+        expected = {
+            "each_mode_settles", "run", "one_stay", "weak_push",
+            "minimum_stay", "push_three", "decay",
+        }
+        self.assertEqual(names, {"Switching.Notebook." + n for n in expected})
+
+    def test_grid_project_is_self_contained(self) -> None:
+        """Check the dependencies and all 7 saved grid results."""
+        project = ROOT / "research/control-theory/the-heavier-line"
+        source = project / "GridNotebook.lean"
+        self.assertEqual([p for p in inventory(ROOT) if p.is_relative_to(project)], [source])
+        names = self._checked_project(source, "Upgrade", helpers=("MathlibExt",))
+        expected = {
+            "motion", "equal_limit", "any_change", "heavier_limit",
+            "settles", "never", "paradox",
+        }
+        self.assertEqual(names, {"Upgrade.Notebook." + n for n in expected})
+
     def test_next_mode_project_is_self_contained(self) -> None:
         """Check the dependencies and all 14 saved control results."""
         project = ROOT / "research/control-theory/the-next-mode"
@@ -305,6 +329,32 @@ class PublicBoundaryTests(unittest.TestCase):
         self.assertEqual(
             hashlib.sha256(inputs.encode()).hexdigest(),
             "78b51d4c33dfaa5e80f8a4134927aef6c060744f1ab007c99e183b26efbcf3cb",
+        )
+
+    def test_switching_release_matches_the_saved_check(self) -> None:
+        """Bind the switching proof library, top-level sources and pins to the saved checks."""
+        inputs = "".join(
+            f"{path.removeprefix('research/control-theory/')} {digest}\n" for path, digest in sorted(notebook_hashes(ROOT).items())
+            if path.startswith("research/control-theory/when-to-switch/")
+        )
+        self.assertEqual(len(inputs.splitlines()), 9)
+        # Refresh only after rebuilding, auditing and rechecking the complete project.
+        self.assertEqual(
+            hashlib.sha256(inputs.encode()).hexdigest(),
+            "f9c593ec99e467d644d5b1fd6db92db050ef0caa53054d0e02c9a4425a98ba14",
+        )
+
+    def test_grid_release_matches_the_saved_check(self) -> None:
+        """Bind the grid proof library, top-level sources and pins to the saved checks."""
+        inputs = "".join(
+            f"{path.removeprefix('research/control-theory/')} {digest}\n" for path, digest in sorted(notebook_hashes(ROOT).items())
+            if path.startswith("research/control-theory/the-heavier-line/")
+        )
+        self.assertEqual(len(inputs.splitlines()), 9)
+        # Refresh only after rebuilding, auditing and rechecking the complete project.
+        self.assertEqual(
+            hashlib.sha256(inputs.encode()).hexdigest(),
+            "e4379b333f2d1b73ef77d397cb2614f2dc3355ca062e3d7260383e7a3396f06c",
         )
 
     def test_same_freshwater_release_matches_the_saved_check(self) -> None:
