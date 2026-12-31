@@ -1,0 +1,315 @@
+{
+  "claims": [
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "4059e5bf8f3f9ef2286221c16e1434d7baecaa5f05cca69a8af69b7dec30c235",
+      "end_line": 39,
+      "name": "FirstExit.Notebook.tick",
+      "prefix_sha256": "03d267c257e774aabd93a3a5b8332078ae9dfecaa91e15314fcf197e99ef499f",
+      "proposition_sha256": "06fa43cd22826297e35a41d0763f121e0f6d6bb029e73764be7a36ba0bbb923b",
+      "start_line": 36,
+      "status": "checked",
+      "type": "\u2200 (h : NNReal) (y d : Real),\n  Eq (GimleLean.Probability.driftEuler (fun x => instHPow.hPow x 3) h y d)\n    (instHMul.hMul y (instHSub.hSub (instHAdd.hAdd 1 d) (instHMul.hMul h.toReal (instHAdd.hAdd 1 (instHPow.hPow y 2)))))",
+      "type_sha256": "6ab177bb44909019ae3c0a653e1917435bba67c2cf6560d7c39d0dc1757d59bb",
+      "uses": []
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "83b6f4d48a63dd94e1b6337b956473f927fb47e2a686fe54896b3a4b3b5d7c11",
+      "end_line": 81,
+      "name": "FirstExit.Notebook.crossing_trace",
+      "prefix_sha256": "3e8d82a3c619e5f10b5e9238b3c80c635f02723fdcad69db56ba9042d00431ba",
+      "proposition_sha256": "0fa47bbe48d4dfc01afa534b4d1eea4ea97370134256b09edd230b83795bfc8e",
+      "start_line": 56,
+      "status": "checked",
+      "type": "have h := 1 / 200;\nhave d := fun i => ite (Eq i 0) (401 / 100) (-87 / 100);\nhave e := GimleLean.Probability.driftEuler (fun x => instHPow.hPow x 3) h;\nhave pair :=\n  GimleLean.Probability.Stepped.stoppedPair 4 (GimleLean.Probability.splitStep (fun x => instHPow.hPow x 3) h) e;\nAnd (Eq (ProbabilityTheory.IteratedRandomMap.run e 1 d 1) 5)\n  (And (Eq (ProbabilityTheory.IteratedRandomMap.run e 1 d 2) 0)\n    (Eq (ProbabilityTheory.IteratedRandomMap.run pair { fst := 1, snd := 1 } d 2).snd 5))",
+      "type_sha256": "3ffe29b814b0eff9e9ff31d035fc06e6f27893f8b10a81c59152ae4bf9d31e4f",
+      "uses": []
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "b77e8b34e95658470bc53325508f24418bb52fb94a0d7aba8481f5738be7205e",
+      "end_line": 104,
+      "name": "FirstExit.Notebook.prefix_safety",
+      "prefix_sha256": "c2f49a1dff090975d983d85063de5450a02f09fc864a47fe986437b740613002",
+      "proposition_sha256": "e4fb21f940399c739975d2d6d23a6edca324759a1a15ae4620f4bc7081ff85fe",
+      "start_line": 98,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 {h : NNReal},\n  Real.instLE.le h.toReal (1 / 49) \u2192\n    \u2200 {r : Real},\n      Real.instLT.lt 0 r \u2192\n        Real.instLE.le r 4 \u2192\n          \u2200 (n : Nat),\n            ENNReal.instLE.1\n              (MeasureTheory.Measure.instFunLike.coe\n                (ProbabilityTheory.IteratedRandomMap.pathMeasure (ProbabilityTheory.gaussianReal 0 h))\n                {\n                  Mem := fun d =>\n                    Exists fun k =>\n                      And (instLENat.le k n)\n                        (Real.instLE.le r\n                          (abs\n                            (ProbabilityTheory.IteratedRandomMap.run\n                              (GimleLean.Probability.driftEuler (fun x => instHPow.hPow x 3) h) 1 d k))) })\n              (ENNReal.ofReal (instHDiv.hDiv 1 (instHPow.hPow r 2)))",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 {h : NNReal},\n  Real.instLE.le h.toReal (1 / 49) \u2192\n    \u2200 {r : Real},\n      Real.instLT.lt 0 r \u2192\n        Real.instLE.le r 4 \u2192\n          \u2200 (n : Nat),\n            ENNReal.instLE.le\n              (MeasureTheory.Measure.instFunLike.coe\n                (ProbabilityTheory.IteratedRandomMap.pathMeasure (ProbabilityTheory.gaussianReal 0 h))\n                {\n                  Mem := fun d =>\n                    Exists fun k =>\n                      And (instLENat.le k n)\n                        (Real.instLE.le r\n                          (abs\n                            (ProbabilityTheory.IteratedRandomMap.run\n                              (GimleLean.Probability.driftEuler (fun x => instHPow.hPow x 3) h) 1 d k))) })\n              (ENNReal.ofReal (instHDiv.hDiv 1 (instHPow.hPow r 2)))",
+      "type_sha256": "015e1477138f2b493d1ece0292121961e4566d911824912f82c472948d55ed73",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Crossing.SplitEuler",
+          "name": "GimleLean.Probability.drift_euler_breach"
+        },
+        {
+          "in_notebook": false,
+          "module": "Crossing.CubicNoiseSafety",
+          "name": "GimleLean.Probability.cubic_slopes"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "6570d980bbc9ec3f5caa807d6f80ddf166ec5fd9c6958439802aab98bb8923cd",
+      "end_line": 137,
+      "name": "FirstExit.Notebook.local_moment",
+      "prefix_sha256": "0850e5fb97ba2d2791c752c054653fea91ddf6d5b3ca18b0899c80262036f5ff",
+      "proposition_sha256": "206adf5bc40ab8dcd96fa0b0623f433bb256f6d8f2c17ecabd32039d7673693b",
+      "start_line": 131,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 {h : NNReal},\n  Real.instLE.le h.toReal (1 / 147) \u2192\n    \u2200 (x y : Real),\n      Real.instLT.lt (abs x) 4 \u2192\n        Real.instLT.lt (abs y) 4 \u2192\n          And\n            (MeasureTheory.Integrable\n              (fun d =>\n                instHPow.hPow\n                  (instHSub.hSub (GimleLean.Probability.splitStep (fun x => instHPow.hPow x 3) h x d)\n                    (GimleLean.Probability.driftEuler (fun x => instHPow.hPow x 3) h y d))\n                  2)\n              (ProbabilityTheory.gaussianReal 0 h))\n            (Real.instLE.le\n              (MeasureTheory.integral (ProbabilityTheory.gaussianReal 0 h) fun d =>\n                instHPow.hPow\n                  (instHSub.hSub (GimleLean.Probability.splitStep (fun x => instHPow.hPow x 3) h x d)\n                    (GimleLean.Probability.driftEuler (fun x => instHPow.hPow x 3) h y d))\n                  2)\n              (instHAdd.hAdd\n                (instHMul.hMul (instHAdd.hAdd 1 (instHMul.hMul 3 h.toReal)) (instHPow.hPow (instHSub.hSub x y) 2))\n                (instHMul.hMul 32896 (instHPow.hPow h.toReal 2))))",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 {h : NNReal},\n  Real.instLE.le h.toReal (1 / 147) \u2192\n    GimleLean.Probability.Stepped.LocalComparison (ProbabilityTheory.gaussianReal 0 h)\n      (GimleLean.Probability.splitStep (fun x => instHPow.hPow x 3) h)\n      (GimleLean.Probability.driftEuler (fun x => instHPow.hPow x 3) h) 4 3 32896 h.toReal",
+      "type_sha256": "e085caadb5382f411e3f85081d143a1786738472325e41c56be91e8bc19b0aa7",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Crossing.SplitEuler",
+          "name": "GimleLean.Probability.split_euler_moment"
+        },
+        {
+          "in_notebook": false,
+          "module": "Crossing.CubicNoiseSafety",
+          "name": "GimleLean.Probability.cubic_bound"
+        },
+        {
+          "in_notebook": false,
+          "module": "Crossing.CubicNoiseSafety",
+          "name": "GimleLean.Probability.cubic_slopes"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "c619cea44a99a9b4a6ceafd9bb956c78ed2a668c27f072a7e33b6a1d3b60c0a0",
+      "end_line": 169,
+      "name": "FirstExit.Notebook.stopped_error",
+      "prefix_sha256": "d556d9736152eb0c0b1027e815bb912393e7a9387a91ca44f888a50a39ed8208",
+      "proposition_sha256": "c16b07edcaef9a6de76565e5eeab4888e933ed310b57b812c4248647adde834b",
+      "start_line": 154,
+      "status": "checked",
+      "type": "\u2200 (T : NNReal) {n : Nat},\n  instLTNat.lt 0 n \u2192\n    \u2200 {\u03b4 : Real},\n      Real.instLT.lt 0 \u03b4 \u2192\n        Real.instLE.le (instHDiv.hDiv T.toReal n.cast) (1 / 147) \u2192\n          have h := instHDiv.hDiv T n.cast;\n          GimleLean.Probability.Stepped.BreachWithin\n            (GimleLean.Probability.Stepped.stoppedPair 4\n              (GimleLean.Probability.splitStep (fun x => instHPow.hPow x 3) h)\n              (GimleLean.Probability.driftEuler (fun x => instHPow.hPow x 3) h))\n            { fst := 1, snd := 1 } (ProbabilityTheory.gaussianReal 0 h) n\n            (fun p => Real.instLT.lt (abs (instHSub.hSub p.fst p.snd)) \u03b4)\n            (instHDiv.hDiv\n              (instHDiv.hDiv\n                (instHMul.hMul (instHMul.hMul 32896 (instHPow.hPow T.toReal 2)) (Real.exp (instHMul.hMul 3 T.toReal)))\n                (instHPow.hPow \u03b4 2))\n              n.cast)",
+      "type_sha256": "6ab9ebb7b7813ebac8146fc915ed76f1daa2b61d33db5e677fe78b28ea146545",
+      "uses": [
+        {
+          "in_notebook": true,
+          "module": "FirstExitNotebook",
+          "name": "FirstExit.Notebook.local_moment"
+        },
+        {
+          "in_notebook": false,
+          "module": "Crossing.StoppedTransfer",
+          "name": "GimleLean.Probability.Stepped.stopped_pair_error"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "5f5886e667e7b28198d6eb6ae905d11ecf0bb2dc64ad3d39dba8746f634872fb",
+      "end_line": 193,
+      "name": "FirstExit.Notebook.solution",
+      "prefix_sha256": "746f2c07d5a5f906b740bbe9d88b9f52e3a1deb5597930603c35086eab7d5531",
+      "proposition_sha256": "a364df56207cb3db431f1bb4a30e3cbd89740cfd49aef0375fc69a33924e33fc",
+      "start_line": 187,
+      "statement_expansion": {
+        "kind": "constructor",
+        "text": "\u2200 {\u03a9 : Type u_1} [m : MeasurableSpace \u03a9] {P : MeasureTheory.Measure \u03a9} {B : NNReal \u2192 \u03a9 \u2192 Real}\n  {F : MeasureTheory.Filtration NNReal m},\n  ProbabilityTheory.IsBrownianReal B P \u2192\n    MeasureTheory.Adapted F B \u2192\n      (\u2200 (s t : NNReal),\n          NNReal.instPartialOrder.le s t \u2192\n            ProbabilityTheory.Indep (MeasurableSpace.comap (fun \u03c9 => instHSub.hSub (B t \u03c9) (B s \u03c9)) inferInstance)\n              (F.seq s) P) \u2192\n        (\u2200 (\u03c9 : \u03a9), Continuous fun t => B t \u03c9) \u2192\n          MeasureTheory.IsProgressive F (GimleLean.Probability.cubicNoise B) \u2192\n            (\u2200 (t : NNReal),\n                Ne\n                  (MeasureTheory.lintegral P fun \u03c9 =>\n                    MeasureTheory.lintegral (Real.measureSpace.volume.restrict (Set.Ioc 0 t.toReal)) fun u =>\n                      instHPow.hPow\n                        (SeminormedAddGroup.toESeminormedAddMonoid.eNorm\n                          ((fun x => instHSub.hSub (Real.instNeg.neg x) (instHPow.hPow x 3))\n                            (GimleLean.Probability.cubicNoise B u.toNNReal \u03c9)))\n                        2)\n                  ENNReal.instTop.top) \u2192\n              (\u2200 (t : NNReal),\n                  Ne\n                    (MeasureTheory.lintegral P fun \u03c9 =>\n                      MeasureTheory.lintegral (Real.measureSpace.volume.restrict (Set.Ioc 0 t.toReal)) fun u =>\n                        instHPow.hPow\n                          (SeminormedAddGroup.toESeminormedAddMonoid.eNorm\n                            (id (GimleLean.Probability.cubicNoise B u.toNNReal \u03c9)))\n                          2)\n                    ENNReal.instTop.top) \u2192\n                (\u2200 (t : NNReal),\n                    (MeasureTheory.ae P).EventuallyEq (GimleLean.Probability.cubicNoise B t) fun \u03c9 =>\n                      instHAdd.hAdd\n                        (instHAdd.hAdd 1\n                          (MeasureTheory.integral (Real.measureSpace.volume.restrict (Set.Ioc 0 t.toReal)) fun u =>\n                            (fun x => instHSub.hSub (Real.instNeg.neg x) (instHPow.hPow x 3))\n                              (GimleLean.Probability.cubicNoise B u.toNNReal \u03c9)))\n                        (ProbabilityTheory.itoIntegral P F B (fun s w => id (GimleLean.Probability.cubicNoise B s w)) t\n                          \u03c9)) \u2192\n                  GimleLean.Probability.IsDriftDiffusionSolution P F B\n                    (fun x => instHSub.hSub (Real.instNeg.neg x) (instHPow.hPow x 3)) id 1\n                    (GimleLean.Probability.cubicNoise B)",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 {\u03a9 : Type u_1} [m : MeasurableSpace \u03a9] {P : MeasureTheory.Measure \u03a9} {B : NNReal \u2192 \u03a9 \u2192 Real}\n  {F : MeasureTheory.Filtration NNReal m},\n  ProbabilityTheory.IsBrownianReal B P \u2192\n    MeasureTheory.Adapted F B \u2192\n      (\u2200 (s t : NNReal),\n          NNReal.instPartialOrder.le s t \u2192\n            ProbabilityTheory.Indep (MeasurableSpace.comap (fun \u03c9 => instHSub.hSub (B t \u03c9) (B s \u03c9)) inferInstance)\n              (F.seq s) P) \u2192\n        (\u2200 (\u03c9 : \u03a9), Continuous fun t => B t \u03c9) \u2192\n          GimleLean.Probability.IsDriftDiffusionSolution P F B\n            (fun x => instHSub.hSub (Real.instNeg.neg x) (instHPow.hPow x 3)) id 1 (GimleLean.Probability.cubicNoise B)",
+      "type_sha256": "b5575edf11381197e23a62033450ab0dfe192b9f8587207e595d06da96655fec",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Crossing.CubicNoise",
+          "name": "GimleLean.Probability.cubic_noise_solution"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "d9ad69d9298c3e1a4467af99990f650f4670f625c66cd2b853dc7e2b4602facf",
+      "end_line": 216,
+      "name": "FirstExit.Notebook.continuous_safety",
+      "prefix_sha256": "d70bbc91a7ad4ee54cd8fa39556cdbf51fc24d1b3733678798e13122cbbc1031",
+      "proposition_sha256": "6d7e150a467355d5e4ced433d095eff44bc567d682b067908742b56e8bc1f6ff",
+      "start_line": 213,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9] {P : MeasureTheory.Measure \u03a9} {B : NNReal \u2192 \u03a9 \u2192 Real},\n  ProbabilityTheory.IsBrownianReal B P \u2192\n    \u2200 (T : NNReal),\n      ENNReal.instLE.1\n        (MeasureTheory.Measure.instFunLike.coe P\n          {\n            Mem := fun \u03c9 =>\n              Exists fun t =>\n                And (NNReal.instPartialOrder.le t T)\n                  (Real.instLE.le 4 (abs (GimleLean.Probability.cubicNoise B t \u03c9))) })\n        (ENNReal.ofReal (instHDiv.hDiv 1 (instHPow.hPow 4 2)))",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 {\u03a9 : Type u_1} [inst : MeasurableSpace \u03a9] {P : MeasureTheory.Measure \u03a9} {B : NNReal \u2192 \u03a9 \u2192 Real},\n  ProbabilityTheory.IsBrownianReal B P \u2192\n    \u2200 (T : NNReal),\n      ENNReal.instLE.le\n        (MeasureTheory.Measure.instFunLike.coe P\n          {\n            Mem := fun \u03c9 =>\n              Exists fun t =>\n                And (NNReal.instPartialOrder.le t T)\n                  (Real.instLE.le 4 (abs (GimleLean.Probability.cubicNoise B t \u03c9))) })\n        (ENNReal.ofReal (instHDiv.hDiv 1 (instHPow.hPow 4 2)))",
+      "type_sha256": "af3461f65701220dd73a568884be844f1fa29f08bcf8037689c37aff3071aaaa",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Crossing.CubicNoiseSafety",
+          "name": "GimleLean.Probability.cubic_noise_safety"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "83b0d58f88ba063142728bed519d98b64b364fb5b26cb44317c8e59da3af950d",
+      "end_line": 251,
+      "name": "FirstExit.Notebook.realized_safety",
+      "prefix_sha256": "7de96cdabb288c3e3899a88582e11baf4c5ab004cc302f3456eabd5363d61f73",
+      "proposition_sha256": "0a1695353e58c2071509c0fa891b74e471d5b1c6a64c71f4726ef5384d7d5cf3",
+      "start_line": 232,
+      "status": "checked",
+      "type": "Exists fun \u03bc =>\n  Exists fun F =>\n    Exists fun B =>\n      Exists fun X =>\n        And (ProbabilityTheory.IsBrownianReal B \u03bc)\n          (And (MeasureTheory.Adapted F B)\n            (And\n              (\u2200 (s t : NNReal),\n                NNReal.instPartialOrder.le s t \u2192\n                  ProbabilityTheory.Indep (MeasurableSpace.comap (fun \u03c9 => instHSub.hSub (B t \u03c9) (B s \u03c9)) inferInstance)\n                    (F.seq s) \u03bc)\n              (And\n                (GimleLean.Probability.IsDriftDiffusionSolution \u03bc F B\n                  (fun y => instHSub.hSub (Real.instNeg.neg y) (instHPow.hPow y 3)) id 1 X)\n                (And (Filter.Eventually (fun \u03c9 => And (Eq (X 0 \u03c9) 1) (Continuous fun t => X t \u03c9)) (MeasureTheory.ae \u03bc))\n                  (ENNReal.instLE.le (ENNReal.ofReal (15 / 16))\n                    (MeasureTheory.Measure.instFunLike.coe \u03bc\n                      {\n                        Mem := fun \u03c9 =>\n                          \u2200 (t : NNReal), And (Real.instLT.lt 0 (X t \u03c9)) (Real.instLT.lt (X t \u03c9) 4) }))))))",
+      "type_sha256": "fbe181a2f00c15865daeac0e215d898df0ad9af063fdb421f5dec6f0ab9a6c5d",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Crossing.CubicNoiseSafety",
+          "name": "GimleLean.Probability.cubic_stays_of_crossing"
+        },
+        {
+          "in_notebook": true,
+          "module": "FirstExitNotebook",
+          "name": "FirstExit.Notebook.solution"
+        },
+        {
+          "in_notebook": false,
+          "module": "Crossing.CubicNoise",
+          "name": "GimleLean.Probability.cubicNoise_continuous"
+        },
+        {
+          "in_notebook": true,
+          "module": "FirstExitNotebook",
+          "name": "FirstExit.Notebook.continuous_safety"
+        },
+        {
+          "in_notebook": false,
+          "module": "Crossing.CubicFactor",
+          "name": "GimleLean.Probability.cubicFactor_zero"
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "check": "b020910cce721f075273cbfdd38f202d7cbfe84eae28311c2e6f705e249080a0",
+    "fingerprint": "ecd53c1171f5de81174efc2b858d1c7d2d3e78b6e51734464708a7082ebd227d"
+  },
+  "format": "glitnir.project-checks/v2",
+  "source_sha256": "b467c062e9039898089fed1789a69293ba3b788d888c14ac9b0cd221f45cf6cd",
+  "withheld": null
+}

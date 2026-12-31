@@ -70,6 +70,12 @@ Global regularity for arbitrary smooth data in three dimensions remains open.
 | --- | --- | --- | --- |
 | [The same freshwater, in a different order](https://notebooks.gimlelabs.com/ocean-circulation/SaltNotebook.html) | [SaltNotebook.lean](research/ocean-circulation/same-freshwater/SaltNotebook.lean) | [Freshwater pulses](research/ocean-circulation/same-freshwater/) | [Read note](https://gimlelabs.com/research-notes/same-freshwater/) |
 
+## Stochastic systems
+
+| Notebook | Lean file | Project | Research Note |
+| --- | --- | --- | --- |
+| [How likely is a noisy system to reach four?](https://notebooks.gimlelabs.com/stochastic-systems/FirstExitNotebook.html) | [FirstExitNotebook.lean](research/stochastic-systems/stopping-the-cubic/FirstExitNotebook.lean) | [Stopping the cubic](research/stochastic-systems/stopping-the-cubic/) | [Read note](https://gimlelabs.com/research-notes/stopping-the-cubic/) |
+
 ## Walkthroughs
 
 These are **unchecked** readings of Lean projects from `anthropics/formal-math`.

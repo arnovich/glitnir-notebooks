@@ -1,6 +1,6 @@
 # Public Glitnir notebooks
 
-This repository contains twenty-three saved notebooks and two unchecked walkthroughs.
+This repository contains twenty-four saved notebooks and two unchecked walkthroughs.
 Keep proprietary examples, certificates, provider packages and their saved
 results in the private notebook repository. Do not copy them into this
 repository, its workflows or release artifacts.
@@ -86,6 +86,13 @@ its 9 claims and release fingerprint. After committing and checking
 the gallery, export the reader with
 `node scripts/gallery/research.cjs .gallery-cache/release same-freshwater`.
 
+The [first exit project](research/stochastic-systems/stopping-the-cubic/README.md)
+uses Lean 4.36 and public Atlas. Build and audit it, then use
+`python -m scripts.recheck --no-runs --only FirstExitNotebook` from the root.
+Review the eight claims and release fingerprint. Commit the sources and
+record before exporting the gallery. Refresh just its portable reader with
+`node scripts/gallery/research.cjs .gallery-cache/release stopping-the-cubic`.
+
 Insertion sort includes reviewed display data in `InsertionSort.derivation.json`.
 When its source changes, use **Show proof steps** or **Refresh** on
 `insert_sorted` in Glitnir. Run `scripts.build_gallery` with
@@ -119,7 +126,7 @@ python3 scripts/check_bundles.py
 npm test
 ```
 
-The `Notebook gallery` workflow builds the public pages from the twenty-three saved
+The `Notebook gallery` workflow builds the public pages from the twenty-four saved
 notebook results and two walkthroughs. It must not fetch private dependencies
 or publish a private source. The gallery's custom domain is
 `notebooks.gimlelabs.com`; keep that domain on the public Pages repository.

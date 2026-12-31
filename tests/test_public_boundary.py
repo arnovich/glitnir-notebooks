@@ -207,6 +207,23 @@ class PublicBoundaryTests(unittest.TestCase):
         }
         self.assertEqual(names, {"SaltPulse.Notebook." + n for n in expected})
 
+    def test_first_exit_project_is_self_contained(self) -> None:
+        """The scalar updates and all-time event use only the public Atlas project."""
+        project = ROOT / "research/stochastic-systems/stopping-the-cubic"
+        source = project / "FirstExitNotebook.lean"
+        names = self._checked_project(source, "Crossing", helpers=("MathlibExt",))
+        expected = {
+            "tick", "crossing_trace", "prefix_safety", "local_moment",
+            "stopped_error", "solution", "continuous_safety", "realized_safety",
+        }
+        self.assertEqual(names, {"FirstExit.Notebook." + n for n in expected})
+        config = tomllib.loads((project / "lakefile.toml").read_text())
+        self.assertEqual([p["name"] for p in config["require"]], ["atlas"])
+        packages = json.loads((project / "lake-manifest.json").read_text())["packages"]
+        atlas = next(p for p in packages if p["name"] == "atlas")
+        self.assertEqual(atlas["url"], "https://github.com/facebookresearch/atlas-lean.git")
+        self.assertEqual(atlas["rev"], config["require"][0]["rev"])
+
     def test_full_orbit_project_is_self_contained(self) -> None:
         """The threshold and obstruction have eight saved proofs."""
         project = ROOT / "research/orbital-mechanics/full-orbit"
@@ -235,6 +252,20 @@ class PublicBoundaryTests(unittest.TestCase):
             "short_first", "long_first", "reversal",
         }
         self.assertEqual(names, {"StellarWind.Notebook." + n for n in expected})
+
+    def test_first_exit_release_matches_the_saved_check(self) -> None:
+        """Bind the scalar updates, comparison, and full project pins to the checked reader."""
+        inputs = "".join(
+            f"{path.removeprefix('research/stochastic-systems/')} {digest}\n"
+            for path, digest in sorted(notebook_hashes(ROOT).items())
+            if path.startswith("research/stochastic-systems/stopping-the-cubic/")
+        )
+        self.assertEqual(len(inputs.splitlines()), 34)
+        # Refresh only after rebuilding, auditing and rechecking the complete project.
+        self.assertEqual(
+            hashlib.sha256(inputs.encode()).hexdigest(),
+            "a1df9110d5c5f3b88879b2050fa133bd8a83f28b1c1f962cd4857c6b862b205f",
+        )
 
     def test_full_orbit_release_matches_the_saved_check(self) -> None:
         """Bind the orbital proof libraries, top-level sources and pins to the saved checks."""
