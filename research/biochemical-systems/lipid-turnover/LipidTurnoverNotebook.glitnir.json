@@ -1,0 +1,493 @@
+{
+  "claims": [
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "867adc4d3a868662790d4d2a2b7b55f84942e1930a277b8abcd7a7f83f7c26db",
+      "end_line": 45,
+      "name": "LipidTurnover.endpoint",
+      "prefix_sha256": "d0b23819e36bc6abcd3a40a2b638d17fa18950abbe732dac9ddd74baf64c1f2e",
+      "proposition_sha256": "d046a561435673d1893e3c0e31b1affd980d0e9ec2051e698d803e3f55093e60",
+      "start_line": 39,
+      "status": "checked",
+      "type": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] {r : Real} {x y : LipidTiming.Row \u03b9} (g : LipidTiming.Gap r x y) (i : \u03b9),\n  And\n    (Eq (y.pe i)\n      (instHAdd.hAdd (instHMul.hMul r (x.pe i))\n        (intervalIntegral (fun t => instHMul.hMul (g.pe.f t) (g.z t i)) 0 1 Real.measureSpace.volume)))\n    (Eq (y.pg i)\n      (instHAdd.hAdd (instHMul.hMul r (x.pg i))\n        (intervalIntegral (fun t => instHMul.hMul (g.pg.f t) (g.z t i)) 0 1 Real.measureSpace.volume)))",
+      "type_sha256": "62ff3239c3fcd68bfcb995aefede38a9b2d6c7520e462fc10b64020b6049c404",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "LipidTiming.Flow",
+          "name": "LipidTiming.Course.incoming"
+        },
+        {
+          "in_notebook": false,
+          "module": "LipidTiming.Flow",
+          "name": "LipidTiming.Gap.continuous"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "37bb603c3b07737824a6a02cf0f7acfbb0e3d6e81193c5c1bf3e6198239ae5e5",
+      "end_line": 63,
+      "name": "LipidTurnover.half_retained",
+      "prefix_sha256": "72bb4b7f5492035446c227ec7f1607662aa34262b86f46b8896546a5210ea522",
+      "proposition_sha256": "ec76d5dd66d12aaefa4da226d089f76dc3c90e400d56ef6a8cd21d69f045f69b",
+      "start_line": 56,
+      "status": "checked",
+      "type": "Exists fun g =>\n  And (And g.Active (And (g.Skew 3) (g.Range 4)))\n    (And (\u2200 (t : Real), Eq (g.z t Unit.unit) (instHAdd.hAdd 0.2 (instHMul.hMul 0.6 t)))\n      (And (\u2200 (t : Real), Eq (g.pe.f t) (instHMul.hMul 0.5 (instHSub.hSub 1.5 t)))\n        (\u2200 (t : Real), Eq (g.pg.f t) (instHMul.hMul 0.5 (instHAdd.hAdd 0.5 t)))))",
+      "type_sha256": "de542f3df5030e6ef561d1010acbe07a65988972d432073190585ac08c3faa90",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "LipidTiming.Illustration",
+          "name": "LipidTiming.two_endpoints"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "835d5fd2d5fdf3a8729e2e35fee94f4f00775c80d3be4c9c67308e86d8cf5e90",
+      "end_line": 94,
+      "name": "LipidTurnover.signal_window",
+      "prefix_sha256": "50eaef278196b5103d3c380a847fae56eb669e89ed54c515740b0ff8e5a21dda",
+      "proposition_sha256": "0139c02afde613d61a7046e606d44e43f35e992a523cfb6a151ec4146b155fe1",
+      "start_line": 90,
+      "status": "checked",
+      "type": "\u2200 {\u03b9 : Type} {a b : \u03b9 \u2192 Real} {m x : LipidTiming.Row \u03b9} {\u03b5 : Real},\n  Real.instLT.lt \u03b5 1 \u2192\n    Iff (LipidTiming.Within \u03b5 a b m x)\n      (LipidTiming.Seen (instHDiv.hDiv (instHAdd.hAdd 1 \u03b5) (instHSub.hSub 1 \u03b5)) a b m x)",
+      "type_sha256": "675c02799942f520ab7a870130a5c529860d20035a444f14b6196c65ea279cd8",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "LipidTiming.Observation",
+          "name": "LipidTiming.within_iff"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "d7a7c4fadda1042addb0a34140e402b51814e9e74e54a06f40a14cae549f1bed",
+      "end_line": 115,
+      "name": "LipidTurnover.same_series",
+      "prefix_sha256": "d59227028b8b332902d657a6ef69490b2b9b5e2bbb924459e5fd53049fa40e6b",
+      "proposition_sha256": "4a0cd6e7efb265f726a90bc2cad408e089f4aa91357ae5b2745b6f62bdef9711",
+      "start_line": 110,
+      "status": "checked",
+      "type": "\u2200 (t : Nat),\n  instLENat.le t 5 \u2192\n    And (Eq (LipidTiming.palmA t).pe (LipidPanel.palmA t).pe) (Eq (LipidTiming.palmA t).pg (LipidPanel.palmA t).pg)",
+      "type_sha256": "ddda19d7cdbaf57731cf7292fb8bc13a7cd2b8b6565f6d17ee1172f0fd1d1f48",
+      "uses": []
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "06ef3ccd1f145ad31384c733544da7bffbbab5761d83709c77a3c2ed3aa9b72c",
+      "end_line": 121,
+      "name": "LipidTurnover.separate_retention",
+      "prefix_sha256": "3362864da37088c5a60da10a2f204a3357be3f3686fec22a0a4f5cb799e9cdec",
+      "proposition_sha256": "b3536bc37d0489b8273aad41f1ffa67ba4f1fdcbb70e718c4c78c1b853a6f5c0",
+      "start_line": 117,
+      "status": "checked",
+      "type": "And (Not (Exists fun a => Exists fun b => LipidPanel.Fits 5 (LipidPanel.factor 5e-2) a b LipidPanel.palmA))\n  (Exists fun a => Exists fun b => LipidPanel.FlexFits 5 (LipidPanel.factor 354e-4) a b LipidPanel.palmA)",
+      "type_sha256": "0bf779e2471951207e49a5db6f533b062b4642a8bc626cb61b4b6b26c606550e",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "LipidPanel.Single",
+          "name": "LipidPanel.first_palmitate"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "1215cd68e511ec4173bcb493f3338b02536184236362bf14c1d7a5af137eff3f",
+      "end_line": 143,
+      "name": "LipidTurnover.twofold",
+      "prefix_sha256": "0e4132cf1092ab976e94d896be9b667b35e8fe4b310c05745267d46ac212b6bf",
+      "proposition_sha256": "2055cf41e916338da585d78e173ae62c6c69162b71d167532a6bf89ba82a3af8",
+      "start_line": 139,
+      "status": "checked",
+      "type": "\u2200 {r : Nat \u2192 Real},\n  LipidTiming.Prescribed 5 r \u2192\n    And (Not (LipidTiming.Common 5 (LipidTiming.factor 5e-2) LipidTiming.palmA))\n      (Exists fun a => Exists fun b => LipidTiming.History 5 (LipidTiming.factor 5e-2) 2 2 a b LipidTiming.palmA r)",
+      "type_sha256": "6cce0681d661e2f7d53b7cdf85693e9b0fbdfee007b57e1c3acaccb377129ef4",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "LipidTiming.Common",
+          "name": "LipidTiming.Palm.at_five_percent"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "c620b947f663b9895cdae56aaac9c7a64945e3684a2fda7a257f672481af0307",
+      "end_line": 162,
+      "name": "LipidTurnover.joint_limit",
+      "prefix_sha256": "4a33b5c98bb4fdf5cddf53271b84594cbc873e4e36a08f81ca5628fa3ab30a6c",
+      "proposition_sha256": "2f1c719d92b44386e609fde815cd3f7ff3671ff9882c99fb91fee32e639e978c",
+      "start_line": 158,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] {r D H : Real} {x y : LipidTiming.Row \u03b9} (g : LipidTiming.Gap r x y),\n  Real.instLE.le 1 D \u2192\n    Real.instLE.le 1 H \u2192\n      g.Skew D \u2192\n        g.Range H \u2192\n          \u2200 (i : \u03b9),\n            And (Real.instLE.le 0 (instHSub.hSub (y.pe i) (instHMul.hMul r (x.pe i))))\n              (And (Real.instLE.le 0 (instHSub.hSub (y.pg i) (instHMul.hMul r (x.pg i))))\n                (And\n                  (Real.instLE.le (instHSub.hSub (y.pe i) (instHMul.hMul r (x.pe i)))\n                    (instHMul.hMul (instHDiv.hDiv (instHAdd.hAdd (instHMul.hMul D H) 1) (instHAdd.hAdd D H))\n                      (instHSub.hSub (y.pg i) (instHMul.hMul r (x.pg i)))))\n                  (Real.instLE.le (instHSub.hSub (y.pg i) (instHMul.hMul r (x.pg i)))\n                    (instHMul.hMul (instHDiv.hDiv (instHAdd.hAdd (instHMul.hMul D H) 1) (instHAdd.hAdd D H))\n                      (instHSub.hSub (y.pe i) (instHMul.hMul r (x.pe i)))))))",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] {r D H : Real} {x y : LipidTiming.Row \u03b9} (g : LipidTiming.Gap r x y),\n  Real.instLE.le 1 D \u2192\n    Real.instLE.le 1 H \u2192\n      g.Skew D \u2192\n        g.Range H \u2192\n          LipidTiming.Comparable (instHDiv.hDiv (instHAdd.hAdd (instHMul.hMul D H) 1) (instHAdd.hAdd D H)) r x y",
+      "type_sha256": "50c004502697be49234782c0b68ef70d1ea048cd018d7c47b23cbef1f8b22a5e",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "LipidTiming.Necessary",
+          "name": "LipidTiming.Gap.joint"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "6f3a4c3f3464afc7fd55c8aebfad42b8bcad7e2ec439dd2680e6855657219a86",
+      "end_line": 183,
+      "name": "LipidTurnover.measured_cutoff",
+      "prefix_sha256": "c9a121246e3f3ba1f8841d84062eeff5bbd810e797168eb6b4d783e430dc03f8",
+      "proposition_sha256": "19d6e4f44210140ff1c060a7d0e2d59fc4ef008a0675b10d089d9a8a323ff142",
+      "start_line": 178,
+      "status": "checked",
+      "type": "And\n  (Eq (instHPow.hPow LipidTiming.Palm.cutoff 4)\n    (instHDiv.hDiv (instHMul.hMul (LipidTiming.Palm.ratio 1 3) (LipidTiming.Palm.ratio 5 1))\n      (instHMul.hMul (LipidTiming.Palm.ratio 1 1) (LipidTiming.Palm.ratio 5 3))))\n  (And (Real.instLT.lt 1.372158 LipidTiming.Palm.cutoff) (Real.instLT.lt LipidTiming.Palm.cutoff 1.372159))",
+      "type_sha256": "22a818fb7badff2228c1376c62efe925e4e87148fff069f0b8bef0474fcae802",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "LipidTiming.Cutoff",
+          "name": "LipidTiming.Palm.bounds"
+        },
+        {
+          "in_notebook": false,
+          "module": "LipidTiming.Cutoff",
+          "name": "LipidTiming.Palm.power"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "e03686edc00ba2bc9a42618d3fb28985034c56a9e2277f0fef40c94899b7b5f8",
+      "end_line": 200,
+      "name": "LipidTurnover.decision",
+      "prefix_sha256": "01686c12f1b4393a49bfcf8fa32e3b33d68dd30fa1dbb324f203927a5e7b2b44",
+      "proposition_sha256": "25e1576980c55811f5f51e8323ca5977a7d8f42808a1bda96e31b410b174ec30",
+      "start_line": 195,
+      "status": "checked",
+      "type": "\u2200 {\u03b5 D H : Real} {r : Nat \u2192 Real},\n  Real.instLE.le 0 \u03b5 \u2192\n    Real.instLE.le \u03b5 3e-2 \u2192\n      Real.instLE.le 1 D \u2192\n        Real.instLE.le 1 H \u2192\n          LipidTiming.Prescribed 5 r \u2192\n            Iff (LipidTiming.Fits 5 (LipidTiming.factor \u03b5) D H LipidTiming.palmA r)\n              (Real.instLT.lt LipidTiming.Palm.cutoff\n                (instHMul.hMul (instHDiv.hDiv (instHAdd.hAdd 1 \u03b5) (instHSub.hSub 1 \u03b5))\n                  (instHDiv.hDiv (instHAdd.hAdd (instHMul.hMul D H) 1) (instHAdd.hAdd D H))))",
+      "type_sha256": "ff264482fcc1b329ba33304b5d1b597a33188ec99070c92798ee3dab7e54c019",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "LipidTiming.Sharp",
+          "name": "LipidTiming.Palm.sharp"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "17a83743e288faebaba30f773619af48a4d28bad563af47fe33eb8d5ed15b0f0",
+      "end_line": 210,
+      "name": "LipidTurnover.one_percent",
+      "prefix_sha256": "126107c5ca2daade5ba4a3915288322bce8b39012ee946c13441c5ed30bcea81",
+      "proposition_sha256": "2beed3fa3a0fe12eaf422e7bed44ed9030d560b491eae50c2bcd6904fbdd06e5",
+      "start_line": 202,
+      "status": "checked",
+      "type": "\u2200 {r : Nat \u2192 Real},\n  LipidTiming.Prescribed 5 r \u2192\n    And (Not (LipidTiming.Fits 5 (LipidTiming.factor 1e-2) 2.24 2.24 LipidTiming.palmA r))\n      (LipidTiming.Fits 5 (LipidTiming.factor 1e-2) 2.25 2.25 LipidTiming.palmA r)",
+      "type_sha256": "b2dbe3a6fd47534bd04f32d17598263adfcf68beffcd351bc0716b82c3888267",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "LipidTiming.Cutoff",
+          "name": "LipidTiming.Palm.bounds"
+        },
+        {
+          "in_notebook": true,
+          "module": "LipidTurnoverNotebook",
+          "name": "LipidTurnover.decision"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "16084f281a82d709e475692a92479d9c52672d2312451608f65bd2f4826f552f",
+      "end_line": 229,
+      "name": "LipidTurnover.sensitivity",
+      "prefix_sha256": "fd5d47d74bbaa7baa001c3f21524e71bd99f38c3b3feed9d7a3cf9871593bc23",
+      "proposition_sha256": "b1f03d954e8f15bb9bd0b7f24c2ef5c2776cf9974f93a61ac631d75e695e8205",
+      "start_line": 222,
+      "status": "checked",
+      "type": "\u2200 {r : Nat \u2192 Real},\n  LipidTiming.Prescribed 5 r \u2192\n    And\n      (And (Not (LipidTiming.Fits 5 1 2.311 2.311 LipidTiming.palmA r))\n        (LipidTiming.Fits 5 1 2.312 2.312 LipidTiming.palmA r))\n      (And\n        (And (Not (LipidTiming.Fits 5 1 1.725 1.725 (LipidTiming.pullback LipidTiming.dropOne LipidTiming.palmA) r))\n          (LipidTiming.Fits 5 1 1.727 1.727 (LipidTiming.pullback LipidTiming.dropOne LipidTiming.palmA) r))\n        (And (Not (LipidTiming.Fits 5 1 1.553 1.553 (LipidTiming.pullback LipidTiming.five LipidTiming.palmA) r))\n          (LipidTiming.Fits 5 1 1.555 1.555 (LipidTiming.pullback LipidTiming.five LipidTiming.palmA) r)))",
+      "type_sha256": "3278e89b8d9ad58c58f3be150d431379a8b767259259d7371fc2f1e46bf9a98d",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "LipidTiming.Brackets",
+          "name": "LipidTiming.Palm.nine"
+        },
+        {
+          "in_notebook": false,
+          "module": "LipidTiming.Brackets",
+          "name": "LipidTiming.Palm.five_panel"
+        },
+        {
+          "in_notebook": false,
+          "module": "LipidTiming.Brackets",
+          "name": "LipidTiming.Palm.ten"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "e875bf8b512e5fc3131d82cef793959b8c54faaadb3b3a9fbe596642f6a161e3",
+      "end_line": 245,
+      "name": "LipidTurnover.six_exclusions",
+      "prefix_sha256": "bc3618aba3038a28697a2c149bebd67b2482a0d334b15b1798897e9887bdccf7",
+      "proposition_sha256": "ace46c7b291791cb9fac938f1527611b5651d99f244f6c51ee73345868ed7c4d",
+      "start_line": 240,
+      "status": "checked",
+      "type": "And (LipidTiming.Replication.Mismatch 5 LipidTiming.palmA)\n  (And (LipidTiming.Replication.Mismatch 5 LipidTiming.palmB)\n    (And (LipidTiming.Replication.Mismatch 6 LipidTiming.oleA)\n      (And (LipidTiming.Replication.Mismatch 4 LipidTiming.oleB)\n        (And (LipidTiming.Replication.Mismatch 6 LipidTiming.cisA)\n          (LipidTiming.Replication.Mismatch 6 LipidTiming.cisB)))))",
+      "type_sha256": "d83af82da27182b79f6370d00e003b9827258b19ce0aa09f5dcf4c2476ec8c3a",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "LipidTiming.Practical",
+          "name": "LipidTiming.Replication.six"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "f6feb851d267874e95e5e4ad3debaf9e9f7ea4e49a66c93fe0ec5c8fbc8e49a0",
+      "end_line": 268,
+      "name": "LipidTurnover.six_histories",
+      "prefix_sha256": "de1feefa4aa20e04fc4c475fcbd3d3e7924e927eaf807434edcd73256434a619",
+      "proposition_sha256": "df82cd06462331bc6027cb420c62852db5811aa66f5937df91d98e5ca689d760",
+      "start_line": 259,
+      "status": "checked",
+      "type": "\u2200 {a b : Fin 10 \u2192 Real},\n  (\u2200 (i : Fin 10), Real.instLT.lt 0 (a i)) \u2192\n    (\u2200 (i : Fin 10), Real.instLT.lt 0 (b i)) \u2192\n      \u2200 {r\u2081 r\u2082 r\u2083 r\u2084 r\u2085 r\u2086 : Nat \u2192 Real},\n        LipidTiming.Prescribed 5 r\u2081 \u2192\n          LipidTiming.Prescribed 5 r\u2082 \u2192\n            LipidTiming.Prescribed 6 r\u2083 \u2192\n              LipidTiming.Prescribed 4 r\u2084 \u2192\n                LipidTiming.Prescribed 6 r\u2085 \u2192\n                  LipidTiming.Prescribed 6 r\u2086 \u2192\n                    Exists fun D =>\n                      And (Real.instLT.lt 1 D)\n                        (And (LipidTiming.History 5 1 D D a b LipidTiming.palmA r\u2081)\n                          (And (LipidTiming.History 5 1 D D a b LipidTiming.palmB r\u2082)\n                            (And (LipidTiming.History 6 1 D D a b LipidTiming.oleA r\u2083)\n                              (And (LipidTiming.History 4 1 D D a b LipidTiming.oleB r\u2084)\n                                (And (LipidTiming.History 6 1 D D a b LipidTiming.cisA r\u2085)\n                                  (LipidTiming.History 6 1 D D a b LipidTiming.cisB r\u2086))))))",
+      "type_sha256": "e4fd5ef82b4ca651a4d19fd0aeeaeab2dfabe51747e15efc4cf9baae711489e2",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "LipidTiming.AllSeries",
+          "name": "LipidTiming.all_six"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "19026769707036cfdb64de577ff43a4cd104a2ddb3636e7fc51ffb68f72a6882",
+      "end_line": 294,
+      "name": "LipidTurnover.coverage",
+      "prefix_sha256": "71a42c478bcf907a4f8f3a3bdb1f77d617bbcbe1e0de399fa08870d9567000db",
+      "proposition_sha256": "8042dffcf27e252c7e3e6bb5f3105068063d074a468dbde902c8a21b2ea2b5e7",
+      "start_line": 285,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 {X : Nat \u2192 LipidTiming.Row (Fin 10)} {a b : Fin 10 \u2192 Real} {r : Nat \u2192 Real},\n  (\u2200 (t : Nat),\n      instLENat.le t 5 \u2192 And (LipidTiming.Composition (X t)) (LipidTiming.Seen 1 a b (LipidTiming.palmA t) (X t))) \u2192\n    (\u2200 (t : Nat), instLTNat.lt t 5 \u2192 Nonempty (LipidTiming.Gap (r t) (X t) (X (instHAdd.hAdd t 1)))) \u2192\n      Real.instLE.le 0.8 (Finset.univ.sum fun i => (X 0).pg i) \u2192\n        Real.instLE.1 (instHMul.hMul (instHMul.hMul (instHMul.hMul (instHMul.hMul (r 0) (r 1)) (r 2)) (r 3)) (r 4))\n          0.32875",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 {X : Nat \u2192 LipidTiming.Row (Fin 10)} {a b : Fin 10 \u2192 Real} {r : Nat \u2192 Real},\n  (\u2200 (t : Nat),\n      instLENat.le t 5 \u2192 And (LipidTiming.Composition (X t)) (LipidTiming.Seen 1 a b (LipidTiming.palmA t) (X t))) \u2192\n    (\u2200 (t : Nat), instLTNat.lt t 5 \u2192 Nonempty (LipidTiming.Gap (r t) (X t) (X (instHAdd.hAdd t 1)))) \u2192\n      Real.instLE.le 0.8 (Finset.univ.sum fun i => (X 0).pg i) \u2192\n        Real.instLE.le (instHMul.hMul (instHMul.hMul (instHMul.hMul (instHMul.hMul (r 0) (r 1)) (r 2)) (r 3)) (r 4))\n          0.32875",
+      "type_sha256": "c66f98df57e654c1f5961249a16a51c37ef9aaee23581c65c5ee080c56b5a830",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "LipidTiming.Coverage",
+          "name": "LipidTiming.Palm.pg_coverage"
+        },
+        {
+          "in_notebook": false,
+          "module": "LipidTiming.Necessary",
+          "name": "LipidTiming.Clock.bounds"
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "check": "cf9eed3c24e42197b1106ac44c360f39563ad89b8f6d61e800cbbd93cf49f77d",
+    "fingerprint": "cd13d76977e7b9ac9f6f17baf49fc5591e7712c00e514c5585cd9bf3b1431e2a"
+  },
+  "format": "glitnir.project-checks/v2",
+  "source_sha256": "b892b814eb2f55ee0870cbd014cc927135c93285423792953f0c5cc896f71ad1",
+  "withheld": null
+}

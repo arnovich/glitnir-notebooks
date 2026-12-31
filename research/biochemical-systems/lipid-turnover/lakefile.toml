@@ -1,0 +1,21 @@
+name = "lipid_turnover"
+version = "0.1.0"
+allowNonModules = true
+defaultTargets = ["LipidTurnoverNotebook", "LipidTurnoverChecks"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "LipidTiming"
+
+[[lean_lib]]
+name = "LipidPanel"
+
+[[lean_lib]]
+name = "LipidTurnoverNotebook"
+
+[[lean_lib]]
+name = "LipidTurnoverChecks"

@@ -116,6 +116,8 @@ class PublicProjectTests(unittest.TestCase):
         """Forbid extra notebooks, stray saved results and changes to either Lake pin."""
         for directory, library, notebook in (
             ("research/biochemical-systems/saif-resources", "SAIF", "SAIFResources.lean"),
+            ("research/biochemical-systems/saif-population", "Population", "PopulationNotebook.lean"),
+            ("research/biochemical-systems/lipid-turnover", "LipidTiming", "LipidTurnoverNotebook.lean"),
             ("research/biochemical-systems/saif-binding", "SAIF", "SAIFBindingNotebook.lean"),
             ("research/biochemical-systems/missing-bit", "MissingBit", "MissingBitNotebook.lean"),
             ("research/biochemical-systems/one-bit", "OneBit", "OneBitNotebook.lean"),

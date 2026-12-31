@@ -1,0 +1,27 @@
+name = "population_readings"
+version = "0.1.0"
+allowNonModules = true
+defaultTargets = ["PopulationChecks"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "SAIF"
+
+[[lean_lib]]
+name = "Readout"
+
+[[lean_lib]]
+name = "Sampling"
+
+[[lean_lib]]
+name = "Population"
+
+[[lean_lib]]
+name = "PopulationNotebook"
+
+[[lean_lib]]
+name = "PopulationChecks"
