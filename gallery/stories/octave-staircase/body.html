@@ -1,0 +1,72 @@
+<p>Moving from a wave to one with twice its frequency takes you across an octave. Can every exchange along the way come close to its theoretical limit? We suspected that adjacent exchanges would get in each other’s way.</p>
+<p>Using the Gimle framework, Odin found a counterexample. One transporting wave really does impose a limit. Alternating between two waves lets every exchange approach the bound at once.</p>
+
+<h2>A staircase through the frequencies</h2>
+<p>Start at the wave vector \((n,n,0)\). Move one unit to the right, then one up, repeating until you reach \((2n,2n,0)\). After \(L=2n\) steps the length of the vector has doubled. The construction puts a wave at every corner of this staircase.</p>
+<figure class="staircase">
+  <div class="figure-control">
+    <label for="links">Exchanges</label>
+    <input id="links" type="range" min="2" max="100" step="2" value="10" disabled>
+    <output for="links" id="step-count">10</output>
+  </div>
+  <div class="stair-display">
+    <svg viewBox="0 0 266 220" role="img" aria-labelledby="path-label">
+      <title id="path-label">Alternating unit steps from (5, 5) to (10, 10)</title>
+      <path d="M37 24V182H195V24Z M37 182L195 24" fill="none" stroke="#bcc8d3" stroke-dasharray="3 4"/>
+      <path id="step-path" d="M37 182h31.6v-31.6h31.6v-31.6h31.6v-31.6h31.6v-31.6h31.6v-31.6" stroke="#0066cc" fill="none" stroke-width="2.5"/>
+      <g fill="#0066cc"><circle cx="37" cy="182" r="4"/><circle cx="195" cy="24" r="4"/></g>
+      <text id="step-start" x="37" y="207" text-anchor="middle">(5, 5)</text>
+      <text id="step-end" x="200" y="14" text-anchor="middle">(10, 10)</text>
+    </svg>
+    <div><span>Every selected exchange reaches at least</span>
+      <strong id="step-percent" aria-live="polite">99%</strong>
+      <span>of the universal bound.</span>
+    </div>
+  </div>
+  <figcaption>Move the slider to vary the number of steps. The diagram shows the first two coordinates. The percentage shows the proved lower bound \(100(1-1/L^2)\), rounded down to two decimal places.</figcaption>
+</figure>
+<script defer src="../assets/staircase.js"></script>
+
+<h2>How much efficiency must be lost?</h2>
+<p>Give each exchange an efficiency \(e_j\) between zero and one. A value of one means that the magnitude of the weighted exchange reaches the universal upper bound for that pair of modes. This fraction does not measure how much of the fluid’s energy changes hands.</p>
+<div class="statement">
+  <p><strong>Every path incurs a loss.</strong> In any \(L\) steps that at least double a positive starting frequency, the losses obey</p>
+  <div class="equation">\[\sum_{j=0}^{L-1}(1-e_j)\ge\frac{1}{128L}.\]</div>
+  <p>At least one exchange loses a fraction \(1/(128L^2)\) or more. If all steps use the same transporting vector, the first or the last exchange loses at least 1%, however long the path.</p>
+</div>
+<p>For the alternating staircase, every selected exchange is positive and loses at most \(1/L^2\). Their combined loss is at most \(1/L\). The powers of \(L\) in the two general bounds are therefore sharp along even lengths. The constants need not be optimal.</p>
+
+<h2>Where the geometry enters</h2>
+<p>We work with unforced, incompressible Navier–Stokes flow of unit viscosity in a periodic box of side \(2\pi\). For the spectrum of a smooth, real, mean-zero velocity field \(v\), a wave at \(p=k-q\) transports between \(q\) and \(k\). The three wave vectors form a Fourier triad. Use spatially averaged coefficients and the taper \(w_K(k)=\max(0,\min(|k|,2K-|k|))\).</p>
+<p>We use the following signed contribution and its normalization, with efficiency zero when the denominator vanishes.</p>
+<div class="equation">\[\begin{aligned}
+X_{kq}&amp;=-\operatorname{Re}\big(i(k\cdot v_p)(\overline{v_k}\cdot v_q)\big),\\
+W_{kq}&amp;=(w_K(k)-w_K(q))X_{kq},\\
+e_{kq}&amp;=\frac{2|W_{kq}|}{|p|\sqrt{|k||q|}\,|v_k||v_p||v_q|}.
+\end{aligned}\]</div>
+<p>Incompressibility makes \(v_p\) perpendicular to \(p\). To exceed 99% efficiency, the squared distance from \(q\) to the line spanned by \(p\) must lie between \(3|k||q|/7\) and \(4|k||q|/7\). An efficiency above 99% at the first step also forces \(|p|\lt 3|q_0|/4\).</p>
+<p>Repeating this short step preserves the distance to the line. The frequency after the first step is below \(7|q_0|/4\), so the squared distance must be less than \(|q_0|^2\). The frequency before the last step is above \(5|q_0|/4\) and rises to at least \(2|q_0|\). To exceed 99% there as well, the same squared distance would have to exceed \(15|q_0|^2/14\).</p>
+<p>For the staircase, set \(K\) to the final frequency. Each corner has velocity coefficient \(\mathbf e_3\). The two transporting modes at \(\mathbf e_1\) and \(\mathbf e_2\) have coefficients \(i\mathbf e_2\) and \(i\mathbf e_1\). Add the complex conjugates at negative frequencies and set all other coefficients to zero. This single real, smooth field satisfies the incompressibility constraint at every mode.</p>
+
+<h2>Why the minimum loss scales like \(1/L\)</h2>
+<p>Let \(r_j=|q_j|\) and let \(R\) be the largest frequency on the path. Since the final frequency is at least twice the starting one, the path must climb at least \(R/2\) to reach its peak. This holds even when some steps go backwards.</p>
+<p>The geometric estimate for one exchange bounds the square of its change in frequency by \(32R^2(1-e_j)\). Adding over the path and applying Cauchy–Schwarz gives</p>
+<div class="equation">\[\begin{aligned}
+\frac{R^2}{4}&amp;\le L\sum_{j=0}^{L-1}(r_{j+1}-r_j)^2\\
+&amp;\le 32LR^2\sum_{j=0}^{L-1}(1-e_j).
+\end{aligned}\]</div>
+<p>Cancelling \(R^2\) gives the lower bound. On the staircase the direction changes after every step, and the sum of the losses is at most \(1/L\). So a longer path can reduce the total loss, but its best possible rate of decrease is fixed.</p>
+
+<h2>How long can it last?</h2>
+<p>For any fixed \(0\lt T\lt 1/256\), a sufficiently small positive rescaling of the field keeps all selected exchanges positive with \(e_j\gt 1-2/L^2\) throughout \([0,T]\) in a smooth solution. With 100 steps this gives more than 99.98% at every step, for the whole interval.</p>
+<p>At the same time the accumulated cost can be made arbitrarily small. Let \(h(k,q)\) be the distance from \(q\) to the line spanned by \(k-q\), with zero used when \(k=q\). For any \(0\lt M\le1\) the rescaling can give initial Fourier mass \(\sum_k|v_k(0)|\le M\) and, for every \(H\ge1\),</p>
+<div class="equation">\[\begin{aligned}
+Q(H)&amp;=\int_0^T\sum_{0\lt |k|\le H}\frac{1}{|k|}
+\Big(\sum_{|q|\le H}h(k,q)|v_{k-q}||v_q|\Big)^2 dt\\
+&amp;\le (M+1)^2M^2(1+2T).
+\end{aligned}\]</div>
+<p>The high frequencies are present from the start. The amplitudes can be tiny, and the data change with the path length. Although the velocity has three components, this example depends on only two spatial coordinates. It does not show energy travelling the length of the path or a singularity forming. These efficiencies alone give no positive lower bound on the amount transferred.</p>
+
+<h2>Related work</h2>
+<p><a href="https://arxiv.org/pdf/chao-dyn/9602018#page=11">Eyink’s Example 1</a> uses low modes to couple high modes across band boundaries. Here consecutive links span a full octave with an explicit efficiency bound.</p>
+<p>The ordered exchange follows the mode-to-mode convention of <a href="https://arxiv.org/abs/nlin/0109004">Dar, Verma and Eswaran</a>. <a href="https://arxiv.org/abs/0909.2451">Aluie and Eyink</a> explain the distinction between individual interactions and net flux. <a href="https://arxiv.org/abs/1706.02371">Biferale and colleagues</a> discuss flows with three velocity components and two spatial coordinates.</p>

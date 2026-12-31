@@ -1,0 +1,99 @@
+<p>Start with a planet on a circular orbit. Fix how much mass the star loses, how fast it can lose it and when we stop watching. At that deadline we measure the planet’s distance from the star, its signed radial velocity and the entire angle it has swept out.</p>
+<div class="statement">
+  <p><strong>Through one initial period, including the endpoint,</strong> every allowed wind has exactly one matching history made of at most two bursts at the maximum rate. It gives the same three readings at the same time.</p>
+  <p><strong>At every later deadline,</strong> there is a choice of rate cap and total loss for which a three-burst wind gives a radius and radial velocity that no pair can match. We can even let the final angle differ.</p>
+</div>
+<p>This settles the question left by our <a href="../stellar-wind/index.html">half-period theorem</a>. The cutoff concerns a guarantee across all winds. Individual winds can have matches much later. For instance, if \(Q=FT\), the rate must stay at the cap, and a single burst suffices. And a matching pair tells us one way to produce the readings, without identifying how the star actually lost its mass.</p>
+
+<h2>What counts as a match?</h2>
+<p>Choose units in which the initial radius, gravitational parameter and specific angular momentum are one. A planet with no mass loss would make one turn in \(2\pi\) units of time. That is the period we use throughout.</p>
+<p>Write \(q(t)\) for the fraction of initial mass lost by time \(t\), and \(F\gt0\) for the maximum rate. For a deadline \(T\ge0\), fix the total loss \(Q=q(T)\), where \(0\le Q\lt1\) and \(Q\le FT\). The wind starts with \(q(0)=0\) and for every \(0\le s\le t\le T\) satisfies</p>
+<div class="equation">\[0\le q(t)-q(s)\le F(t-s).\]</div>
+<p>The matching pair can start late, pause between bursts and finish early. It runs at rate \(F\) for a total of \(Q/F\) time units and at zero otherwise. A burst can be empty, and touching bursts count as one. Uniqueness means that the cumulative loss of the matching pair is fixed at every time in the observation window.</p>
+<p>We treat the planet as a test particle. The star loses mass equally in all directions, with no recoil. We ignore tides, drag, other bodies and any delay in the change of gravity. For radius \(r\), signed radial velocity \(p\) and swept angle \(\theta\), the equations are</p>
+<div class="equation">\[\dot r=p,\quad \dot p=\frac{1}{r^3}-\frac{1-q}{r^2},\quad \dot\theta=\frac{1}{r^2}.\]</div>
+<p>Initially \(r=1\) and \(p=\theta=0\). The tangential speed is \(1/r\), so matching the radius also matches that speed. An angle counts every turn. A full revolution cannot be discarded.</p>
+
+<h2>How soon can a third burst matter?</h2>
+<p>Pick any deadline between one and two periods, strictly after the first. Write \(T=2\pi+4h\), so \(0\lt h\le\pi/2\). Run the wind at full rate on three intervals, leaving two equal gaps of length \(2h\).</p>
+<div class="equation">\[[0,h],\quad [3h,2\pi+h],\quad [2\pi+3h,T].\]</div>
+<p>The first and last bursts each last \(h\). The middle one lasts \(2\pi-2h\). Together they use exactly one period of active time. A pair can spend the same budget by running for \(\pi\) at each end. It can also split the time unevenly or move the bursts away from the endpoints.</p>
+<p>Write \(R,P\) for a pair’s radius and radial velocity. Choose any rate cap \(0\lt F\le h^3/20000\) and set \(Q=2\pi F\). <strong>Every pair</strong> with this cap and total loss misses the target by a positive amount in the normalized units.</p>
+<div class="equation">\[\begin{gathered}E=|r(T)-R(T)|+|p(T)-P(T)|,\\ E\gt Fh^3/10.\end{gathered}\]</div>
+
+<figure class="stellar-wind orbit-figure" id="orbit-demo" hidden>
+  <div class="figure-control">
+    <label for="orbit-h">Half the length of each gap, <em>h</em></label>
+    <output for="orbit-h" id="orbit-value">1.00</output>
+  </div>
+  <input id="orbit-h" type="range" min="5" max="155" step="5" value="100" disabled>
+  <div class="stellar-timeline" aria-hidden="true">
+    <div>Three bursts</div>
+    <div class="stellar-track"><span id="orbit-start"></span><span id="orbit-middle"></span><span id="orbit-end"></span></div>
+  </div>
+  <div class="stellar-timeline" aria-hidden="true">
+    <div>One possible pair</div>
+    <div class="stellar-track"><span id="orbit-first"></span><span id="orbit-last"></span></div>
+    <div><span>Start</span><span>Deadline</span></div>
+  </div>
+  <dl aria-live="polite" aria-atomic="true">
+    <div><dt>Initial periods elapsed</dt><dd id="orbit-time"></dd></div>
+    <div><dt>Rate cap</dt><dd id="orbit-cap"></dd></div>
+    <div><dt>Lower bound on error</dt><dd id="orbit-gap"></dd></div>
+  </dl>
+  <div class="stellar-actions"><button type="button" id="orbit-reset" disabled>Reset to h = 1</button></div>
+  <figcaption>Blue shows when the star loses mass. Moving the slider changes both the deadline and the rate cap, set here to \(h^3/20000\). The displayed values are rounded evaluations of the formulas. The guaranteed lower bound on the error is \(h^6/200000\). In the display, 5.000e-6 means five millionths.</figcaption>
+</figure>
+<script defer src="../assets/full-orbit.js"></script>
+
+<p>For example, set \(h=1\). With \(T=2\pi+4\) and \(F=1/20000\) the error is strictly greater than \(1/200000\). As the extra time shrinks to zero, the example uses an increasingly small total loss. The proof gives a positive gap for every \(h\gt0\) in this range, however small.</p>
+
+<details class="contents stellar-proof">
+  <summary>Why the error cannot vanish</summary>
+  <p>First imagine a clock that turns at unit speed. Integrate \(\cos(t-2h)\) over the active intervals. The target gives \(-4\sin h\,(1-\cos h)\). The smallest value any pair can give is \(-4\sin^3(2h/3)\). The difference is at least \(h^3/3\).</p>
+  <p>For the real orbit put \(x=1/r\). With \(\alpha=t-2h\), the quantity to compare is the projection</p>
+  <div class="equation">\[S=(x-1+q)\cos\alpha+p\sin\alpha.\]</div>
+  <p>If the rate on a leg is \(u\), differentiation gives \(u\cos(t-2h)\) plus a correction from the difference between angular speed \(x^2\) and one. The vector \((x-1+q,p)\) has length at most \(q\). Thus \(1-x^2\le4Q\), and the cumulative correction is at most \(4Q^2T\).</p>
+  <p>Allow for that error twice, once for each orbit. The remaining projection gap is at least \(Fh^3/3-8Q^2T\), which exceeds \(Fh^3/10\) for the stated caps. Since both radii are at least one, \(|1/r-1/R|\le|r-R|\). So the difference of projections bounds the combined error from below.</p>
+</details>
+
+<details class="contents stellar-proof">
+  <summary>Schedules for every deadline after two periods</summary>
+  <p>For \(T\gt4\pi\), choose \(0\lt F\le1/(10000T)\) and again use \(Q=2\pi F\). Every pair misses the radial state by more than \(F/4\) in the same combined error.</p>
+  <p>Up to but excluding \(4\pi+\pi/6\), use the intervals</p>
+  <div class="equation">\[\begin{gathered}{}[0,\pi/2],\quad [3\pi/2,5\pi/2],\\{}[7\pi/2,4\pi].\end{gathered}\]</div>
+  <p>From \(4\pi+\pi/6\) onward, move \(\pi/6\) units of activity from the first burst to the last. End the first at \(\pi/3\) and the last at \(4\pi+\pi/6\). Coast for the remaining time.</p>
+  <p>For these winds integrate \(\cos t\) instead. A pair can contribute at most four, since the integral on each interval is at most two. The longer schedule gives at least \(4+1/3\). The shorter one gives four, but in its time window the ordering of the switches limits a pair to at most \(4-1/3\). The orbital correction again leaves a strict gap.</p>
+</details>
+
+<h2>Why the first period is different</h2>
+<p>The key distinction is between <strong>elapsed time</strong> and <strong>angle swept</strong>. Losing mass lets the planet move farther out. Farther out, it turns more slowly. If any positive mass has been lost, then at the one-period deadline the planet has swept strictly less than a full turn.</p>
+<p>To see why, use the angle as a clock and write \(x=1/r\). Primes now mean derivatives with respect to angle. Each orbit carries its own elapsed time \(t\).</p>
+<div class="equation">\[x'=-p,\quad p'=x-1+q,\quad t'=r^2.\]</div>
+<p>The first two equations form a forced oscillator. At angle \(L\), each increment of loss at angle \(s\) contributes \(1-\cos(L-s)\) times that increment to \(1-x(L)\). This weight is nonnegative. Hence \(x\le1\) and \(t'\ge1\). Positive loss makes the inequality strict on part of the interval. Zero loss is immediate because the only allowed wind is then the zero wind.</p>
+<p>This strict delay matters. We can compare two orbits at equal angles provided both clocks finish by \(2\pi\) and the angle is strictly below \(2\pi\). It still applies when the <em>time</em> reaches \(2\pi\).</p>
+
+<details class="contents stellar-proof">
+  <summary>How to distinguish two pairs of bursts</summary>
+  <p>Take two winds ending at the same angle. Use inverse radii \(x,y\), clocks \(t_1,t_2\) and cumulative losses \(q_1,q_2\), all sampled at equal angle. Put \(z=y-x\), \(H=q_1-q_2\) and \(\tau=t_1-t_2\). If the physical rates are \(u_1,u_2\), then almost everywhere</p>
+  <div class="equation">\[\begin{gathered}z''+z=H,\quad \tau'=Dz,\\H'=az+d,\end{gathered}\]</div>
+  <div class="equation">\[D=\frac{x+y}{x^2y^2},\quad d=\frac{2(u_1-u_2)}{x^2+y^2},\]</div>
+  <div class="equation">\[a=\frac{(q_1'+q_2')(x+y)}{x^2+y^2}.\]</div>
+  <p>Choose a constant \(b\) and a test function \(k\) together so that almost everywhere \(k'''+k'=Db-ak\). Differentiate the following expression. All the terms containing the difference of the clocks or the response of the two radii cancel.</p>
+  <div class="equation">\[(kH-k'z'+k''z-b\tau)'=kd.\]</div>
+  <p>When all final readings agree, the expression in parentheses vanishes at both ends. Label the pair that starts first as the first wind. Its rate minus its competitor’s is nonnegative during a burst and nonpositive during a coast. There are at most three switches left. Before the first burst both rates were zero.</p>
+  <p>The hard step is proving that a test can alternate in sign at those remaining switches. Lean bounds the zeros of solutions of the test equation using the time available on each part of the orbit. Two families of polynomial inequalities finish these bounds. Lean checks the coefficients on 21 rectangles and 117 boxes with integer arithmetic. Interpolation gives the test, so \(kd\) has one sign. Its integral can vanish only if the sampled rates agree almost everywhere. The equations then give the same clocks and cumulative losses.</p>
+</details>
+
+<details class="contents stellar-proof">
+  <summary>How to find a match for an arbitrary wind</summary>
+  <p>For positive \(Q\), put \(a=Q/(10F)\). Start with bursts on \([a,2a]\) and \([3a,4a]\), observed at time \(T/2\). This pair fits with a coast at either end. Extend its cumulative loss \(q_0\) by a constant and gradually mix it with the requested history \(q\).</p>
+  <div class="equation">\[\begin{gathered}q_v=(1-v)q_0+vq,\\ T_v=(1+v)T/2.\end{gathered}\]</div>
+  <p>At \(v=0\) a matching pair is already in hand. Before \(v=1\), a match that had lost a burst or a coast would, by the sign comparison, have to equal the mixed wind at every time. But the starting history still has weight \(1-v\gt0\). Wherever the mixture runs at zero or at the cap, the starting history must do the same. It would have to equal the proposed match, even though it has all five legs. This rules out a match on the boundary.</p>
+  <p>For schedules with all legs present, successive comparisons and the intermediate value theorem give a match for every small change in the readings and observation time.</p>
+  <p>Thus the matched part of the path is open before the endpoint. Compactness of the allowed switch times and continuous dependence of the orbit make it closed as well. This carries the match all the way to \(v=1\), even if some intervals then disappear.</p>
+</details>
+
+<h2>Related work and proof files</h2>
+<p><a href="https://arxiv.org/abs/1303.3841">Adams, Anderson and Bloch</a> study planetary orbits under time-dependent mass loss. <a href="https://www.math.unipd.it/~maricond/papers%20pdf/94orientedbangbang.pdf">Cerf and Mariconda</a> give a related result for fixed linear measurements. Here the angular speed changes with the wind, so each history changes its own clock.</p>
+<p>In <code>FullOrbitNotebook.lean</code>, <a href="../../orbital-mechanics/FullOrbitNotebook.html#cell-FullOrbit.Notebook.solve">existence and uniqueness</a> and the <a href="../../orbital-mechanics/FullOrbitNotebook.html#cell-FullOrbit.Notebook.intervals">two intervals</a> specify the model. The <a href="../../orbital-mechanics/FullOrbitNotebook.html#cell-FullOrbit.Notebook.angle_bound">angle bound</a> and <a href="../../orbital-mechanics/FullOrbitNotebook.html#cell-FullOrbit.Notebook.comparison">comparison theorem</a> lead to <a href="../../orbital-mechanics/FullOrbitNotebook.html#cell-FullOrbit.Notebook.compress">exact matching</a>. The <a href="../../orbital-mechanics/FullOrbitNotebook.html#cell-FullOrbit.Notebook.later">three-burst obstruction</a> and <a href="../../orbital-mechanics/FullOrbitNotebook.html#cell-FullOrbit.Notebook.competitors">existence of competitors</a> give the other direction of the <a href="../../orbital-mechanics/FullOrbitNotebook.html#cell-FullOrbit.Notebook.sharp">sharp threshold</a>.</p>

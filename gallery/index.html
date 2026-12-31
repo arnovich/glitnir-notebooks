@@ -3,44 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Read mathematical arguments, inspect their Lean source, and see saved Glitnir check results.">
-  <title>Glitnir notebooks — Mathematical examples in Lean</title>
+  <meta name="description" content="Explore discoveries made with the Gimle API and inspect the proofs in Glitnir notebooks.">
+  <title>Discoveries — Gimle</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="gallery.css">
   <link rel="stylesheet" href="assets/public-nav.css">
+  <script defer src="assets/collections.js"></script>
   <script defer src="assets/public-nav.js"></script>
   <script src="assets/page-analytics.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#notebooks">Skip to notebooks</a>
-<header id="public-nav">
-  <nav aria-label="Main navigation">
-    <a class="wordmark" href="https://gimlelabs.com/" aria-label="Gimle home"><img src="assets/gimle.svg" width="32" height="32" alt="">Gimle</a>
-    <a class="mobile" href="https://app.gimlelabs.com/signin">Sign in</a>
-    <details>
-      <summary class="active"><span class="desktop">Products</span><span class="mobile" role="img" aria-label="Menu"><i></i></span></summary>
-      <div class="choices">
-        <a href="https://glitnir.gimlelabs.com/ide/"><img src="assets/glitnir.webp" alt=""><span>Glitnir IDE<small>Work with agents in VS Code</small></span></a>
-        <a href="https://glitnir.gimlelabs.com/verify/"><img src="assets/verify-worker.webp" alt=""><span>Glitnir Verify<small>Check Lean proofs in parallel</small></span></a>
-        <a href="https://app.gimlelabs.com/odin"><img src="assets/odin.webp" alt=""><span>Odin<small>Explore proofs with teams of agents</small></span></a>
-        <a class="guides" href="https://app.gimlelabs.com/getting-started">Getting started</a>
-        <a class="mobile" href="https://gimlelabs.com/about/">About</a>
-      </div>
-    </details>
-    <a class="desktop" href="https://gimlelabs.com/about/">About</a>
-    <a class="desktop" href="https://app.gimlelabs.com/signin">Sign in</a>
-  </nav>
-</header>
-  <main id="notebooks">
+  {{navigation}}
+  <main id="notebooks" tabindex="-1">
     <section class="hero" aria-labelledby="gallery-title">
-      <h1 id="gallery-title">Glitnir notebooks<span>.</span></h1>
-      <p>Example notebooks and selected research from Gimle.</p>
-      <a href="https://github.com/{{repository}}">Notebook sources on GitHub <span aria-hidden="true">↗</span></a>
-      <img src="assets/glitnir.webp" alt="">
+      <div>
+        <h1 id="gallery-title">Discoveries<span>.</span></h1>
+        <p>Explore discoveries made with the Gimle API. Read the story behind each result or open its Glitnir notebook to inspect the proof.</p>
+      </div>
+      <img src="assets/stargazer.webp" width="1450" height="483" alt="">
     </section>
-    <div class="catalog">{{topics}}</div>
+    <nav class="tabs" aria-label="Collections">
+      {{tabs}}
+    </nav>
+    <div class="catalog">
+      <aside hidden>
+        <label for="subject">Browse by topic</label>
+        <select id="subject"></select>
+        <div class="filters"></div>
+      </aside>
+      <div class="collections">{{topics}}</div>
+    </div>
   </main>
   <footer>
+    <a href="https://github.com/{{repository}}">Notebook sources on GitHub ↗</a>
     <a href="https://glitnir.gimlelabs.com/ide/"><img src="assets/gimle.svg" width="21" alt=""> Made with Glitnir IDE</a>
     <a class="setup" href="https://github.com/gimlelabs/glitnir/tree/main/examples/starter">Starter files ↗</a>
     <a href="LICENSE">MIT License</a>

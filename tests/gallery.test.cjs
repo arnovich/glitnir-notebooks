@@ -60,7 +60,7 @@ test('notebook navigation preserves gallery and exact source links without chang
     assert.equal(links.length, 2);
     assert.equal(dom.window.document.documentElement.dataset.theme, 'light');
     assert.equal(dom.window.document.documentElement.style.colorScheme, 'light');
-    assert.equal(links[0].getAttribute('href'), '../index.html');
+    assert.equal(links[0].getAttribute('href'), '../index.html#examples');
     assert.equal(links[1].getAttribute('href'), source);
     assert.equal(links[1].getAttribute('title'), 'View A"B.lean on GitHub');
     assert.equal(dom.window.document.querySelector('h1').textContent, 'Example');
@@ -85,18 +85,18 @@ test('gallery provides related-product navigation without losing notebook entry 
     assert.ok(doc.querySelector('a[href="circuits/LinearCircuitFibonacci.html"]'));
     assert.ok(doc.querySelector('a[href="circuits/LinearCircuitJordan.html"]'));
     assert.equal(doc.querySelector('.hero button'), null);
-    assert.equal(doc.querySelector('.hero h1 + p')?.textContent, 'Example notebooks and selected research from Gimle.');
-    assert.equal(doc.querySelectorAll('.hero a').length, 1);
-    const source = doc.querySelector('.hero p + a');
+    assert.match(doc.querySelector('.hero h1 + p').textContent, /Gimle API/);
+    assert.equal(doc.querySelector('.tabs a').hash, '#examples');
+    const source = doc.querySelector('footer a');
     assert.equal(source.href, 'https://github.com/owner/examples');
     assert.match(source.textContent, /Notebook sources on GitHub/);
     assert.ok(doc.querySelector(`footer a[href="https://github.com/owner/examples/tree/${'a'.repeat(40)}"]`));
-    assert.ok(doc.querySelector('.hero img[src="assets/glitnir.webp"]'));
+    assert.ok(doc.querySelector('.hero img[src="assets/stargazer.webp"]'));
     assert.equal(doc.querySelector('.previews, .byline, nav[aria-label="Topics"]'), null);
     assert.ok(doc.querySelector('link[rel="icon"][href="assets/favicon.svg"]'));
     assert.equal(doc.querySelectorAll('h1').length, 1);
-    assert.equal(doc.querySelector('h1').textContent, 'Glitnir notebooks.');
-    assert.equal(doc.querySelectorAll('script').length, 2);
+    assert.equal(doc.querySelector('h1').textContent, 'Discoveries.');
+    assert.equal(doc.querySelectorAll('script').length, 3);
     assert.ok(doc.querySelector('script[src="assets/page-analytics.js"][defer]'));
   } finally { dom.window.close(); }
 });
@@ -148,7 +148,7 @@ test('walkthrough pages link back two levels and to their map beside them', () =
     addNotebookNavigation(dom.window.document, {html: 'walkthroughs/eth/EthWalkthrough.html', source_url: source,
       snapshot: {file: 'EthWalkthrough.lean'}, walkthrough: {name: 'eth', map: 'walkthroughs/eth/map.html'}});
     const links = [...dom.window.document.querySelectorAll('.app > .gallery-nav a')].map(link => link.getAttribute('href'));
-    assert.deepEqual(links, ['../../index.html', 'map.html', source]);
+    assert.deepEqual(links, ['../../index.html#walkthroughs', 'map.html', source]);
   } finally { dom.window.close(); }
 });
 
@@ -213,7 +213,7 @@ test('the fluid notebooks form a topic with research and exact source links', ()
   try {
     const topic = index.window.document.querySelector('#navier-stokes');
     assert.equal(topic?.querySelector('h2').textContent, 'Navier–Stokes');
-    assert.deepEqual([...topic.querySelectorAll('li a')].map(a => a.getAttribute('href')), entries.map(e => e.html));
+    assert.deepEqual([...topic.querySelectorAll('li .notebook-title')].map(a => a.getAttribute('href')), entries.map(e => e.html));
     for (const p of topic.querySelectorAll('li p')) assert.ok(p.textContent.length > 30);
   } finally { index.window.close(); }
   for (const [i, [name, slug]] of cases.entries()) {
@@ -223,7 +223,7 @@ test('the fluid notebooks form a topic with research and exact source links', ()
       const source = 'https://github.com/owner/examples/blob/' + 'a'.repeat(40) + '/research/navier-stokes/PeriodicFlow/' + file;
       addNotebookNavigation(dom.window.document, {...entries[i], source_url: source, snapshot: {file}});
       const links = [...dom.window.document.querySelectorAll('.gallery-nav a')].map(a => a.getAttribute('href'));
-      assert.deepEqual(links, ['../index.html', 'https://gimlelabs.com/research-notes/' + slug + '/', source]);
+      assert.deepEqual(links, ['../discoveries/' + slug + '/index.html', source]);
     } finally { dom.window.close(); }
   }
 });
@@ -459,12 +459,12 @@ test('the portable research reader links the current Lake project and the checke
   const html = 'navier-stokes/ThreeWavesNotebook.html';
   const source_url = `https://github.com/arnovich/glitnir-notebooks/blob/${revision}/research/navier-stokes/PeriodicFlow/ThreeWavesNotebook.lean`;
   const entry = {html, source_url, source_sha256: 'abc', claims: 6};
-  const page = `<html><head></head><body><nav class="gallery-nav"><a class="gallery-back" href="../index.html" aria-label="Back to notebook gallery"><span>Notebooks</span></a><a href="https://gimlelabs.com/research-notes/three-waves/">Research note</a><a href="${source_url}"><span>GitHub ↗</span></a></nav><summary>Saved check · 6 proofs passed</summary><p class="snapshot">source SHA-256 abc</p></body></html>`;
+  const page = `<html><head></head><body><nav class="gallery-nav"><a class="gallery-back" href="../discoveries/three-waves/index.html" aria-label="Back to discovery"><span>Back to discovery</span></a><a class="gallery-source" href="${source_url}"><span>GitHub ↗</span></a></nav><summary>Saved check · 6 proofs passed</summary><p class="snapshot">source SHA-256 abc</p></body></html>`;
   const portable = portableReader(page, entry, revision);
   assert.ok(portable.includes('name="robots" content="noindex"'));
   assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/main/research/navier-stokes">Lean project</a>`));
   assert.ok(!portable.includes('.zip'));
-  assert.ok(portable.includes('href="https://gimlelabs.com/research-notes/three-waves/"'));
+  assert.ok(portable.includes('href="https://notebooks.gimlelabs.com/discoveries/three-waves/"'));
   assert.ok(portable.includes(source_url));
   assert.ok(portable.includes('>Lean file ↗</span>'));
   assert.ok(portable.endsWith(page.slice(page.indexOf('<summary>'))));
@@ -489,12 +489,12 @@ test('control theory publishes the stronger link reader with its current project
     assert.equal(topic?.querySelector('h2').textContent, 'Control theory');
     const title = topic.querySelector('li a');
     assert.equal(title.textContent, 'When can a stronger middle link make transfer worse?');
-    assert.equal(title.getAttribute('href'), html);
+    assert.equal(topic.querySelector('.notebook-title').getAttribute('href'), html);
     assert.match(topic.querySelector('li p').textContent, /both pulses/);
     addNotebookNavigation(dom.window.document, entry);
     const page = dom.serialize();
     const portable = portableReader(page, entry, revision);
-    const note = 'https://gimlelabs.com/research-notes/a-stronger-link/';
+    const note = 'https://notebooks.gimlelabs.com/discoveries/a-stronger-link/';
     assert.ok(portable.includes('href="' + note + '"'));
     assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/main/research/control-theory/a-stronger-link">Lean project</a>`));
     assert.ok(!portable.includes('.zip'));
@@ -519,12 +519,12 @@ test('control theory publishes the next mode reader with its current project', (
     assert.equal(topic?.querySelector('h2').textContent, 'Control theory');
     const title = topic.querySelector('li a');
     assert.equal(title.textContent, 'The next mode rings');
-    assert.equal(title.getAttribute('href'), html);
+    assert.equal(topic.querySelector('.notebook-title').getAttribute('href'), html);
     assert.match(topic.querySelector('li p').textContent, /third ring/);
     addNotebookNavigation(dom.window.document, entry);
     const page = dom.serialize();
     const portable = portableReader(page, entry, revision);
-    const note = 'https://gimlelabs.com/research-notes/the-next-mode/';
+    const note = 'https://notebooks.gimlelabs.com/discoveries/the-next-mode/';
     assert.ok(portable.includes('href="' + note + '"'));
     assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/main/research/control-theory/the-next-mode">Lean project</a>`));
     assert.ok(!portable.includes('.zip'));
@@ -560,12 +560,12 @@ test('ocean circulation publishes the same freshwater reader with its current pr
     assert.equal(topic?.querySelector('h2').textContent, 'Ocean circulation');
     const title = topic.querySelector('li a');
     assert.equal(title.textContent, 'The same freshwater, in a different order');
-    assert.equal(title.getAttribute('href'), html);
+    assert.equal(topic.querySelector('.notebook-title').getAttribute('href'), html);
     assert.match(topic.querySelector('li p').textContent, /reverses the current/);
     addNotebookNavigation(dom.window.document, entry);
     const page = dom.serialize();
     const portable = portableReader(page, entry, revision);
-    const note = 'https://gimlelabs.com/research-notes/same-freshwater/';
+    const note = 'https://notebooks.gimlelabs.com/discoveries/same-freshwater/';
     assert.ok(portable.includes('href="' + note + '"'));
     assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/main/research/ocean-circulation/same-freshwater">Lean project</a>`));
     assert.ok(!portable.includes('.zip'));
@@ -590,12 +590,12 @@ test('stochastic systems connects the checked first-exit proof with its note', (
     assert.equal(topic?.querySelector('h2').textContent, 'Stochastic systems');
     const title = topic.querySelector('li a');
     assert.equal(title.textContent, 'How likely is a noisy system to reach four?');
-    assert.equal(title.getAttribute('href'), html);
-    assert.match(topic.querySelector('li p').textContent, /first crossing/);
+    assert.equal(topic.querySelector('.notebook-title').getAttribute('href'), html);
+    assert.match(topic.querySelector('li p').textContent, /between readings/);
     addNotebookNavigation(dom.window.document, entry);
     const page = dom.serialize();
     const portable = portableReader(page, entry, revision);
-    const note = 'https://gimlelabs.com/research-notes/stopping-the-cubic/';
+    const note = 'https://notebooks.gimlelabs.com/discoveries/stopping-the-cubic/';
     assert.ok(portable.includes('href="' + note + '"'));
     assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/main/research/stochastic-systems/stopping-the-cubic">Lean project</a>`));
     assert.ok(!portable.includes('.zip'));
@@ -620,12 +620,12 @@ test('orbital mechanics publishes one checked full period reader with its curren
     assert.equal(topic?.querySelector('h2').textContent, 'Orbital mechanics');
     const title = topic.querySelector('li a');
     assert.equal(title.textContent, 'One orbit is the exact limit for two bursts');
-    assert.equal(title.getAttribute('href'), html);
-    assert.match(topic.querySelector('li p').textContent, /one initial period/);
+    assert.equal(topic.querySelector('.notebook-title').getAttribute('href'), html);
+    assert.match(topic.querySelector('li p').textContent, /final orbit/);
     addNotebookNavigation(dom.window.document, entry);
     const page = dom.serialize();
     const portable = portableReader(page, entry, revision);
-    const note = 'https://gimlelabs.com/research-notes/full-orbit/';
+    const note = 'https://notebooks.gimlelabs.com/discoveries/full-orbit/';
     assert.ok(portable.includes('href="' + note + '"'));
     assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/main/research/orbital-mechanics/full-orbit">Lean project</a>`));
     assert.ok(!portable.includes('.zip'));
@@ -650,12 +650,12 @@ test('orbital mechanics publishes one checked stellar wind reader with its curre
     assert.equal(topic?.querySelector('h2').textContent, 'Orbital mechanics');
     const title = topic.querySelector('li a');
     assert.equal(title.textContent, 'Can reversing two bursts let a planet escape?');
-    assert.equal(title.getAttribute('href'), html);
-    assert.match(topic.querySelector('li p').textContent, /15%.*45%/);
+    assert.equal(topic.querySelector('.notebook-title').getAttribute('href'), html);
+    assert.match(topic.querySelector('li p').textContent, /60%/);
     addNotebookNavigation(dom.window.document, entry);
     const page = dom.serialize();
     const portable = portableReader(page, entry, revision);
-    const note = 'https://gimlelabs.com/research-notes/stellar-wind/';
+    const note = 'https://notebooks.gimlelabs.com/discoveries/stellar-wind/';
     assert.ok(portable.includes('href="' + note + '"'));
     assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/main/research/orbital-mechanics/stellar-wind">Lean project</a>`));
     assert.ok(!portable.includes('.zip'));
@@ -724,12 +724,12 @@ test('the biochemical result links the exact source, research note and standalon
   try {
     const topic = index.window.document.querySelector('#biochemical');
     assert.equal(topic?.querySelector('h2').textContent, 'Biochemical systems');
-    assert.equal(topic.querySelector('li a').getAttribute('href'), html);
-    assert.ok(topic.querySelector('li p').textContent.includes('100'));
+    assert.equal(topic.querySelector('.notebook-title').getAttribute('href'), html);
+    assert.ok(topic.querySelector('li p').textContent.includes('New binding sites'));
     addNotebookNavigation(dom.window.document, entry);
     const page = dom.serialize();
     const portable = portableReader(page, entry, revision);
-    const note = 'https://gimlelabs.com/research-notes/saif-resources/';
+    const note = 'https://notebooks.gimlelabs.com/discoveries/saif-resources/';
     assert.ok(portable.includes('href="' + note + '"'));
     assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/main/research/biochemical-systems/saif-resources">Lean project</a>`));
     assert.ok(portable.includes('href="' + source_url + '"'));
@@ -758,14 +758,14 @@ test('each biochemical notebook links to its own current Lean project', () => {
   }));
   const index = new JSDOM(galleryIndex({repository: 'arnovich/glitnir-notebooks', revision}, entries));
   try {
-    const links = [...index.window.document.querySelectorAll('#biochemical li a')];
+    const links = [...index.window.document.querySelectorAll('#biochemical li .notebook-title')];
     assert.deepEqual(links.map(a => a.getAttribute('href')).sort(), entries.map(e => e.html).sort());
-    assert.match(links.find(a => a.getAttribute('href') === entries[1].html).textContent, /missing bit/);
-    assert.match(links.find(a => a.getAttribute('href') === entries[2].html).textContent, /one noisy reading/);
-    assert.match(links.find(a => a.getAttribute('href') === entries[3].html).textContent, /palmitoyl-CoA/);
-    assert.match(links.find(a => a.getAttribute('href') === entries[4].html).textContent, /How much binding/);
-    assert.match(links.find(a => a.getAttribute('href') === entries[5].html).textContent, /One in eight/);
-    assert.match(links.find(a => a.getAttribute('href') === entries[6].html).textContent, /different turnover/);
+    assert.match(links.find(a => a.getAttribute('href') === entries[1].html).closest('li').querySelector('h3').textContent, /missing bit/);
+    assert.match(links.find(a => a.getAttribute('href') === entries[2].html).closest('li').querySelector('h3').textContent, /one noisy reading/);
+    assert.match(links.find(a => a.getAttribute('href') === entries[3].html).closest('li').querySelector('h3').textContent, /palmitoyl-CoA/);
+    assert.match(links.find(a => a.getAttribute('href') === entries[4].html).closest('li').querySelector('h3').textContent, /How much binding/);
+    assert.match(links.find(a => a.getAttribute('href') === entries[5].html).closest('li').querySelector('h3').textContent, /One in eight/);
+    assert.match(links.find(a => a.getAttribute('href') === entries[6].html).closest('li').querySelector('h3').textContent, /different turnover/);
   } finally { index.window.close(); }
   for (const [i, [folder, , slug, equations]] of projects.entries()) {
     const entry = entries[i];
@@ -775,7 +775,7 @@ test('each biochemical notebook links to its own current Lean project', () => {
     try {
       addNotebookNavigation(dom.window.document, entry);
       const html = portableReader(dom.serialize(), entry, revision);
-      const note = 'https://gimlelabs.com/research-notes/' + slug + '/';
+      const note = 'https://notebooks.gimlelabs.com/discoveries/' + slug + '/';
       const links = JSDOM.fragment(html).querySelectorAll('.gallery-nav a');
       assert.deepEqual([...links].map(a => a.href), [
         note, `https://github.com/arnovich/glitnir-notebooks/tree/main/research/biochemical-systems/${slug}`, entry.source_url,
@@ -897,4 +897,27 @@ test('saved readers pair current project folders with immutable Lean file links'
     const pinned = reader.match(/glitnir-notebooks\/blob\/[0-9a-f]{40}\/[^"]+\.lean"/);
     assert.ok(pinned?.[0].endsWith('/' + file.replace('.html', '.lean"')), route);
   }
+});
+
+test('each discovery links to its story, notebook and pinned source in both directions', () => {
+  const {RESEARCH} = require('../scripts/gallery/research.cjs');
+  const entries = Object.keys(RESEARCH).map(html => ({html}));
+  const index = new JSDOM(galleryIndex({repository: 'owner/examples', revision: 'abc'}, entries));
+  const doc = index.window.document;
+  assert.equal(doc.querySelectorAll('#discoveries li').length, 18);
+  assert.equal(doc.querySelectorAll('#discoveries .topic').length, 6);
+  for (const {html} of entries) {
+    const url = 'discoveries/' + RESEARCH[html].slug + '/index.html';
+    const item = doc.querySelector('li a[href="' + html + '"]').closest('li');
+    assert.ok(item.querySelector('a[href="' + url + '"]'));
+    const book = new JSDOM('<div class="app"></div>');
+    addNotebookNavigation(book.window.document, {html, source_url: 'https://github.com/example', snapshot: {file: 'A.lean'}});
+    const back = book.window.document.querySelector('.gallery-back');
+    assert.equal(back.getAttribute('href'), '../' + url);
+    assert.match(back.textContent, /Back to discovery/);
+    assert.ok(book.window.document.querySelector('#public-nav'));
+    assert.equal(book.window.document.querySelector('.gallery-source').href, 'https://github.com/example');
+    book.window.close();
+  }
+  index.window.close();
 });

@@ -6,6 +6,7 @@ const {readFileSync} = require('node:fs');
 const path = require('node:path');
 const {JSDOM} = require('jsdom');
 
+const {navigation, stories, writeStories} = require('./stories.cjs');
 const ROOT = path.resolve(__dirname, '../..');
 const NOTEBOOK_NAVIGATION_CSS = readFileSync(path.join(ROOT, 'gallery/notebook-navigation.css'), 'utf8');
 // Glitnir's own words for saved results that were not compared with any environment.
@@ -23,24 +24,6 @@ const TITLES = {
   'basics/ScalarDecay.html': 'Staying within bounds',
   'circuits/LinearCircuitFibonacci.html': 'Two ways to get Fibonacci',
   'circuits/LinearCircuitJordan.html': 'Comparing Jordan chains',
-  'biochemical/PalmitateNotebook.html': 'How much supply does a fixed palmitoyl-CoA concentration hide?',
-  'biochemical/MissingBitNotebook.html': 'Can one missing bit defeat every production schedule?',
-  'biochemical/OneBitNotebook.html': 'How late can one noisy reading still help?',
-  'biochemical/SAIFBindingNotebook.html': 'How much binding can a feedback loop tolerate?',
-  'biochemical/PopulationNotebook.html': 'One in eight or seven in eight?',
-  'biochemical/LipidTurnoverNotebook.html': 'Do different lipid trajectories mean different turnover?',
-  'biochemical/SAIFResources.html': 'Can a feedback loop stay within budget?',
-  'navier-stokes/ThreeWavesNotebook.html': 'Large flows that stay smooth',
-  'navier-stokes/OrderGapNotebook.html': 'How many corrections does a proof need?',
-  'navier-stokes/TransferRatioNotebook.html': 'A necessary condition for blowup',
-  'navier-stokes/OctaveStaircaseNotebook.html': 'A staircase through Fourier space',
-  'navier-stokes/CrowdedTransfersNotebook.html': 'How many outputs can one Fourier mode feed?',
-  'control-theory/UnequalNotebook.html': 'When can a stronger middle link make transfer worse?',
-  'control-theory/SilentMoveNotebook.html': 'The next mode rings',
-  'ocean-circulation/SaltNotebook.html': 'The same freshwater, in a different order',
-  'stochastic-systems/FirstExitNotebook.html': 'How likely is a noisy system to reach four?',
-  'orbital-mechanics/FullOrbitNotebook.html': 'One orbit is the exact limit for two bursts',
-  'orbital-mechanics/StellarWindNotebook.html': 'Can reversing two bursts let a planet escape?',
   'walkthroughs/3sum-apsp/ThreeSumApspWalkthrough.html': '3SUM and shortest paths',
   'walkthroughs/eth/EthWalkthrough.html': 'A proposed 3-SAT algorithm',
 };
@@ -51,24 +34,6 @@ const DESCRIPTIONS = {
   'basics/ScalarDecay.html': 'Follow a decaying quantity and spot the claim left unproved.',
   'circuits/LinearCircuitFibonacci.html': 'Why do two different systems produce the same sequence forever?',
   'circuits/LinearCircuitJordan.html': 'See how two damped systems can give identical observations.',
-  'biochemical/PalmitateNotebook.html': 'Compare a finite reserve with a fixed concentration. How much donor must arrive, and how soon, to make 90% as much phospholipid?',
-  'biochemical/MissingBitNotebook.html': 'Compare two possible demands on a metabolite. Why does one fixed schedule fail where feedback succeeds?',
-  'biochemical/OneBitNotebook.html': 'Choose an enzyme production schedule with one yes-or-no answer. How much measurement error can it tolerate?',
-  'biochemical/SAIFBindingNotebook.html': 'Compare the binding limits at equilibrium and during the response. Can the total rise while free output falls below its target range?',
-  'biochemical/PopulationNotebook.html': 'See how identical reporter means and variances can hide different fractions of free outputs in range.',
-  'biochemical/LipidTurnoverNotebook.html': 'Test whether the timing of a shared, changing source can explain two different lipid profiles with equal retention.',
-  'biochemical/SAIFResources.html': 'Bound both inputs over 100 time units, no matter when new binding sites become available.',
-  'navier-stokes/ThreeWavesNotebook.html': 'Build large flows from widely separated waves and prove smoothness under a fixed disturbance bound.',
-  'navier-stokes/OrderGapNotebook.html': 'Compare two tests for smoothness and see why one needs exponentially more terms.',
-  'navier-stokes/TransferRatioNotebook.html': 'See why the transfer ratio for exact Galerkin solutions cannot tend to one half as the Fourier cutoff grows.',
-  'navier-stokes/OctaveStaircaseNotebook.html': 'Double the frequency in 100 steps while every selected exchange reaches at least 99.99% of its bound.',
-  'navier-stokes/CrowdedTransfersNotebook.html': 'Count the active outputs of each wave and see which transfers must survive deletion near a first singularity.',
-  'control-theory/UnequalNotebook.html': 'A tenfold increase in coupling costs more than a ninth of the best transfer, even after both pulses are redesigned.',
-  'control-theory/SilentMoveNotebook.html': 'The fastest move that quiets the first two harmonics makes the third ring as loudly as possible. For a distance of π at speed at most one, 5% more time can silence all three.',
-  'ocean-circulation/SaltNotebook.html': 'Two pulses deliver the same total freshwater and spend the same time at each level. In a simple ocean model, one reverses the current and the other lets it recover.',
-  'stochastic-systems/FirstExitNotebook.html': 'An Euler simulation jumps from one to five and falls to zero. Keeping the first crossing helps bound the risk over all future time.',
-  'orbital-mechanics/FullOrbitNotebook.html': 'Two bursts always match the final orbit through one initial period. At every later deadline a three-burst wind can defeat every pair.',
-  'orbital-mechanics/StellarWindNotebook.html': 'Two bursts eject 15% and 45% of a star’s initial mass. Their order decides whether its planet escapes.',
 };
 const WALKTHROUGHS = {
   eth: 'Explore the argument and its implications for the Exponential Time Hypothesis.',
@@ -160,14 +125,17 @@ function addNotebookNavigation(doc, entry) {
   const source = `<a class="gallery-source" href="${escape(entry.source_url)}" title="View ${escape(entry.snapshot.file)} on GitHub"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 5-5 5 5 5m6-10 5 5-5 5"/></svg><span>Lean source</span></a>`;
   const map = entry.walkthrough ? `<a class="gallery-source gallery-map" href="${escape(path.posix.basename(entry.walkthrough.map))}" title="The clickable map of the proof"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="4" r="2"/><circle cx="4" cy="16" r="2"/><circle cx="16" cy="16" r="2"/><path d="m9 6-4 8m6-8 4 8"/></svg><span>Map</span></a>` : '';
   const slug = RESEARCH[entry.html]?.slug;
-  const note = slug ? `<a class="gallery-source" href="https://gimlelabs.com/research-notes/${slug}/">Research note</a>` : '';
+  const collection = entry.walkthrough ? '#walkthroughs' : '#examples';
+  const back = slug ? `../discoveries/${slug}/index.html` : index + collection;
+  const label = slug ? 'Back to discovery' : 'Back to notebook gallery';
   const nativeTabs = doc.querySelector('.export-tabs a[href="#claim-graph"]');
   const claimGraph = entry.claim_graph && !nativeTabs ? '<a class="gallery-source" href="#claim-graph">Claim graph</a>' : '';
   const derivation = entry.derivation && !nativeTabs ? '<a class="gallery-source" href="#insertion-sort-derivation">Derivation</a>' : '';
-  nav.innerHTML = `<a class="gallery-back" href="${index}" aria-label="Back to notebook gallery"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m11 5-5 5 5 5M6 10h10"/></svg><span>Gallery</span></a>${note || map || claimGraph || derivation ? `<span class="gallery-actions">${note}${map}${claimGraph}${derivation}${source}</span>` : source}`;
+  nav.innerHTML = `<a class="gallery-back" href="${back}" aria-label="${label}"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m11 5-5 5 5 5M6 10h10"/></svg><span>${slug ? label : "Gallery"}</span></a>${map || claimGraph || derivation ? `<span class="gallery-actions">${map}${claimGraph}${derivation}${source}</span>` : source}`;
   app.prepend(nav);
+  app.insertAdjacentHTML('beforebegin', navigation(index, true));
   const style = doc.createElement('style');
-  style.textContent = NOTEBOOK_NAVIGATION_CSS;
+  style.textContent = NOTEBOOK_NAVIGATION_CSS + readFileSync(path.join(ROOT, 'gallery/assets/public-nav.css'), 'utf8');
   doc.head.append(style);
 }
 
@@ -324,6 +292,19 @@ async function renderNotebook(manifest, entry) {
 
 function galleryItem(entry) {
   const title = escape(TITLES[entry.html] || entry.title);
+  const slug = RESEARCH[entry.html]?.slug;
+  if (slug) {
+    const story = stories[slug];
+    const url = `discoveries/${slug}/index.html`;
+    return `<li data-order="${story.order}">
+      <h3><a href="${url}">${escape(story.title)}</a></h3>
+      <p>${escape(story.description)}</p>
+      <div class="actions">
+        <a href="${url}" aria-label="Read the story about ${escape(story.title)}">Read the story →</a>
+        <a class="notebook-title" href="${escape(entry.html)}" aria-label="Open notebook for ${escape(story.title)}">Open notebook ↗</a>
+      </div>
+    </li>`;
+  }
   const guide = entry.walkthrough;
   const description = guide ? WALKTHROUGHS[guide.name] : DESCRIPTIONS[entry.html];
   const map = guide
@@ -333,21 +314,35 @@ function galleryItem(entry) {
 }
 
 function galleryIndex(manifest, entries) {
-  const order = Object.keys(DESCRIPTIONS);
-  const groups = Object.entries(TOPICS).map(([topic, title]) => {
+  const order = [...Object.keys(DESCRIPTIONS), ...Object.keys(RESEARCH)];
+  const discoveries = [];
+  const examples = [];
+  for (const [topic, title] of Object.entries(TOPICS)) {
     const notebooks = entries
       .filter(entry => entry.html.startsWith(topic + '/'))
       .sort((a, b) => order.indexOf(a.html) - order.indexOf(b.html));
-    if (!notebooks.length) return '';
-    return `<section id="${topic}" class="topic"><h2>${title}</h2><ul role="list">${notebooks.map(galleryItem).join('')}</ul></section>`;
-  });
+    if (!notebooks.length) continue;
+    const collection = RESEARCH[notebooks[0].html] ? discoveries : examples;
+    collection.push(`<section id="${topic}" class="topic"><h2>${title}</h2><ul role="list">${notebooks.map(galleryItem).join('')}</ul></section>`);
+  }
+  const groups = [
+    `<div id="discoveries">${discoveries.join('')}</div>`,
+    `<div id="examples">${examples.join('')}</div>`,
+  ];
   const guided = entries.filter(entry => entry.walkthrough);
   if (guided.length) {
     groups.push(`<section id="walkthroughs" class="topic walkthroughs">
       <header><h2>Walkthroughs</h2><p class="note">Unchecked by Glitnir. Based on Lean projects from anthropics/formal-math.</p></header>
       <ul role="list">${guided.map(galleryItem).join('')}</ul></section>`);
   }
+  const tabs = [
+    discoveries.length && '<a href="#discoveries">Discoveries</a>',
+    examples.length && '<a href="#examples">Examples</a>',
+    guided.length && '<a href="#walkthroughs">Walkthroughs</a>',
+  ].filter(Boolean);
   return readFileSync(path.join(ROOT, 'gallery/index.html'), 'utf8')
+    .replace('{{tabs}}', tabs.join('\n'))
+    .replace('{{navigation}}', () => navigation('index.html'))
     .replace('{{topics}}', () => groups.join('\n'))
     .replaceAll('{{repository}}', escape(manifest.repository))
     .replaceAll('{{revision}}', escape(manifest.revision));
@@ -355,7 +350,7 @@ function galleryIndex(manifest, entries) {
 
 async function copyGalleryAssets(output) {
   await fs.mkdir(path.join(output, 'assets'), {recursive: true});
-  for (const asset of ['gimle.svg', 'favicon.svg', 'inter-regular.ttf', 'inter-medium.ttf', 'LICENSE-Inter.txt', 'page-analytics.js', 'public-nav.css', 'public-nav.js', 'glitnir.webp', 'verify-worker.webp', 'odin.webp']) {
+  for (const asset of ['stargazer.webp', 'collections.js', 'gimle.svg', 'favicon.svg', 'inter-regular.ttf', 'inter-medium.ttf', 'LICENSE-Inter.txt', 'page-analytics.js', 'public-nav.css', 'public-nav.js', 'glitnir.webp', 'verify-worker.webp', 'odin.webp']) {
     await fs.copyFile(path.join(ROOT, 'gallery/assets', asset), path.join(output, 'assets', asset));
   }
 }
@@ -368,7 +363,7 @@ async function main(inputs, output) {
     if (entry.walkthrough) assert.ok(WALKTHROUGHS[entry.walkthrough.name], `Undescribed walkthrough: ${entry.html}`);
     else {
       assert.ok(TOPICS[entry.html.split('/')[0]], `Unknown gallery topic: ${entry.html}`);
-      assert.ok(DESCRIPTIONS[entry.html], `Undescribed notebook: ${entry.html}`);
+      assert.ok(RESEARCH[entry.html] || DESCRIPTIONS[entry.html], `Undescribed notebook: ${entry.html}`);
     }
     const rendered = await renderNotebook(manifest, entry);
     const destination = path.join(output, entry.html);
@@ -385,6 +380,7 @@ async function main(inputs, output) {
   await fs.writeFile(path.join(output, 'index.html'), galleryIndex(manifest, entries));
   await fs.copyFile(path.join(ROOT, 'gallery/gallery.css'), path.join(output, 'gallery.css'));
   await copyGalleryAssets(output);
+  await writeStories(output, entries, RESEARCH, TOPICS);
   await fs.copyFile(path.join(ROOT, 'LICENSE'), path.join(output, 'LICENSE'));
   await fs.writeFile(path.join(output, '.nojekyll'), '');
   await fs.writeFile(path.join(output, 'manifest.json'), JSON.stringify({repository: manifest.repository, revision: manifest.revision, notebooks: entries}, null, 2) + '\n');

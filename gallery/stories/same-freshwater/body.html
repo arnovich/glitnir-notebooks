@@ -1,0 +1,124 @@
+<p>Suppose we know how long a freshwater pulse lasted, its peak and its total input. We even know how much time it spent at every level. Could we predict which way the water will eventually flow?</p>
+<div class="statement">
+  <p><strong>The order alone can decide.</strong> In the two histories below, the current is still flowing forward when the freshwater input returns to normal. Put the strongest forcing in the middle and the current later reverses. Split it between the two ends and the current recovers.</p>
+</div>
+<p>This is an exact result for a simplified model of two connected ocean basins. Its numbers are dimensionless. They give no calibrated threshold or forecast for the Atlantic.</p>
+
+<h2>Two ways to spend the same freshwater</h2>
+<p>Divide each pulse into six equal intervals. Use a high input for two intervals and a low input for four. Read each row from left to right.</p>
+<figure class="salt-schedule">
+  <div class="salt-row">
+    <strong>High in the middle</strong>
+    <div><span>Low</span><span>Low</span><b>High</b><b>High</b><span>Low</span><span>Low</span></div>
+  </div>
+  <div class="salt-row salt-edges">
+    <strong>High at the edges</strong>
+    <div><b>High</b><span>Low</span><span>Low</span><span>Low</span><span>Low</span><b>High</b></div>
+  </div>
+  <figcaption>Each interval lasts \(r/2\), where \(r=2\arctan(1/2)\) in scaled time \(t=s/8\). Both pulses are symmetric about the same midpoint. The second row is a rearrangement of the first.</figcaption>
+</figure>
+<p>In both rows, the high level is \(17/64\) and the low level is \(65/256\). Even the lower one exceeds \(1/4\), the largest constant input for which a forward equilibrium exists. Both histories spend the entire pulse above this threshold.</p>
+<p>Their <a href="../../ocean-circulation/SaltNotebook.html#cell-SaltPulse.Notebook.equal_histograms">histograms agree exactly</a>. Replace each input level by any function of that level and add up the result over time. The totals will still agree. The proof also checks <a href="../../ocean-circulation/SaltNotebook.html#cell-SaltPulse.Notebook.symmetry">symmetry at the switching instants</a>.</p>
+
+<h2>The current can look fine at release</h2>
+<p>Let \(Y\) measure the salinity contrast between the two basins. The signed flow is \(1-Y\). There are two numbers to watch.</p>
+<ul>
+  <li><strong>\(Y=1\) tells us the direction now.</strong> Below 1 the current flows forward. At 1 it stops. Above 1 it flows in reverse.</li>
+  <li><strong>\(Y=5/8\) decides the outcome at release.</strong> Once the original input returns, the current recovers below this boundary and eventually reverses above it. A state exactly on the boundary stays there.</li>
+</ul>
+<p>At release the high-middle pulse has reached \(Y=21/26\), and the high-edges pulse has reached \(Y=147/248\). Both are below 1. Only the first is above \(5/8\).</p>
+
+<figure id="salt-demo" class="salt-demo stellar-wind" hidden>
+  <div class="figure-control">
+    <label for="salt-time">Time from start</label>
+    <output id="salt-clock" for="salt-time" aria-live="off"></output>
+  </div>
+  <input id="salt-time" type="range" min="0" max="600" step="1" value="300" aria-describedby="salt-caption">
+  <div class="stellar-actions">
+    <button type="button" id="salt-release">Release</button>
+    <button type="button" id="salt-start">Start</button>
+    <button type="button" id="salt-later">Later</button>
+  </div>
+  <dl class="salt-readings">
+    <div><dt>High middle</dt><dd id="salt-middle-value"></dd></div>
+    <div><dt>High edges</dt><dd id="salt-edges-value"></dd></div>
+  </dl>
+  <div class="salt-plot" aria-hidden="true">
+    <div class="salt-scale">Salinity contrast Y</div>
+    <svg viewBox="0 0 600 240" preserveAspectRatio="none">
+      <rect x="300" width="300" height="240" fill="#eff3f7"/>
+      <path d="M0 60H600 M0 210H600" stroke="#a9b5c2"/>
+      <path d="M0 150H600 M300 0V240" stroke="#667381" stroke-dasharray="3 4"/>
+      <path id="salt-middle-curve" stroke="#0066cc" stroke-width="3"/>
+      <path id="salt-edges-curve" stroke="#a4400b" stroke-width="3" stroke-dasharray="7 5"/>
+      <path id="salt-rule" stroke="#1b2634" stroke-width="1.25"/>
+    </svg>
+    <span class="salt-axis" style="top:25%">1</span>
+    <span class="salt-axis" style="top:62.5%">5/8</span>
+    <span class="salt-axis" style="top:87.5%">3/8</span>
+    <span class="salt-dot" id="salt-middle-dot"></span>
+    <span class="salt-dot" id="salt-edges-dot"></span>
+    <div class="salt-ticks"><span>0</span><span>3r · release</span><span>6r</span></div>
+  </div>
+  <p id="salt-outcome"></p>
+  <figcaption id="salt-caption">Move the slider across release at \(3r\). The shaded half shows what happens after both histories return to the same baseline. The curves use the model’s constant-input solutions. Readings are rounded to four decimal places.</figcaption>
+  <span id="salt-status" class="filter-status" role="status"></span>
+</figure>
+<script defer src="../assets/same-freshwater.js"></script>
+
+<p>Over time the high-edges trajectory returns to its starting value, \(3/8\). The high-middle trajectory rises past 1 and tends to \(1/2+\sqrt{31}/8\). The <a href="../../ocean-circulation/SaltNotebook.html#cell-SaltPulse.Notebook.opposite_limits">proof of opposite limits</a> follows the signed flow through the reversal and for all later times.</p>
+
+<h2>Why does the middle matter?</h2>
+<p>In this version of the Stommel model, the two boxes have equal volumes and fixed temperatures. With freshwater forcing \(F\), the salinity contrast evolves in time \(s\) according to</p>
+<div class="equation">\[\frac{dY}{ds}=F-Y|1-Y|.\]</div>
+<p>At the baseline \(F=15/64\), the forward equilibria are \(3/8\) and \(5/8\). Start at the lower one. While flow is forward, the term opposing the freshwater input is \(Y(1-Y)\). It is largest at \(Y=1/2\). That is where the low input makes the slowest progress.</p>
+<p>At that point the low input changes \(Y\) at just \(1/256\) per unit of \(s\). The high input changes it at \(1/64\), four times as fast. The high-middle pulse spends its strongest forcing getting through this slow region. The high-edges pulse has to cross it on the low setting.</p>
+
+<details class="contents stellar-proof">
+  <summary>How to get both release fractions by hand</summary>
+  <p>Use \(x=8Y-4\), \(t=s/8\) and \(q=64F-16\). The initial state becomes \(-1\), the basin boundary becomes 1 and zero flow occurs at 4. For \(x\le4\) the scaled equation is \(x'=x^2+q\). Above 4 it is \(x'=32-x^2+q\).</p>
+  <p>On a constant forward leg with \(q=v^2\), the clock</p>
+  <div class="equation">\[L_v(x)=\frac{\arctan(x/v)}{v}\]</div>
+  <p>advances at unit speed. To find the next state, add the duration to the clock and invert it. The low and high levels use \(v=1/2\) and \(v=1\). Combining adjacent equal intervals gives three legs in each row. The two calculations in <a href="https://github.com/arnovich/glitnir-notebooks/blob/main/research/ocean-circulation/same-freshwater/SaltPulse/Example.lean">SaltPulse/Example.lean</a> give the following states, in the same order as the diagram.</p>
+  <div class="equation">\[\begin{gathered}
+  -1\to-3/8\to23/36\to32/13,\\
+  -1\to-1/3\to3/17\to23/31.
+  \end{gathered}\]</div>
+  <p>Neither trajectory has reached 4. Converting the <a href="../../ocean-circulation/SaltNotebook.html#cell-SaltPulse.Notebook.equal_exposures">two endpoints for equal exposures</a> back by \(Y=(x+4)/8\) gives the two release fractions.</p>
+</details>
+
+<h2>When can timing change the outcome?</h2>
+<p>Now allow intermediate levels and arbitrarily many switches. A reversal means that the flow tends to a negative limit after the pulse. For a long pulse the current may have changed direction before release.</p>
+<p>Use scaled time \(t=s/8\) and input \(q=64F-16\). Choose \(0\lt b\lt k\) and let the scaled input \(q\) be any integrable history between \(b^2\) and \(k^2\). The <a href="../../ocean-circulation/SaltNotebook.html#cell-SaltPulse.Notebook.unique_run">full equation has a unique solution</a> through the pulse and after release.</p>
+<p>Write the duration and total exposure as equivalent low and high times \(W,R\ge0\). For a pulse using just the two extreme levels these are the actual times spent at each.</p>
+<div class="equation">\[\begin{gathered}
+ T=W+R,\\
+ \int_0^T q(t)\,dt=Wb^2+Rk^2.
+\end{gathered}\]</div>
+<p>Let \(W_*=2\arctan(1/b)/b\) be the time the low input alone needs to reach the dividing state. For \(0\lt W\lt W_*\) there are <a href="../../ocean-circulation/SaltNotebook.html#cell-SaltPulse.Notebook.sharp_thresholds">two sharp thresholds</a> for the high time. The first tells us when reversal becomes possible. The second tells us when it becomes unavoidable. At \(W=0\) and \(W=W_*\) the two thresholds coincide. For \(W\gt W_*\) reversal is unavoidable even without any high input.</p>
+<div class="statement">
+  <p>In the example, \(W=2r\). The first threshold is about 0.718 and the second about 1.081. The actual high time \(R=r\) is about 0.927. It falls strictly between the two, where <a href="../../ocean-circulation/SaltNotebook.html#cell-SaltPulse.Notebook.different_orders">both outcomes are possible</a>.</p>
+</div>
+
+<details class="contents stellar-proof">
+  <summary>Exact thresholds, including the boundary cases</summary>
+  <p>Use the clock \(L_v(x)=\arctan(x/v)/v\). For \(0\le W\le 2L_b(1)\), choose \(c,e\in[0,1]\) from</p>
+  <div class="equation">\[\begin{aligned}
+    W&=2\big(L_b(1)-L_b(c)\big),\\
+    W&=2L_b(e).
+  \end{aligned}\]</div>
+  <p><strong>Some history reverses</strong> exactly when \(R\gt 2L_k(c)\). <strong>Every history reverses</strong> exactly when \(R\gt 2\big(L_k(1)-L_k(e)\big)\).</p>
+  <p>Both inequalities are strict. At the first threshold the high-middle history lands on the dividing state. At the second the high-edges history lands there. The <a href="../../ocean-circulation/SaltNotebook.html#cell-SaltPulse.Notebook.nonempty_gap">gap is positive</a> whenever \(0\lt W\lt2L_b(1)\). If \(W\gt2L_b(1)\), <a href="../../ocean-circulation/SaltNotebook.html#cell-SaltPulse.Notebook.long_exposure">all histories reverse</a>, even with \(R=0\).</p>
+  <p>For the two rows above, \(b=1/2\), \(k=1\), \(c=3/8\) and \(e=1/4\). The thresholds are \(2\arctan(3/8)\) and \(\pi/2-2\arctan(1/4)\).</p>
+</details>
+
+<details class="contents stellar-proof">
+  <summary>Why the two orders give sharp bounds</summary>
+  <p>On the way from \(x=-1\) to \(x=1\), fix \(z\) between zero and one. Measure weighted exposure by integrating \(z^2+q\) over time. Since \(x'=x^2+q\), the cost per unit increase in \(x\) is</p>
+  <div class="equation">\[\frac{z^2+q}{x^2+q}.\]</div>
+  <p>Its derivative with respect to \(q\) has the sign of \(x^2-z^2\). To minimize the cost, use high input for \(|x|\lt z\) and low input outside. To maximize it, do the opposite. Integrate the two bounds and choose \(z=c\) or \(z=e\) to match the available low time. The two symmetric schedules attain these bounds. No symmetry assumption is needed for competing histories.</p>
+</details>
+
+<h2>Related work and proof files</h2>
+<p><a href="https://doi.org/10.1111/j.2153-3490.1961.tb00079.x">Stommel’s two-box model</a> explains how two stable directions of flow can coexist. The reduction here follows the salt budgets in <a href="https://courses.seas.harvard.edu/climate/eli/Courses/misc/Eilat/Sources/Thermohaline-circulation/02-THC/3-Stommel-model/notes-Stomel-model.pdf">these Harvard course notes, equation 2</a>. We chose the normalization and pulse levels to make the comparison exact.</p>
+<p><a href="https://arxiv.org/abs/2401.07712">Enache and colleagues</a> study temporary excursions past a tipping point. <a href="https://doi.org/10.1088/2632-072X/ae06e7">Soons and colleagues</a> study freshwater overshoots in a more detailed ocean model. The nine claims in <code>SaltNotebook.lean</code> concern the scalar equation above.</p>

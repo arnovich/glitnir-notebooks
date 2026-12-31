@@ -1,0 +1,36 @@
+<p>Take two contributions to a Fourier coefficient, \(+7\) and \(-6\). Their magnitudes add to 13. Adding first gives a magnitude of just 1. When a proof puts the square of that number in an exponent, the order of the calculation matters.</p>
+<p>Using the Gimle framework, Odin compared two ways of bounding the error in the same approximate solution of the incompressible Navier–Stokes equations. Both tests can prove that the flow stays smooth for all time. How many corrections does each one require?</p>
+<h2>One family of flows</h2>
+<p>A current flows in parallel layers. Faster layers carry a weak wave farther than slower ones. In a periodic box of side \(2\pi\), with unit viscosity and no external force, start with</p>
+<div class="equation">\[U_a(x,y,z)=(0,a\sin x,a^{-2}\sin y),\quad a\gt 0.\]</div>
+<p>Start the approximation with diffusion alone. Each correction accounts for how the current transports the weaker wave. The <strong>coarse test</strong> bounds corrections separately. The <strong>full Fourier test</strong> adds their signed contributions at each frequency before measuring the result.</p>
+<div class="statement">
+  <p><strong>The least passing orders.</strong> Starting with zero initial error, as \(a\to\infty\),</p>
+  <div class="equation">\[r_{\rm coarse}(a)\sim\frac{e^{2a}}{48a^5},\qquad r_{\rm full}(a)\sim\frac{a^2}{4\log a}.\]</div>
+  <p>Each ratio of the actual minimum to its displayed expression tends to one. The gap survives arbitrarily fine time subdivision.</p>
+</div>
+<p>Doubling \(a\) also reduces the weaker wave’s amplitude by a factor of four. At large \(a\), the full test then needs about four times as many corrections. The multiplier for the coarse test grows like \(e^{2a}/32\).</p>
+<h2>Why shorter intervals cannot remove the gap</h2>
+<p>Write \(b=a^{-2}\), \(p=e^{-t}\), \(q=1-p\) and \(S=ap\sin x\). Begin with \(v_0=bp\sin y\). With the heat operator \(e^{t\Delta}\), the correction, approximation and residual are</p>
+<div class="equation">\[\begin{aligned}
+v_{j+1}(t)&amp;=-\int_0^t e^{(t-s)\Delta}S(s)\partial_y v_j(s)\,ds,\\
+V_r&amp;=\Big(0,S,\sum_{j=0}^r v_j\Big),\qquad F_r=(0,0,S\partial_yv_r).
+\end{aligned}\]</div>
+<p>Using spatially averaged Fourier coefficients, put \(M(v)=\sum_k|\widehat v_k|\) and \(X(v)=\sum_{k\ne0}|\widehat v_k|/|k|\). On each interval \(I\) the error bound updates by</p>
+<div class="equation">\[E\longmapsto\Big(E+\int_I d(t)\,dt\Big)\exp\Big(\int_I c(t)\,dt\Big).\]</div>
+<p>The last interval extends to infinity and requires a uniform bound strictly below one. Set \(m=a+b\) and \(U_r=b\sum_{j=1}^r a^j/j!\).</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Comparison of the two error estimates">
+  <table><thead><tr><th>Test</th><th>Growth \(c\)</th><th>Error \(d\)</th></tr></thead>
+  <tbody><tr><th>Coarse</th><td>\(p^2(m+qU_r)^2/2\)</td><td>\(abp^2(aq)^r/r!\)</td></tr>
+  <tr><th>Full Fourier</th><td>\(M(V_r)^2/2\)</td><td>\(X(F_r)\)</td></tr></tbody></table>
+</div>
+<p>Every subdivision must account for errors made early and the amplification still to come. As \(r\) grows, \(U_r\) approaches \(U=b(e^a-1)\). In the full calculation the shear term cancels in the energy estimate because \(\int fS\partial_y f=0\) for smooth real periodic \(f\). The leading contribution to \(\int_0^\infty c\,dt\) at the passing scale is then \(a^2/4\).</p>
+<p>Both laws persist with a common positive initial allowance</p>
+<div class="equation">\[E_0=\tfrac12\exp\left(-\tfrac{m^2}{4}-\tfrac{mU}{6}-\tfrac{U^2}{24}\right).\]</div>
+<p>The orders count corrections. Actual running times depend on the implementation. Restarting with a different approximation or varying the order between intervals falls outside this comparison.</p>
+<h2>What this proves for the flow</h2>
+<p>For all sufficiently large \(a\), the full test establishes global smoothness from every \(U_a+w\) with \(X(w)\le e^{-a^2/4}/2\). The disturbance may be any smooth, real, mean-zero, periodic, divergence-free field within that bound.</p>
+<h2>A third comparison</h2>
+<p><a href="https://arxiv.org/abs/1402.0487">Morosi, Pernici and Pizzocchero</a> studied a nonlinear error estimate in Sobolev norms. Write \(\|v\|_j^2=(2\pi)^3\sum_k |k|^{2j}|\widehat v_k|^2\). For the same trial, consider</p>
+<div class="equation">\[\begin{aligned}Y'&amp;=(-1+0.438\|V_r\|_3+0.323\|V_r\|_4)Y\\ &amp;\quad+0.438Y^2+\|F_r\|_3,\qquad Y(0)=0.\end{aligned}\]</div>
+<p>With \(C=\sqrt{4\pi^3}(0.438+0.323)\), the least order giving a global solution of this scalar equation is asymptotic to \((C/\log C)a\approx3.9656a\). This third law concerns the scalar equation alone.</p>

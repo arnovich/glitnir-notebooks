@@ -1,0 +1,103 @@
+.lipid-figure {
+  --pe: #005dad;
+  --pg: #9c3d1c;
+  font-size: 1rem;
+}
+.lipid-figure .pe { color: var(--pe); }
+.lipid-figure .pg { color: var(--pg); }
+.lipid-heading, .lipid-setting {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem .75rem;
+}
+.lipid-heading { margin-bottom: .75rem; }
+.lipid-heading strong { font-size: clamp(1.125rem, 3vw, 1.3125rem); letter-spacing: -.025em; }
+.lipid-heading span, .brief .lipid-figure #shift { color: var(--fg-muted); font-size: .9375rem; }
+.lipid-controls { margin: 1.25rem 0 1rem; }
+.lipid-setting label, .lipid-setting b, .lipid-setting output { font-weight: 500; }
+.lipid-setting > output { color: var(--pe); font-size: 1.125rem; }
+.lipid-slider, .lipid-adjust {
+  display: grid;
+  align-items: center;
+  gap: .75rem;
+  margin-top: .375rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.lipid-adjust { grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem; }
+.lipid-figure input {
+  width: 100%;
+  min-width: 0;
+  height: 2.75rem;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+.lipid-figure button {
+  min-height: 2.75rem;
+  padding: .5rem .875rem;
+  border: 1px solid #738ba6;
+  border-radius: .375rem;
+  background: var(--bg);
+  color: var(--pe);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.lipid-figure button:hover { border-color: var(--pe); background: #eaf2fc; }
+.lipid-adjust button { font-size: 1.375rem; line-height: 1; padding: 0; }
+.brief .lipid-figure #shift { margin-top: .375rem; }
+.brief .lipid-figure #verdict {
+  margin-top: 1.25rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--accent);
+  font-size: 1rem;
+}
+.lipid-figure #outcome { color: var(--pe); margin-right: .25em; }
+.lipid-figure #outcome.excluded { color: var(--pg); }
+
+.lipid-plots, .lipid-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.lipid-plots { margin-top: 1.25rem; }
+.lipid-plots h3 { margin: 0 0 .25rem; text-align: center; font-size: 1rem; font-weight: 500; }
+.lipid-plots svg { width: 100%; display: block; font-size: 15px; fill: var(--fg-muted); }
+.lipid-plots .rule { stroke: #ccd4df; }
+.lipid-plots polyline { fill: none; stroke: currentColor; stroke-width: 2.75; }
+.lipid-plots .pg polyline { stroke-dasharray: 6 3; }
+.lipid-plots line { stroke: currentColor; }
+.lipid-plots .pe, .lipid-plots .pg { fill: currentColor; font-weight: 600; }
+
+.research-note .lipid-table {
+  font-size: 1rem;
+  margin: 1.125rem 0 .875rem;
+  line-height: 1.4;
+}
+.lipid-table th, .lipid-table td { padding: .625rem .5rem .625rem 0; }
+.lipid-table tr > :last-child { padding-right: 0; }
+.lipid-table tr > :not(:first-child) { text-align: right; text-wrap: balance; }
+.lipid-table code { white-space: nowrap; }
+.lipid-table caption { font-size: .9375rem; }
+.lipid-method { margin: 1.5rem 0; }
+.lipid-method summary { line-height: 1.5; }
+.lipid-method[open] summary { margin-bottom: 1rem; }
+.lipid-method p { overflow-wrap: anywhere; }
+@media screen and (max-width: 680px) {
+  .lipid-plots, .lipid-pair { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .lipid-plots > div { width: min(100%, 24rem); margin-inline: auto; }
+}
+@media (max-width: 480px) {
+  .research-note .lipid-table { font-size: clamp(.8125rem, 3.75vw, 1rem); }
+  .lipid-table th, .lipid-table td { padding-right: .375rem; }
+  .lipid-slider { grid-template-columns: 1fr; gap: .125rem; }
+  .lipid-slider button { justify-self: start; }
+}
+@media print {
+  .contents.lipid-method { display: block; }
+  .lipid-method::details-content { content-visibility: visible; }
+  .lipid-controls { display: none; }
+  .lipid-figure, .lipid-table { break-inside: avoid; }
+}

@@ -1,0 +1,56 @@
+<p>Imagine two runs lasting 100 time units. In one, the sites are available from the start. In the other, they appear only at time 99. In Gimle’s model of sensor-based antithetic integral feedback (sAIF), one pair of budgets covers both runs and every other arrival time.</p>
+<div class="statement">
+  <p>For every real switch time \(\tau\in[0,100]\), total precursor supply is at most <strong>261.2</strong> and total controller synthesis is at most <strong>420</strong>.</p>
+  <p>At every instant, unbound output is at most <strong>2.6</strong>, the two controller variables sum to at most <strong>8</strong> and the supply rate is at most <strong>4</strong>.</p>
+</div>
+<p>The model allows 270 for supply and 500 for synthesis. We can bound both totals without first having to establish how quickly the output recovers.</p>
+
+<h2>What counts towards each budget?</h2>
+<p>Let \(x\) be a precursor, \(y\) the unbound output and \(c\) the amount bound. The controller has two variables, \(z_1\) and \(z_2\). All five start at zero. Time and amounts are dimensionless.</p>
+<p>Binding capacity \(L\) rises once from 0 to 2 at time \(\tau\). The state stays continuous. The net binding rate is \(b=y(L-c)-c\). With \(\kappa=0.147261\), the precursor supply rate is</p>
+<div class="equation">\[u=\frac{3.16129\,\kappa}{\kappa+z_2}.\]</div>
+<p>On each side of the switch the equations are</p>
+<div class="equation">\[\begin{aligned}
+\dot x &amp;= u-x,\\
+\dot y &amp;= x-y-b,\\
+\dot c &amp;= b-c/5,\\
+\dot z_1 &amp;= 2-8z_1z_2-0.03z_1,\\
+\dot z_2 &amp;= y-8z_1z_2-0.03z_2.
+\end{aligned}\]</div>
+<p>At an interior switch the two phases can give different slopes. If the switch comes at either endpoint, only one phase has positive duration.</p>
+<p>The first budget counts the integral of \(u\). The second counts the two controller inputs, 2 and \(y\), added together and integrated.</p>
+
+<h2>Where did the load go?</h2>
+<p>When binding takes one unit out of \(y\), it adds one to \(c\). Add the two equations and \(b\) disappears. For \(q=y+c\) we get</p>
+<div class="equation">\[\dot q=x-q+0.8c.\]</div>
+<p>The model keeps all five variables nonnegative, with \(x\le 3.2\) and \(c\le 2\). Thus \(\dot q\le 4.8-q\), so \(q\) cannot rise above 4.8. If \(c\) exceeded 1.5, we would have \(y\le 3.3\) and \(L-c\le 0.5\). New binding could then contribute at most \(3.3(0.5)=1.65\), while the loss \(1.2c\) would exceed 1.8. That keeps \(c\le 1.5\). Putting this back into the equation for \(q\) gives \(q\le 4.4\).</p>
+<p>Now subtract the two controller equations. The shared loss \(8z_1z_2\) disappears too. Write \(d=z_2-z_1\) and \(H=x+q+d\). Then</p>
+<div class="equation">\[\dot H=u-2-0.2c-0.03d.\]</div>
+<p>If \(H\) exceeded 7.8, the bounds on \(x\) and \(q\) would force \(d\gt 0.2\). Since \(z_2\ge d\), the supply rate would fall below 2 and \(H\) would decrease. Starting from zero, <strong>\(H\) stays at most 7.8</strong>. The argument works on both sides of the switch.</p>
+
+<h2>Two totals from one bound</h2>
+<p>Since \(d\le H\) and \(c\le 1.5\), the combined equation gives</p>
+<div class="equation">\[\begin{aligned}
+u &amp;\le\dot H+2+0.2(1.5)+0.03(7.8)\\
+  &amp;=\dot H+2.534.
+\end{aligned}\]</div>
+<p>Integrating \(\dot H\) gives \(H(\tau)-H(0)\) before the switch and \(H(100)-H(\tau)\) afterwards. Continuity makes the two values at the switch cancel. The bound is</p>
+<div class="equation">\[\begin{aligned}
+\int_0^{100}u(t)\,dt &amp;\le 7.8+100(2.534)\\
+  &amp;=261.2.
+\end{aligned}\]</div>
+<p>For synthesis, take \(W=d-0.03q\). The equations give</p>
+<div class="equation">\[\dot W=1.06y-2-0.03H+0.036c.\]</div>
+<p>To count the constant input of 2 as well, add \(1.06(2)\) to the estimate for \(1.06y\). Using \(H\le 7.8\) and \(c\ge 0\) gives a constant term of \(2+0.03(7.8)+1.06(2)=4.354\). We get</p>
+<div class="equation">\[1.06(2+y)\le\dot W+4.354.\]</div>
+<p>Since \(W\le H\) and \(W(0)=0\), we obtain</p>
+<div class="equation">\[\begin{aligned}
+1.06\int_0^{100}(2+y(t))\,dt\\
+\le 7.8+100(4.354)=443.2.
+\end{aligned}\]</div>
+<p>The quotient \(443.2/1.06\) is about 418.11, so a budget of 420 suffices. The actual totals may differ between runs. Neither calculation needs the switch time.</p>
+
+<h2>What the proof covers</h2>
+<p>For these fixed parameters the nonnegative solution exists through time 100 and is unique there among solutions with \(\kappa+z_2\gt 0\). The budgets count amounts supplied and synthesised over 100 model time units. They do not measure cellular energy use. A ceiling of 2.6 leaves open whether or when the output returns near 2.</p>
+<p><a href="https://pubmed.ncbi.nlm.nih.gov/41763220/">Filo and colleagues</a> describe the sAIF controller. See also their <a href="https://pubmed.ncbi.nlm.nih.gov/41928516/">correction</a>. The load and budgets here belong to Gimle’s model.</p>
+<p>The annotated file <code>SAIFResources.lean</code> works through the cancellations and the output ceiling. Its theorem <code>SAIF.Notebook.any_switch</code> gives all five bounds for the same solution.</p>

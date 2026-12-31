@@ -1,0 +1,87 @@
+<p>Slide a support carrying three independent masses on springs. The second oscillates twice as fast as the first, the third three times as fast. All start at rest. The support moves only forward at speed at most one. The slowest mass has period \(2\pi\). We want to move the support a distance \(\pi\) as quickly as possible, leaving the first two masses at rest in their new equilibrium positions.</p>
+<div class="statement">
+  <p><strong>The fastest move is also the worst possible move for the third mass.</strong> It leaves vibration of amplitude 2. Even a competitor free to disturb the first two masses cannot make the third vibrate more over the same distance within one period.</p>
+  <p>Allow <strong>1% more time</strong> and the least possible amplitude falls between 1.464 and 1.465. Allow <strong>5% more time</strong> and all three masses can finish quiet.</p>
+</div>
+
+<h2>Three pushes and two waits</h2>
+<p>Split the move into five equal intervals, each \(\pi/3\) long. Move at full speed on the first, third and fifth. Wait during the other two.</p>
+<figure>
+  <svg viewBox="0 0 360 96" width="100%" role="img" aria-labelledby="speed-title speed-desc">
+    <title id="speed-title">The fastest move that leaves modes one and two quiet</title>
+    <desc id="speed-desc">Three equal bursts at unit speed with two equal pauses. The five intervals last pi over three each. Time is measured from the first burst.</desc>
+    <path d="M20 53V15H84V53H148V15H212V53H276V15H340V53" fill="#ecf5ff" stroke="#0066cc" stroke-width="2"/>
+    <g text-anchor="middle" fill="#283542" font-size="15">
+      <text x="52" y="39">Move</text><text x="116" y="39">Wait</text><text x="180" y="39">Move</text><text x="244" y="39">Wait</text><text x="308" y="39">Move</text>
+      <text x="20" y="78">0</text><text x="84" y="78">π/3</text><text x="148" y="78">2π/3</text><text x="212" y="78">π</text><text x="276" y="78">4π/3</text><text x="340" y="78">5π/3</text>
+    </g>
+  </svg>
+  <figcaption>Time from the first push. Three pushes cover distance π. The waits bring the total time to 5π/3.</figcaption>
+</figure>
+<p>Each push begins \(2\pi/3\) after the previous one. For the first mass that is one third of a turn. Picture the contributions of the three pushes as arrows placed tip to tail. They form an equilateral triangle, so the net vibration vanishes. For the second mass the arrows turn by two thirds of a circle and again close up.</p>
+<p>The third mass makes a full turn between starts. Its three arrows line up. Could a less regular move avoid that outcome? The proof allows arbitrarily many changes of speed. At this deadline, every successful move agrees with the three pushes except on a set of times of measure zero.</p>
+
+<h2>How much does waiting help?</h2>
+<p>Keep the distance and the requirement that the first two modes end quiet. At each new deadline we are free to redesign the entire move. Simply waiting after the original pushes leaves the amplitude unchanged.</p>
+<figure class="control-plot" id="shaping-demo" hidden>
+  <div class="figure-control">
+    <label for="shaping-input">Extra time</label>
+    <output aria-live="off" id="shaping-value" for="shaping-input"></output>
+  </div>
+  <input id="shaping-input" type="range" min="0" max="50" value="10" step="1" aria-describedby="shaping-caption">
+  <div class="plot-reading">Least amplitude <strong id="shaping-result"></strong></div>
+  <div class="plot-area" aria-hidden="true">
+    <span class="plot-top">2</span><span class="plot-middle">1</span><span class="plot-zero">0</span>
+    <svg viewBox="0 0 400 180" preserveAspectRatio="none">
+      <path class="plot-grid" d="M0 0H400 M0 90H400 M0 180H400"/>
+
+      <path class="plot-line" id="shaping-curve"/>
+      <path class="plot-rule" id="shaping-rule"/>
+    </svg>
+    <span id="shaping-point" class="plot-point"></span>
+    <div class="plot-axis"><span>0%</span><span>2.5%</span><span>5%</span></div>
+  </div>
+  <figcaption id="shaping-caption">The curve gives the lowest possible amplitude of mode 3 with modes 1 and 2 quiet. Every amplitude from the curve up to 2 is attainable at the selected deadline. Values are rounded to three decimals.</figcaption>
+  <span id="shaping-status" class="preset-status" role="status"></span>
+  <div class="stellar-actions"><button type="button" id="shaping-start">Fastest</button><button type="button" id="shaping-end">5% extra</button><button type="button" id="shaping-reset">Reset to 1%</button></div>
+</figure>
+<script defer src="../assets/the-next-mode.js"></script>
+<p>At exactly 1% extra time, the <a href="../../control-theory/SilentMoveNotebook.html#cell-SilentMove.Notebook.one_percent">sharp minimum</a> is</p>
+<div class="equation">\[\frac{2\sin(\pi/15)}{\sin(11\pi/120)}.\]</div>
+<p>The <a href="../../control-theory/SilentMoveNotebook.html#cell-SilentMove.Notebook.bracket">numerical enclosure</a> is strict. The improvement is already more than a quarter of the original amplitude. At <a href="../../control-theory/SilentMoveNotebook.html#cell-SilentMove.Notebook.five_percent">5% extra time</a>, four pushes of length \(\pi/4\) starting \(\pi/2\) apart silence all three. They take \(7\pi/4\). The three-push move still fits, so the largest possible amplitude stays at 2.</p>
+
+<h2>What counts as quiet?</h2>
+<p>The command is any integrable forward speed \(0\le u\le1\) on one period \([0,2\pi]\). It is zero outside a centered movement window of length \(T\) and at its endpoints. Shifting a move in time rotates a residual vibration without changing its amplitude. Centering fixes a common clock for all competitors.</p>
+<p>At angular frequency \(k\), let \(x\) be the support position minus the mass position and \(ky\) the velocity of the mass. Starting at \(x=y=0\), the equations are</p>
+<div class="equation">\[x'=u-ky,\qquad y'=kx.\]</div>
+<p>The <a href="../../control-theory/SilentMoveNotebook.html#cell-SilentMove.Notebook.motion">unique motion</a> has absolutely continuous states and satisfies these equations almost everywhere. At the end of the period the <a href="../../control-theory/SilentMoveNotebook.html#cell-SilentMove.Notebook.measurement">residual amplitude</a> is</p>
+<div class="equation">\[\sqrt{x^2+y^2}=\left|\int_0^{2\pi}u(t)e^{-ikt}\,dt\right|.\]</div>
+<p>For a quiet mode both coordinates must vanish. The proof records the square of this amplitude. The model has exact integer frequencies, no damping and no acceleration bound. It allows instantaneous speed changes and excludes backward motion.</p>
+
+<h2>What happens with more masses?</h2>
+<p>Choose a positive integer \(n\), a distance \(0\lt D\lt2\pi\) and require all modes from 1 through \(n-1\) to finish quiet. The <a href="../../control-theory/SilentMoveNotebook.html#cell-SilentMove.Notebook.deadline">shortest time</a> is</p>
+<div class="equation">\[T_n=2\pi-\frac{2\pi-D}{n}.\]</div>
+<p>Use <a href="../../control-theory/SilentMoveNotebook.html#cell-SilentMove.Notebook.schedule">\(n\) full-speed bursts</a>, each of length \(D/n\), with starts \(2\pi/n\) apart. They leave mode \(n\) at amplitude \(2\sin(D/2)\). The <a href="../../control-theory/SilentMoveNotebook.html#cell-SilentMove.Notebook.maximal_next">maximum theorem</a> compares this with every speed profile of the same distance within one period, including those with no quiet modes.</p>
+
+<details class="contents stellar-proof">
+  <summary>Why the fastest profile is forced</summary>
+  <p>Set \(a=\pi-T_n/2\). The following weight extends to a trigonometric polynomial of degree \(n-1\). Its apparent singularities are removable.</p>
+  <div class="equation">\[P(t)=\sin a\,\frac{\cos(na)-\cos(nt)}{\cos a-\cos t}.\]</div>
+  <p>When we integrate \(uP\), the quiet modes remove all the nonconstant terms. Only \(\sin(na)\) times the distance remains. This coefficient is positive. Thus maximizing the weighted integral maximizes distance.</p>
+  <p>Inside the allowed window, move at full speed wherever the weight is positive and wait wherever it is negative. This gives exactly the equal bursts. The <a href="../../control-theory/SilentMoveNotebook.html#cell-SilentMove.Notebook.loss">loss identity</a> measures what any deviation costs. Since the weight has only finitely many zeros, <a href="../../control-theory/SilentMoveNotebook.html#cell-SilentMove.Notebook.forced_shape">equality forces the same profile</a> almost everywhere. A shorter centered window would cut into the motion at both ends.</p>
+  <p>To bound the next vibration, project along the residual itself to measure its amplitude. The best way to spend the distance is to use the phases with the largest cosine first. Over the \(n\) turns of that mode this selects the same arc of length \(D\) on each turn. The factor \(1/n\) from changing variables cancels the number of turns. Integrating cosine from \(-D/2\) to \(D/2\) gives the upper bound.</p>
+</details>
+
+<details class="contents stellar-proof">
+  <summary>The exact interval between the two deadlines</summary>
+  <p>For \(T_n\lt T\le T_{n+1}\) put \(A=\pi-D/2\) and \(a=\pi-T/2\). Define</p>
+  <div class="equation">\[b=\frac{\sin(((n+1)a-A)/2)}{\sin((A-(n-1)a)/2)}.\]</div>
+  <p>The <a href="../../control-theory/SilentMoveNotebook.html#cell-SilentMove.Notebook.tradeoff_exact">attainable amplitudes</a> fill \([2b\sin A,2\sin A]\). To realize the lower endpoint, put \(z=e^{it}\) and use full speed inside the open window where</p>
+  <div class="equation">\[\operatorname{Re}\!\left(z^n\frac{z+b}{1+bz}\right)\lt\cos A.\]</div>
+  <p>Wait everywhere else. In the power series of this map the first possible nonzero coefficient is at degree \(n\), with value \(b\). The mean value property on the disk and polynomial approximation transfer these cancellations to the switched command. A second trigonometric weight proves optimality. Continuous mixtures of this command and the fastest one give every intermediate amplitude.</p>
+  <p>At \(T_{n+1}\) the minimum reaches zero. The <a href="../../control-theory/SilentMoveNotebook.html#cell-SilentMove.Notebook.full_range">full range</a> stays available through one period.</p>
+</details>
+
+<h2>Related work and proof files</h2>
+<p><a href="https://skoge.folk.ntnu.no/prost/proceedings/acc04/Papers/0205_WeM16.6.pdf">La-orpacharapan and Pao</a> study maneuvers with several flexible modes. <a href="https://skoge.folk.ntnu.no/prost/proceedings/acc05/PDFs/Papers/0849_FrC06_2.pdf">Zhou and Misawa</a> consider both acceleration and velocity constraints. The construction here also connects to <a href="https://nyjm.albany.edu/j/2010/16-11.html">Courtney’s work on arcs and Fourier coefficients</a>.</p>
+<p><code>SilentMoveNotebook.lean</code> collects fourteen claims. These include an earlier <a href="../../control-theory/SilentMoveNotebook.html#cell-SilentMove.Notebook.tradeoff">signed displacement estimate</a> and the resulting <a href="../../control-theory/SilentMoveNotebook.html#cell-SilentMove.Notebook.third_mass">lower bound of 1.3</a> at 1% extra time. The exact formula above improves that bound and supplies a move attaining it.</p>

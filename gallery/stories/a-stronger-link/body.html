@@ -1,0 +1,82 @@
+<p>Imagine sending a population from a source to a receiver through two intermediate states. Both intermediate states leak. A stronger link between them might seem like an easy way to get through before much is lost.</p>
+<p>Give the source a small pump budget and the receiver a generous readout budget. Now replace the middle link by one ten times as strong. The experimenter gets to start over, choose both pulses again and run the experiment for as long as needed.</p>
+<div class="statement">
+  <p><strong>Even the best redesign loses more than one ninth of the original optimum.</strong> In the example below, more than 6.02% of the starting population can reach the receiver at coupling 2.5. At any coupling of 25 or higher, at most 5.346% can get through.</p>
+</div>
+<p>The middle link is fixed for the duration of a run. If 25 were simply the highest setting on a dial, we could turn it back down to 2.5 and repeat the old experiment.</p>
+
+<h2>What can the experimenter change?</h2>
+<p>Write \(x\) and \(y\) for the real amplitudes at the source and receiver, and \(a,b\) for the two in between. Initially \(x=1\) and the other three are zero. With decay rate \(g\gt0\), fixed coupling \(K\ge0\), pump \(p\) and readout \(s\), the equations are</p>
+<div class="equation">\[\begin{aligned}
+x'&=-pa,\\
+a'&=px-ga-Kb,\\
+b'&=Ka-gb-sy,\\
+y'&=sb.
+\end{aligned}\]</div>
+<p>Choose any finite duration \(T\) and any continuous real pulses, including pulses that change sign. Their budgets are separate. Unspent readout energy cannot be transferred to the pump.</p>
+<div class="equation">\[\int_0^T p^2\,dt\le P,\qquad \int_0^T s^2\,dt\le S.\]</div>
+<p>Call the supremum of \(y(T)^2\) over all these choices \(V(K)\). The best value may be approached by longer and longer experiments.</p>
+
+<h2>How do we compare every pair of pulses?</h2>
+<p>Set \(g=1\), \(P=0.2\) and \(S=5.38\). We can separate the two optima without finding either one exactly.</p>
+<table>
+  <thead><tr><th scope="col">Fixed coupling</th><th scope="col">Bound on \(V(K)\)</th></tr></thead>
+  <tbody>
+    <tr><td>0 through 1</td><td>At most 5%</td></tr>
+    <tr><td>2.5</td><td>Above 6.02%</td></tr>
+    <tr><td>25</td><td>At most \(4/75\)</td></tr>
+    <tr><td>25 and above</td><td>At most 5.346%</td></tr>
+  </tbody>
+</table>
+<p>At 2.5 it suffices to find pulses that work. Construct the pulses from a logistic progress curve and stop at four-fifths progress. Swap the pulses and play both backwards. This preserves the output and puts the smaller cost on the pump side. Finite preparations give the lower bound. At 25 and above we need an inequality that holds along <em>every</em> allowed trajectory.</p>
+<details class="contents stellar-proof">
+  <summary>How the upper bound uses both budgets</summary>
+  <p>Put \(q=25/K\). The following quadratic quantity starts at \(1/400\). Its value at the end is at least \((1+q^2/400)y(T)^2\), because completing the square shows that the remaining terms together are nonnegative for \(0\lt q\le1\).</p>
+  <div class="equation">\[\begin{gathered}
+  (x-19/20)^2+a^2\\
+  {}-(79/1000)qab\\
+  {}+(1+q^2/400)(b^2+y^2).
+  \end{gathered}\]</div>
+  <p>Every prefix of an allowed experiment stays within \(4/5\le x\le1\) and \(y^2\le1/15\). On the reachable states, substitution of the four equations bounds the derivative from above by \((6/25)p^2+(11/20000)s^2\). Integration costs at most \(0.24P+0.00055S\). Add the initial value to get \(0.053459\), just below the quoted upper bound. At \(K=25\) the extra factor on \(y^2\) gives the tighter estimate.</p>
+</details>
+<p>Since \(0.05346\lt(8/9)\cdot0.0602\), the <a href="../../control-theory/UnequalNotebook.html#cell-Chain.UnequalNotebook.drop">relative loss</a> holds throughout the upper range. Continuity and the bounds on both tails put a maximizing coupling strictly between 1 and 25 for this example. Its exact location remains open.</p>
+
+<h2>When does a bigger readout budget stop helping?</h2>
+<p>The middle coupling moves population back and forth. As \(K\) grows, the two leaky states must carry nearly equal integrated populations, even if the duration changes with \(K\). To see where this constraint comes from, differentiate the product of the amplitudes, \(ab\).</p>
+<div class="equation">\[\begin{gathered}(ab)'=K(a^2-b^2)\\ {}+pxb-sya-2gab.\end{gathered}\]</div>
+<p>The budgets and total decay bound the integrated terms outside the factor \(K\). The difference between the two integrated populations therefore shrinks at least as fast as \(1/K\). Optimizing with equal integrated populations gives a ceiling, and a family of pulses approaches it.</p>
+<p>For positive budgets let \(p_0\) be the smaller one. Take the larger one and cut it off at \(p_0+4g\), calling the result \(z\). The <a href="../../control-theory/UnequalNotebook.html#cell-Chain.UnequalNotebook.limit_value">strong-coupling limit</a> is</p>
+<div class="equation">\[\lim_{K\to\infty} V(K)=\frac{4p_0z}{(p_0+z+4g)^2}.\]</div>
+<p>In our example, every readout budget from 4.2 onward gives the same limiting population, \(1/21\), or about 4.762%. The finite comparison above uses a separate proof. A limit by itself would give no guarantee at 25.</p>
+<figure class="control-plot" id="unequal-demo" hidden>
+  <div class="figure-control">
+    <label for="unequal-input">Readout budget</label>
+    <output id="unequal-value" for="unequal-input"></output>
+  </div>
+  <input id="unequal-input" type="range" min="20" max="820" value="538" step="1" aria-describedby="unequal-caption">
+  <div class="plot-reading" role="status">Limiting population <strong id="unequal-result"></strong></div>
+  <div class="plot-area" aria-hidden="true">
+    <span class="plot-top">5%</span><span class="plot-middle">2.5%</span><span class="plot-zero">0</span>
+    <svg viewBox="0 0 400 180" preserveAspectRatio="none">
+      <path class="plot-grid" d="M0 0H400 M0 90H400 M0 180H400"/>
+      <path class="plot-guide" d="M200 0V180"/>
+      <path class="plot-line" id="unequal-curve"/>
+      <path class="plot-rule" id="unequal-rule"/>
+    </svg>
+    <span id="unequal-point" class="plot-point"></span>
+    <div class="plot-axis"><span>0.2</span><span>4.2</span><span>8.2</span></div>
+  </div>
+  <figcaption id="unequal-caption">The curve gives the limit as the fixed coupling grows, with pump budget 0.2 and loss rate 1. The plateau starts at 4.2, marked by the dashed line. Each point allows both pulses to be redesigned.</figcaption>
+  <div class="stellar-actions"><button type="button" id="unequal-edge">Go to 4.2</button><button type="button" id="unequal-reset">Reset to 5.38</button></div>
+</figure>
+<script defer src="../assets/a-stronger-link.js"></script>
+<details class="contents stellar-proof">
+  <summary>Can unequal budgets ever reach the simple ceiling?</summary>
+  <p>Write \(U=(P+2g)(S+2g)\) and \(R=4K^2/U\). For any coupling the output is at most \(PS/U\). If the two budgets differ, a <a href="../../control-theory/UnequalNotebook.html#cell-Chain.UnequalNotebook.window">necessary condition</a> for equality of the supremum with this ceiling is</p>
+  <div class="equation">\[1\lt R\lt1+\frac{(P+S)^2}{3(S-P)^2}.\]</div>
+  <p>The notebook gives an <a href="../../control-theory/UnequalNotebook.html#cell-Chain.UnequalNotebook.interval">interval of exact equality</a> for a different pair of nearly equal budgets. For \(0\lt R\le1\) and both budgets strictly below \(2\sqrt{g^2+K^2}\), the <a href="../../control-theory/UnequalNotebook.html#cell-Chain.UnequalNotebook.matching">sharper bound</a> multiplies the ceiling by \(4R/(1+R)^2\). Its value is the supremum exactly when the budgets agree.</p>
+</details>
+
+<h2>Related work and proof files</h2>
+<p>The real resonant chain comes from <a href="https://arxiv.org/pdf/1004.4050">Yuan, Koch, Salamon and Tannor, equation 13</a>. Their middle drive can vary under an amplitude bound. Here it stays fixed and the two outer pulses have independent integral budgets. <a href="https://arxiv.org/pdf/2202.06960">Wang, Zhang and Jiang</a> derive a related peak for static conversion with adjustable frequency offsets. The time-dependent experiment has no such offsets.</p>
+<p><code>UnequalNotebook.lean</code> collects the five results. The supporting proof in <a href="https://github.com/arnovich/glitnir-notebooks/blob/main/research/control-theory/a-stronger-link/Contrast/Example.lean">Contrast/Example.lean</a> includes the bounds in the table and existence of a maximizing coupling. The results concern the equations above. They make no claim about performance in a particular device.</p>

@@ -70,7 +70,7 @@ function proofMap(html, name, back) {
   return style(html, 'proof-map.css')
     .replace(
       '<main>',
-      `<nav><a href="${back}">← Walkthrough</a><a href="../../index.html">Notebooks</a></nav>
+      `<nav><a href="${back}">← Walkthrough</a><a href="../../index.html#walkthroughs">Walkthroughs</a></nav>
       <header><h1>${title}</h1><p>Proof map · Unchecked walkthrough</p></header>
       <main><div class="graph"><div class="tools">
       <select id="choose" aria-label="Select a statement" data-initial="${initial}"></select>

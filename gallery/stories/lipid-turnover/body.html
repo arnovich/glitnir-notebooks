@@ -1,0 +1,232 @@
+<p>Suppose a fatty acid pair becomes more common in one class of membrane lipids and less common in another. It is tempting to conclude that one class replaces more of its old material. But the mix of fatty acids available to both can change between samples.</p>
+<p>In one published palmitate series, the answer turns on what we mean by <em>the same supply</em>. Allow 5% error on each of 120 signals. Equal replacement fails if the material that arrives between two samples and remains at the second must have the same composition in both classes. If the classes can draw on the same changing supply at different times, equal replacement can explain all 120 signals.</p>
+
+<h2>How timing separates two classes</h2>
+<p>Phosphatidylethanolamine (PE) and phosphatidylglycerol (PG) are membrane lipids in <i>E. coli</i>. They <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6768632/">share a precursor</a>, CDP-diacylglycerol. Suppose the two branches receive the same mix of fatty acid pairs at each instant. Selectivity at the branch could break this assumption.</p>
+<p>Imagine one pair makes up <strong>50% of each class</strong>. Its share of the incoming supply rises linearly from <strong>20% to 80%</strong>. Half of each final composition comes from the starting pool. We call this weight of the old composition <em>retention</em>. The other half comes from new arrivals. Without knowing the size of each pool, we cannot infer how many molecules survived.</p>
+<p>Give early arrivals more weight in PE and late arrivals more weight in PG. In the example below, the pair accounts for 45% of the new PE contribution and 55% of the new PG contribution. Averaging each with the initial 50% gives <strong>47.5% in PE and 52.5% in PG</strong>. Timing alone creates a five percentage point difference.</p>
+
+<link rel="stylesheet" href="../assets/lipid-turnover.css">
+<figure id="timing" class="lipid-figure" aria-labelledby="timing-title">
+  <div class="lipid-heading"><strong id="timing-title">One supply, two arrival patterns</strong><span>Illustrative model</span></div>
+  <p>Of the new contribution still present at the end, how much arrived in the first half of the interval? A flat weight of 1 gives every part of the interval equal weight.</p>
+  <div class="lipid-controls" hidden>
+    <div class="lipid-setting">
+      <label for="arrival">Early share of new PE</label>
+      <span><b class="pe">PE</b> <output id="early" for="arrival" aria-live="off">62.5%</output> &nbsp; <b class="pg">PG</b> <output id="late" for="arrival" aria-live="off">37.5%</output></span>
+    </div>
+    <div class="lipid-slider">
+      <input id="arrival" type="range" min="50" max="62.5" step="1.25" value="62.5" aria-describedby="shift">
+      <button type="button" id="match">Match timing</button>
+    </div>
+    <p id="shift">Moving PE earlier moves PG later by the same amount.</p>
+  </div>
+  <div class="lipid-plots">
+  <div>
+    <h3>Arrival weights</h3>
+    <svg role="img" aria-labelledby="weight-title weight-desc" viewBox="0 0 348 207">
+      <title id="weight-title">Arrival weights</title>
+      <desc id="weight-desc">Of the new contribution at the end, 62.5% for PE and 37.5% for PG arrived in the first half.</desc>
+      <path class="rule" d="M42 156H246"/><text x="34" y="161" text-anchor="end">0</text>
+      <path class="rule" d="M42 86H246"/><text x="34" y="91" text-anchor="end">1</text>
+      <path class="rule" d="M42 16H246"/><text x="34" y="21" text-anchor="end">2</text>
+      <g text-anchor="middle">
+        <text x="42" y="175">0</text><text x="144" y="175">½</text><text x="246" y="175">1</text>
+        <text x="144" y="201">Fraction of interval</text>
+      </g>
+      <g class="pe">
+        <polyline id="weight-pe" points="42,51 246,121"/>
+        <circle id="weight-dot-pe" cx="246" cy="121" r="3.3"/>
+        <line id="weight-guide-pe" x1="246" x2="257" y1="121" y2="121"/>
+        <text id="weight-label-pe" x="261" y="126">PE 0.5</text>
+      </g>
+      <g class="pg">
+        <polyline id="weight-pg" points="42,121 246,51"/>
+        <circle id="weight-dot-pg" cx="246" cy="51" r="3.3"/>
+        <line id="weight-guide-pg" x1="246" x2="257" y1="51" y2="51"/>
+        <text id="weight-label-pg" x="261" y="56">PG 1.5</text>
+      </g>
+    </svg>
+  </div>
+  <div>
+    <h3>Pair’s share in each class</h3>
+    <svg role="img" aria-labelledby="response-title response-desc" viewBox="0 0 348 207">
+      <title id="response-title">Pair’s share in each class</title>
+      <desc id="response-desc">The share starts at 50% in both classes and ends at 47.5% in PE and 52.5% in PG.</desc>
+      <path class="rule" d="M42 156H246"/><text x="34" y="161" text-anchor="end">40%</text>
+      <path class="rule" d="M42 109.333H246"/><text x="34" y="114.333" text-anchor="end">45%</text>
+      <path class="rule" d="M42 62.667H246"/><text x="34" y="67.667" text-anchor="end">50%</text>
+      <path class="rule" d="M42 16H246"/><text x="34" y="21" text-anchor="end">55%</text>
+      <g text-anchor="middle">
+        <text x="42" y="175">0</text><text x="144" y="175">½</text><text x="246" y="175">1</text>
+        <text x="144" y="201">Fraction of interval</text>
+      </g>
+      <g class="pe">
+        <polyline id="response-pe" points="42,62.667 44.04,66.75 46.08,70.608 48.12,74.252 50.16,77.693 52.2,80.942
+          54.24,84.009 56.28,86.901 58.32,89.629 60.36,92.199 62.4,94.62 64.44,96.898
+          66.48,99.04 68.52,101.052 70.56,102.94 72.6,104.71 74.64,106.367 76.68,107.915
+          78.72,109.36 80.76,110.707 82.8,111.958 84.84,113.119 86.88,114.193 88.92,115.184
+          90.96,116.096 93,116.93 95.04,117.692 97.08,118.383 99.12,119.006 101.16,119.565
+          103.2,120.062 105.24,120.499 107.28,120.878 109.32,121.203 111.36,121.475 113.4,121.695
+          115.44,121.868 117.48,121.993 119.52,122.073 121.56,122.11 123.6,122.105 125.64,122.061
+          127.68,121.978 129.72,121.858 131.76,121.703 133.8,121.513 135.84,121.291 137.88,121.038
+          139.92,120.755 141.96,120.443 144,120.103 146.04,119.736 148.08,119.344 150.12,118.928
+          152.16,118.488 154.2,118.025 156.24,117.542 158.28,117.038 160.32,116.514 162.36,115.971
+          164.4,115.411 166.44,114.833 168.48,114.24 170.52,113.631 172.56,113.007 174.6,112.369
+          176.64,111.719 178.68,111.055 180.72,110.38 182.76,109.694 184.8,108.997 186.84,108.291
+          188.88,107.575 190.92,106.851 192.96,106.118 195,105.379 197.04,104.632 199.08,103.879
+          201.12,103.121 203.16,102.357 205.2,101.589 207.24,100.816 209.28,100.04 211.32,99.261
+          213.36,98.479 215.4,97.696 217.44,96.91 219.48,96.124 221.52,95.336 223.56,94.549
+          225.6,93.762 227.64,92.975 229.68,92.19 231.72,91.406 233.76,90.624 235.8,89.845
+          237.84,89.069 239.88,88.295 241.92,87.526 243.96,86.761 246,86"/>
+        <circle id="response-dot-pe" cx="246" cy="86" r="3.3"/>
+        <line id="response-guide-pe" x1="246" x2="257" y1="86" y2="86"/>
+        <text id="response-label-pe" x="261" y="91">PE 47.5%</text>
+      </g>
+      <g class="pg">
+        <polyline id="response-pg" points="42,62.667 44.04,64.059 46.08,65.437 48.12,66.798 50.16,68.141 52.2,69.465
+          54.24,70.769 56.28,72.051 58.32,73.311 60.36,74.548 62.4,75.76 64.44,76.946
+          66.48,78.107 68.52,79.239 70.56,80.344 72.6,81.419 74.64,82.465 76.68,83.48
+          78.72,84.463 80.76,85.415 82.8,86.333 84.84,87.219 86.88,88.07 88.92,88.887
+          90.96,89.668 93,90.414 95.04,91.124 97.08,91.798 99.12,92.435 101.16,93.034
+          103.2,93.596 105.24,94.119 107.28,94.605 109.32,95.052 111.36,95.46 113.4,95.829
+          115.44,96.159 117.48,96.449 119.52,96.7 121.56,96.912 123.6,97.083 125.64,97.215
+          127.68,97.307 129.72,97.359 131.76,97.371 133.8,97.343 135.84,97.276 137.88,97.168
+          139.92,97.02 141.96,96.833 144,96.606 146.04,96.339 148.08,96.033 150.12,95.688
+          152.16,95.303 154.2,94.879 156.24,94.417 158.28,93.915 160.32,93.375 162.36,92.797
+          164.4,92.18 166.44,91.526 168.48,90.833 170.52,90.104 172.56,89.337 174.6,88.533
+          176.64,87.692 178.68,86.815 180.72,85.901 182.76,84.952 184.8,83.967 186.84,82.946
+          188.88,81.89 190.92,80.8 192.96,79.675 195,78.516 197.04,77.323 199.08,76.096
+          201.12,74.836 203.16,73.543 205.2,72.217 207.24,70.859 209.28,69.469 211.32,68.047
+          213.36,66.594 215.4,65.109 217.44,63.594 219.48,62.049 221.52,60.473 223.56,58.868
+          225.6,57.233 227.64,55.569 229.68,53.876 231.72,52.154 233.76,50.405 235.8,48.627
+          237.84,46.822 239.88,44.99 241.92,43.131 243.96,41.245 246,39.333"/>
+        <circle id="response-dot-pg" cx="246" cy="39.333" r="3.3"/>
+        <line id="response-guide-pg" x1="246" x2="257" y1="39.333" y2="39.333"/>
+        <text id="response-label-pg" x="261" y="44.333">PG 52.5%</text>
+      </g>
+    </svg>
+  </div>
+</div>
+
+  <table class="lipid-table" aria-label="Contributions to final composition in the illustration">
+    <thead><tr><th scope="col">Class</th><th scope="col">Early share of new mix</th><th scope="col">Pair’s share in new mix</th><th scope="col">Pair’s final share</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" class="pe">PE</th><td id="time-pe">62.5%</td><td id="new-pe">45%</td><td id="final-pe">47.5%</td></tr>
+      <tr><th scope="row" class="pg">PG</th><td id="time-pg">37.5%</td><td id="new-pg">55%</td><td id="final-pg">52.5%</td></tr>
+    </tbody>
+  </table>
+  <figcaption><strong id="gap" role="status">Final difference of 5 percentage points.</strong> The curves illustrate the model. Lean checks the two endpoints for the example with 62.5% early arrival in PE.</figcaption>
+</figure>
+
+<details class="contents lipid-method">
+  <summary>How the arrival weights work</summary>
+  <p>Scale each interval between samples to run from 0 to 1. In either class, the vector of fractions \(x\) follows</p>
+  <div class="equation">\[x'(t)=\rho(t)\bigl(z(t)-x(t)\bigr).\]</div>
+  <p>The source composition \(z(t)\) is common to both classes. Each class has its own nonnegative fractional input rate \(\rho\) in these time units. That rate applies to every label in the class. Rates and source are continuous within each interval and may jump at joins. Compositions remain continuous.</p>
+  <p>The old composition has weight \(r\). Arrivals at time \(t\) contribute weight \(f(t)\) per unit time to the endpoint. Earlier arrivals have longer to be replaced.</p>
+  <div class="equation">\[\begin{aligned}
+    r &amp;= \exp\left(-\int_0^1 \rho(u)\,du\right),\\
+    f(t)&amp;=\rho(t)\exp\left(-\int_t^1 \rho(u)\,du\right).
+  \end{aligned}\]</div>
+  <p>The new weights integrate to \(1-r\), giving</p>
+  <div class="equation">\[x(1)=r x(0)+\int_0^1 f(t)z(t)\,dt.\]</div>
+  <p>The first plot shows the normalized weight \(f/(1-r)\). In the example \(r=0.5\), and the pair’s share in the source is \(0.2+0.6t\). The normalized weights \(1.5-t\) for PE and \(0.5+t\) for PG give the two different averages of 45% and 55%.</p>
+</details>
+
+<h2 id="evidence">What the palmitate signals allow</h2>
+<p><a href="https://doi.org/10.1002/1873-3468.15092">Van den Berg and colleagues</a> report relative mass spectrometry counts grouped by acyl position in Figure 3B. We use the <a href="https://doi.org/10.6084/m9.figshare.27302661.v1">deposited signals</a> before grouping. In the first palmitate series, which we call A, ten two-chain labels appear in both classes at minutes 1, 2, 5, 10, 15 and 20.</p>
+<p>We treat each label as a distinct component and allow an unmeasured remainder. The predicted signal is its true fraction times an unknown positive response factor for that class and label, times a positive scale for the class in that sample. Response factors stay fixed throughout a fit. A different fit can use different factors.</p>
+<p>For a first comparison, require every predicted signal to be within <strong>5% of its recorded value</strong>. This allowance is a hypothetical stress test. The study does not establish that level of accuracy.</p>
+<p>For each class separately, average the incoming mix over an interval, weighting each arrival time by how much it contributes to that class at the end. Is it safe to assume that the two averages are equal?</p>
+<div class="statement">
+  <p><strong>One average incoming mix per interval.</strong> Requiring equal weighted averages rules out equal retention, even if the model allows complete replacement. Allowing retention to differ between classes gives a fit even at a 3.54% allowance.</p>
+  <p><strong>One changing source at each instant.</strong> Equal retention works at 5%, even with the twofold limits below. In each interval we can choose any common retention strictly between zero and one.</p>
+</div>
+
+<h2>How much variation would a fit need?</h2>
+<p>We can limit the freedom to draw on the supply at different times. In each interval impose the same ceiling \(L\) on two comparisons.</p>
+<ul>
+  <li><strong>Timing.</strong> At every instant, each class’s arrival weight can be at most \(L\) times the other’s. These weights account for replacement after arrival, so the limit differs from a bound on instantaneous rates.</li>
+  <li><strong>Supply.</strong> The highest incoming fraction of each measured label can be at most \(L\) times its lowest fraction within that interval. The unmeasured remainder is free of this restriction.</li>
+</ul>
+<p>For palmitate A, at an allowance of <strong>1% per signal</strong>, a ceiling of <strong>2.24× fails</strong> and <strong>2.25× works</strong>. The calculator uses all ten labels. It assumes PE and PG retain the same fraction, strictly between zero and one, in each interval. That fraction can change between intervals. The 5% result above has a separate proof.</p>
+
+<figure id="test" class="lipid-figure" aria-labelledby="test-title">
+  <div class="lipid-heading"><strong id="test-title">Can equal retention fit?</strong><span>Palmitate A · 120 signals</span></div>
+  <div class="lipid-controls" hidden>
+    <div class="lipid-pair">
+      <div>
+        <div class="lipid-setting"><label for="error">Signal allowance</label><output for="error" id="error-value">1.00%</output></div>
+        <div class="lipid-adjust">
+          <button type="button" id="error-minus" aria-label="Decrease allowance by 0.01 percentage points" aria-controls="error">−</button>
+          <input id="error" type="range" min="0" max="3" step="0.01" value="1" aria-describedby="sensitivity">
+          <button type="button" id="error-plus" aria-label="Increase allowance by 0.01 percentage points" aria-controls="error">+</button>
+        </div>
+      </div>
+      <div>
+        <div class="lipid-setting"><label for="limit">Shared ceiling</label><output for="limit" id="limit-value">2.24×</output></div>
+        <div class="lipid-adjust">
+          <button type="button" id="limit-minus" aria-label="Decrease shared ceiling by 0.01" aria-controls="limit">−</button>
+          <input id="limit" type="range" min="1.5" max="3" step="0.01" value="2.24" aria-describedby="sensitivity">
+          <button type="button" id="limit-plus" aria-label="Increase shared ceiling by 0.01" aria-controls="limit">+</button>
+        </div>
+      </div>
+    </div>
+    <p id="verdict" role="status" aria-atomic="true"><strong id="outcome" class="excluded">Excluded</strong> <span id="decision">No history and calibration fit all six samples within both limits.</span></p>
+  </div>
+  <table class="lipid-table">
+    <caption>Approximate cutoff for the shared ceiling</caption>
+    <thead><tr><th scope="col">Allowance</th><th scope="col">0%</th><th scope="col">1%</th><th scope="col">2%</th><th scope="col">3%</th></tr></thead>
+    <tbody><tr><th scope="row">Cutoff</th><td>2.312</td><td>2.244</td><td>2.177</td><td>2.111</td></tr></tbody>
+  </table>
+  <figcaption id="sensitivity">The ceiling must strictly exceed the exact cutoff. The calculator compares exact fractions for allowances from 0% to 3%. The table rounds to three decimal places.</figcaption>
+</figure>
+<script defer src="../assets/lipid-turnover.js"></script>
+
+<details class="contents lipid-method">
+  <summary>Check the cutoff using two signal ratios</summary>
+  <p>Divide the signal for <code>16:0/16:0</code> by that for <code>14:0/17:1</code> in each class. Divide the PE ratio by the PG ratio to get \(C_t\) at minute \(t\). Each class’s scale cancels. Comparing two times also cancels the fixed response factors for exact signals.</p>
+  <table class="lipid-table">
+    <caption>Palmitate A ratios, rounded for display</caption>
+    <thead><tr><th scope="col">Minute</th><th scope="col">PE</th><th scope="col">PG</th><th scope="col"><i>C</i><sub>t</sub></th></tr></thead>
+    <tbody>
+      <tr><th scope="row">2</th><td>3.0568</td><td>17.4886</td><td>0.174786</td></tr>
+      <tr><th scope="row">20</th><td>5.5174</td><td>111.9027</td><td>0.049305</td></tr>
+    </tbody>
+  </table>
+  <p>The measured contrast \(C_2/C_{20}\) is about 3.545. Choose any common retention strictly between zero and one per interval. With \(L\ge1\) and a relative allowance \(0\le\varepsilon\le0.03\), the entire series fits exactly when</p>
+  <div class="equation">\[\frac{1+\varepsilon}{1-\varepsilon}\cdot\frac{L^2+1}{2L} \gt \sqrt[4]{\frac{C_2}{C_{20}}}.\]</div>
+  <p>The two rows give the cutoff. Equality fails. Proving the cutoff necessary uses other samples too. On the feasible side, the proof constructs continuous composition histories that meet all six samples. The equivalence is specific to this table.</p>
+</details>
+
+<h2>Does a faint signal drive the result?</h2>
+<p>The weakest PG signal, <code>14:0/17:1</code>, accounts for about 0.116–0.338% of the ten-label PG signal sum in palmitate A. Across all 38 samples the range is about 0.056–0.342%. The contrast between minutes 2 and 20 used in the cutoff calculation is about 3.545-fold in A and 2.074-fold in the second palmitate series. Neither comparison tells us the actual measurement error.</p>
+<table class="lipid-table">
+  <caption>Palmitate A with exact signals and equal retention</caption>
+  <thead><tr><th scope="col">Labels kept in both classes</th><th scope="col">Excluded at</th><th scope="col">Fits at</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">All ten</th><td>2.311×</td><td>2.312×</td></tr>
+    <tr><th scope="row">Nine, omitting <code>14:0/17:1</code></th><td>1.725×</td><td>1.727×</td></tr>
+    <tr><th scope="row">Five, using only 16:0, 16:1 and 18:1</th><td>1.553×</td><td>1.555×</td></tr>
+  </tbody>
+</table>
+<p>Omitting the faint label lowers the ceiling needed for a fit. Omitted labels join the unmeasured remainder. The study has two series each for palmitate, palmitoleate and cis-vaccenate. Even without that pair, <strong>1.5× fails at 1% in each of the six series</strong>, tested separately.</p>
+<p>The full panel has 38 samples, ten labels and two classes. Leave both ceilings free and <strong>all 760 signals fit exactly</strong>. We can use any fixed positive response factors across the six series and choose any common retention strictly between zero and one per interval. Sources and rates can vary by series. Under these assumptions any finite positive table would fit. The measured labels can occupy tiny shares and rates can peak sharply.</p>
+
+<h2>What would narrow the answer?</h2>
+<p>Suppose independent evidence showed that the ten labels cover at least 80% of the true PG composition at minute 1 in palmitate A. With exact signals, the weight of that initial composition at minute 20 could then be at most <strong>32.875%</strong>. The ten labels account for about 97.724% of the reported PG signal sum at minute 1. Signal share alone cannot establish molecular coverage.</p>
+<p>The model assumes stable, distinct channels, with no selective removal or remodeling. Overlapping signals or <a href="https://pubmed.ncbi.nlm.nih.gov/11290839/">changing detector responses</a> could invalidate the comparison. The fits tell us which assumptions can explain the signals. Pool sizes, absolute synthesis and the survival of individual molecules remain unknown. Our <a href="../palmitate/index.html">related palmitate note</a> asks what a specific reaction model implies about supply.</p>
+
+<h2>Data and checks</h2>
+<p>The <a href="../../biochemical/LipidTurnoverNotebook.html">checked notebook</a> in <code>LipidTurnoverNotebook.lean</code> starts from tables of proportional integers that preserve the recorded within-class ratios. Lean and Mathlib check the mathematical implications. We checked the workbook conversion and the browser calculations separately. We chose the comparisons after inspecting the data. The allowances carry no statistical confidence level.</p>
+<details class="contents lipid-method">
+  <summary>Which samples and signals enter the comparison?</summary>
+  <p>We analyze the two series for each condition separately and use all 38 positive-time samples. Each series starts with a free composition at its first sample. We exclude 17 negative-time and two zero-time samples, twelve matched labels containing <code>0:0</code> and two PE labels without a PG counterpart.</p>
+  <p>The workbook sheets are <code>palmitate PL</code>, <code>palmitoylate PL</code> and <code>cisvaccenate PL</code>. The second spelling is in the deposit. Palmitate A uses rows 6–11. The two signal ratios use columns AE/AC and AQ/AO.</p>
+</details>
+<ul class="references">
+  <li>S. P. H. van den Berg, A. Zoumaro-Djayoon, F. Yang and G. Bokinsky, <a href="https://doi.org/10.1002/1873-3468.15092"><i>FEBS Letters</i> 599, 667–681 (2025)</a>, Figure 3B.</li>
+  <li>Signals from Gregory Bokinsky and Stefan van den Berg, <a href="https://doi.org/10.6084/m9.figshare.27302661.v1">Data and COPASI codes for van den Berg et al., 2024</a>, Figshare v1 (2025), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We selected matched two-chain channels from <code>Figure 3.xlsx</code> and derived the ratios, tables and tests here.</li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5819388/">Metzler and colleagues</a> describe how changing rates affect the age of material in a pool. The factor \((L^2+1)/(2L)\) occurs in the equal-parameter case of <a href="https://doi.org/10.4230/LIPIcs.FORC.2020.4">Naor and Vexler, Theorem 20</a>, in a different setting. The exact fit test combines that bound with a construction for the palmitate A signals.</li>
+</ul>
