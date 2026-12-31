@@ -16,6 +16,7 @@ const RESEARCH = {
   'navier-stokes/TransferRatioNotebook.html': {slug: 'transfer-ratio'},
   'navier-stokes/OctaveStaircaseNotebook.html': {slug: 'octave-staircase'},
   'navier-stokes/CrowdedTransfersNotebook.html': {slug: 'crowded-transfers'},
+  'orbital-mechanics/FullOrbitNotebook.html': {slug: 'full-orbit', folder: 'research/orbital-mechanics/full-orbit', displayRows: [3, 2, 3], wrapStatements: true},
   'orbital-mechanics/StellarWindNotebook.html': {slug: 'stellar-wind', folder: 'research/orbital-mechanics/stellar-wind', equations: 3, wrapStatements: true},
 };
 

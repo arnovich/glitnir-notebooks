@@ -1,0 +1,30 @@
+name = "full_orbit"
+version = "0.1.0"
+allowNonModules = true
+defaultTargets = ["Checks", "FullOrbitNotebook"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "FullOrbit"
+
+[[lean_lib]]
+name = "HalfOrbit"
+
+[[lean_lib]]
+name = "LongWind"
+
+[[lean_lib]]
+name = "OrbitLoss"
+
+[[lean_lib]]
+name = "Wind"
+
+[[lean_lib]]
+name = "FullOrbitNotebook"
+
+[[lean_lib]]
+name = "Checks"

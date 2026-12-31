@@ -97,6 +97,7 @@ class GalleryTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         routes = {
             "research/orbital-mechanics/stellar-wind/StellarWindNotebook.lean": "orbital-mechanics/StellarWindNotebook.html",
+            "research/orbital-mechanics/full-orbit/FullOrbitNotebook.lean": "orbital-mechanics/FullOrbitNotebook.html",
             "research/navier-stokes/PeriodicFlow/ThreeWavesNotebook.lean": "navier-stokes/ThreeWavesNotebook.html",
             "research/biochemical-systems/saif-resources/SAIFResources.lean": "biochemical/SAIFResources.html",
             "research/biochemical-systems/saif-binding/SAIFBindingNotebook.lean": "biochemical/SAIFBindingNotebook.html",

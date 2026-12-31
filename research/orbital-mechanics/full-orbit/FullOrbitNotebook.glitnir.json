@@ -1,0 +1,287 @@
+{
+  "claims": [
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "1aa11bb8f1107504b2179a1e52b57773f85374f4d78e42b04b0ead417fead0a6",
+      "end_line": 40,
+      "name": "FullOrbit.Notebook.solve",
+      "prefix_sha256": "fc8e94450d64e370d013d4652be0507d5af76ad194ca7d879633c443e0eab34d",
+      "proposition_sha256": "3720e029a55ab206f6be814250962bcdccad4d83eea1cccb52616da0bcac0814",
+      "start_line": 36,
+      "status": "checked",
+      "type": "\u2200 {T F : Real} {q : Real \u2192 Real},\n  Real.instLE.le 0 T \u2192\n    Real.instLT.lt 0 F \u2192\n      OrbitLoss.Capped T F id q \u2192\n        Real.instLT.lt (q T) 1 \u2192\n          Exists fun \u03b8 =>\n            Exists fun r =>\n              Exists fun p =>\n                And (OrbitLoss.Newton T \u03b8 q r p)\n                  (\u2200 (\u03c6 R P : Real \u2192 Real),\n                    OrbitLoss.Newton T \u03c6 q R P \u2192\n                      And (Set.EqOn \u03b8 \u03c6 (Set.Icc 0 T)) (And (Set.EqOn r R (Set.Icc 0 T)) (Set.EqOn p P (Set.Icc 0 T))))",
+      "type_sha256": "ae00fca225928fe720bde5deadfa3425d8c06ca0189f080bbda888596cac6ccb",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "LongWind.Unique",
+          "name": "LongWind.well_posed"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "839fed7acb167e43e2c8f7a473c268bd5781e78db0e66bb6fb3df71d52dc0515",
+      "end_line": 54,
+      "name": "FullOrbit.Notebook.intervals",
+      "prefix_sha256": "2f767fd1e44f5331314698e72ad4448052e1020f5425f044b87d394d836a3bb7",
+      "proposition_sha256": "a848216c8671300dc970299e44bc0a38cbb1024b25ed9e40925f2374ba9dcd62",
+      "start_line": 51,
+      "status": "checked",
+      "type": "\u2200 {T F Q : Real},\n  Real.instLT.lt 0 F \u2192\n    \u2200 {q : Real \u2192 Real},\n      Iff (And (LongWind.Pulses T F q) (Eq (q T) Q))\n        (Exists fun z =>\n          And (Set.instMembership.mem (Wind.parameters T F Q) z) (Set.EqOn q (Wind.pulse F Q z) (Set.Icc 0 T)))",
+      "type_sha256": "112724c9c49b2143709ec0bd125bcfa5a17c5613834bf7d5b03e4b04f33f1978",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "FullOrbit.Intervals",
+          "name": "FullOrbit.intervals_iff"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "9320023fe3f0dbc5b44b6166e55e30b95c4cbee1ae27516db5341fed4604e713",
+      "end_line": 70,
+      "name": "FullOrbit.Notebook.angle_bound",
+      "prefix_sha256": "ba5218f8db8453d9a2cfeead63fda1fde05d70c08a4b1e0493276096d002faff",
+      "proposition_sha256": "301243d31669d2b4a1802e466768e5b9e59736ea5d56b6d1563c9127b788fcd0",
+      "start_line": 68,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 {L : Real} (X : FullOrbit.Arc L),\n  Real.instLE.le (X.t L) (instHMul.hMul 2 Real.pi) \u2192\n    Real.instLT.lt 0 (X.q L) \u2192 Real.instLT.1 L (instHMul.hMul 2 Real.pi)",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 {L : Real} (X : FullOrbit.Arc L),\n  Real.instLE.le (X.t L) (instHMul.hMul 2 Real.pi) \u2192\n    Real.instLT.lt 0 (X.q L) \u2192 Real.instLT.lt L (instHMul.hMul 2 Real.pi)",
+      "type_sha256": "c1fca131643a701b8598347340cf8500429fe5524dedbe8f39659494eb9d1b5c",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "FullOrbit.Path",
+          "name": "FullOrbit.Arc.lt_period"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "d77b93499809f379f65b64a0686b0366bcd7bbe03462559108e2159ee2bead90",
+      "end_line": 88,
+      "name": "FullOrbit.Notebook.comparison",
+      "prefix_sha256": "f0173f97ea77d51ad0535320a75a9bdbb2d0320d215ed64287fd20a2d6804464",
+      "proposition_sha256": "b5f84d8dd60de74249b33a2b5e1a2a8d8d885492e80d141088f59a9c0a320b3f",
+      "start_line": 84,
+      "statement_expansion": {
+        "kind": "constructor",
+        "text": "\u2200 {F L : Real},\n  Real.instLT.lt 0 F \u2192\n    \u2200 (X Y : FullOrbit.Arc L),\n      Real.instLT.lt L (instHMul.hMul 2 Real.pi) \u2192\n        Real.instLE.le (X.t L) (instHMul.hMul 2 Real.pi) \u2192\n          Real.instLE.le (Y.t L) (instHMul.hMul 2 Real.pi) \u2192\n            OrbitLoss.Capped L F X.t X.q \u2192\n              OrbitLoss.Capped L F Y.t Y.q \u2192\n                (\u2200 (K : FullOrbit.Test (FullOrbit.field X Y)),\n                    Eq (K.k 0) 0 \u2192\n                      Eq (K.v 0) 0 \u2192\n                        Eq (K.j 0) 0 \u2192 \u2200 (x : Real), Set.instMembership.mem (Set.Ioc 0 L) x \u2192 Eq (K.k x) 0 \u2192 Eq K.b 0) \u2192\n                  (\u2200 (K : FullOrbit.Test (FullOrbit.field X Y)),\n                      Eq (K.k 0) 0 \u2192\n                        Eq (K.v 0) 0 \u2192\n                          \u2200 (x : Real),\n                            Set.instMembership.mem (Set.Ioc 0 L) x \u2192 Eq (K.k x) 0 \u2192 Eq (K.v x) 0 \u2192 Eq (K.j 0) 0) \u2192\n                    (\u2200 (K : FullOrbit.Test (FullOrbit.field X Y)),\n                        Eq (K.k 0) 0 \u2192\n                          \u2200 (x : Real),\n                            Set.instMembership.mem (Set.Ioc 0 L) x \u2192\n                              Eq (K.k x) 0 \u2192 Eq (K.v x) 0 \u2192 Eq (K.j x) 0 \u2192 Eq (K.v 0) 0) \u2192\n                      (\u2200 (K : FullOrbit.Test (FullOrbit.field X Y)),\n                          Eq K.b 0 \u2192\n                            \u2200 (x : Real),\n                              Set.instMembership.mem (Set.Ioc 0 L) x \u2192\n                                Eq (K.k x) 0 \u2192 Eq (K.v x) 0 \u2192 Eq (K.j x) 0 \u2192 Eq (K.k 0) 0) \u2192\n                        FullOrbit.Separated (FullOrbit.field X Y)",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 {F L : Real},\n  Real.instLT.lt 0 F \u2192\n    \u2200 (X Y : FullOrbit.Arc L),\n      Real.instLT.lt L (instHMul.hMul 2 Real.pi) \u2192\n        Real.instLE.le (X.t L) (instHMul.hMul 2 Real.pi) \u2192\n          Real.instLE.le (Y.t L) (instHMul.hMul 2 Real.pi) \u2192\n            OrbitLoss.Capped L F X.t X.q \u2192 OrbitLoss.Capped L F Y.t Y.q \u2192 FullOrbit.Separated (FullOrbit.field X Y)",
+      "type_sha256": "171d718404fbbb197a03d570a35904f5e08c098cd197baf8c556b1668b09c2dd",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "FullOrbit",
+          "name": "FullOrbit.criterion"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "0bd2aa359f0635b6cd3bb433f5471f298f1387b5f253c54a32dfe6c229e268a1",
+      "end_line": 111,
+      "name": "FullOrbit.Notebook.compress",
+      "prefix_sha256": "d6471f9cc12ac081caa1e9ace160946ef48947b84f818b6932e351fbfb76775f",
+      "proposition_sha256": "faa38b52626bb54848e38be6fd156f4a6b4f8dd209e1c2d06b0da321fd6e2063",
+      "start_line": 104,
+      "status": "checked",
+      "type": "\u2200 {T F Q : Real} {q \u03b8 r p : Real \u2192 Real},\n  Set.instMembership.mem (Set.Icc 0 (instHMul.hMul 2 Real.pi)) T \u2192\n    Real.instLT.lt 0 F \u2192\n      Set.instMembership.mem (Set.Ico 0 1) Q \u2192\n        Real.instLE.le Q (instHMul.hMul F T) \u2192\n          OrbitLoss.Capped T F id q \u2192\n            Eq (q T) Q \u2192\n              OrbitLoss.Newton T \u03b8 q r p \u2192\n                Exists fun z =>\n                  And (Set.instMembership.mem (Wind.parameters T F Q) z)\n                    (And (OrbitLoss.Capped T F id (Wind.pulse F Q z))\n                      (And (Eq (Wind.pulse F Q z T) Q)\n                        (And\n                          (Exists fun angle =>\n                            Exists fun R =>\n                              Exists fun P =>\n                                And (OrbitLoss.Newton T angle (Wind.pulse F Q z) R P)\n                                  (And (Eq (R T) (r T)) (And (Eq (P T) (p T)) (Eq (angle T) (\u03b8 T)))))\n                          (\u2200 (w : Wind.Choice),\n                            Set.instMembership.mem (Wind.parameters T F Q) w \u2192\n                              \u2200 (other S U : Real \u2192 Real),\n                                OrbitLoss.Newton T other (Wind.pulse F Q w) S U \u2192\n                                  Eq (S T) (r T) \u2192\n                                    Eq (U T) (p T) \u2192\n                                      Eq (other T) (\u03b8 T) \u2192\n                                        Set.EqOn (Wind.pulse F Q w) (Wind.pulse F Q z) (Set.Icc 0 T)))))",
+      "type_sha256": "287be66f0495aff65a6355ba8f2a30dc6f9ff0eb6f47df8963e4975e2f924133",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "FullOrbit",
+          "name": "FullOrbit.compress"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "af2c658938bc2a261fa02faae605f3e77f30306ecd941557966baefdc75ce150",
+      "end_line": 130,
+      "name": "FullOrbit.Notebook.later",
+      "prefix_sha256": "1a03befc93fdd064d664f5b3f9475eae935be33f47a925b87eb117824776589e",
+      "proposition_sha256": "222a213b30dccb47e44896e9eefdf1fa6c1f01d476403324cba52f316cb8ca9a",
+      "start_line": 124,
+      "status": "checked",
+      "type": "\u2200 {T F : Real},\n  Real.instLT.lt (instHMul.hMul 2 Real.pi) T \u2192\n    Set.instMembership.mem (Set.Ioc 0 (LongWind.allowance T)) F \u2192\n      And (Real.instLT.lt (instHMul.hMul (instHMul.hMul 2 Real.pi) F) 1)\n        (And (Real.instLT.lt 0 (LongWind.margin T F))\n          (And (OrbitLoss.Capped T F id (LongWind.exampleWind T F))\n            (And (Eq (LongWind.exampleWind T F T) (instHMul.hMul (instHMul.hMul 2 Real.pi) F))\n              (Exists fun \u03b8 =>\n                Exists fun r =>\n                  Exists fun p =>\n                    And (OrbitLoss.Newton T \u03b8 (LongWind.exampleWind T F) r p)\n                      (\u2200 (q \u03c6 R P : Real \u2192 Real),\n                        LongWind.Pulses T F q \u2192\n                          Eq (q T) (instHMul.hMul (instHMul.hMul 2 Real.pi) F) \u2192\n                            OrbitLoss.Newton T \u03c6 q R P \u2192\n                              Real.instLT.lt (LongWind.margin T F)\n                                (instHAdd.hAdd (abs (instHSub.hSub (r T) (R T))) (abs (instHSub.hSub (p T) (P T)))))))))",
+      "type_sha256": "1f320bd43930162d4f8600cb3eddc1f1b93eb764207b0f4905cce8ed91a3ef9b",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "LongWind.Horizon",
+          "name": "LongWind.obstruction"
+        },
+        {
+          "in_notebook": false,
+          "module": "FullOrbit.Intervals",
+          "name": "FullOrbit.loss_lt_one"
+        },
+        {
+          "in_notebook": false,
+          "module": "LongWind.Horizon",
+          "name": "LongWind.margin_pos"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "fad5ca5f63fb003305cdf58044b07c62b98cd1616b2cfee8188407b24d6163e7",
+      "end_line": 143,
+      "name": "FullOrbit.Notebook.competitors",
+      "prefix_sha256": "a0162612e652b7fc4e92f6985d8df28d07105cd47a81a610addde0253836e920",
+      "proposition_sha256": "ee073b5e0bd2c1e50994735c09be6a81c93dcd31b5719d03e5d44927d8ff5aff",
+      "start_line": 139,
+      "status": "checked",
+      "type": "\u2200 {T F : Real},\n  Real.instLT.lt (instHMul.hMul 2 Real.pi) T \u2192\n    Set.instMembership.mem (Set.Ioc 0 (LongWind.allowance T)) F \u2192\n      And (Exists fun q => And (LongWind.Pulses T F q) (Eq (q T) (instHMul.hMul (instHMul.hMul 2 Real.pi) F)))\n        (\u2200 (q : Real \u2192 Real),\n          LongWind.Pulses T F q \u2192\n            Eq (q T) (instHMul.hMul (instHMul.hMul 2 Real.pi) F) \u2192\n              And (OrbitLoss.Capped T F id q)\n                (Exists fun angle => Exists fun R => Exists fun P => OrbitLoss.Newton T angle q R P))",
+      "type_sha256": "eb9824f073605ba35fe1f538668c4303aa2c23a39760ff5ec8cf4591de5b8f50",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "LongWind.Horizon",
+          "name": "LongWind.paired"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "03ecb7b0c73407b39ac9bf8e750470bf1495003a655c1df72538255e9ba0fa2d",
+      "end_line": 153,
+      "name": "FullOrbit.Notebook.sharp",
+      "prefix_sha256": "38ffcf94b6b4c5f9a9eb600656c8f3ffe2b350ce99fd0552f1b662844e30b9c1",
+      "proposition_sha256": "cbffb0f9098fb9d447022ea1ca87c286215ffc4aa8ae2d1fc5419dd9c18b1ed9",
+      "start_line": 152,
+      "status": "checked",
+      "type": "\u2200 {T : Real}, Real.instLE.le 0 T \u2192 Iff (FullOrbit.Universal T) (Real.instLE.le T (instHMul.hMul 2 Real.pi))",
+      "type_sha256": "791525b742080fb1bfe2d33af3cd6615920133dc8940d236ada1a4673cd1dc10",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "FullOrbit",
+          "name": "FullOrbit.sharp"
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "check": "0692e2b4e938627990a0762a2aad1108ece6c861e24a69038e6e682a8b079d35",
+    "fingerprint": "c86081fb5662eb9a4e0cbf1809c35991ffbf9a620bda6ff2248890a13555e056"
+  },
+  "format": "glitnir.project-checks/v2",
+  "source_sha256": "d389def8c7cf615b1b0de831e38f480112f7be67d3e9464b6b026ec5ba4f7648",
+  "withheld": null
+}

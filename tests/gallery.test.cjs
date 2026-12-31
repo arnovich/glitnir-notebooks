@@ -438,6 +438,36 @@ test('the portable research reader links the current Lake project and the checke
   assert.throws(() => portableReader(page, {...entry, claims: 7}, revision));
 });
 
+test('orbital mechanics publishes one checked full period reader with its current project', () => {
+  const {portableReader, readerPages} = require('../scripts/gallery/research.cjs');
+  const revision = 'd'.repeat(40);
+  const html = 'orbital-mechanics/FullOrbitNotebook.html';
+  const file = 'FullOrbitNotebook.lean';
+  const source_url = `https://github.com/arnovich/glitnir-notebooks/blob/${revision}/research/orbital-mechanics/full-orbit/${file}`;
+  const entry = {html, source_url, source_sha256: 'abc', claims: 8, snapshot: {file}};
+  const index = new JSDOM(galleryIndex({repository: 'arnovich/glitnir-notebooks', revision}, [entry]));
+  const dom = new JSDOM('<div class="app"></div><summary>Saved check · 8 proofs passed</summary><p>source SHA-256 abc</p>');
+  try {
+    assert.deepEqual(readerPages('full-orbit'), [html]);
+    const topic = index.window.document.querySelector('#orbital-mechanics');
+    assert.equal(topic?.querySelector('h2').textContent, 'Orbital mechanics');
+    const title = topic.querySelector('li a');
+    assert.equal(title.textContent, 'One orbit is the exact limit for two bursts');
+    assert.equal(title.getAttribute('href'), html);
+    assert.match(topic.querySelector('li p').textContent, /one initial period/);
+    addNotebookNavigation(dom.window.document, entry);
+    const page = dom.serialize();
+    const portable = portableReader(page, entry, revision);
+    const note = 'https://gimlelabs.com/research-notes/full-orbit/';
+    assert.ok(portable.includes('href="' + note + '"'));
+    assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/main/research/orbital-mechanics/full-orbit">Lean project</a>`));
+    assert.ok(!portable.includes('.zip'));
+    assert.ok(portable.includes('href="' + source_url + '"'));
+    assert.throws(() => portableReader(page, {...entry, claims: 7}, revision));
+    assert.throws(() => portableReader(page, entry, 'e'.repeat(40)));
+  } finally { index.window.close(); dom.window.close(); }
+});
+
 test('orbital mechanics publishes one checked stellar wind reader with its current project', () => {
   const {portableReader, readerPages} = require('../scripts/gallery/research.cjs');
   const revision = 'd'.repeat(40);
@@ -466,6 +496,15 @@ test('orbital mechanics publishes one checked stellar wind reader with its curre
     assert.throws(() => portableReader(page, {...entry, claims: 7}, revision));
     assert.throws(() => portableReader(page, entry, 'e'.repeat(40)));
   } finally { index.window.close(); dom.window.close(); }
+});
+
+test('full orbit stacks both clocks and keeps the bound on physical time', () => {
+  const {RESEARCH, stackEquations} = require('../scripts/gallery/research.cjs');
+  const spec = RESEARCH['orbital-mechanics/FullOrbitNotebook.html'];
+  assert.deepEqual(spec.displayRows, [3, 2, 3]);
+  const source = readFileSync(spec.folder + '/FullOrbitNotebook.lean', 'utf8');
+  const displays = Array.from(source.matchAll(/\$\$([\s\S]*?)\$\$/g), match => match[1]);
+  assert.deepEqual(displays.map(tex => stackEquations(tex).split('\\\\').length), spec.displayRows);
 });
 
 test('stack the three stellar equations without changing the model', () => {

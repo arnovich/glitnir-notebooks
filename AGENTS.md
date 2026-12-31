@@ -1,6 +1,6 @@
 # Public Glitnir notebooks
 
-This repository contains seventeen saved notebooks and two unchecked walkthroughs.
+This repository contains eighteen saved notebooks and two unchecked walkthroughs.
 Keep proprietary examples, certificates, provider packages and their saved
 results in the private notebook repository. Do not copy them into this
 repository, its workflows or release artifacts.
@@ -52,6 +52,13 @@ fingerprint in the public boundary tests. Commit the sources and record
 before running the gallery checks below. Refresh only the stellar reader
 with `node scripts/gallery/research.cjs .gallery-cache/release stellar-wind`.
 
+The [full orbit project](research/orbital-mechanics/full-orbit/README.md)
+uses the same build and audit commands. Run
+`python -m scripts.recheck --no-runs --only FullOrbitNotebook` and review
+its eight claims and release fingerprint. After committing and checking
+the gallery, export the reader with
+`node scripts/gallery/research.cjs .gallery-cache/release full-orbit`.
+
 Insertion sort includes reviewed display data in `InsertionSort.derivation.json`.
 When its source changes, use **Show proof steps** or **Refresh** on
 `insert_sorted` in Glitnir. Run `scripts.build_gallery` with
@@ -85,7 +92,7 @@ python3 scripts/check_bundles.py
 npm test
 ```
 
-The `Notebook gallery` workflow builds the public pages from the seventeen saved
+The `Notebook gallery` workflow builds the public pages from the eighteen saved
 notebook results and two walkthroughs. It must not fetch private dependencies
 or publish a private source. The gallery's custom domain is
 `notebooks.gimlelabs.com`; keep that domain on the public Pages repository.

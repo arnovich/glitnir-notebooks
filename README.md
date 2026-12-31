@@ -52,6 +52,7 @@ Global regularity for arbitrary smooth data in three dimensions remains open.
 
 | Notebook | Lean file | Project | Research Note |
 | --- | --- | --- | --- |
+| [One orbit is the exact limit for two bursts](https://notebooks.gimlelabs.com/orbital-mechanics/FullOrbitNotebook.html) | [FullOrbitNotebook.lean](research/orbital-mechanics/full-orbit/FullOrbitNotebook.lean) | [Full orbit](research/orbital-mechanics/full-orbit/) | [Read note](https://gimlelabs.com/research-notes/full-orbit/) |
 | [Can reversing two bursts let a planet escape?](https://notebooks.gimlelabs.com/orbital-mechanics/StellarWindNotebook.html) | [StellarWindNotebook.lean](research/orbital-mechanics/stellar-wind/StellarWindNotebook.lean) | [Stellar wind](research/orbital-mechanics/stellar-wind/) | [Read note](https://gimlelabs.com/research-notes/stellar-wind/) |
 
 ## Walkthroughs
