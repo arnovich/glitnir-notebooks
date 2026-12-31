@@ -534,6 +534,36 @@ test('control theory publishes the next mode reader with its current project', (
   } finally { index.window.close(); dom.window.close(); }
 });
 
+test('stochastic systems connects the checked first-exit proof with its note', () => {
+  const {portableReader, readerPages} = require('../scripts/gallery/research.cjs');
+  const revision = 'd'.repeat(40);
+  const html = 'stochastic-systems/FirstExitNotebook.html';
+  const file = 'FirstExitNotebook.lean';
+  const source_url = `https://github.com/arnovich/glitnir-notebooks/blob/${revision}/research/stochastic-systems/stopping-the-cubic/${file}`;
+  const entry = {html, source_url, source_sha256: 'abc', claims: 8, snapshot: {file}};
+  const index = new JSDOM(galleryIndex({repository: 'arnovich/glitnir-notebooks', revision}, [entry]));
+  const dom = new JSDOM('<div class="app"></div><summary>Saved check · 8 proofs passed</summary><p>source SHA-256 abc</p>');
+  try {
+    assert.deepEqual(readerPages('stopping-the-cubic'), [html]);
+    const topic = index.window.document.querySelector('#stochastic-systems');
+    assert.equal(topic?.querySelector('h2').textContent, 'Stochastic systems');
+    const title = topic.querySelector('li a');
+    assert.equal(title.textContent, 'How likely is a noisy system to reach four?');
+    assert.equal(title.getAttribute('href'), html);
+    assert.match(topic.querySelector('li p').textContent, /first crossing/);
+    addNotebookNavigation(dom.window.document, entry);
+    const page = dom.serialize();
+    const portable = portableReader(page, entry, revision);
+    const note = 'https://gimlelabs.com/research-notes/stopping-the-cubic/';
+    assert.ok(portable.includes('href="' + note + '"'));
+    assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/main/research/stochastic-systems/stopping-the-cubic">Lean project</a>`));
+    assert.ok(!portable.includes('.zip'));
+    assert.ok(portable.includes('href="' + source_url + '"'));
+    assert.throws(() => portableReader(page, {...entry, claims: 7}, revision));
+    assert.throws(() => portableReader(page, entry, 'e'.repeat(40)));
+  } finally { index.window.close(); dom.window.close(); }
+});
+
 test('orbital mechanics publishes one checked full period reader with its current project', () => {
   const {portableReader, readerPages} = require('../scripts/gallery/research.cjs');
   const revision = 'd'.repeat(40);
@@ -604,6 +634,21 @@ test('long transfer estimates break at operators without losing a term', () => {
     assert.equal(stacked.split('\\\\').length, rows);
     const joined = stacked.replace('\\begin{gathered}', '').replace('\\end{gathered}', '').replaceAll('\\\\{}', '');
     assert.equal(joined, displays[index]);
+  }
+});
+
+test('first exit breaks only the paired calculations on small screens', () => {
+  const {RESEARCH, stackEquations} = require('../scripts/gallery/research.cjs');
+  const spec = RESEARCH['stochastic-systems/FirstExitNotebook.html'];
+  const source = readFileSync(spec.folder + '/FirstExitNotebook.lean', 'utf8');
+  const displays = Array.from(source.matchAll(/\$\$([\s\S]*?)\$\$/g), match => match[1]);
+  assert.deepEqual(spec.displayRows, [0, 2, 2, 0, 2, 0, 0]);
+  assert.equal(displays.length, spec.displayRows.length);
+  for (const [index, tex] of displays.entries()) {
+    const stacked = stackEquations(tex);
+    if (!spec.displayRows[index]) assert.equal(stacked, tex);
+    else assert.deepEqual(stacked.slice('\\begin{gathered}'.length, -'\\end{gathered}'.length).split('\\\\'),
+      tex.trim().split(/\s*\\qquad\s+/));
   }
 });
 

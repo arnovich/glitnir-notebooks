@@ -204,7 +204,7 @@ class ResearchProject(NamedTuple):
         return roots
 
 
-# These Lean 4.36 projects pin Mathlib v4.36.0 and every transitive Git URL
+# These Lean 4.36 projects pin Mathlib or Atlas and every transitive Git URL
 # and commit. Review both files together before updating these hashes.
 RESEARCH_PROJECTS = {
     "a-stronger-link": ResearchProject(
@@ -224,6 +224,15 @@ RESEARCH_PROJECTS = {
             "lake-manifest.json": "9387c45c4cbcf99561032802ba1d46caa648254db6205761fb2325d5ede5107d",
         },
         supporting_roots=("TestCurve.lean", "TestDynamics.lean", "TestSharp.lean"),
+        library_roots=False,
+    ),
+    "stopping-the-cubic": ResearchProject(
+        "Crossing",
+        (Path("FirstExitNotebook.lean"),),
+        {
+            "lakefile.toml": "08fe853ee3abe810bf16847af9c48bde5d2af27d5b919f45486c285a40e99459",
+            "lake-manifest.json": "afba27c3627c6c478e011e33b365d80454b320c0b4e6f7ae377436178f4e7365",
+        },
         library_roots=False,
     ),
     "full-orbit": ResearchProject(
@@ -342,8 +351,9 @@ RESEARCH_ROOTS = (
     "research/control-theory/a-stronger-link",
     "research/orbital-mechanics/stellar-wind",
     "research/orbital-mechanics/full-orbit",
+    "research/stochastic-systems/stopping-the-cubic",
     *(f"research/biochemical-systems/{name}" for name in RESEARCH_PROJECTS
-      if name not in {"navier-stokes", "the-next-mode", "a-stronger-link", "stellar-wind", "full-orbit"}),
+      if name not in {"navier-stokes", "the-next-mode", "a-stronger-link", "stellar-wind", "full-orbit", "stopping-the-cubic"}),
 )
 PUBLIC_NOTEBOOK_PROJECTS = (LINEAR_PROJECT, BASICS_PROJECT, *RESEARCH_ROOTS)
 

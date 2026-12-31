@@ -108,6 +108,11 @@ class SelectTests(unittest.TestCase):
             {"Budget.Inflow", "Bridge.Fixed"},
         )
 
+    def test_copyright_before_module(self) -> None:
+        """A single-line license header must not hide a module's dependencies."""
+        source = "/- Copyright (c) Gimle Labs. MIT. -/\nmodule\npublic import Crossing.Stepped\n"
+        self.assertEqual(imported_modules(source), {"Crossing.Stepped"})
+
     def test_import_parsing(self) -> None:
         """Imports are read from the header, with comments and several per line."""
         self.assertEqual(

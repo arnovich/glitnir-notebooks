@@ -125,6 +125,7 @@ async function checkReader(page, entry) {
     'ThreeWavesNotebook.html': 2,
     'UnequalNotebook.html': 5,
     'SilentMoveNotebook.html': 14,
+    'FirstExitNotebook.html': 8,
     'FullOrbitNotebook.html': 8,
     'StellarWindNotebook.html': 8,
     'OctaveStaircaseNotebook.html': 4,
@@ -161,9 +162,9 @@ async function checkReader(page, entry) {
           `Model display ${index + 1} must fit at ${width}px`);
       }
     }
-    if (entry.html.startsWith('control-theory/')) {
+    if (entry.html.startsWith('control-theory/') || entry.html.startsWith('stochastic-systems/')) {
       assert.ok(await page.locator('.math-display').evaluateAll(nodes =>
-        nodes.every(node => node.scrollWidth <= node.clientWidth + 1)), 'Control equations fit at ' + width);
+        nodes.every(node => node.scrollWidth <= node.clientWidth + 1)), entry.html + ' equations fit at ' + width);
     }
     if (entry.html === 'biochemical/SAIFBindingNotebook.html') {
       const displays = page.locator('.math-display');
@@ -285,6 +286,12 @@ async function main() {
           .evaluateAll(items => items.map(item => item.getBoundingClientRect()));
         assert.equal(orbit.left, proofs.left);
         assert.ok(orbit.top > proofs.bottom, 'Orbital mechanics should follow the short proofs');
+      }
+      if (width > 850 && await page.locator('#control-theory:nth-child(6) + #stochastic-systems').count()) {
+        const [flow, control, noise] = await page.locator('#navier-stokes, #control-theory, #stochastic-systems')
+          .evaluateAll(items => items.map(item => item.getBoundingClientRect()));
+        assert.equal(noise.left, flow.left);
+        assert.ok(noise.top > flow.bottom && noise.top === control.top, 'Small topics should share the last row');
       }
       const galleryImagesOK = await page.locator('img').evaluateAll(images => images.every(image => image.complete && image.naturalWidth > 0));
       assert.ok(galleryImagesOK, 'Gallery image failed to load');

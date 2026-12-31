@@ -160,6 +160,13 @@ footer a:first-child {
   #biochemical:nth-child(3) + #navier-stokes {
     grid-area: 1 / 3 / 3 / 4;
   }
+  /* The two smaller topics flank the longer biochemical list. */
+  .catalog:has(#control-theory:nth-child(6) + #stochastic-systems) #biochemical {
+    grid-area: 2 / 2 / 4 / 3;
+  }
+  #control-theory:nth-child(6) + #stochastic-systems {
+    grid-area: 3 / 3 / 4 / 4;
+  }
   .catalog > .walkthroughs:nth-child(n+4) {
     grid-column: 1 / -1;
     display: grid;
