@@ -1,28 +1,27 @@
 # Glitnir Notebooks
 
-Example notebooks and research by Gimle. The [gallery](https://notebooks.gimlelabs.com/)
-has 16 notebooks with saved proof checks and two unchecked walkthroughs.
-Each notebook’s Lean file contains the explanation and the proofs. The project
-folder contains the build instructions and pins the dependency versions.
+Example notebooks and research by Gimle. [Browse the gallery](https://notebooks.gimlelabs.com/).
 
 ## Short proofs
 
-| Notebook | Lean file | Project |
-| --- | --- | --- |
-| [Why one flipped bit changes parity](https://notebooks.gimlelabs.com/basics/Parity.html) | [Parity.lean](examples/basics/examples/basics/Parity.lean) | [Basics](examples/basics/) |
-| [Reusing a fact](https://notebooks.gimlelabs.com/basics/Starter.html) | [Starter.lean](examples/basics/examples/basics/Starter.lean) | [Basics](examples/basics/) |
-| [Why insertion sort works](https://notebooks.gimlelabs.com/basics/InsertionSort.html) | [InsertionSort.lean](examples/basics/examples/basics/InsertionSort.lean) | [Basics](examples/basics/) |
-| [Staying within bounds](https://notebooks.gimlelabs.com/basics/ScalarDecay.html) | [ScalarDecay.lean](examples/linear-systems/examples/basics/ScalarDecay.lean) | [Linear systems](examples/linear-systems/) |
+| Notebook | Lean file |
+| --- | --- |
+| [Why one flipped bit changes parity](https://notebooks.gimlelabs.com/basics/Parity.html) | [Parity.lean](examples/basics/examples/basics/Parity.lean) |
+| [Reusing a fact](https://notebooks.gimlelabs.com/basics/Starter.html) | [Starter.lean](examples/basics/examples/basics/Starter.lean) |
+| [Why insertion sort works](https://notebooks.gimlelabs.com/basics/InsertionSort.html) | [InsertionSort.lean](examples/basics/examples/basics/InsertionSort.lean) |
+| [Staying within bounds](https://notebooks.gimlelabs.com/basics/ScalarDecay.html) | [ScalarDecay.lean](examples/linear-systems/examples/basics/ScalarDecay.lean) |
 
-The first three examples use Lean alone. ScalarDecay uses Mathlib and leaves
-one deliberately false claim admitted to show how it appears in the reader.
+The first three notebooks share the [Basics project](examples/basics/) and use Lean alone.
+ScalarDecay leaves one deliberately false claim unproved to show how it appears in the reader.
 
 ## Linear systems
 
-| Notebook | Lean file | Project |
-| --- | --- | --- |
-| [Two ways to get Fibonacci](https://notebooks.gimlelabs.com/circuits/LinearCircuitFibonacci.html) | [LinearCircuitFibonacci.lean](examples/linear-systems/examples/circuits/LinearCircuitFibonacci.lean) | [Linear systems](examples/linear-systems/) |
-| [Comparing Jordan chains](https://notebooks.gimlelabs.com/circuits/LinearCircuitJordan.html) | [LinearCircuitJordan.lean](examples/linear-systems/examples/circuits/LinearCircuitJordan.lean) | [Linear systems](examples/linear-systems/) |
+These two notebooks and ScalarDecay share the [Linear systems project](examples/linear-systems/).
+
+| Notebook | Lean file |
+| --- | --- |
+| [Two ways to get Fibonacci](https://notebooks.gimlelabs.com/circuits/LinearCircuitFibonacci.html) | [LinearCircuitFibonacci.lean](examples/linear-systems/examples/circuits/LinearCircuitFibonacci.lean) |
+| [Comparing Jordan chains](https://notebooks.gimlelabs.com/circuits/LinearCircuitJordan.html) | [LinearCircuitJordan.lean](examples/linear-systems/examples/circuits/LinearCircuitJordan.lean) |
 
 ## Biochemical systems
 
@@ -37,16 +36,16 @@ Each notebook builds independently. [How the projects share proofs](research/bio
 
 ## Navier–Stokes
 
-The five notebooks share a [periodic flow library](research/navier-stokes/README.md).
+The five notebooks share the [Periodic flow project](research/navier-stokes/).
 Global regularity for arbitrary smooth data in three dimensions remains open.
 
-| Notebook | Lean file | Project | Research Note |
-| --- | --- | --- | --- |
-| [Large flows that stay smooth](https://notebooks.gimlelabs.com/navier-stokes/ThreeWavesNotebook.html) | [ThreeWavesNotebook.lean](research/navier-stokes/PeriodicFlow/ThreeWavesNotebook.lean) | [Periodic flow](research/navier-stokes/) | [Read note](https://gimlelabs.com/research-notes/three-waves/) |
-| [How many corrections does a proof need?](https://notebooks.gimlelabs.com/navier-stokes/OrderGapNotebook.html) | [OrderGapNotebook.lean](research/navier-stokes/PeriodicFlow/OrderGapNotebook.lean) | [Periodic flow](research/navier-stokes/) | [Read note](https://gimlelabs.com/research-notes/verification-orders/) |
-| [A necessary condition for blowup](https://notebooks.gimlelabs.com/navier-stokes/TransferRatioNotebook.html) | [TransferRatioNotebook.lean](research/navier-stokes/PeriodicFlow/TransferRatioNotebook.lean) | [Periodic flow](research/navier-stokes/) | [Read note](https://gimlelabs.com/research-notes/transfer-ratio/) |
-| [A staircase through Fourier space](https://notebooks.gimlelabs.com/navier-stokes/OctaveStaircaseNotebook.html) | [OctaveStaircaseNotebook.lean](research/navier-stokes/PeriodicFlow/OctaveStaircaseNotebook.lean) | [Periodic flow](research/navier-stokes/) | [Read note](https://gimlelabs.com/research-notes/octave-staircase/) |
-| [How many outputs can one Fourier mode feed?](https://notebooks.gimlelabs.com/navier-stokes/CrowdedTransfersNotebook.html) | [CrowdedTransfersNotebook.lean](research/navier-stokes/PeriodicFlow/CrowdedTransfersNotebook.lean) | [Periodic flow](research/navier-stokes/) | [Read note](https://gimlelabs.com/research-notes/crowded-transfers/) |
+| Notebook | Lean file | Research Note |
+| --- | --- | --- |
+| [Large flows that stay smooth](https://notebooks.gimlelabs.com/navier-stokes/ThreeWavesNotebook.html) | [ThreeWavesNotebook.lean](research/navier-stokes/PeriodicFlow/ThreeWavesNotebook.lean) | [Read note](https://gimlelabs.com/research-notes/three-waves/) |
+| [How many corrections does a proof need?](https://notebooks.gimlelabs.com/navier-stokes/OrderGapNotebook.html) | [OrderGapNotebook.lean](research/navier-stokes/PeriodicFlow/OrderGapNotebook.lean) | [Read note](https://gimlelabs.com/research-notes/verification-orders/) |
+| [A necessary condition for blowup](https://notebooks.gimlelabs.com/navier-stokes/TransferRatioNotebook.html) | [TransferRatioNotebook.lean](research/navier-stokes/PeriodicFlow/TransferRatioNotebook.lean) | [Read note](https://gimlelabs.com/research-notes/transfer-ratio/) |
+| [A staircase through Fourier space](https://notebooks.gimlelabs.com/navier-stokes/OctaveStaircaseNotebook.html) | [OctaveStaircaseNotebook.lean](research/navier-stokes/PeriodicFlow/OctaveStaircaseNotebook.lean) | [Read note](https://gimlelabs.com/research-notes/octave-staircase/) |
+| [How many outputs can one Fourier mode feed?](https://notebooks.gimlelabs.com/navier-stokes/CrowdedTransfersNotebook.html) | [CrowdedTransfersNotebook.lean](research/navier-stokes/PeriodicFlow/CrowdedTransfersNotebook.lean) | [Read note](https://gimlelabs.com/research-notes/crowded-transfers/) |
 
 ## Orbital mechanics
 
@@ -71,7 +70,8 @@ groups the paper and Lean arguments into reading routes.
 ## Checking a notebook
 
 Open the linked project folder in VS Code with Lean installed through Elan.
-Each project pins Lean 4.36.0 and builds independently of [Glitnir](https://glitnir.gimlelabs.com/).
+Each project pins Lean 4.36.0 and its dependencies. The project README gives
+the build commands. The proofs compile independently of [Glitnir](https://glitnir.gimlelabs.com/).
 For example, to check the three dependency-free notebooks from this checkout, run
 
 ```sh
@@ -79,11 +79,11 @@ cd examples/basics
 lake build
 ```
 
-For projects with dependencies, follow the project README. To view the prose
-and saved results in VS Code, install [Glitnir Notebooks](https://marketplace.visualstudio.com/items?itemName=gimle.glitnirvs).
-The gallery links to the source revision used for its export. Each [Research Note](https://gimlelabs.com/research-notes/)
-reader links to the exact Lean file and project used for that edition, so older
-links can show an earlier folder layout.
+To view the prose and saved results in VS Code, install [Glitnir Notebooks](https://marketplace.visualstudio.com/items?itemName=gimle.glitnirvs).
+
+In a [Research Note](https://gimlelabs.com/research-notes/) reader, **Lean project**
+opens the current project on `main`. **Lean file** opens the exact source used
+for the saved checks. Use that file’s commit to reproduce the published edition.
 
 See [gallery and verification instructions](AGENTS.md) and
 [Glitnir’s coding agent setup](https://github.com/gimlelabs/glitnir/blob/main/docs/guide.md#coding-agents).

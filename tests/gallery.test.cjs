@@ -417,7 +417,7 @@ test('the missing bit reader wraps the exact Lean statement even without a let b
   } finally { dom.window.close(); }
 });
 
-test('the portable research reader links the shared Lake project and source at the same revision', () => {
+test('the portable research reader links the current Lake project and the checked source revision', () => {
   const {portableReader} = require('../scripts/gallery/research.cjs');
   const revision = 'a'.repeat(40);
   const html = 'navier-stokes/ThreeWavesNotebook.html';
@@ -426,7 +426,7 @@ test('the portable research reader links the shared Lake project and source at t
   const page = `<html><head></head><body><nav class="gallery-nav"><a class="gallery-back" href="../index.html" aria-label="Back to notebook gallery"><span>Notebooks</span></a><a href="https://gimlelabs.com/research-notes/three-waves/">Research note</a><a href="${source_url}"><span>GitHub ↗</span></a></nav><summary>Saved check · 6 proofs passed</summary><p class="snapshot">source SHA-256 abc</p></body></html>`;
   const portable = portableReader(page, entry, revision);
   assert.ok(portable.includes('name="robots" content="noindex"'));
-  assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/${revision}/research/navier-stokes">Lean project</a>`));
+  assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/main/research/navier-stokes">Lean project</a>`));
   assert.ok(!portable.includes('.zip'));
   assert.ok(portable.includes('href="https://gimlelabs.com/research-notes/three-waves/"'));
   assert.ok(portable.includes(source_url));
@@ -438,7 +438,7 @@ test('the portable research reader links the shared Lake project and source at t
   assert.throws(() => portableReader(page, {...entry, claims: 7}, revision));
 });
 
-test('orbital mechanics publishes one checked stellar wind reader with its pinned project', () => {
+test('orbital mechanics publishes one checked stellar wind reader with its current project', () => {
   const {portableReader, readerPages} = require('../scripts/gallery/research.cjs');
   const revision = 'd'.repeat(40);
   const html = 'orbital-mechanics/StellarWindNotebook.html';
@@ -460,7 +460,7 @@ test('orbital mechanics publishes one checked stellar wind reader with its pinne
     const portable = portableReader(page, entry, revision);
     const note = 'https://gimlelabs.com/research-notes/stellar-wind/';
     assert.ok(portable.includes('href="' + note + '"'));
-    assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/${revision}/research/orbital-mechanics/stellar-wind">Lean project</a>`));
+    assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/main/research/orbital-mechanics/stellar-wind">Lean project</a>`));
     assert.ok(!portable.includes('.zip'));
     assert.ok(portable.includes('href="' + source_url + '"'));
     assert.throws(() => portableReader(page, {...entry, claims: 7}, revision));
@@ -497,13 +497,13 @@ test('the biochemical result links the exact source, research note and standalon
     const portable = portableReader(page, entry, revision);
     const note = 'https://gimlelabs.com/research-notes/saif-resources/';
     assert.ok(portable.includes('href="' + note + '"'));
-    assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/${revision}/research/biochemical-systems/saif-resources">Lean project</a>`));
+    assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/main/research/biochemical-systems/saif-resources">Lean project</a>`));
     assert.ok(portable.includes('href="' + source_url + '"'));
     assert.throws(() => portableReader(page, {...entry, source_url: source_url.replace('biochemical-systems/', 'research/')}, revision));
   } finally { index.window.close(); dom.window.close(); }
 });
 
-test('each biochemical notebook links to its own pinned Lean project', () => {
+test('each biochemical notebook links to its own current Lean project', () => {
   const {portableReader, readerPages, RESEARCH} = require('../scripts/gallery/research.cjs');
   const revision = 'a'.repeat(40);
   const projects = [
@@ -538,7 +538,7 @@ test('each biochemical notebook links to its own pinned Lean project', () => {
       const note = 'https://gimlelabs.com/research-notes/' + slug + '/';
       const links = JSDOM.fragment(html).querySelectorAll('.gallery-nav a');
       assert.deepEqual([...links].map(a => a.href), [
-        note, `https://github.com/arnovich/glitnir-notebooks/tree/${revision}/research/biochemical-systems/${slug}`, entry.source_url,
+        note, `https://github.com/arnovich/glitnir-notebooks/tree/main/research/biochemical-systems/${slug}`, entry.source_url,
       ]);
       assert.equal(links[1].textContent, 'Lean project');
       assert.equal(links[2].textContent, 'Lean file ↗');
@@ -581,7 +581,8 @@ test('stack the five palmitoyl-CoA displays without changing any symbol', () => 
 test('the catalogue pairs every gallery route with its Lean file and project guide', () => {
   const {RESEARCH} = require('../scripts/gallery/research.cjs');
   const root = path.join(__dirname, '..');
-  const catalogue = readFileSync(path.join(root, 'README.md'), 'utf8').split('\n');
+  const readme = readFileSync(path.join(root, 'README.md'), 'utf8');
+  const catalogue = readme.split('\n');
   const projects = {
     'examples/basics': ['examples/basics/Parity', 'examples/basics/Starter', 'examples/basics/InsertionSort'],
     'examples/linear-systems': ['examples/basics/ScalarDecay', 'examples/circuits/LinearCircuitFibonacci', 'examples/circuits/LinearCircuitJordan'],
@@ -589,9 +590,15 @@ test('the catalogue pairs every gallery route with its Lean file and project gui
   function checkRow(route, source, project) {
     const rows = catalogue.filter(line => line.includes('(https://notebooks.gimlelabs.com/' + route + ')'));
     assert.equal(rows.length, 1, route);
-    for (const file of [source, project + '/']) {
-      assert.ok(rows[0].includes('](' + file + ')'), file);
-      assert.ok(readFileSync(path.join(root, file.endsWith('/') ? file + 'README.md' : file)).length);
+    assert.ok(rows[0].includes('](' + source + ')'), source);
+    assert.ok(readFileSync(path.join(root, source)).length);
+    assert.ok(readFileSync(path.join(root, project, 'README.md')).length);
+    const link = '](' + project + '/)';
+    if (project === 'research/navier-stokes' || project.startsWith('examples/')) {
+      assert.equal(readme.split(link).length - 1, 1, project);
+      assert.ok(!rows[0].includes(link), route);
+    } else {
+      assert.ok(rows[0].includes(link), project);
     }
   }
   for (const [project, files] of Object.entries(projects)) {
@@ -606,5 +613,17 @@ test('the catalogue pairs every gallery route with its Lean file and project gui
     const source = 'walkthroughs/' + name + '/' + stem;
     assert.ok(catalogue.some(line => line.includes('(https://notebooks.gimlelabs.com/' + source + '.html)') &&
       line.includes('](' + source + '.lean)') && line.includes('](https://notebooks.gimlelabs.com/' + path.dirname(source) + '/map.html)')));
+  }
+});
+
+test('saved readers pair current project folders with immutable Lean file links', () => {
+  const {RESEARCH} = require('../scripts/gallery/research.cjs');
+  for (const [route, {folder}] of Object.entries(RESEARCH)) {
+    const project = folder || 'research/navier-stokes';
+    const file = path.basename(route);
+    const reader = readFileSync(path.join(__dirname, '..', project, 'html', file), 'utf8');
+    assert.ok(reader.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/main/${project}">Lean project</a>`), route);
+    const pinned = reader.match(/glitnir-notebooks\/blob\/[0-9a-f]{40}\/[^"]+\.lean"/);
+    assert.ok(pinned?.[0].endsWith('/' + file.replace('.html', '.lean"')), route);
   }
 });

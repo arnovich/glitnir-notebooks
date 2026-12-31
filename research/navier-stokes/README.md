@@ -58,6 +58,6 @@ node scripts/gallery/research.cjs .gallery-cache/flow
 
 The last step writes the portable readers to `research/navier-stokes/html/`. Each links to
 its Research Note, the shared Lean project and the notebook’s source file.
-Both GitHub links use the same commit. Review the saved status, equations,
-claim graph and full source in each reader before publishing. Exporting alone
-does not rerun Lean.
+The project link follows `main` and the file link stays at the exported revision.
+Review the saved status, equations, claim graph and full source in each reader
+before publishing. Exporting alone does not rerun Lean.
