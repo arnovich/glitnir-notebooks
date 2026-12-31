@@ -79,7 +79,7 @@
   <p>Use \(x=8Y-4\), \(t=s/8\) and \(q=64F-16\). The initial state becomes \(-1\), the basin boundary becomes 1 and zero flow occurs at 4. For \(x\le4\) the scaled equation is \(x'=x^2+q\). Above 4 it is \(x'=32-x^2+q\).</p>
   <p>On a constant forward leg with \(q=v^2\), the clock</p>
   <div class="equation">\[L_v(x)=\frac{\arctan(x/v)}{v}\]</div>
-  <p>advances at unit speed. To find the next state, add the duration to the clock and invert it. The low and high levels use \(v=1/2\) and \(v=1\). Combining adjacent equal intervals gives three legs in each row. The two calculations in <a href="https://github.com/arnovich/glitnir-notebooks/blob/main/research/ocean-circulation/same-freshwater/SaltPulse/Example.lean">SaltPulse/Example.lean</a> give the following states, in the same order as the diagram.</p>
+  <p>advances at unit speed. To find the next state, add the duration to the clock and invert it. The low and high levels use \(v=1/2\) and \(v=1\). Combining adjacent equal intervals gives three legs in each row. The two calculations in <a href="https://github.com/gimlelabs/glitnir-notebooks/blob/main/research/ocean-circulation/same-freshwater/SaltPulse/Example.lean">SaltPulse/Example.lean</a> give the following states, in the same order as the diagram.</p>
   <div class="equation">\[\begin{gathered}
   -1\to-3/8\to23/36\to32/13,\\
   -1\to-1/3\to3/17\to23/31.

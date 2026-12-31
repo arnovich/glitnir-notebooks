@@ -462,12 +462,12 @@ test('the portable research reader links the current Lake project and the checke
   const {portableReader} = require('../scripts/gallery/research.cjs');
   const revision = 'a'.repeat(40);
   const html = 'navier-stokes/ThreeWavesNotebook.html';
-  const source_url = `https://github.com/arnovich/glitnir-notebooks/blob/${revision}/research/navier-stokes/PeriodicFlow/ThreeWavesNotebook.lean`;
+  const source_url = `https://github.com/gimlelabs/glitnir-notebooks/blob/${revision}/research/navier-stokes/PeriodicFlow/ThreeWavesNotebook.lean`;
   const entry = {html, source_url, source_sha256: 'abc', claims: 6};
   const page = `<html><head></head><body><nav class="gallery-nav"><a class="gallery-back" href="../discoveries/three-waves/index.html" aria-label="Back to discovery"><span>Back to discovery</span></a><a class="gallery-source" href="${source_url}"><span>GitHub ↗</span></a></nav><summary>Saved check · 6 proofs passed</summary><p class="snapshot">source SHA-256 abc</p></body></html>`;
   const portable = portableReader(page, entry, revision);
   assert.ok(portable.includes('name="robots" content="noindex"'));
-  assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/main/research/navier-stokes">Lean project</a>`));
+  assert.ok(portable.includes(`href="https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/navier-stokes">Lean project</a>`));
   assert.ok(!portable.includes('.zip'));
   assert.ok(portable.includes('href="https://notebooks.gimlelabs.com/discoveries/three-waves/"'));
   assert.ok(portable.includes(source_url));
@@ -484,9 +484,9 @@ test('control theory publishes the stronger link reader with its current project
   const revision = 'd'.repeat(40);
   const html = 'control-theory/UnequalNotebook.html';
   const file = 'UnequalNotebook.lean';
-  const source_url = `https://github.com/arnovich/glitnir-notebooks/blob/${revision}/research/control-theory/a-stronger-link/${file}`;
+  const source_url = `https://github.com/gimlelabs/glitnir-notebooks/blob/${revision}/research/control-theory/a-stronger-link/${file}`;
   const entry = {html, source_url, source_sha256: 'abc', claims: 5, snapshot: {file}};
-  const index = new JSDOM(galleryIndex({repository: 'arnovich/glitnir-notebooks', revision}, [entry]));
+  const index = new JSDOM(galleryIndex({repository: 'gimlelabs/glitnir-notebooks', revision}, [entry]));
   const dom = new JSDOM('<div class="app"></div><summary>Saved check · 5 proofs passed</summary><p>source SHA-256 abc</p>');
   try {
     assert.deepEqual(readerPages('a-stronger-link'), [html]);
@@ -501,7 +501,7 @@ test('control theory publishes the stronger link reader with its current project
     const portable = portableReader(page, entry, revision);
     const note = 'https://notebooks.gimlelabs.com/discoveries/a-stronger-link/';
     assert.ok(portable.includes('href="' + note + '"'));
-    assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/main/research/control-theory/a-stronger-link">Lean project</a>`));
+    assert.ok(portable.includes(`href="https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/control-theory/a-stronger-link">Lean project</a>`));
     assert.ok(!portable.includes('.zip'));
     assert.ok(portable.includes('href="' + source_url + '"'));
     assert.throws(() => portableReader(page, {...entry, claims: 7}, revision));
@@ -514,9 +514,9 @@ test('control theory publishes the next mode reader with its current project', (
   const revision = 'd'.repeat(40);
   const html = 'control-theory/SilentMoveNotebook.html';
   const file = 'SilentMoveNotebook.lean';
-  const source_url = `https://github.com/arnovich/glitnir-notebooks/blob/${revision}/research/control-theory/the-next-mode/${file}`;
+  const source_url = `https://github.com/gimlelabs/glitnir-notebooks/blob/${revision}/research/control-theory/the-next-mode/${file}`;
   const entry = {html, source_url, source_sha256: 'abc', claims: 14, snapshot: {file}};
-  const index = new JSDOM(galleryIndex({repository: 'arnovich/glitnir-notebooks', revision}, [entry]));
+  const index = new JSDOM(galleryIndex({repository: 'gimlelabs/glitnir-notebooks', revision}, [entry]));
   const dom = new JSDOM('<div class="app"></div><summary>Saved check · 14 proofs passed</summary><p>source SHA-256 abc</p>');
   try {
     assert.deepEqual(readerPages('the-next-mode'), [html]);
@@ -531,7 +531,7 @@ test('control theory publishes the next mode reader with its current project', (
     const portable = portableReader(page, entry, revision);
     const note = 'https://notebooks.gimlelabs.com/discoveries/the-next-mode/';
     assert.ok(portable.includes('href="' + note + '"'));
-    assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/main/research/control-theory/the-next-mode">Lean project</a>`));
+    assert.ok(portable.includes(`href="https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/control-theory/the-next-mode">Lean project</a>`));
     assert.ok(!portable.includes('.zip'));
     assert.ok(portable.includes('href="' + source_url + '"'));
     assert.throws(() => portableReader(page, {...entry, claims: 7}, revision));
@@ -555,9 +555,9 @@ test('ocean circulation publishes the same freshwater reader with its current pr
   const revision = 'd'.repeat(40);
   const html = 'ocean-circulation/SaltNotebook.html';
   const file = 'SaltNotebook.lean';
-  const source_url = `https://github.com/arnovich/glitnir-notebooks/blob/${revision}/research/ocean-circulation/same-freshwater/${file}`;
+  const source_url = `https://github.com/gimlelabs/glitnir-notebooks/blob/${revision}/research/ocean-circulation/same-freshwater/${file}`;
   const entry = {html, source_url, source_sha256: 'abc', claims: 9, snapshot: {file}};
-  const index = new JSDOM(galleryIndex({repository: 'arnovich/glitnir-notebooks', revision}, [entry]));
+  const index = new JSDOM(galleryIndex({repository: 'gimlelabs/glitnir-notebooks', revision}, [entry]));
   const dom = new JSDOM('<div class="app"></div><summary>Saved check · 9 proofs passed</summary><p>source SHA-256 abc</p>');
   try {
     assert.deepEqual(readerPages('same-freshwater'), [html]);
@@ -572,7 +572,7 @@ test('ocean circulation publishes the same freshwater reader with its current pr
     const portable = portableReader(page, entry, revision);
     const note = 'https://notebooks.gimlelabs.com/discoveries/same-freshwater/';
     assert.ok(portable.includes('href="' + note + '"'));
-    assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/main/research/ocean-circulation/same-freshwater">Lean project</a>`));
+    assert.ok(portable.includes(`href="https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/ocean-circulation/same-freshwater">Lean project</a>`));
     assert.ok(!portable.includes('.zip'));
     assert.ok(portable.includes('href="' + source_url + '"'));
     assert.throws(() => portableReader(page, {...entry, claims: 7}, revision));
@@ -585,9 +585,9 @@ test('stochastic systems connects the checked first-exit proof with its note', (
   const revision = 'd'.repeat(40);
   const html = 'stochastic-systems/FirstExitNotebook.html';
   const file = 'FirstExitNotebook.lean';
-  const source_url = `https://github.com/arnovich/glitnir-notebooks/blob/${revision}/research/stochastic-systems/stopping-the-cubic/${file}`;
+  const source_url = `https://github.com/gimlelabs/glitnir-notebooks/blob/${revision}/research/stochastic-systems/stopping-the-cubic/${file}`;
   const entry = {html, source_url, source_sha256: 'abc', claims: 8, snapshot: {file}};
-  const index = new JSDOM(galleryIndex({repository: 'arnovich/glitnir-notebooks', revision}, [entry]));
+  const index = new JSDOM(galleryIndex({repository: 'gimlelabs/glitnir-notebooks', revision}, [entry]));
   const dom = new JSDOM('<div class="app"></div><summary>Saved check · 8 proofs passed</summary><p>source SHA-256 abc</p>');
   try {
     assert.deepEqual(readerPages('stopping-the-cubic'), [html]);
@@ -602,7 +602,7 @@ test('stochastic systems connects the checked first-exit proof with its note', (
     const portable = portableReader(page, entry, revision);
     const note = 'https://notebooks.gimlelabs.com/discoveries/stopping-the-cubic/';
     assert.ok(portable.includes('href="' + note + '"'));
-    assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/main/research/stochastic-systems/stopping-the-cubic">Lean project</a>`));
+    assert.ok(portable.includes(`href="https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/stochastic-systems/stopping-the-cubic">Lean project</a>`));
     assert.ok(!portable.includes('.zip'));
     assert.ok(portable.includes('href="' + source_url + '"'));
     assert.throws(() => portableReader(page, {...entry, claims: 7}, revision));
@@ -615,9 +615,9 @@ test('orbital mechanics publishes one checked full period reader with its curren
   const revision = 'd'.repeat(40);
   const html = 'orbital-mechanics/FullOrbitNotebook.html';
   const file = 'FullOrbitNotebook.lean';
-  const source_url = `https://github.com/arnovich/glitnir-notebooks/blob/${revision}/research/orbital-mechanics/full-orbit/${file}`;
+  const source_url = `https://github.com/gimlelabs/glitnir-notebooks/blob/${revision}/research/orbital-mechanics/full-orbit/${file}`;
   const entry = {html, source_url, source_sha256: 'abc', claims: 8, snapshot: {file}};
-  const index = new JSDOM(galleryIndex({repository: 'arnovich/glitnir-notebooks', revision}, [entry]));
+  const index = new JSDOM(galleryIndex({repository: 'gimlelabs/glitnir-notebooks', revision}, [entry]));
   const dom = new JSDOM('<div class="app"></div><summary>Saved check · 8 proofs passed</summary><p>source SHA-256 abc</p>');
   try {
     assert.deepEqual(readerPages('full-orbit'), [html]);
@@ -632,7 +632,7 @@ test('orbital mechanics publishes one checked full period reader with its curren
     const portable = portableReader(page, entry, revision);
     const note = 'https://notebooks.gimlelabs.com/discoveries/full-orbit/';
     assert.ok(portable.includes('href="' + note + '"'));
-    assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/main/research/orbital-mechanics/full-orbit">Lean project</a>`));
+    assert.ok(portable.includes(`href="https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/orbital-mechanics/full-orbit">Lean project</a>`));
     assert.ok(!portable.includes('.zip'));
     assert.ok(portable.includes('href="' + source_url + '"'));
     assert.throws(() => portableReader(page, {...entry, claims: 7}, revision));
@@ -645,9 +645,9 @@ test('orbital mechanics publishes one checked stellar wind reader with its curre
   const revision = 'd'.repeat(40);
   const html = 'orbital-mechanics/StellarWindNotebook.html';
   const file = 'StellarWindNotebook.lean';
-  const source_url = `https://github.com/arnovich/glitnir-notebooks/blob/${revision}/research/orbital-mechanics/stellar-wind/${file}`;
+  const source_url = `https://github.com/gimlelabs/glitnir-notebooks/blob/${revision}/research/orbital-mechanics/stellar-wind/${file}`;
   const entry = {html, source_url, source_sha256: 'abc', claims: 8, snapshot: {file}};
-  const index = new JSDOM(galleryIndex({repository: 'arnovich/glitnir-notebooks', revision}, [entry]));
+  const index = new JSDOM(galleryIndex({repository: 'gimlelabs/glitnir-notebooks', revision}, [entry]));
   const dom = new JSDOM('<div class="app"></div><summary>Saved check · 8 proofs passed</summary><p>source SHA-256 abc</p>');
   try {
     assert.deepEqual(readerPages('stellar-wind'), [html]);
@@ -662,7 +662,7 @@ test('orbital mechanics publishes one checked stellar wind reader with its curre
     const portable = portableReader(page, entry, revision);
     const note = 'https://notebooks.gimlelabs.com/discoveries/stellar-wind/';
     assert.ok(portable.includes('href="' + note + '"'));
-    assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/main/research/orbital-mechanics/stellar-wind">Lean project</a>`));
+    assert.ok(portable.includes(`href="https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/orbital-mechanics/stellar-wind">Lean project</a>`));
     assert.ok(!portable.includes('.zip'));
     assert.ok(portable.includes('href="' + source_url + '"'));
     assert.throws(() => portableReader(page, {...entry, claims: 7}, revision));
@@ -722,9 +722,9 @@ test('the biochemical result links the exact source, research note and standalon
   const revision = 'a'.repeat(40);
   const html = 'biochemical/SAIFResources.html';
   const file = 'SAIFResources.lean';
-  const source_url = `https://github.com/arnovich/glitnir-notebooks/blob/${revision}/research/biochemical-systems/saif-resources/${file}`;
+  const source_url = `https://github.com/gimlelabs/glitnir-notebooks/blob/${revision}/research/biochemical-systems/saif-resources/${file}`;
   const entry = {html, source_url, source_sha256: 'abc', claims: 6, snapshot: {file}};
-  const index = new JSDOM(galleryIndex({repository: 'arnovich/glitnir-notebooks', revision}, [entry]));
+  const index = new JSDOM(galleryIndex({repository: 'gimlelabs/glitnir-notebooks', revision}, [entry]));
   const dom = new JSDOM('<div class="app"></div><summary>Saved check · 6 proofs passed</summary><p>source SHA-256 abc</p>');
   try {
     const topic = index.window.document.querySelector('#biochemical');
@@ -736,7 +736,7 @@ test('the biochemical result links the exact source, research note and standalon
     const portable = portableReader(page, entry, revision);
     const note = 'https://notebooks.gimlelabs.com/discoveries/saif-resources/';
     assert.ok(portable.includes('href="' + note + '"'));
-    assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/main/research/biochemical-systems/saif-resources">Lean project</a>`));
+    assert.ok(portable.includes(`href="https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/biochemical-systems/saif-resources">Lean project</a>`));
     assert.ok(portable.includes('href="' + source_url + '"'));
     assert.throws(() => portableReader(page, {...entry, source_url: source_url.replace('biochemical-systems/', 'research/')}, revision));
   } finally { index.window.close(); dom.window.close(); }
@@ -756,12 +756,12 @@ test('each biochemical notebook links to its own current Lean project', () => {
   ];
   const entries = projects.map(([, stem, slug]) => ({
     html: 'biochemical/' + stem + '.html',
-    source_url: `https://github.com/arnovich/glitnir-notebooks/blob/${revision}/research/biochemical-systems/${slug}/${stem}.lean`,
+    source_url: `https://github.com/gimlelabs/glitnir-notebooks/blob/${revision}/research/biochemical-systems/${slug}/${stem}.lean`,
     snapshot: {file: stem + '.lean'},
     source_sha256: 'abc',
     claims: 2,
   }));
-  const index = new JSDOM(galleryIndex({repository: 'arnovich/glitnir-notebooks', revision}, entries));
+  const index = new JSDOM(galleryIndex({repository: 'gimlelabs/glitnir-notebooks', revision}, entries));
   try {
     const links = [...index.window.document.querySelectorAll('#biochemical li .notebook-title')];
     assert.deepEqual(links.map(a => a.getAttribute('href')).sort(), entries.map(e => e.html).sort());
@@ -783,7 +783,7 @@ test('each biochemical notebook links to its own current Lean project', () => {
       const note = 'https://notebooks.gimlelabs.com/discoveries/' + slug + '/';
       const links = JSDOM.fragment(html).querySelectorAll('.gallery-nav a');
       assert.deepEqual([...links].map(a => a.href), [
-        note, `https://github.com/arnovich/glitnir-notebooks/tree/main/research/biochemical-systems/${slug}`, entry.source_url,
+        note, `https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/biochemical-systems/${slug}`, entry.source_url,
       ]);
       assert.equal(links[1].textContent, 'Lean project');
       assert.equal(links[2].textContent, 'Lean file ↗');
@@ -898,8 +898,9 @@ test('saved readers pair current project folders with immutable Lean file links'
     const project = folder || 'research/navier-stokes';
     const file = path.basename(route);
     const reader = readFileSync(path.join(__dirname, '..', project, 'html', file), 'utf8');
-    assert.ok(reader.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/main/${project}">Lean project</a>`), route);
-    const pinned = reader.match(/glitnir-notebooks\/blob\/[0-9a-f]{40}\/[^"]+\.lean"/);
+    assert.ok(reader.includes(`href="https://github.com/gimlelabs/glitnir-notebooks/tree/main/${project}">Lean project</a>`), route);
+    assert.ok(reader.includes(`href="https://notebooks.gimlelabs.com/discoveries/${RESEARCH[route].slug}/"`), route);
+    const pinned = reader.match(/github\.com\/gimlelabs\/glitnir-notebooks\/blob\/[0-9a-f]{40}\/[^"]+\.lean"/);
     assert.ok(pinned?.[0].endsWith('/' + file.replace('.html', '.lean"')), route);
   }
 });
