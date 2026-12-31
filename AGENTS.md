@@ -1,6 +1,6 @@
 # Public Glitnir notebooks
 
-This repository contains twenty-four saved notebooks and two unchecked walkthroughs.
+This repository contains twenty-six saved notebooks and two unchecked walkthroughs.
 Keep proprietary examples, certificates, provider packages and their saved
 results in the private notebook repository. Do not copy them into this
 repository, its workflows or release artifacts.
@@ -79,6 +79,20 @@ its 14 claims and release fingerprint. After committing and checking
 the gallery, export the reader with
 `node scripts/gallery/research.cjs .gallery-cache/release the-next-mode`.
 
+The [Switching project](research/control-theory/when-to-switch/README.md)
+uses the same build and audit commands. Run
+`python -m scripts.recheck --no-runs --only SwitchNotebook` and review
+its 7 claims and release fingerprint. After committing and checking
+the gallery, export the reader with
+`node scripts/gallery/research.cjs .gallery-cache/release when-to-switch`.
+
+The [Heavier line project](research/control-theory/the-heavier-line/README.md)
+uses Lean 4.36 and public Atlas. Build it without `--wfail`. Run
+`python -m scripts.recheck --no-runs --only GridNotebook` and review
+its 7 claims and release fingerprint. After committing and checking
+the gallery, export the reader with
+`node scripts/gallery/research.cjs .gallery-cache/release the-heavier-line`.
+
 The [Freshwater pulses project](research/ocean-circulation/same-freshwater/README.md)
 uses the same build and audit commands. Run
 `python -m scripts.recheck --no-runs --only SaltNotebook` and review
@@ -89,7 +103,7 @@ the gallery, export the reader with
 The [first exit project](research/stochastic-systems/stopping-the-cubic/README.md)
 uses Lean 4.36 and public Atlas. Build and audit it, then use
 `python -m scripts.recheck --no-runs --only FirstExitNotebook` from the root.
-Review the eight claims and release fingerprint. Commit the sources and
+Review the eleven claims and release fingerprint. Commit the sources and
 record before exporting the gallery. Refresh just its portable reader with
 `node scripts/gallery/research.cjs .gallery-cache/release stopping-the-cubic`.
 
@@ -126,7 +140,7 @@ python3 scripts/check_bundles.py
 npm test
 ```
 
-The `Notebook gallery` workflow builds the public pages from the twenty-four saved
+The `Notebook gallery` workflow builds the public pages from the twenty-six saved
 notebook results and two walkthroughs. It must not fetch private dependencies
 or publish a private source. The gallery's custom domain is
 `notebooks.gimlelabs.com`; keep that domain on the public Pages repository.
@@ -149,7 +163,7 @@ npm run gallery:check -- .gallery-cache/release
 
 Use the Notebook gallery workflow for publication. The older navigation
 workflow and separate Notebook recheck workflow remain paused. Keep the
-Lean projects free of the retired private extension and its artifacts.
+Lean projects free of dependencies beyond Mathlib, Atlas and theirs.
 
 For notebook authoring and rechecking, use Glitnir's `glitnir-notebooks` skill
 as described in the README. Preserve source hashes, recorded results and the

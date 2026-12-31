@@ -1,0 +1,19 @@
+name = "when_to_switch"
+version = "1.0.0"
+allowNonModules = true
+defaultTargets = ["SwitchNotebook", "Checks"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Switching"
+globs = ["Switching.*"]
+
+[[lean_lib]]
+name = "SwitchNotebook"
+
+[[lean_lib]]
+name = "Checks"

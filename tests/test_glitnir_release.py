@@ -13,7 +13,7 @@ REPOSITORY = "example/glitnir"
 SUMS = (
     "2d622bdb73f109017e53e5890d40313f35619d0a201509776ff6d4eb9ec7d99f  glitnir-0.1.9.vsix\n"
     "efffd277dbe4dc1eb46e7001534de3159d514d4a99b7e8a836cfd6b7b042b7b5  glitnir-0.1.9-py3-none-any.whl\n"
-    "94a42379281d10b82df91650dc8430c4afe3eb88c051135a512ee799dc1fe058  glitnir_forseti-0.1.9-py3-none-any.whl\n"
+    "94a42379281d10b82df91650dc8430c4afe3eb88c051135a512ee799dc1fe058  glitnir_plugin-0.1.9-py3-none-any.whl\n"
     "43d13a81c978214a1f6d573e4002da5b99f81a678fe0048951b120d90d351fbf  INSTALL.md\n"
 )
 
@@ -104,7 +104,7 @@ class ResolveTest(unittest.TestCase):
         fetch = fake_fetch({"tag_name": "v9.9.9", "draft": False, "prerelease": False})
         tag, text = resolve(REPOSITORY, "v0.1.9", fetch)
         self.assertEqual(tag, "v0.1.9")
-        self.assertNotIn("glitnir_forseti", text)
+        self.assertNotIn("glitnir_plugin", text)
         self.assertEqual(len(fetch.calls), 1)
         self.assertTrue(fetch.calls[0].endswith("/v0.1.9/SHA256SUMS"))
 

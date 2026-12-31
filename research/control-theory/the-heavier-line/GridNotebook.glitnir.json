@@ -1,0 +1,260 @@
+{
+  "claims": [
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "f7caed77ab46814ea00fdde88a25bf94c68c82dd46de4c8c025551c040d64e4e",
+      "end_line": 33,
+      "name": "Upgrade.Notebook.motion",
+      "prefix_sha256": "20606d583ea2614e35aea05fab67fd290d60bbd27a7d733e58efb9eb74a5ecf1",
+      "proposition_sha256": "2492b91a9c0a6836940765317ce95e2c3c89a216b05681df6d872325f849f0da",
+      "start_line": 26,
+      "status": "checked",
+      "type": "\u2200 (k : Upgrade.Lines) (P : Real) (m : Upgrade.Phases) (d : Real) (\u03b8\u2080 \u03c9\u2080 : Upgrade.Phases),\n  Exists fun \u03b8 =>\n    Exists fun \u03c9 =>\n      And (And (Upgrade.Swing k P m d \u03b8 \u03c9) (And (Eq (\u03b8 0) \u03b8\u2080) (Eq (\u03c9 0) \u03c9\u2080)))\n        (\u2200 (\u03b8' \u03c9' : Real \u2192 Upgrade.Phases),\n          Upgrade.Swing k P m d \u03b8' \u03c9' \u2192\n            Eq (\u03b8' 0) \u03b8\u2080 \u2192 Eq (\u03c9' 0) \u03c9\u2080 \u2192 \u2200 (t : Real), GE.ge t 0 \u2192 And (Eq (\u03b8' t) (\u03b8 t)) (Eq (\u03c9' t) (\u03c9 t)))",
+      "type_sha256": "22c71faf93b413770c180f3d320ed9a7aec7e03d6c53bc8a3db0f0c4f85a574d",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Upgrade.Motion",
+          "name": "Upgrade.swing_unique"
+        },
+        {
+          "in_notebook": false,
+          "module": "Upgrade.Motion",
+          "name": "Upgrade.swing_exists"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "bee6c9f805283f84da7add7976ab282cbe08e57193e3f0ff3bd01dd0a4b1f0cf",
+      "end_line": 53,
+      "name": "Upgrade.Notebook.equal_limit",
+      "prefix_sha256": "4823912558da6d5fa7eb7c5e2967bb66b93f3cf7ae21e4405203a8515d140147",
+      "proposition_sha256": "79b9a1a049086f4a6270e65fb7dd65aeb913d3d4408247ed1fbbe18af5dadd3f",
+      "start_line": 51,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "And (Set.instMembership.mem (Upgrade.carried 1) 2) (Set.instMembership.mem (upperBounds (Upgrade.carried 1)) 2)",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "IsGreatest (Upgrade.carried 1) 2",
+      "type_sha256": "ff64a8d8fd45c16a71fb0b590d73d55b09644d1481c0bc4c040f252e6fc96ec7",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Upgrade.Capacity",
+          "name": "Upgrade.balanced_best"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "b9fc3828d421547860ab87b377e0e6e0572201f9c8aadfb5c07c4147aa0358a8",
+      "end_line": 58,
+      "name": "Upgrade.Notebook.any_change",
+      "prefix_sha256": "74e9ba5ce57e9a31da6e20757fef4d0472fb22f8dcc304f0eb3edac21623cad8",
+      "proposition_sha256": "a8a23f7a8d2ad1fc12d763b2a01271d1860a171f5adc5d841a9343884110f0fe",
+      "start_line": 55,
+      "status": "checked",
+      "type": "\u2200 (i : Fin 4) {c : Real},\n  Ne c 1 \u2192 Exists fun M => And (Real.instLT.lt M 2) (IsGreatest (Upgrade.carried (Function.update 1 i c)) M)",
+      "type_sha256": "4fbf514aaee61e094f1459e7d93c4c6549006b2c04935b87b1e45298e3afaf1e",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Upgrade.Capacity",
+          "name": "Upgrade.changed_worse"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "8a9dc5f04d4d4ce88209d9c590ac746aa6f89f4e7ebfc54675e019fee8d215bf",
+      "end_line": 63,
+      "name": "Upgrade.Notebook.heavier_limit",
+      "prefix_sha256": "6ed77dfc1503d9073bc9c08781abc51396c7dc7ffe0e21a605ac44617601fa50",
+      "proposition_sha256": "34ce0bbe081c66ff264c2307e888febfa899f1fe70f1e8d557564dd4a7403e73",
+      "start_line": 60,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 {i : Fin 4} {c : Real},\n  Real.instLE.le 2 c \u2192\n    \u2200 {P : Real}, Set.instMembership.mem (Upgrade.carried (Function.update 1 i c)) P \u2192 Real.instLE.1 P (19 / 10)",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 {i : Fin 4} {c : Real},\n  Real.instLE.le 2 c \u2192\n    \u2200 {P : Real}, Set.instMembership.mem (Upgrade.carried (Function.update 1 i c)) P \u2192 Real.instLE.le P (19 / 10)",
+      "type_sha256": "8bd86d29d6aded770fb65973864b33a369df95b7cbdc43c84a5a9cec534e430d",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Upgrade.Capacity",
+          "name": "Upgrade.doubled_le"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "4f14fd6f8fcd885318c915018f6dc7bd9c6d4d4f3864482986531ac92f9fed4c",
+      "end_line": 80,
+      "name": "Upgrade.Notebook.settles",
+      "prefix_sha256": "77d112cd1cf37c13f576778ce2d14328ee11a1c3409580acbbb04a98b68647cf",
+      "proposition_sha256": "31ce6b410a06f6251bcce532c7ab2db0f69e7aeb69b76ffbcfa316d7b032341c",
+      "start_line": 73,
+      "status": "checked",
+      "type": "\u2200 {P : Real},\n  Real.instLE.le 0 P \u2192\n    Real.instLT.lt P 2 \u2192\n      \u2200 {m : Upgrade.Phases},\n        (\u2200 (j : Fin 4), Real.instLT.lt 0 (m j)) \u2192\n          \u2200 {d : Real},\n            Real.instLT.lt 0 d \u2192\n              Exists fun \u03b4 =>\n                And (GT.gt \u03b4 0)\n                  (\u2200 (\u03b8 \u03c9 : Real \u2192 Upgrade.Phases),\n                    Upgrade.Swing 1 P m d \u03b8 \u03c9 \u2192\n                      (\u2200 (j : Fin 4),\n                          And (Real.instLT.lt (abs (\u03c9 0 j)) \u03b4)\n                            (Real.instLT.lt\n                              (abs (instHSub.hSub (Upgrade.across (\u03b8 0) j) (Real.arcsin (instHDiv.hDiv P 2)))) \u03b4)) \u2192\n                        And (\u2200 (j : Fin 4), Filter.Tendsto (fun t => \u03c9 t j) Filter.atTop (nhds 0))\n                          (\u2200 (j : Fin 4),\n                            Filter.Tendsto (fun t => Upgrade.across (\u03b8 t) j) Filter.atTop\n                              (nhds (Real.arcsin (instHDiv.hDiv P 2)))))",
+      "type_sha256": "d5b511d71f94e07bbe221f2f79aed7720cbf199a7e372fcc9b74e445c46a8e0b",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Upgrade.Motion",
+          "name": "Upgrade.balanced_settles"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "67971e2c2c4c352cf932c82a3cbcecd4b55c6716a80af2bb15759b38f155ca74",
+      "end_line": 92,
+      "name": "Upgrade.Notebook.never",
+      "prefix_sha256": "943c310c995a174694a2465f6c5f1b456f89f19859eac0c86f9422d6ffa23dfe",
+      "proposition_sha256": "95ba9663158cb0d96e0d1b9333a1da90e6cd5c1f1e2fe0ac29d647e347dceedf",
+      "start_line": 89,
+      "status": "checked",
+      "type": "\u2200 {k : Upgrade.Lines} {P : Real},\n  Not (Set.instMembership.mem (Upgrade.carried k) P) \u2192\n    \u2200 {m : Upgrade.Phases},\n      (\u2200 (j : Fin 4), Real.instLT.lt 0 (m j)) \u2192\n        \u2200 {d : Real},\n          Real.instLT.lt 0 d \u2192 \u2200 {\u03b8 \u03c9 : Real \u2192 Upgrade.Phases}, Upgrade.Swing k P m d \u03b8 \u03c9 \u2192 Not (Upgrade.Settles \u03b8)",
+      "type_sha256": "eac0a0e1d031f8de3aae25580e02ce00de779aeceae8fc77a4fdbbe86a9114b0",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Upgrade.Motion",
+          "name": "Upgrade.never_settles"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "fd2be082d0fbd1b01f8bc4ae5f8a31f4a970812210990a712503f102fad92e96",
+      "end_line": 102,
+      "name": "Upgrade.Notebook.paradox",
+      "prefix_sha256": "3c9c2dc8156d7213a5ae9db4475365378fd1594aac332f17c18db149379b5ead",
+      "proposition_sha256": "cb01ad757de00789ed57016ac01001c9eb9de49b05acc3cf17604fad4d3a2070",
+      "start_line": 94,
+      "status": "checked",
+      "type": "\u2200 {P : Real},\n  Real.instLT.lt (19 / 10) P \u2192\n    Real.instLT.lt P 2 \u2192\n      \u2200 {m : Upgrade.Phases},\n        (\u2200 (j : Fin 4), Real.instLT.lt 0 (m j)) \u2192\n          \u2200 {d : Real},\n            Real.instLT.lt 0 d \u2192\n              And\n                (Exists fun \u03b4 =>\n                  And (GT.gt \u03b4 0)\n                    (\u2200 (\u03b8 \u03c9 : Real \u2192 Upgrade.Phases),\n                      Upgrade.Swing 1 P m d \u03b8 \u03c9 \u2192\n                        (\u2200 (j : Fin 4),\n                            And (Real.instLT.lt (abs (\u03c9 0 j)) \u03b4)\n                              (Real.instLT.lt\n                                (abs (instHSub.hSub (Upgrade.across (\u03b8 0) j) (Real.arcsin (instHDiv.hDiv P 2)))) \u03b4)) \u2192\n                          Upgrade.Settles \u03b8))\n                (\u2200 (i : Fin 4) (c : Real),\n                  Real.instLE.le 2 c \u2192\n                    \u2200 (\u03b8 \u03c9 : Real \u2192 Upgrade.Phases),\n                      Upgrade.Swing (Function.update 1 i c) P m d \u03b8 \u03c9 \u2192 Not (Upgrade.Settles \u03b8))",
+      "type_sha256": "b177a73b8d722ce2b6bc50cc1e9041660114115addf87eb0d3239721f967717d",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Upgrade.Motion",
+          "name": "Upgrade.settles_of_across"
+        },
+        {
+          "in_notebook": false,
+          "module": "Upgrade.Motion",
+          "name": "Upgrade.balanced_settles"
+        },
+        {
+          "in_notebook": false,
+          "module": "Upgrade.Motion",
+          "name": "Upgrade.upgrade_breaks"
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "check": "5f562179a55819d1c588988043d9988343431aac4bb4a525900ff948592f4535",
+    "fingerprint": "ca418363d6769e50fdf73fa00ee965603d432a412d10cc79a5c7d8591af5874d"
+  },
+  "format": "glitnir.project-checks/v2",
+  "source_sha256": "aac21f0052699d2367dc94cf88bd0a015ec875540b22591ebc478ab0f61b9f24",
+  "withheld": null
+}

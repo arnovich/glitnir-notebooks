@@ -1,4 +1,6 @@
 import Crossing.CubicNoiseSafety
+import Crossing.ScaleProbability
+import Crossing.ScaleValue
 import MathlibExt.Probability.BrownianMotionExistence
 import MathlibExt.Probability.OrnsteinUhlenbeck
 
@@ -17,9 +19,10 @@ $$
 Start at $X_0=1$. The cubic pulls large values toward zero. The same
 Brownian increment has twice the effect at two as it has at one.
 
-We construct a solution for which the probability of staying strictly
-between zero and four for all future time is at least $15/16$.
-The key is to keep the first reading outside the interval.
+We construct a solution and find the exact probability that it ever
+reaches four. The answer is about one in 27 million. A short argument
+with squares gives a first bound of $1/16$ along the way. Both arguments
+keep the first reading outside the interval.
 
 ## One step of the numerical model
 
@@ -80,7 +83,7 @@ theorem crossing_trace :
     change (pair p (d 1)).2 = 5
     rw [hs, hp]
 
-/-! ## A bound for all the readings
+/-! ## A first bound for all the readings
 
 Take independent Gaussian inputs with mean zero and variance $h$.
 Choose an inner radius $0<r\le4$. Before reaching it, put
@@ -215,18 +218,76 @@ theorem continuous_safety {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     P {ω | ∃ t ≤ T, 4 ≤ |cubicNoise B t ω|} ≤ ENNReal.ofReal (1 / (4 : ℝ) ^ 2) :=
   cubic_noise_safety hB T (by norm_num)
 
+/-! ## What does the square miss?
+
+The square never increases on average. Near four it falls steeply, so
+the bound $1/16$ gives away almost everything. We want a function whose
+average stays constant until exit. For this equation it is
+$$
+S(x)=\int_0^x u^2e^{u^2}\,du.
+$$
+Itô's formula gives $S(X)$ the drift $\tfrac12x^2S''(x)-(x+x^3)S'(x)$.
+This is zero for every $x$, as the derivative of $S'$ shows.
+-/
+
+theorem balance (x : ℝ) :
+    HasDerivAt cubicScale (x ^ 2 * Real.exp (x ^ 2)) x ∧
+      ∃ s, HasDerivAt (fun x => x ^ 2 * Real.exp (x ^ 2)) s x ∧
+        x ^ 2 / 2 * s - (x + x ^ 3) * (x ^ 2 * Real.exp (x ^ 2)) = 0 := by
+  refine ⟨cubicScale_hasDerivAt x, (2 * x + 2 * x ^ 3) * Real.exp (x ^ 2), ?_, by ring⟩
+  have h := (hasDerivAt_pow 2 x).fun_mul ((hasDerivAt_pow 2 x).exp)
+  refine h.congr_deriv ?_
+  norm_num
+  ring
+
+/-! ## The exact chance of ever reaching a level
+
+Start at one and take $b>1$. Suppose we stop on reaching $b$. The average
+of $S$ is still $S(1)$. A path that has reached $b$ contributes $S(b)$.
+After a long time every other path is close to zero and contributes almost
+nothing. Only one probability is consistent with this balance.
+$$
+\mathbb P(X\text{ ever reaches }b)=\frac{S(1)}{S(b)}.
+$$
+The proof runs this argument on the split step $S'$ from above. Its
+logarithm moves by a Gaussian amount plus a small drift, so one step
+changes the average of $S$ by at most a constant times $h^{3/2}$. We stop
+the values of $S$ from growing just beyond $b$, which controls the
+overshoot. The total error over $T/h$ steps vanishes with $h$. The split
+path converges to the solution on almost every path, and both the upper
+and the lower bound survive the limit.
+-/
+
+theorem exact_probability {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+    {B : ℝ≥0 → Ω → ℝ} (hB : IsBrownianReal B P) {b : ℝ} (hb : 1 < b) :
+    P {ω | ∃ t, b ≤ cubicNoise B t ω} = ENNReal.ofReal (cubicScale 1 / cubicScale b) :=
+  (cubic_hit_probability hB hb).2
+
+/-! ## How small is it at four?
+
+No numerical integration is needed. Comparing derivatives gives
+$S(1)\le e/2-153/210$ and $S(4)\ge\tfrac{15}{8}e^{16}$, with similar
+bounds on the other side. The ratio lies between one in 29 million and
+one in 26 million. Numerically it is about one in 27.4 million.
+-/
+
+theorem chance_of_four :
+    1 / 29000000 < cubicScale 1 / cubicScale 4 ∧
+      cubicScale 1 / cubicScale 4 < 1 / 26000000 :=
+  cubicScale_ratio_four
+
 /-! ## One event over the whole future
 
-Take the increasing union of crossing events through integer horizons.
-The bound stays at $1/16$. Positivity comes from the explicit formula.
-We now construct the driver as well, giving one solution for which the
-chance of staying strictly between zero and four forever is at least
-$15/16$. This is a lower bound, with no claim of sharpness or uniqueness.
+Crossing events grow with the horizon, so their union has the limiting
+probability. Positivity comes from the explicit formula. We now construct
+the driver as well, giving one solution whose chance of staying strictly
+between zero and four forever is exactly $1-S(1)/S(4)$. That is more than
+$1-1/26{,}000{,}000$. We make no claim that the solution is unique.
 
-For this equation $X\le G$ also suggests a shorter comparison. The
-stopped argument has a different advantage. Its grid estimate can be
-reused with any measurable scalar updates satisfying the local bound.
-A new system still needs a prefix estimate and a convergent reference.
+The first bound needs less. It uses only the size of the coefficients in
+the interval, and its grid estimate applies to any measurable scalar
+updates satisfying the local bound. The exact value needs the function
+$S$, which a new equation would have to supply.
 -/
 
 theorem realized_safety :
@@ -235,7 +296,9 @@ theorem realized_safety :
       (∀ s t, s ≤ t → Indep (MeasurableSpace.comap (fun ω => B t ω - B s ω) inferInstance)
         (F s) μ) ∧ IsDriftDiffusionSolution μ F B (fun y => -y - y ^ 3) id 1 X ∧
       (∀ᵐ ω ∂μ, X 0 ω = 1 ∧ Continuous (fun t => X t ω)) ∧
-      ENNReal.ofReal (15 / 16) ≤ μ {ω | ∀ t, 0 < X t ω ∧ X t ω < 4} := by
+      μ {ω | ∀ t, 0 < X t ω ∧ X t ω < 4} =
+        ENNReal.ofReal (1 - cubicScale 1 / cubicScale 4) ∧
+      ENNReal.ofReal (1 - 1 / 26000000) < μ {ω | ∀ t, 0 < X t ω ∧ X t ω < 4} := by
   obtain ⟨μ, h⟩ := exists_isPreBrownianReal_eval
   have : IsProbabilityMeasure μ := h.isGaussianProcess.isProbabilityMeasure
   obtain ⟨B, hm, hc, _, hB⟩ :=
@@ -243,11 +306,12 @@ theorem realized_safety :
   have ha := adapted_natural_of_measurable hm
   have hi := hB.toIsPreBrownianReal.indep_natural hm
   have hs := solution hB ha hi hc
-  refine ⟨μ, _, B, _, hB, ha, hi, hs, ?_, ?_⟩
+  have hp := cubic_stay_probability hB (b := 4) (by norm_num)
+  refine ⟨μ, _, B, _, hB, ha, hi, hs, ?_, hp, ?_⟩
   · filter_upwards [hB.eval_zero_ae_eq_zero, cubicNoise_continuous hB] with ω hw hcont
     exact ⟨by simp [cubicNoise, dampedPath, dampedFactor, geometricFactor, hw], hcont⟩
-  · have hb := cubic_stays_of_crossing hB hs (continuous_safety hB)
-    norm_num at hb ⊢
-    exact hb
+  · have hr := chance_of_four.2
+    rw [hp]
+    exact (ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr (by linarith)
 
 end FirstExit.Notebook

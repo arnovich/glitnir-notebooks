@@ -1,0 +1,250 @@
+{
+  "claims": [
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "742eeefa4d0baf7a5f3442ae7dc5d935dadabac9399363233c1cbdec47cfba2c",
+      "end_line": 28,
+      "name": "Switching.Notebook.each_mode_settles",
+      "prefix_sha256": "1a0abfbee36c80b609a1d0d8b92e11fbb3fe9022c2173e46804be3396a4d5ee8",
+      "proposition_sha256": "ceba7a4dfe4e5411888143a007566453cc4175d924f08476427895228eff58b6",
+      "start_line": 25,
+      "status": "checked",
+      "type": "\u2200 {K : Real} {a b : Real \u2192 Real},\n  Switching.Leg K a b \u2192 And (Filter.Tendsto a Filter.atTop (nhds 0)) (Filter.Tendsto b Filter.atTop (nhds 0))",
+      "type_sha256": "739f43b72af746f26eb329fea96c0dee962ee6560f1c7a0af633a1b8737f7503",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Switching.Regime",
+          "name": "Switching.Leg.settles"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "a3acec4ad4e0f0acdcdfbb7190f66754720f7496a9d5d60d803b4dc0b1c7742d",
+      "end_line": 33,
+      "name": "Switching.Notebook.run",
+      "prefix_sha256": "10529f838877497a24f45addc3e6eebacce413be8cb90dcae94fc11e00d1fe8b",
+      "proposition_sha256": "aecbd49dd9dbb8e354bc02aec641326b7fcd72397995cf97df6a0057b020f754",
+      "start_line": 30,
+      "status": "checked",
+      "type": "\u2200 (K : Real) (dwell : Nat \u2192 Real) (u\u2080 v\u2080 : Real),\n  Exists fun u => Exists fun v => And (Switching.Motion K dwell u v) (And (Eq (u 0 0) u\u2080) (Eq (v 0 0) v\u2080))",
+      "type_sha256": "db387cf72b1c27295d4ce9b6968ae5a0239d5a295d844ed9a886d426bd679e72",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Switching.Schedule",
+          "name": "Switching.motion_exists"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "d7d8383e9b5581f1d4eeb776258bd932edb19bfccd3c2805687e84911a403cf9",
+      "end_line": 51,
+      "name": "Switching.Notebook.one_stay",
+      "prefix_sha256": "fd93cc8d22b84d82c478dc91af91056fe7fd626e4294f8ecc9907657b483f767",
+      "proposition_sha256": "65199332d5782e41f9c98ef80d53f0f329569fe62b5fc27e6fb3dd0b000c867d",
+      "start_line": 48,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 {K : Real},\n  Real.instLE.le 0 K \u2192\n    \u2200 {a b : Real \u2192 Real},\n      Switching.Leg K a b \u2192\n        \u2200 {t : Real},\n          Real.instLE.le 0 t \u2192\n            Real.instLE.1 (instHAdd.hAdd (instHPow.hPow (a t) 2) (instHPow.hPow (b t) 2))\n              (instHMul.hMul (Real.exp (instHMul.hMul 2 (instHSub.hSub (Switching.stretch K t) t)))\n                (instHAdd.hAdd (instHPow.hPow (a 0) 2) (instHPow.hPow (b 0) 2)))",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 {K : Real},\n  Real.instLE.le 0 K \u2192\n    \u2200 {a b : Real \u2192 Real},\n      Switching.Leg K a b \u2192\n        \u2200 {t : Real},\n          Real.instLE.le 0 t \u2192\n            Real.instLE.le (instHAdd.hAdd (instHPow.hPow (a t) 2) (instHPow.hPow (b t) 2))\n              (instHMul.hMul (Real.exp (instHMul.hMul 2 (instHSub.hSub (Switching.stretch K t) t)))\n                (instHAdd.hAdd (instHPow.hPow (a 0) 2) (instHPow.hPow (b 0) 2)))",
+      "type_sha256": "f48c0b844616c7d872d99bc63c783d5a3165380e2643d45a81735760f0096e2b",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Switching.Regime",
+          "name": "Switching.Leg.bound"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "1ea51723da22bf4a0fd3486f0663ad0adfe4ef45f71d5f785e1561a6063e6b71",
+      "end_line": 62,
+      "name": "Switching.Notebook.weak_push",
+      "prefix_sha256": "f2edbd3369fc161571fafe1f4fdd71dac83b8e55e4377aa2ec2d573dd488d7e4",
+      "proposition_sha256": "241b5dc4b2aead8b9ceacac35ae78b53c287cffe7761510303c2b7318bf1404e",
+      "start_line": 58,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 {K : Real} {dwell : Nat \u2192 Real} {u v : Nat \u2192 Real \u2192 Real},\n  Real.instLE.le 0 K \u2192\n    Real.instLE.le K 2 \u2192\n      (\u2200 (n : Nat), Real.instLE.le 0 (dwell n)) \u2192\n        Switching.Motion K dwell u v \u2192\n          \u2200 (n : Nat) (t : Real), GE.ge t 0 \u2192 Real.instLE.1 (Switching.size u v n t) (Switching.size u v 0 0)",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 {K : Real} {dwell : Nat \u2192 Real} {u v : Nat \u2192 Real \u2192 Real},\n  Real.instLE.le 0 K \u2192\n    Real.instLE.le K 2 \u2192\n      (\u2200 (n : Nat), Real.instLE.le 0 (dwell n)) \u2192\n        Switching.Motion K dwell u v \u2192\n          \u2200 (n : Nat) (t : Real), GE.ge t 0 \u2192 Real.instLE.le (Switching.size u v n t) (Switching.size u v 0 0)",
+      "type_sha256": "396cda49ac4e5732901d9e2d7999944041760083fc72e07aac63c9bab12a0f5f",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Switching.Schedule",
+          "name": "Switching.weak_push"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "0e1f98bf2ddfc8d9ab21331181052571eeb7c821bfa9be08da22407244d4e52a",
+      "end_line": 83,
+      "name": "Switching.Notebook.minimum_stay",
+      "prefix_sha256": "4fa44f920db45ebae5b6502c08e74cb145b52513273983ccc2374cad8027d0cb",
+      "proposition_sha256": "9a9f29d3ec985e014f142c1f9109c382af719e29cf814e5d4c33e1a5a7742c44",
+      "start_line": 77,
+      "status": "checked",
+      "type": "\u2200 {K : Real},\n  Real.instLT.lt 2 K \u2192\n    Exists fun T =>\n      And (GT.gt T 0)\n        (And (Eq (Real.sinh T) (instHDiv.hDiv (instHMul.hMul K T) 2))\n          (And\n            (\u2200 (dwell : Nat \u2192 Real) (u v : Nat \u2192 Real \u2192 Real),\n              Switching.Motion K dwell u v \u2192\n                (\u2200 (n : Nat), Real.instLE.le T (dwell n)) \u2192\n                  \u2200 (n : Nat), Real.instLE.le (Switching.size u v n 0) (Switching.size u v 0 0))\n            (\u2200 (\u03c4 : Real),\n              Real.instLT.lt 0 \u03c4 \u2192\n                Real.instLT.lt \u03c4 T \u2192\n                  Exists fun u =>\n                    Exists fun v =>\n                      And (Switching.Motion K (fun x => \u03c4) u v)\n                        (Filter.Tendsto (fun n => Switching.size u v (instHMul.hMul 2 n) 0) Filter.atTop\n                          Filter.atTop))))",
+      "type_sha256": "5971bfff4b627041ffdd79545efac7ca3afbc08bf73aa5aba923257674dcc534",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Switching.Schedule",
+          "name": "Switching.exact_threshold"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "b5e3ae7baa3711f94c80ab1db838b826a79f28c8b9b4c8491cdd6e52cca0f807",
+      "end_line": 87,
+      "name": "Switching.Notebook.push_three",
+      "prefix_sha256": "ee828abfa68596f456ddab3996d5c7f35dc044efe10656e73b3dc8ab19efed56",
+      "proposition_sha256": "3a30a0d3ef3e1a427cbcbeb2d8f09bd7b93fd7d5230b6572e852c73fe1e75a9a",
+      "start_line": 85,
+      "status": "checked",
+      "type": "And (Real.instLT.lt (Real.sinh 1.62) (instHDiv.hDiv (instHMul.hMul 3 1.62) 2))\n  (Real.instLT.lt (instHDiv.hDiv (instHMul.hMul 3 1.63) 2) (Real.sinh 1.63))",
+      "type_sha256": "5a444806c716cf50c6b3b9c670d116fe35d68ef14087820f8a2a705c679191d1",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Switching.Schedule",
+          "name": "Switching.bracket_three"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "115e455adb37ddd312daf026a41f629f26a662016a8e1f1d6a25bba22abb2b1d",
+      "end_line": 105,
+      "name": "Switching.Notebook.decay",
+      "prefix_sha256": "54e60cda96c8de11a4c0ccce176f4587c9012beb80d3f832f8b457365f37fbc5",
+      "proposition_sha256": "4a4b8e35f21549f2e5deaebcc65547bd6d48083e0eaaadc63f1475b1181aab33",
+      "start_line": 100,
+      "status": "checked",
+      "type": "\u2200 {K \u03c4 : Real} {dwell : Nat \u2192 Real} {u v : Nat \u2192 Real \u2192 Real},\n  Real.instLE.le 0 K \u2192\n    Real.instLT.lt 0 \u03c4 \u2192\n      Real.instLT.lt (instHDiv.hDiv (instHMul.hMul K \u03c4) 2) (Real.sinh \u03c4) \u2192\n        (\u2200 (n : Nat), Real.instLE.le \u03c4 (dwell n)) \u2192\n          Switching.Motion K dwell u v \u2192\n            And (Real.instLT.lt 0 (Switching.rate K \u03c4))\n              (\u2200 (n : Nat) (t : Real),\n                GE.ge t 0 \u2192\n                  Real.instLE.le (Switching.size u v n t)\n                    (instHMul.hMul (Real.exp (instHMul.hMul 2 (Switching.stretch K \u03c4)))\n                      (instHMul.hMul\n                        (Real.exp\n                          (Real.instNeg.neg\n                            (instHMul.hMul (instHMul.hMul 2 (Switching.rate K \u03c4))\n                              (instHAdd.hAdd (Switching.elapsed dwell n) t))))\n                        (Switching.size u v 0 0))))",
+      "type_sha256": "f486e07f456cbfdd86487837a0e1c5bf9089b05c34898dc8ab72225e0a6e0692",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Switching.Schedule",
+          "name": "Switching.slow_switching"
+        },
+        {
+          "in_notebook": false,
+          "module": "Switching.Regime",
+          "name": "Switching.rate_pos"
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "check": "4f3a40f41606deffb6f10c4fe0884f77bf1c569dd8d51492bf423639cae8094c",
+    "fingerprint": "71bb33c623225b98e2f886a2caed26b8a9c83a8ffb618666804d7afd6735d09b"
+  },
+  "format": "glitnir.project-checks/v2",
+  "source_sha256": "ad3d4dc6dd61b3c5401323948c54a43b4e2a7430c620c65e9f3f0414e171d0e6",
+  "withheld": null
+}

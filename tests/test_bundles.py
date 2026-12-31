@@ -55,7 +55,7 @@ class BundleTests(unittest.TestCase):
                 notebook = make_corpus(root)
                 results = results_for(notebook.read_text())
                 if change == "format":
-                    results["format"] = "gimle.forseti.notebook/v1"
+                    results["format"] = "example.other-checks/v1"
                 elif change == "claim":
                     del results["claims"][0]["prefix_sha256"]
                 elif change == "environment":

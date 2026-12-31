@@ -20,3 +20,7 @@ example (f g : ℝ → ℝ → ℝ) (d : ℝ) : stoppedPair 4 f g (1, -4) d = (1
   unfold stoppedPair
   apply stopped_of_le
   norm_num
+
+/-- The exact value improves on the bound from the square at level four. -/
+example : cubicScale 1 / cubicScale 4 < 1 / (4 : ℝ) ^ 2 :=
+  chance_of_four.2.trans (by norm_num)

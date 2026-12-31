@@ -1,0 +1,55 @@
+<p>A machine has two operating modes. Leave it in either one and it returns to rest. Yet switching back and forth between them can make it run away. How long must it stay in a mode before switching is safe?</p>
+<div class="statement">
+  <p><strong>There is one exact answer.</strong> If every stay lasts at least \(T\), the machine is never further from rest at a switch than it was at the start. If it switches every \(\tau\lt T\), some starts grow without bound.</p>
+  <p>For the example below, \(T\) lies between <strong>1.62 and 1.63</strong>, with time measured so that each mode decays at rate one.</p>
+</div>
+
+<h2>Two modes that push each other</h2>
+<p>Take two variables \(u\) and \(v\) and a push \(K\ge0\). In the first mode \(v\) pushes \(u\) while both decay.</p>
+<div class="equation">\[u'=Kv-u,\qquad v'=-v.\]</div>
+<p>In the second mode the roles are exchanged, so \(u\) pushes \(v\). Each mode <a href="../../control-theory/SwitchNotebook.html#cell-Switching.Notebook.each_mode_settles">settles on its own</a>, however strong the push. But before it settles, the pushed variable can grow. If the mode changes just then, the enlarged variable becomes the one that pushes.</p>
+<figure class="control-plot" id="switch-demo" hidden>
+  <div class="figure-control">
+    <label for="switch-input">Length of each stay</label>
+    <output aria-live="off" id="switch-value" for="switch-input"></output>
+  </div>
+  <input id="switch-input" type="range" min="0.25" max="3" value="0.75" step="0.01" aria-describedby="switch-caption">
+  <div class="plot-reading"><span id="switch-verdict"></span><span>Each stay <strong id="switch-result"></strong></span></div>
+  <div class="plot-area" aria-hidden="true">
+    <span class="plot-top">100</span><span class="plot-middle">1</span><span class="plot-zero">0.01</span>
+    <svg viewBox="0 0 400 180" preserveAspectRatio="none">
+      <path class="plot-grid" d="M0 0H400 M0 90H400 M0 180H400"/>
+      <path class="plot-rule" id="switch-marks"/>
+      <path class="plot-line" id="switch-curve"/>
+    </svg>
+    <div class="plot-axis"><span>0</span><span>Time</span><span>12</span></div>
+  </div>
+  <figcaption id="switch-caption">Distance from rest for a push of 3, on a logarithmic scale, computed from the exact solution. The start is the one that a constant schedule repeats and rescales. Ticks on the bottom edge mark the switches.</figcaption>
+  <span id="switch-status" class="preset-status" role="status"></span>
+  <div class="stellar-actions"><button type="button" id="switch-short">Switch every 0.75</button><button type="button" id="switch-edge">1.63</button><button type="button" id="switch-long">2.5</button></div>
+</figure>
+<script defer src="../assets/when-to-switch.js"></script>
+
+<h2>The worst a single stay can do</h2>
+<p>Each mode can be solved exactly. After a stay of length \(t\) in the first mode,</p>
+<div class="equation">\[u(t)=e^{-t}(u_0+Ktv_0),\qquad v(t)=e^{-t}v_0.\]</div>
+<p>The plane is sheared by \(Kt\) and then shrunk by \(e^{-t}\). Choose \(\alpha(t)\) with \(\sinh\alpha(t)=Kt/2\). The shear stretches no vector by more than \(e^{\alpha(t)}\), so <a href="../../control-theory/SwitchNotebook.html#cell-Switching.Notebook.one_stay">one stay multiplies the distance</a> by at most</p>
+<div class="equation">\[e^{\alpha(t)-t}.\]</div>
+<p>This is at most one exactly when \(Kt/2\le\sinh t\). The curve \(\sinh t\) starts out with slope one. So if \(K\le2\) the inequality always holds, and <a href="../../control-theory/SwitchNotebook.html#cell-Switching.Notebook.weak_push">no schedule can do harm</a>. Even irregular or very fast switching never moves the state further out than its start.</p>
+<p>If \(K\gt2\), the line \(Kt/2\) begins above the curve and they cross once more, at the <a href="../../control-theory/SwitchNotebook.html#cell-Switching.Notebook.minimum_stay">minimum stay</a></p>
+<div class="equation">\[\sinh T=\frac{KT}{2}.\]</div>
+<p>For \(K=3\) the proof <a href="../../control-theory/SwitchNotebook.html#cell-Switching.Notebook.push_three">places the crossing</a> between 1.62 and 1.63.</p>
+
+<h2>Why shorter stays fail</h2>
+<p>The bound for one stay is attained by one direction. For a schedule that switches every \(\tau\), start at</p>
+<div class="equation">\[(u,v)=\bigl(1,e^{\alpha(\tau)}\bigr).\]</div>
+<p>After one stay the two variables have traded places, up to a common factor. That is the worst direction for the next mode. So every stay reaches the worst case, and the distance is multiplied by \(e^{\alpha(\tau)-\tau}\) each time. When \(\tau\lt T\) this factor is greater than one.</p>
+
+<h2>What a safe schedule gains</h2>
+<p>Stays need not be equal. If each of them lasts at least \(\tau\) and \(\tau\gt T\), the distance <a href="../../control-theory/SwitchNotebook.html#cell-Switching.Notebook.decay">decays at a guaranteed rate</a></p>
+<div class="equation">\[r=1-\frac{\alpha(\tau)}{\tau}\]</div>
+<p>in elapsed time, up to one fixed factor. That factor is needed, because the state may still grow for a while after a switch. The promise at \(T\) itself is about the moments of switching.</p>
+
+<h2>Scope and related work</h2>
+<p>The two modes here decay equally fast and push equally hard, and the state is continuous at every switch. The result says nothing about other pairs of modes, noise or delays. An unsafe interval means that some start grows, not that every start does.</p>
+<p>It has long been known that switching between stable systems can be unstable and that long enough stays prevent it. <a href="https://arxiv.org/abs/2109.04201">Tripathi and Agarwal</a> give sufficient stays for planar pairs that include this kind of mode. We have not found this exact threshold stated before. The argument is elementary, and we would not be surprised if it were known.</p>

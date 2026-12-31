@@ -41,6 +41,8 @@ below 2√(g² + K²) = √29.
 | K ≥ 25 | V(K) ≤ 0.05346 | Rescaled comparison |
 
 The last comparison gives V(K) < (8/9)V(5/2) for every K ≥ 25.
+The strong-coupling limit below is 1/21 in this example, so
+V(K) < (4/5)V(5/2) once K is large enough.
 A global maximizing coupling exists in (1,25). Its exact value and the
 best attainable population there remain open. The
 [example](Contrast/Example.lean) proves the relative loss uniformly over

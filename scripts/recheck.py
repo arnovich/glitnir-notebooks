@@ -28,8 +28,8 @@ Usage::
 
     python -m scripts.recheck [--only NAME ...] [--force-decision NAME] [--report DIR] [--no-runs]
 
-Lean, the notebooks' Lake build and the Glitnir backend with the Forseti
-provider (and Z3, for decisions) must be installed. Exits 1 when any notebook
+Lean, the notebooks' Lake build and the Glitnir backend (and
+Z3, for decisions) must be installed. Exits 1 when any notebook
 could not be checked, withheld claims, or left a decision, evidence card or
 view out of date; the report says which.
 """

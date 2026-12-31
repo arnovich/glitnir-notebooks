@@ -146,7 +146,7 @@ def load_results(path: Path) -> dict[str, Any]:
     load_records = _glitnir_loader()
     if load_records is not None:
         # The loader reads only the sidecar of the notebook path it is given.
-        with tempfile.TemporaryDirectory(prefix="forseti-results-") as directory:
+        with tempfile.TemporaryDirectory(prefix="glitnir-results-") as directory:
             copy = Path(directory) / f"Notebook{RESULTS_SUFFIX}"
             copy.write_bytes(data)
             if load_records(Path(directory) / "Notebook.lean") is None:
@@ -207,6 +207,24 @@ class ResearchProject(NamedTuple):
 # These Lean 4.36 projects pin Mathlib or Atlas and every transitive Git URL
 # and commit. Review both files together before updating these hashes.
 RESEARCH_PROJECTS = {
+    "when-to-switch": ResearchProject(
+        "Switching",
+        (Path("SwitchNotebook.lean"),),
+        {
+            "lakefile.toml": "fe22977769b38640155b8c7ba0a4f19fefe5e01ba6bf969d8642966f18b02ce7",
+            "lake-manifest.json": "dd17b051eb10bc6da77d4b2445770021295d95aa41c62e08fb18cc515bb2f812",
+        },
+        library_roots=False,
+    ),
+    "the-heavier-line": ResearchProject(
+        "Upgrade",
+        (Path("GridNotebook.lean"),),
+        {
+            "lakefile.toml": "4678a001c97dd3132ead97f432033c6934a28f85bc8ffa5383581c9c2df11af6",
+            "lake-manifest.json": "ee3f0ecb002a075792163e8575e84336604cdb622d6c9ade9fa21671e3926aa0",
+        },
+        library_roots=False,
+    ),
     "a-stronger-link": ResearchProject(
         "Transfer",
         (Path("UnequalNotebook.lean"),),
@@ -352,6 +370,7 @@ RESEARCH_PROJECTS = {
         supporting_roots=("MissingBitNotebook.lean", "OneBitChecks.lean", "TestLimits.lean"),
     ),
 }
+PUBLIC_OWNERS = {"leanprover", "leanprover-community", "facebookresearch"}
 BASICS_PROJECT = "examples/basics"
 LINEAR_PROJECT = "examples/linear-systems"
 FLOW_PROJECT = "research/navier-stokes"
@@ -360,11 +379,14 @@ RESEARCH_ROOTS = (
     "research/ocean-circulation/same-freshwater",
     "research/control-theory/the-next-mode",
     "research/control-theory/a-stronger-link",
+    "research/control-theory/when-to-switch",
+    "research/control-theory/the-heavier-line",
     "research/orbital-mechanics/stellar-wind",
     "research/orbital-mechanics/full-orbit",
     "research/stochastic-systems/stopping-the-cubic",
     *(f"research/biochemical-systems/{name}" for name in RESEARCH_PROJECTS
-      if name not in {"navier-stokes", "same-freshwater", "the-next-mode", "a-stronger-link", "stellar-wind", "full-orbit", "stopping-the-cubic"}),
+      if name not in {"navier-stokes", "same-freshwater", "the-next-mode", "a-stronger-link",
+                      "when-to-switch", "the-heavier-line", "stellar-wind", "full-orbit", "stopping-the-cubic"}),
 )
 PUBLIC_NOTEBOOK_PROJECTS = (LINEAR_PROJECT, BASICS_PROJECT, *RESEARCH_ROOTS)
 
@@ -470,14 +492,11 @@ def _project_notebook_paths(directory: Path) -> list[Path]:
         raise ValueError("The Lean 4.36 notebook project must remain dependency-free")
     if root.name == "linear-systems":
         for package in [*config.get("require", []), *manifest["packages"]]:
-            url = package.get("url", package.get("git", "")).rstrip("/").removesuffix(".git")
-            if (
-                package["name"] in {"forseti", "asgard", "gimle_lean", "glitnir_extension"}
-                or url.casefold().endswith("/arnovich/glitnir")
-                or url.rsplit("/", 1)[-1]
-                in {"forseti-lean", "asgard-lean", "gimle-lean"}
-            ):
-                raise ValueError("Public notebooks cannot require private dependencies")
+            url = package.get("url", package.get("git", ""))
+            owner = re.match(r"https://github\.com/([^/]+)/", url)
+            # Every other source needs review, whether or not it is public.
+            if (owner[1] if owner else package.get("scope")) not in PUBLIC_OWNERS:
+                raise ValueError("Public notebooks can require only the reviewed public dependencies")
     return sorted(configured.values())
 
 

@@ -38,12 +38,20 @@ Fix $g=1$, $P=1/5$, $S=269/50$. Even the larger cap is below
 $2\sqrt{g^2+K^2}$ at $K=5/2$. Despite complete freedom to redesign
 both pulses and choose a new duration, the best possible output drops
 by more than one ninth for **every** $K\ge25$ relative to $K=5/2$.
+For all sufficiently large $K$ the loss exceeds one fifth.
 -/
 
-theorem drop (hk : 25 ≤ K) :
-    sSup (joint 1 K (1/5) (269/50)) <
-      8/9*sSup (joint 1 (5/2) (1/5) (269/50)) :=
-  beyond hk
+theorem drop :
+    (∀ K ≥ 25, sSup (joint 1 K (1/5) (269/50)) <
+      8/9*sSup (joint 1 (5/2) (1/5) (269/50))) ∧
+    ∀ᶠ K in atTop, sSup (joint 1 K (1/5) (269/50)) <
+      4/5*sSup (joint 1 (5/2) (1/5) (269/50)) := by
+  refine ⟨fun K hk => beyond hk, ?_⟩
+  have h := fast_limit (g := 1) (P := 1/5) (S := 269/50)
+    (by norm_num) (by norm_num) (by norm_num)
+  have value : fast_value 1 (1/5) (269/50) = 1/21 := by norm_num [fast_value]
+  rw [value] at h
+  exact h.eventually_lt_const (by linarith [slow_link])
 
 /-! To prove the lower bound, cut a matched logistic pulse of nominal
 fluence $1/4$ at progress $4/5$. Its readout costs at most $1/5$.
@@ -59,7 +67,9 @@ $$(x-19/20)^2 + a^2 - (79/1000)qab + (1+q^2/400)(b^2+y^2).$$
 Every prefix of an admissible experiment obeys $4/5\le x\le1$ and
 $y^2\le1/15$. On this part of the state ball the derivative is bounded
 above by $(6/25)p^2+(11/20000)s^2$. The resulting upper bound is
-$0.05346$ for all $K\ge25$ and $4/75$ for $K=25$.
+$0.05346$ for all $K\ge25$ and $4/75$ for $K=25$. As $K\to\infty$ the
+optimum tends to $1/21$ by the last section below, and $1/21$ is less
+than $\tfrac45\cdot0.0602$.
 
 The full optimum over nonnegative couplings is achieved at some finite
 $1<K<25$. This is an existence statement about the coupling, while the

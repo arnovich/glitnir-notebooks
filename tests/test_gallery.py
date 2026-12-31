@@ -99,6 +99,8 @@ class GalleryTests(unittest.TestCase):
             "research/stochastic-systems/stopping-the-cubic/FirstExitNotebook.lean": "stochastic-systems/FirstExitNotebook.html",
             "research/orbital-mechanics/stellar-wind/StellarWindNotebook.lean": "orbital-mechanics/StellarWindNotebook.html",
             "research/control-theory/a-stronger-link/UnequalNotebook.lean": "control-theory/UnequalNotebook.html",
+            "research/control-theory/when-to-switch/SwitchNotebook.lean": "control-theory/SwitchNotebook.html",
+            "research/control-theory/the-heavier-line/GridNotebook.lean": "control-theory/GridNotebook.html",
             "research/control-theory/the-next-mode/SilentMoveNotebook.lean": "control-theory/SilentMoveNotebook.html",
             "research/ocean-circulation/same-freshwater/SaltNotebook.lean": "ocean-circulation/SaltNotebook.html",
             "research/orbital-mechanics/full-orbit/FullOrbitNotebook.lean": "orbital-mechanics/FullOrbitNotebook.html",
@@ -267,9 +269,9 @@ class GalleryTests(unittest.TestCase):
                     (root / name).write_text(name)
             view = {"line": 2, "kind": "circuit", "name": "c", "using": []}
             text = "def c := 1\n-- @view circuit c\n"
-            with mock.patch("scripts.build_gallery.drawing_tools", return_value={"glitnir": "0.1.9", "glitnir-forseti": "0.1.9"}):
+            with mock.patch("scripts.build_gallery.drawing_tools", return_value={"glitnir": "0.1.9", "glitnir-plugin": "0.1.9"}):
                 key = drawing_key(root, text, view)
-            with mock.patch("scripts.build_gallery.drawing_tools", return_value={"glitnir": "0.1.10", "glitnir-forseti": "0.1.9"}):
+            with mock.patch("scripts.build_gallery.drawing_tools", return_value={"glitnir": "0.1.10", "glitnir-plugin": "0.1.9"}):
                 self.assertNotEqual(key, drawing_key(root, text, view))
 
     def test_diagram_note_is_machine_independent(self) -> None:

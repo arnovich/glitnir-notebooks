@@ -20,7 +20,7 @@ open Lean
             unless #[`Classical.choice, `propext, `Quot.sound].contains dep do
               throwError "Disallowed dependency {dep} in {info.name}"
           count := count + 1
-  if modules != 29 then throwError "Expected 29 project modules, found {modules}"
+  if modules != 33 then throwError "Expected 33 project modules, found {modules}"
   if count == 0 then throwError "Empty proof audit"
   IO.println s!"Audited {count} theorems across {modules} modules."
 
@@ -31,4 +31,7 @@ open Lean
 #print axioms FirstExit.Notebook.stopped_error
 #print axioms FirstExit.Notebook.solution
 #print axioms FirstExit.Notebook.continuous_safety
+#print axioms FirstExit.Notebook.balance
+#print axioms FirstExit.Notebook.exact_probability
+#print axioms FirstExit.Notebook.chance_of_four
 #print axioms FirstExit.Notebook.realized_safety

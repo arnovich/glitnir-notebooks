@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const {test} = require('node:test');
 const {JSDOM} = require('jsdom');
-const {copyGalleryAssets, addNotebookNavigation, validateExport, galleryIndex, linkMarkdown, rendererScripts, rewriteReferences, WALKTHROUGHS} = require('../scripts/gallery/render.cjs');
+const {copyGalleryAssets, dropUnusedStyles, addNotebookNavigation, validateExport, galleryIndex, linkMarkdown, rendererScripts, rewriteReferences, WALKTHROUGHS} = require('../scripts/gallery/render.cjs');
 const {mkdtempSync, readFileSync, writeFileSync} = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
@@ -509,6 +509,15 @@ test('control theory publishes the stronger link reader with its current project
   } finally { index.window.close(); dom.window.close(); }
 });
 
+test('an exported page keeps only the style rules it can use', () => {
+  const kept = '.claim { a: b; }\n.claim:not(.open) b { a: b; }\n.gone, .claim { a: b; }\n.gone:is(.claim, b) { a: b; }\n@media print {\n  .gone { a: b; }\n}\n';
+  const dom = new JSDOM('<style>' + kept + '.gone { a: b; }\n.claim .gone { a: b; }\n</style><p class="claim"></p>');
+  try {
+    dropUnusedStyles(dom.window.document);
+    assert.equal(dom.window.document.querySelector('style').textContent, kept);
+  } finally { dom.window.close(); }
+});
+
 test('control theory publishes the next mode reader with its current project', () => {
   const {portableReader, readerPages} = require('../scripts/gallery/research.cjs');
   const revision = 'd'.repeat(40);
@@ -535,6 +544,66 @@ test('control theory publishes the next mode reader with its current project', (
     assert.ok(!portable.includes('.zip'));
     assert.ok(portable.includes('href="' + source_url + '"'));
     assert.throws(() => portableReader(page, {...entry, claims: 7}, revision));
+    assert.throws(() => portableReader(page, entry, 'e'.repeat(40)));
+  } finally { index.window.close(); dom.window.close(); }
+});
+
+test('control theory publishes the switching reader with its current project', () => {
+  const {portableReader, readerPages} = require('../scripts/gallery/research.cjs');
+  const revision = 'd'.repeat(40);
+  const html = 'control-theory/SwitchNotebook.html';
+  const file = 'SwitchNotebook.lean';
+  const source_url = `https://github.com/gimlelabs/glitnir-notebooks/blob/${revision}/research/control-theory/when-to-switch/${file}`;
+  const entry = {html, source_url, source_sha256: 'abc', claims: 7, snapshot: {file}};
+  const index = new JSDOM(galleryIndex({repository: 'gimlelabs/glitnir-notebooks', revision}, [entry]));
+  const dom = new JSDOM('<div class="app"></div><summary>Saved check · 7 proofs passed</summary><p>source SHA-256 abc</p>');
+  try {
+    assert.deepEqual(readerPages('when-to-switch'), [html]);
+    const topic = index.window.document.querySelector('#control-theory');
+    assert.equal(topic?.querySelector('h2').textContent, 'Control theory');
+    const title = topic.querySelector('li a');
+    assert.equal(title.textContent, 'How long must a system stay before it can switch?');
+    assert.equal(topic.querySelector('.notebook-title').getAttribute('href'), html);
+    assert.match(topic.querySelector('li p').textContent, /exact minimum stay/);
+    addNotebookNavigation(dom.window.document, entry);
+    const page = dom.serialize();
+    const portable = portableReader(page, entry, revision);
+    const note = 'https://notebooks.gimlelabs.com/discoveries/when-to-switch/';
+    assert.ok(portable.includes('href="' + note + '"'));
+    assert.ok(portable.includes(`href="https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/control-theory/when-to-switch">Lean project</a>`));
+    assert.ok(!portable.includes('.zip'));
+    assert.ok(portable.includes('href="' + source_url + '"'));
+    assert.throws(() => portableReader(page, {...entry, claims: 8}, revision));
+    assert.throws(() => portableReader(page, entry, 'e'.repeat(40)));
+  } finally { index.window.close(); dom.window.close(); }
+});
+
+test('control theory publishes the grid reader with its current project', () => {
+  const {portableReader, readerPages} = require('../scripts/gallery/research.cjs');
+  const revision = 'd'.repeat(40);
+  const html = 'control-theory/GridNotebook.html';
+  const file = 'GridNotebook.lean';
+  const source_url = `https://github.com/gimlelabs/glitnir-notebooks/blob/${revision}/research/control-theory/the-heavier-line/${file}`;
+  const entry = {html, source_url, source_sha256: 'abc', claims: 7, snapshot: {file}};
+  const index = new JSDOM(galleryIndex({repository: 'gimlelabs/glitnir-notebooks', revision}, [entry]));
+  const dom = new JSDOM('<div class="app"></div><summary>Saved check · 7 proofs passed</summary><p>source SHA-256 abc</p>');
+  try {
+    assert.deepEqual(readerPages('the-heavier-line'), [html]);
+    const topic = index.window.document.querySelector('#control-theory');
+    assert.equal(topic?.querySelector('h2').textContent, 'Control theory');
+    const title = topic.querySelector('li a');
+    assert.equal(title.textContent, 'A stronger line can stop a grid from settling');
+    assert.equal(topic.querySelector('.notebook-title').getAttribute('href'), html);
+    assert.match(topic.querySelector('li p').textContent, /twice the capacity/);
+    addNotebookNavigation(dom.window.document, entry);
+    const page = dom.serialize();
+    const portable = portableReader(page, entry, revision);
+    const note = 'https://notebooks.gimlelabs.com/discoveries/the-heavier-line/';
+    assert.ok(portable.includes('href="' + note + '"'));
+    assert.ok(portable.includes(`href="https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/control-theory/the-heavier-line">Lean project</a>`));
+    assert.ok(!portable.includes('.zip'));
+    assert.ok(portable.includes('href="' + source_url + '"'));
+    assert.throws(() => portableReader(page, {...entry, claims: 8}, revision));
     assert.throws(() => portableReader(page, entry, 'e'.repeat(40)));
   } finally { index.window.close(); dom.window.close(); }
 });
@@ -586,9 +655,9 @@ test('stochastic systems connects the checked first-exit proof with its note', (
   const html = 'stochastic-systems/FirstExitNotebook.html';
   const file = 'FirstExitNotebook.lean';
   const source_url = `https://github.com/gimlelabs/glitnir-notebooks/blob/${revision}/research/stochastic-systems/stopping-the-cubic/${file}`;
-  const entry = {html, source_url, source_sha256: 'abc', claims: 8, snapshot: {file}};
+  const entry = {html, source_url, source_sha256: 'abc', claims: 11, snapshot: {file}};
   const index = new JSDOM(galleryIndex({repository: 'gimlelabs/glitnir-notebooks', revision}, [entry]));
-  const dom = new JSDOM('<div class="app"></div><summary>Saved check · 8 proofs passed</summary><p>source SHA-256 abc</p>');
+  const dom = new JSDOM('<div class="app"></div><summary>Saved check · 11 proofs passed</summary><p>source SHA-256 abc</p>');
   try {
     assert.deepEqual(readerPages('stopping-the-cubic'), [html]);
     const topic = index.window.document.querySelector('#stochastic-systems');
@@ -605,7 +674,7 @@ test('stochastic systems connects the checked first-exit proof with its note', (
     assert.ok(portable.includes(`href="https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/stochastic-systems/stopping-the-cubic">Lean project</a>`));
     assert.ok(!portable.includes('.zip'));
     assert.ok(portable.includes('href="' + source_url + '"'));
-    assert.throws(() => portableReader(page, {...entry, claims: 7}, revision));
+    assert.throws(() => portableReader(page, {...entry, claims: 10}, revision));
     assert.throws(() => portableReader(page, entry, 'e'.repeat(40)));
   } finally { index.window.close(); dom.window.close(); }
 });
@@ -688,7 +757,7 @@ test('first exit breaks only the paired calculations on small screens', () => {
   const spec = RESEARCH['stochastic-systems/FirstExitNotebook.html'];
   const source = readFileSync(spec.folder + '/FirstExitNotebook.lean', 'utf8');
   const displays = Array.from(source.matchAll(/\$\$([\s\S]*?)\$\$/g), match => match[1]);
-  assert.deepEqual(spec.displayRows, [0, 2, 2, 0, 2, 0, 0]);
+  assert.deepEqual(spec.displayRows, [0, 2, 2, 0, 2, 0, 0, 0, 0]);
   assert.equal(displays.length, spec.displayRows.length);
   for (const [index, tex] of displays.entries()) {
     const stacked = stackEquations(tex);
@@ -910,7 +979,7 @@ test('each discovery links to its story, notebook and pinned source in both dire
   const entries = Object.keys(RESEARCH).map(html => ({html}));
   const index = new JSDOM(galleryIndex({repository: 'owner/examples', revision: 'abc'}, entries));
   const doc = index.window.document;
-  assert.equal(doc.querySelectorAll('#discoveries li').length, 18);
+  assert.equal(doc.querySelectorAll('#discoveries li').length, 20);
   assert.equal(doc.querySelectorAll('#discoveries .topic').length, 6);
   for (const {html} of entries) {
     const url = 'discoveries/' + RESEARCH[html].slug + '/index.html';
