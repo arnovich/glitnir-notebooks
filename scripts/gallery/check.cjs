@@ -258,6 +258,8 @@ async function checkCollections(browser, root, entries) {
     await page.goto(url);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), slug);
     assert.equal(await page.locator('.katex-error').count(), 0);
+    assert.equal(await page.locator('meta[name="description"]').getAttribute('content'),
+      await page.locator('h1 + p').textContent(), slug);
     const book = pathToFileURL(path.join(root, entry.html)).href;
     assert.equal(await page.locator('.notebook-link').evaluate(a => a.href), book);
     await page.locator('.notebook-link').click();
