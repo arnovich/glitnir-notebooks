@@ -5,15 +5,15 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const RESEARCH = {
-  'biochemical/PalmitateNotebook.html': {slug: 'palmitate', archive: 'Palmitate', folder: 'palmitate', wrapStatements: true, supplyBounds: true},
-  'biochemical/MissingBitNotebook.html': {slug: 'missing-bit', archive: 'MissingBit', folder: 'missing-bit', equations: 4, wrapStatements: true},
-  'biochemical/OneBitNotebook.html': {slug: 'one-bit', archive: 'OneBit', folder: 'one-bit', equations: 4, wrapStatements: true, pairedBounds: true},
-  'biochemical/SAIFResources.html': {slug: 'saif-resources', archive: 'SAIFResources', folder: 'biochemical', equations: 5},
-  'navier-stokes/ThreeWavesNotebook.html': {slug: 'three-waves', archive: 'PeriodicFlow_example'},
-  'navier-stokes/OrderGapNotebook.html': {slug: 'verification-orders', archive: 'PeriodicFlow_orders'},
-  'navier-stokes/TransferRatioNotebook.html': {slug: 'transfer-ratio', archive: 'PeriodicFlow_transfer'},
-  'navier-stokes/OctaveStaircaseNotebook.html': {slug: 'octave-staircase', archive: 'PeriodicFlow_triad_chains'},
-  'navier-stokes/CrowdedTransfersNotebook.html': {slug: 'crowded-transfers', archive: 'PeriodicFlow_cumulative_transfers'},
+  'biochemical/PalmitateNotebook.html': {slug: 'palmitate', folder: 'palmitate', wrapStatements: true, supplyBounds: true},
+  'biochemical/MissingBitNotebook.html': {slug: 'missing-bit', folder: 'missing-bit', equations: 4, wrapStatements: true},
+  'biochemical/OneBitNotebook.html': {slug: 'one-bit', folder: 'one-bit', equations: 4, wrapStatements: true, pairedBounds: true},
+  'biochemical/SAIFResources.html': {slug: 'saif-resources', folder: 'biochemical', equations: 5},
+  'navier-stokes/ThreeWavesNotebook.html': {slug: 'three-waves'},
+  'navier-stokes/OrderGapNotebook.html': {slug: 'verification-orders'},
+  'navier-stokes/TransferRatioNotebook.html': {slug: 'transfer-ratio'},
+  'navier-stokes/OctaveStaircaseNotebook.html': {slug: 'octave-staircase'},
+  'navier-stokes/CrowdedTransfersNotebook.html': {slug: 'crowded-transfers'},
 };
 
 // The renderer may collapse line breaks between adjacent equations.
@@ -81,11 +81,13 @@ function showBindings(doc, claims, {wrapStatements = false} = {}) {
 // The detached reader can be opened from disk or under a Research Note.
 // Change the two navigation targets without reserializing the proof panes.
 function portableReader(page, entry, revision) {
-  const {slug, archive, folder = 'research/PeriodicFlow'} = RESEARCH[entry.html];
+  const {slug, folder = 'research/PeriodicFlow'} = RESEARCH[entry.html];
   const note = `https://gimlelabs.com/research-notes/${slug}/`;
+  const repository = 'https://github.com/arnovich/glitnir-notebooks';
+  const project = `${repository}/tree/${revision}/${folder.split('/')[0]}`;
   const source = path.basename(entry.html, '.html') + '.lean';
   assert.match(revision, /^[a-f0-9]{40}$/);
-  assert.equal(entry.source_url, `https://github.com/arnovich/glitnir-notebooks/blob/${revision}/${folder}/${source}`);
+  assert.equal(entry.source_url, `${repository}/blob/${revision}/${folder}/${source}`);
   assert.ok(page.includes(`href="${entry.source_url}"`));
   assert.ok(page.includes('source SHA-256 ' + entry.source_sha256));
   assert.ok(page.includes(`<summary>Saved check · ${entry.claims} proofs passed</summary>`));
@@ -93,8 +95,9 @@ function portableReader(page, entry, revision) {
     .replace('</head>', '<meta name="robots" content="noindex"></head>')
     .replace('href="../index.html" aria-label="Back to notebook gallery"', `href="${note}" aria-label="Back to research note"`)
     .replace(/>(?:Gallery|Notebooks)<\/span>/, '>Research note</span>')
-    .replace(`href="${note}">Research note</a>`, `href="${note}${archive}.zip">Lean ZIP</a>`);
-  assert.ok(result.includes('aria-label="Back to research note"') && result.includes('>Lean ZIP</a>'));
+    .replace(/>(?:GitHub ↗|Lean source)<\/span>/, '>Lean file ↗</span>')
+    .replace(`href="${note}">Research note</a>`, `href="${project}">Lean project</a>`);
+  assert.ok(result.includes('aria-label="Back to research note"') && result.includes(`href="${project}">Lean project</a>`));
   return result;
 }
 

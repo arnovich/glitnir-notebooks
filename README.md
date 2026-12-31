@@ -9,6 +9,9 @@ notebooks with saved checks and two unchecked walkthroughs. Read the
 explanations, explore the claim graphs or inspect the Lean source without
 installing any software. The [biochemical](#biochemical-systems) and [Navier–Stokes](#navierstokes) notebooks also
 accompany the [Gimle Research Notes](https://gimlelabs.com/research-notes/).
+In a notebook opened from a Research Note, **Lean project** opens the full
+project on GitHub and **Lean file ↗** opens the notebook’s `.lean` file.
+Both links point to the same commit.
 
 | Matching Fibonacci streams | Comparing Jordan chains |
 | --- | --- |
@@ -103,8 +106,8 @@ for arbitrary smooth data in three dimensions remains open.
 | [A necessary condition for blowup](https://gimlelabs.com/research-notes/transfer-ratio/) | [Glitnir notebook](https://gimlelabs.com/research-notes/transfer-ratio/notebook.html) | [Lean](research/PeriodicFlow/TransferRatioNotebook.lean) · [HTML](research/html/TransferRatioNotebook.html) |
 | [How many Fourier transfers would a singularity require?](https://gimlelabs.com/research-notes/crowded-transfers/) | [Glitnir notebook](https://gimlelabs.com/research-notes/crowded-transfers/notebook.html) | [Lean](research/PeriodicFlow/CrowdedTransfersNotebook.lean) · [HTML](research/html/CrowdedTransfersNotebook.html) |
 
-The HTML files open offline after download. Each links to the source revision
-and the individual Lean project. To check all five together, open the
+The HTML files open offline after download. All five notebooks share one
+Lean project. To check them together, open the
 [research project](research/) in VS Code or run the following from this checkout.
 
 ```sh

@@ -417,18 +417,20 @@ test('the missing bit reader wraps the exact Lean statement even without a let b
   } finally { dom.window.close(); }
 });
 
-test('the portable research reader has pinned source and absolute note and archive links', () => {
+test('the portable research reader links the shared Lake project and source at the same revision', () => {
   const {portableReader} = require('../scripts/gallery/research.cjs');
   const revision = 'a'.repeat(40);
   const html = 'navier-stokes/ThreeWavesNotebook.html';
   const source_url = `https://github.com/arnovich/glitnir-notebooks/blob/${revision}/research/PeriodicFlow/ThreeWavesNotebook.lean`;
   const entry = {html, source_url, source_sha256: 'abc', claims: 6};
-  const page = `<html><head></head><body><nav class="gallery-nav"><a class="gallery-back" href="../index.html" aria-label="Back to notebook gallery"><span>Notebooks</span></a><a href="https://gimlelabs.com/research-notes/three-waves/">Research note</a><a href="${source_url}">GitHub ↗</a></nav><summary>Saved check · 6 proofs passed</summary><p class="snapshot">source SHA-256 abc</p></body></html>`;
+  const page = `<html><head></head><body><nav class="gallery-nav"><a class="gallery-back" href="../index.html" aria-label="Back to notebook gallery"><span>Notebooks</span></a><a href="https://gimlelabs.com/research-notes/three-waves/">Research note</a><a href="${source_url}"><span>GitHub ↗</span></a></nav><summary>Saved check · 6 proofs passed</summary><p class="snapshot">source SHA-256 abc</p></body></html>`;
   const portable = portableReader(page, entry, revision);
   assert.ok(portable.includes('name="robots" content="noindex"'));
-  assert.ok(portable.includes('href="https://gimlelabs.com/research-notes/three-waves/PeriodicFlow_example.zip"'));
+  assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/${revision}/research">Lean project</a>`));
+  assert.ok(!portable.includes('.zip'));
   assert.ok(portable.includes('href="https://gimlelabs.com/research-notes/three-waves/"'));
   assert.ok(portable.includes(source_url));
+  assert.ok(portable.includes('>Lean file ↗</span>'));
   assert.ok(portable.endsWith(page.slice(page.indexOf('<summary>'))));
   assert.ok(!portable.includes('../index.html'));
   assert.throws(() => portableReader(page, entry, 'main'));
@@ -455,20 +457,20 @@ test('the biochemical result links the exact source, research note and standalon
     const portable = portableReader(page, entry, revision);
     const note = 'https://gimlelabs.com/research-notes/saif-resources/';
     assert.ok(portable.includes('href="' + note + '"'));
-    assert.ok(portable.includes('href="' + note + 'SAIFResources.zip"'));
+    assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/${revision}/biochemical">Lean project</a>`));
     assert.ok(portable.includes('href="' + source_url + '"'));
     assert.throws(() => portableReader(page, {...entry, source_url: source_url.replace('biochemical/', 'research/')}, revision));
   } finally { index.window.close(); dom.window.close(); }
 });
 
-test('all biochemical notebooks retain their own source projects and downloads', () => {
+test('each biochemical notebook links to its own pinned Lean project', () => {
   const {portableReader, readerPages, RESEARCH} = require('../scripts/gallery/research.cjs');
   const revision = 'a'.repeat(40);
   const projects = [
-    ['biochemical', 'SAIFResources', 'saif-resources', 'SAIFResources.zip', 5],
-    ['missing-bit', 'MissingBitNotebook', 'missing-bit', 'MissingBit.zip', 4],
-    ['one-bit', 'OneBitNotebook', 'one-bit', 'OneBit.zip', 4],
-    ['palmitate', 'PalmitateNotebook', 'palmitate', 'Palmitate.zip', undefined],
+    ['biochemical', 'SAIFResources', 'saif-resources', 5],
+    ['missing-bit', 'MissingBitNotebook', 'missing-bit', 4],
+    ['one-bit', 'OneBitNotebook', 'one-bit', 4],
+    ['palmitate', 'PalmitateNotebook', 'palmitate', undefined],
   ];
   const entries = projects.map(([folder, stem]) => ({
     html: 'biochemical/' + stem + '.html',
@@ -485,7 +487,7 @@ test('all biochemical notebooks retain their own source projects and downloads',
     assert.match(links.find(a => a.getAttribute('href') === entries[2].html).textContent, /one noisy reading/);
     assert.match(links.find(a => a.getAttribute('href') === entries[3].html).textContent, /palmitoyl-CoA/);
   } finally { index.window.close(); }
-  for (const [i, [folder, , slug, archive, equations]] of projects.entries()) {
+  for (const [i, [folder, , slug, equations]] of projects.entries()) {
     const entry = entries[i];
     assert.deepEqual(readerPages(folder), [entry.html]);
     assert.equal(RESEARCH[entry.html].equations, equations);
@@ -494,12 +496,12 @@ test('all biochemical notebooks retain their own source projects and downloads',
       addNotebookNavigation(dom.window.document, entry);
       const html = portableReader(dom.serialize(), entry, revision);
       const note = 'https://gimlelabs.com/research-notes/' + slug + '/';
-      assert.ok(html.includes('href="' + note + '"'));
-      assert.ok(html.includes('href="' + note + archive + '"'));
-      assert.ok(html.includes('href="' + entry.source_url + '"'));
-      for (const other of projects) {
-        if (other[0] !== folder) assert.ok(!html.includes(other[3]));
-      }
+      const links = JSDOM.fragment(html).querySelectorAll('.gallery-nav a');
+      assert.deepEqual([...links].map(a => a.href), [
+        note, `https://github.com/arnovich/glitnir-notebooks/tree/${revision}/${folder}`, entry.source_url,
+      ]);
+      assert.equal(links[1].textContent, 'Lean project');
+      assert.equal(links[2].textContent, 'Lean file ↗');
     } finally { dom.window.close(); }
   }
 });

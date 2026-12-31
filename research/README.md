@@ -38,8 +38,8 @@ npm run gallery:check -- .gallery-cache/flow
 node scripts/gallery/research.cjs .gallery-cache/flow
 ```
 
-The last step writes the portable readers to `research/html/`. These files
-use absolute links back to their Research Notes and ZIP downloads so the same
-files work offline and on the website. Review the saved status, equations,
+The last step writes the portable readers to `research/html/`. Each links to
+its Research Note, the shared Lean project and the notebook’s source file.
+Both GitHub links use the same commit. Review the saved status, equations,
 claim graph and full source in each reader before publishing. Exporting alone
 does not rerun Lean.
