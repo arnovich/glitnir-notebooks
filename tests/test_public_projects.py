@@ -116,6 +116,7 @@ class PublicProjectTests(unittest.TestCase):
         """Forbid extra notebooks, stray saved results and changes to either Lake pin."""
         for directory, library, notebook in (
             ("research/biochemical-systems/saif-resources", "SAIF", "SAIFResources.lean"),
+            ("research/biochemical-systems/saif-binding", "SAIF", "SAIFBindingNotebook.lean"),
             ("research/biochemical-systems/missing-bit", "MissingBit", "MissingBitNotebook.lean"),
             ("research/biochemical-systems/one-bit", "OneBit", "OneBitNotebook.lean"),
             ("research/biochemical-systems/palmitate", "Bridge", "PalmitateNotebook.lean"),
@@ -152,6 +153,13 @@ class PublicProjectTests(unittest.TestCase):
         """Publish only the stellar notebook from the standalone orbital project."""
         project = add_research_corpus(self.root, "research/orbital-mechanics/stellar-wind")
         self._check_inventory_guards(project, "HalfOrbit", "StellarWindNotebook.lean")
+
+    def test_binding_project_requires_its_own_checks(self) -> None:
+        """A generic checks file cannot replace the binding regression suite."""
+        project = add_research_corpus(self.root, "research/biochemical-systems/saif-binding")
+        (project / "SAIFBindingChecks.lean").rename(project / "Checks.lean")
+        with self.assertRaisesRegex(ValueError, "SAIFBindingChecks"):
+            notebook_paths(self.root)
 
     def test_research_imports_trigger_rechecks(self) -> None:
         """A fully qualified import follows the source notebook on updates."""
