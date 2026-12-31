@@ -534,6 +534,47 @@ test('control theory publishes the next mode reader with its current project', (
   } finally { index.window.close(); dom.window.close(); }
 });
 
+test('the salinity comparison keeps both complete state sequences on phone-sized rows', () => {
+  const {RESEARCH, stackEquations} = require('../scripts/gallery/research.cjs');
+  const spec = RESEARCH['ocean-circulation/SaltNotebook.html'];
+  const source = readFileSync(spec.folder + '/SaltNotebook.lean', 'utf8');
+  const displays = Array.from(source.matchAll(/\$\$([\s\S]*?)\$\$/g), match => match[1]);
+  assert.ok(stackEquations(displays[1]).includes('\\longrightarrow'));
+  const rows = stackEquations(displays[1], spec);
+  assert.equal(rows, '\\begin{gathered}-1 \\to -3/8 \\to 23/36 \\to 32/13,' +
+    '\\\\-1 \\to -1/3 \\to 3/17 \\to 23/31.\\end{gathered}');
+});
+
+test('ocean circulation publishes the same freshwater reader with its current project', () => {
+  const {portableReader, readerPages} = require('../scripts/gallery/research.cjs');
+  const revision = 'd'.repeat(40);
+  const html = 'ocean-circulation/SaltNotebook.html';
+  const file = 'SaltNotebook.lean';
+  const source_url = `https://github.com/arnovich/glitnir-notebooks/blob/${revision}/research/ocean-circulation/same-freshwater/${file}`;
+  const entry = {html, source_url, source_sha256: 'abc', claims: 9, snapshot: {file}};
+  const index = new JSDOM(galleryIndex({repository: 'arnovich/glitnir-notebooks', revision}, [entry]));
+  const dom = new JSDOM('<div class="app"></div><summary>Saved check · 9 proofs passed</summary><p>source SHA-256 abc</p>');
+  try {
+    assert.deepEqual(readerPages('same-freshwater'), [html]);
+    const topic = index.window.document.querySelector('#ocean-circulation');
+    assert.equal(topic?.querySelector('h2').textContent, 'Ocean circulation');
+    const title = topic.querySelector('li a');
+    assert.equal(title.textContent, 'The same freshwater, in a different order');
+    assert.equal(title.getAttribute('href'), html);
+    assert.match(topic.querySelector('li p').textContent, /reverses the current/);
+    addNotebookNavigation(dom.window.document, entry);
+    const page = dom.serialize();
+    const portable = portableReader(page, entry, revision);
+    const note = 'https://gimlelabs.com/research-notes/same-freshwater/';
+    assert.ok(portable.includes('href="' + note + '"'));
+    assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/main/research/ocean-circulation/same-freshwater">Lean project</a>`));
+    assert.ok(!portable.includes('.zip'));
+    assert.ok(portable.includes('href="' + source_url + '"'));
+    assert.throws(() => portableReader(page, {...entry, claims: 7}, revision));
+    assert.throws(() => portableReader(page, entry, 'e'.repeat(40)));
+  } finally { index.window.close(); dom.window.close(); }
+});
+
 test('orbital mechanics publishes one checked full period reader with its current project', () => {
   const {portableReader, readerPages} = require('../scripts/gallery/research.cjs');
   const revision = 'd'.repeat(40);
