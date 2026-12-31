@@ -103,6 +103,8 @@ class GalleryTests(unittest.TestCase):
             "research/orbital-mechanics/full-orbit/FullOrbitNotebook.lean": "orbital-mechanics/FullOrbitNotebook.html",
             "research/navier-stokes/PeriodicFlow/ThreeWavesNotebook.lean": "navier-stokes/ThreeWavesNotebook.html",
             "research/biochemical-systems/saif-resources/SAIFResources.lean": "biochemical/SAIFResources.html",
+            "research/biochemical-systems/saif-population/PopulationNotebook.lean": "biochemical/PopulationNotebook.html",
+            "research/biochemical-systems/lipid-turnover/LipidTurnoverNotebook.lean": "biochemical/LipidTurnoverNotebook.html",
             "research/biochemical-systems/saif-binding/SAIFBindingNotebook.lean": "biochemical/SAIFBindingNotebook.html",
             "research/biochemical-systems/palmitate/PalmitateNotebook.lean": "biochemical/PalmitateNotebook.html",
             "research/biochemical-systems/one-bit/OneBitNotebook.lean": "biochemical/OneBitNotebook.html",
@@ -119,21 +121,36 @@ class GalleryTests(unittest.TestCase):
 
     def test_binding_reader_preserves_the_saved_proofs_and_source(self) -> None:
         """Show all three displays without changing a source line or saved result."""
+        self._check_reader("saif-binding/SAIFBindingNotebook", 15, 12, 3,
+                           "How much binding can free output tolerate?")
+
+    def test_population_reader(self) -> None:
+        """Preserve each statement and each reporter comparison."""
+        self._check_reader("saif-population/PopulationNotebook", 13, 13, 3,
+                           "One in eight or seven in eight?")
+
+    def test_lipid_reader(self) -> None:
+        """Keep all the model comparisons and their supporting calculations."""
+        self._check_reader("lipid-turnover/LipidTurnoverNotebook", 14, 12, 5,
+                           "Do different lipid trajectories mean different turnover?")
+
+    def _check_reader(self, source: str, count: int, blocks: int, displays: int, title: str) -> None:
+        """Require complete current claims, prose, source spans and displays."""
         root = Path(__file__).resolve().parents[1]
-        path = root / "research/biochemical-systems/saif-binding/SAIFBindingNotebook.lean"
+        path = root / "research/biochemical-systems" / (source + ".lean")
         with tempfile.TemporaryDirectory() as cache:
             snapshot = prepare_notebook(path, root, Path(cache))["snapshot"]
         cells = snapshot["cells"]
         prose = [cell["markdown"] for cell in cells if cell["kind"] == "prose"]
         self.assertFalse(snapshot["project_withheld"])
-        self.assertEqual(len(snapshot["project_claims"]), 15)
+        self.assertEqual(len(snapshot["project_claims"]), count)
         for claim in snapshot["project_claims"]:
             self.assertEqual(claim["status"], "checked")
             self.assertIs(claim["current"], True, claim["name"])
             self.assertFalse(claim.get("not_rechecked"))
-        self.assertEqual(len(prose), 12)
-        self.assertEqual(sum(block.count("$$") for block in prose), 6)
-        self.assertTrue(prose[0].startswith("# How much binding can free output tolerate?"))
+        self.assertEqual(len(prose), blocks)
+        self.assertEqual(sum(block.count("$$") for block in prose), 2 * displays)
+        self.assertTrue(prose[0].startswith("# " + title))
         self.assertEqual("".join(c["text"] for c in cells).encode(), path.read_bytes())
         self.assertIn("shown as recorded", snapshot["preview"]["notice"])
         self.assertNotIn("without its prose", snapshot["preview"]["notice"])

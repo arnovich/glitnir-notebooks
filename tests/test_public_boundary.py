@@ -326,6 +326,37 @@ class PublicBoundaryTests(unittest.TestCase):
         }
         self.assertEqual(names, {"SAIF.Notebook." + n for n in expected})
 
+    def test_population_project_is_self_contained(self) -> None:
+        """Check the Population notebook against just its own proof libraries and tests."""
+        project = ROOT / "research/biochemical-systems/saif-population"
+        source = project / "PopulationNotebook.lean"
+        self.assertEqual([p for p in inventory(ROOT) if p.is_relative_to(project)], [source])
+        names = self._checked_project(
+            source, "Population", "Readout", "Sampling", "SAIF", helpers=("PopulationChecks",)
+        )
+        expected = {
+            "offset_moments", "switched_model", "decision_window", "classify",
+            "attainable_offset", "one_or_seven", "reporter_extremes", "noisy_scores",
+            "direct_free", "reference_test", "population_limit", "stopping_rule",
+            "moment_threshold",
+        }
+        self.assertEqual(names, {"Population." + n for n in expected})
+
+    def test_lipid_project_is_self_contained(self) -> None:
+        """Check the LipidTurnover notebook against just its own proof libraries and tests."""
+        project = ROOT / "research/biochemical-systems/lipid-turnover"
+        source = project / "LipidTurnoverNotebook.lean"
+        self.assertEqual([p for p in inventory(ROOT) if p.is_relative_to(project)], [source])
+        names = self._checked_project(
+            source, "LipidTiming", "LipidPanel", helpers=("LipidTurnoverChecks",)
+        )
+        expected = {
+            "endpoint", "half_retained", "signal_window", "same_series",
+            "separate_retention", "twofold", "joint_limit", "measured_cutoff", "decision",
+            "one_percent", "sensitivity", "six_exclusions", "six_histories", "coverage",
+        }
+        self.assertEqual(names, {"LipidTurnover." + n for n in expected})
+
     def test_missing_bit_project_is_self_contained(self) -> None:
         """The second biochemical page has a separate checked project and inputs."""
         names = self._checked_project(ROOT / "research/biochemical-systems/missing-bit/MissingBitNotebook.lean", "MissingBit")
@@ -384,6 +415,32 @@ class PublicBoundaryTests(unittest.TestCase):
         self.assertEqual(
             hashlib.sha256(inputs.encode()).hexdigest(),
             "055b8a8cfbbbc828b582311daff19bdb35c8b3d821f7f2ff4cd5d239466f5ca1",
+        )
+
+    def test_population_release_matches_the_saved_check(self) -> None:
+        """Bind the model, proof modules, top-level sources and pins to the thirteen checks."""
+        inputs = "".join(
+            f"{path} {digest}\n" for path, digest in sorted(notebook_hashes(ROOT).items())
+            if path.startswith("research/biochemical-systems/saif-population/")
+        )
+        self.assertEqual(len(inputs.splitlines()), 63)
+        # Refresh only after rebuilding, auditing and rechecking the complete project.
+        self.assertEqual(
+            hashlib.sha256(inputs.encode()).hexdigest(),
+            "2d1d7165d9adc61d862874792f872813a2ea20f1e4d8dfb1e7fa9ac8942e7377",
+        )
+
+    def test_lipid_release_matches_the_saved_check(self) -> None:
+        """Bind the model, proof modules, top-level sources and pins to the fourteen checks."""
+        inputs = "".join(
+            f"{path} {digest}\n" for path, digest in sorted(notebook_hashes(ROOT).items())
+            if path.startswith("research/biochemical-systems/lipid-turnover/")
+        )
+        self.assertEqual(len(inputs.splitlines()), 77)
+        # Refresh only after rebuilding, auditing and rechecking the complete project.
+        self.assertEqual(
+            hashlib.sha256(inputs.encode()).hexdigest(),
+            "1f4dbe2969e2136c971b17aa29517340a39576382169969f5462e961ddf6b62e",
         )
 
     def test_binding_release_matches_the_saved_check(self) -> None:
