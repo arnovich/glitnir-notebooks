@@ -23,12 +23,12 @@ Start with [Why one flipped bit changes parity](https://notebooks.gimlelabs.com/
 then try [Reusing facts in nested branches](https://notebooks.gimlelabs.com/basics/Starter.html).
 Try [Why insertion sort is correct](https://notebooks.gimlelabs.com/basics/InsertionSort.html)
 for a longer proof with two chains of lemmas.
-These notebooks use the [Lean 4.36.0 project](lean436/) with no Lake package dependencies.
-With Lean installed through Elan, run `cd lean436 && lake build` from this
-checkout. Open the `lean436` folder in VS Code to check a notebook and
+These notebooks use the [Lean 4.36.0 project](examples/basics/) with no Lake package dependencies.
+With Lean installed through Elan, run `cd examples/basics && lake build` from this
+checkout. Open the `examples/basics` folder in VS Code to check a notebook and
 explore its proof steps with [Glitnir Notebooks](https://marketplace.visualstudio.com/items?itemName=gimle.glitnirvs).
 
-The [damping and linear systems project](public/) uses Lean 4.36.0 and
+The [damping and linear systems project](examples/linear-systems/) uses Lean 4.36.0 and
 [Atlas](https://github.com/facebookresearch/atlas-lean) with Mathlib. The
 two linear systems notebooks use Atlas to extend a finite comparison to
 every time step. ScalarDecay uses Mathlib and deliberately leaves one
@@ -37,7 +37,7 @@ false claim admitted to show how it differs from a checked proof.
 To reproduce the three notebooks, run these commands from the repository root.
 
 ```sh
-cd public
+cd examples/linear-systems
 lake exe cache get
 lake build
 ```
@@ -53,11 +53,11 @@ For notebook authoring with agents, see
 
 | Notebooks | Explore |
 | --- | --- |
-| [Parity](lean436/examples/basics/Parity.lean) | Prove that one flipped bit changes parity and see why two flips can go undetected |
-| [Starter](lean436/examples/basics/Starter.lean) | Follow nested cases and see how a proof reuses facts |
-| [Insertion sort](lean436/examples/basics/InsertionSort.lean) | Follow the separate proofs of sortedness and permutation |
-| [ScalarDecay](public/examples/basics/ScalarDecay.lean) | Basic claim and saved checking result |
-| [Fibonacci](public/examples/circuits/LinearCircuitFibonacci.lean), [Jordan](public/examples/circuits/LinearCircuitJordan.lean) | Linear observations using Atlas |
+| [Parity](examples/basics/examples/basics/Parity.lean) | Prove that one flipped bit changes parity and see why two flips can go undetected |
+| [Starter](examples/basics/examples/basics/Starter.lean) | Follow nested cases and see how a proof reuses facts |
+| [Insertion sort](examples/basics/examples/basics/InsertionSort.lean) | Follow the separate proofs of sortedness and permutation |
+| [ScalarDecay](examples/linear-systems/examples/basics/ScalarDecay.lean) | Basic claim and saved checking result |
+| [Fibonacci](examples/linear-systems/examples/circuits/LinearCircuitFibonacci.lean), [Jordan](examples/linear-systems/examples/circuits/LinearCircuitJordan.lean) | Linear observations using Atlas |
 
 Each [gallery entry](https://notebooks.gimlelabs.com/) links
 to its rendered notebook and exact Lean source revision.
@@ -68,28 +68,28 @@ to its rendered notebook and exact Lean source revision.
 compares a fixed donor concentration with a reserve that can run down.
 The [Glitnir notebook](https://notebooks.gimlelabs.com/biochemical/PalmitateNotebook.html)
 derives necessary bounds on replenishment and timing for 90% of the fixed model’s
-ten-minute phospholipid production. Read the [Lean source](palmitate/PalmitateNotebook.lean)
-or follow the [standalone project instructions](palmitate/README.md).
+ten-minute phospholipid production. Read the [Lean source](research/biochemical-systems/palmitate/PalmitateNotebook.lean)
+or follow the [standalone project instructions](research/biochemical-systems/palmitate/README.md).
 
 [Can one missing bit defeat every production schedule?](https://gimlelabs.com/research-notes/missing-bit/)
 compares a fixed production schedule and a rule that reads the current metabolite level.
 The [Glitnir notebook](https://gimlelabs.com/research-notes/missing-bit/notebook.html)
 shows why the difference between two runs cannot stay small enough.
-Read the [Lean source](missing-bit/MissingBitNotebook.lean) or check the proof with
-the [standalone project](missing-bit/README.md).
+Read the [Lean source](research/biochemical-systems/missing-bit/MissingBitNotebook.lean) or check the proof with
+the [standalone project](research/biochemical-systems/missing-bit/README.md).
 
 [How late can one noisy reading still help?](https://gimlelabs.com/research-notes/one-bit/)
 returns to the same model. A single comparison selects one of two schedules.
 The [Glitnir notebook](https://gimlelabs.com/research-notes/one-bit/notebook.html)
 proves when this works and bounds the measurement error that any such choice can tolerate.
-Read the [Lean source](one-bit/OneBitNotebook.lean) or check the proof with
-the [standalone project](one-bit/README.md).
+Read the [Lean source](research/biochemical-systems/one-bit/OneBitNotebook.lean) or check the proof with
+the [standalone project](research/biochemical-systems/one-bit/README.md).
 
 [Can a feedback loop stay within budget no matter when the load arrives?](https://gimlelabs.com/research-notes/saif-resources/)
 follows a five-variable model for 100 time units. The [Glitnir notebook](https://gimlelabs.com/research-notes/saif-resources/notebook.html)
 derives two cumulative bounds for every switch time, including both endpoints.
-Open the [Lean source](biochemical/SAIFResources.lean) or follow the
-[standalone project instructions](biochemical/README.md) to check the proof with Lean and Mathlib.
+Open the [Lean source](research/biochemical-systems/saif-resources/SAIFResources.lean) or follow the
+[standalone project instructions](research/biochemical-systems/saif-resources/README.md) to check the proof with Lean and Mathlib.
 
 ## Navier–Stokes
 
@@ -100,18 +100,18 @@ for arbitrary smooth data in three dimensions remains open.
 
 | Result | Read online | Files |
 | --- | --- | --- |
-| [Large flows that stay smooth](https://gimlelabs.com/research-notes/three-waves/) | [Glitnir notebook](https://gimlelabs.com/research-notes/three-waves/notebook.html) | [Lean](research/PeriodicFlow/ThreeWavesNotebook.lean) · [HTML](research/html/ThreeWavesNotebook.html) |
-| [How many corrections does a proof need?](https://gimlelabs.com/research-notes/verification-orders/) | [Glitnir notebook](https://gimlelabs.com/research-notes/verification-orders/notebook.html) | [Lean](research/PeriodicFlow/OrderGapNotebook.lean) · [HTML](research/html/OrderGapNotebook.html) |
-| [A staircase through Fourier space](https://gimlelabs.com/research-notes/octave-staircase/) | [Glitnir notebook](https://gimlelabs.com/research-notes/octave-staircase/notebook.html) | [Lean](research/PeriodicFlow/OctaveStaircaseNotebook.lean) · [HTML](research/html/OctaveStaircaseNotebook.html) |
-| [A necessary condition for blowup](https://gimlelabs.com/research-notes/transfer-ratio/) | [Glitnir notebook](https://gimlelabs.com/research-notes/transfer-ratio/notebook.html) | [Lean](research/PeriodicFlow/TransferRatioNotebook.lean) · [HTML](research/html/TransferRatioNotebook.html) |
-| [How many Fourier transfers would a singularity require?](https://gimlelabs.com/research-notes/crowded-transfers/) | [Glitnir notebook](https://gimlelabs.com/research-notes/crowded-transfers/notebook.html) | [Lean](research/PeriodicFlow/CrowdedTransfersNotebook.lean) · [HTML](research/html/CrowdedTransfersNotebook.html) |
+| [Large flows that stay smooth](https://gimlelabs.com/research-notes/three-waves/) | [Glitnir notebook](https://gimlelabs.com/research-notes/three-waves/notebook.html) | [Lean](research/navier-stokes/PeriodicFlow/ThreeWavesNotebook.lean) · [HTML](research/navier-stokes/html/ThreeWavesNotebook.html) |
+| [How many corrections does a proof need?](https://gimlelabs.com/research-notes/verification-orders/) | [Glitnir notebook](https://gimlelabs.com/research-notes/verification-orders/notebook.html) | [Lean](research/navier-stokes/PeriodicFlow/OrderGapNotebook.lean) · [HTML](research/navier-stokes/html/OrderGapNotebook.html) |
+| [A staircase through Fourier space](https://gimlelabs.com/research-notes/octave-staircase/) | [Glitnir notebook](https://gimlelabs.com/research-notes/octave-staircase/notebook.html) | [Lean](research/navier-stokes/PeriodicFlow/OctaveStaircaseNotebook.lean) · [HTML](research/navier-stokes/html/OctaveStaircaseNotebook.html) |
+| [A necessary condition for blowup](https://gimlelabs.com/research-notes/transfer-ratio/) | [Glitnir notebook](https://gimlelabs.com/research-notes/transfer-ratio/notebook.html) | [Lean](research/navier-stokes/PeriodicFlow/TransferRatioNotebook.lean) · [HTML](research/navier-stokes/html/TransferRatioNotebook.html) |
+| [How many Fourier transfers would a singularity require?](https://gimlelabs.com/research-notes/crowded-transfers/) | [Glitnir notebook](https://gimlelabs.com/research-notes/crowded-transfers/notebook.html) | [Lean](research/navier-stokes/PeriodicFlow/CrowdedTransfersNotebook.lean) · [HTML](research/navier-stokes/html/CrowdedTransfersNotebook.html) |
 
 The HTML files open offline after download. All five notebooks share one
 Lean project. To check them together, open the
-[research project](research/) in VS Code or run the following from this checkout.
+[research project](research/navier-stokes/) in VS Code or run the following from this checkout.
 
 ```sh
-cd research
+cd research/navier-stokes
 lake exe cache get
 lake --wfail build
 lake env lean -DwarningAsError=true Audit.lean
@@ -119,7 +119,7 @@ lake env lean -DwarningAsError=true Audit.lean
 
 The shared library uses Lean 4.36.0 and Mathlib. Glitnir reads the prose,
 mathematics and saved checks alongside the Lean files. The proofs themselves
-compile without Glitnir. For export instructions see [the project guide](research/README.md).
+compile without Glitnir. For export instructions see [the project guide](research/navier-stokes/README.md).
 
 ## Walkthroughs
 

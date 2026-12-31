@@ -8,21 +8,21 @@ repository, its workflows or release artifacts.
 ## Notebook sources
 
 Keep each checked `.lean` source with its matching `.glitnir.json` record.
-Parity, Starter and InsertionSort live under `lean436/examples/`. Run `lake build` from
-`lean436/` after changing a Lean source or Lake pin. This project uses Lean
+Parity, Starter and InsertionSort live under `examples/basics/examples/`. Run `lake build` from
+`examples/basics/` after changing a Lean source or Lake pin. This project uses Lean
 4.36.0 and has no Lake package dependencies.
-The three notebooks under `public/examples/` share a Lean 4.36.0 project pinned
-to public Atlas and Mathlib. Run `lake build` in `public/`. The only expected
+The three notebooks under `examples/linear-systems/examples/` share a Lean 4.36.0 project pinned
+to public Atlas and Mathlib. Run `lake build` in `examples/linear-systems/`. The only expected
 admission is the teaching example `energy_above_floor` in ScalarDecay.
 Use the public Glitnir wheel to refresh records from the repository root
 with `python -m scripts.recheck --no-runs --only ScalarDecay LinearCircuitFibonacci LinearCircuitJordan`.
 Keep the records alongside the source and exclude local input and observation files.
 
 The biochemical notebooks use separate Lean 4.36 and Mathlib projects.
-Run the checks in the [sAIF project](biochemical/README.md),
-[missing bit project](missing-bit/README.md),
-[one reading project](one-bit/README.md) or
-[palmitate project](palmitate/README.md) as appropriate. From the
+Run the checks in the [sAIF project](research/biochemical-systems/saif-resources/README.md),
+[missing bit project](research/biochemical-systems/missing-bit/README.md),
+[one reading project](research/biochemical-systems/one-bit/README.md) or
+[palmitate project](research/biochemical-systems/palmitate/README.md) as appropriate. From the
 repository root, refresh the saved results with
 `python -m scripts.recheck --no-runs --only SAIFResources`,
 `python -m scripts.recheck --no-runs --only MissingBitNotebook`,
@@ -36,8 +36,8 @@ reader with `node scripts/gallery/research.cjs .gallery-cache/release biochemica
 `node scripts/gallery/research.cjs .gallery-cache/release palmitate`.
 
 The five Navier–Stokes notebooks share the independent Mathlib project under
-`research/`. Keep its Lean and HTML editions together. Follow the
-[research export instructions](research/README.md) after checking the project
+`research/navier-stokes/`. Keep its Lean and HTML editions together. Follow the
+[research export instructions](research/navier-stokes/README.md) after checking the project
 with `lake --wfail build` and `lake env lean -DwarningAsError=true Audit.lean`.
 
 Insertion sort includes reviewed display data in `InsertionSort.derivation.json`.

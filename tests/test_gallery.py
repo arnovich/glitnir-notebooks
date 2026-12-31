@@ -96,11 +96,11 @@ class GalleryTests(unittest.TestCase):
         """The public route stays independent of the Lake project layout."""
         root = Path(__file__).resolve().parents[1]
         routes = {
-            "research/PeriodicFlow/ThreeWavesNotebook.lean": "navier-stokes/ThreeWavesNotebook.html",
-            "biochemical/SAIFResources.lean": "biochemical/SAIFResources.html",
-            "palmitate/PalmitateNotebook.lean": "biochemical/PalmitateNotebook.html",
-            "one-bit/OneBitNotebook.lean": "biochemical/OneBitNotebook.html",
-            "missing-bit/MissingBitNotebook.lean": "biochemical/MissingBitNotebook.html",
+            "research/navier-stokes/PeriodicFlow/ThreeWavesNotebook.lean": "navier-stokes/ThreeWavesNotebook.html",
+            "research/biochemical-systems/saif-resources/SAIFResources.lean": "biochemical/SAIFResources.html",
+            "research/biochemical-systems/palmitate/PalmitateNotebook.lean": "biochemical/PalmitateNotebook.html",
+            "research/biochemical-systems/one-bit/OneBitNotebook.lean": "biochemical/OneBitNotebook.html",
+            "research/biochemical-systems/missing-bit/MissingBitNotebook.lean": "biochemical/MissingBitNotebook.html",
         }
         for source, html in routes.items():
             notebook = FakeNotebook(root / source, {"svg": "<svg/>"})
@@ -116,40 +116,42 @@ class GalleryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             for name in (
-                "biochemical/html/SAIFResources.html",
-                "biochemical/.lake/packages/mathlib/Mathlib.lean",
-                "biochemical/.SAIFResources.glitnir.json.lock",
-                "biochemical/SAIFResources.glitnir-observations.json",
-                "biochemical/SAIFResources.glitnir-inputs.json",
-                "missing-bit/html/MissingBitNotebook.html",
-                "missing-bit/.lake/packages/mathlib/Mathlib.lean",
-                "missing-bit/.MissingBitNotebook.glitnir.json.lock",
-                "missing-bit/MissingBitNotebook.glitnir-observations.json",
-                "missing-bit/MissingBitNotebook.glitnir-inputs.json",
-                "missing-bit/MissingBit/Example.glitnir-observations.json",
-                "palmitate/html/PalmitateNotebook.html",
-                "palmitate/.lake/packages/mathlib/Mathlib.lean",
-                "palmitate/.PalmitateNotebook.glitnir.json.lock",
-                "palmitate/PalmitateNotebook.glitnir-inputs.json",
-                "palmitate/Bridge/Model.glitnir-observations.json",
-                "palmitate/Turnover/Model.glitnir-inputs.json",
-                "one-bit/html/OneBitNotebook.html",
-                "one-bit/.lake/packages/mathlib/Mathlib.lean",
-                "one-bit/.OneBitNotebook.glitnir.json.lock",
-                "one-bit/OneBitNotebook.glitnir-inputs.json",
-                "one-bit/OneBitNotebook.glitnir-observations.json",
-                "one-bit/OneBitLimits/Decision.glitnir-observations.json",
-                "one-bit/OneBit/Decision.glitnir-inputs.json",
-                "one-bit/MissingBit/.Model.glitnir.json.lock",
-                "research/html/ThreeWavesNotebook.html",
-                "research/README.md",
-                "research/.lake/packages/mathlib/Mathlib.lean",
-                "research/PeriodicFlow/.ThreeWavesNotebook.glitnir.json.lock",
-                "research/PeriodicFlow/ThreeWavesNotebook.glitnir-observations.json",
-                "research/PeriodicFlow/ThreeWavesNotebook.glitnir-inputs.json",
-                "public/examples/basics/.ScalarDecay.glitnir.json.lock",
-                "public/examples/basics/ScalarDecay.glitnir-inputs.json",
-                "public/examples/basics/ScalarDecay.glitnir-observations.json",
+                "research/biochemical-systems/saif-resources/html/SAIFResources.html",
+                "research/biochemical-systems/saif-resources/.lake/packages/mathlib/Mathlib.lean",
+                "research/biochemical-systems/saif-resources/.SAIFResources.glitnir.json.lock",
+                "research/biochemical-systems/saif-resources/SAIFResources.glitnir-observations.json",
+                "research/biochemical-systems/saif-resources/SAIFResources.glitnir-inputs.json",
+                "research/biochemical-systems/missing-bit/html/MissingBitNotebook.html",
+                "research/biochemical-systems/missing-bit/.lake/packages/mathlib/Mathlib.lean",
+                "research/biochemical-systems/missing-bit/.MissingBitNotebook.glitnir.json.lock",
+                "research/biochemical-systems/missing-bit/MissingBitNotebook.glitnir-observations.json",
+                "research/biochemical-systems/missing-bit/MissingBitNotebook.glitnir-inputs.json",
+                "research/biochemical-systems/missing-bit/MissingBit/Example.glitnir-observations.json",
+                "research/biochemical-systems/palmitate/html/PalmitateNotebook.html",
+                "research/biochemical-systems/palmitate/.lake/packages/mathlib/Mathlib.lean",
+                "research/biochemical-systems/palmitate/.PalmitateNotebook.glitnir.json.lock",
+                "research/biochemical-systems/palmitate/PalmitateNotebook.glitnir-inputs.json",
+                "research/biochemical-systems/palmitate/Bridge/Model.glitnir-observations.json",
+                "research/biochemical-systems/palmitate/Turnover/Model.glitnir-inputs.json",
+                "research/biochemical-systems/one-bit/html/OneBitNotebook.html",
+                "research/biochemical-systems/one-bit/.lake/packages/mathlib/Mathlib.lean",
+                "research/biochemical-systems/one-bit/.OneBitNotebook.glitnir.json.lock",
+                "research/biochemical-systems/one-bit/OneBitNotebook.glitnir-inputs.json",
+                "research/biochemical-systems/one-bit/OneBitNotebook.glitnir-observations.json",
+                "research/biochemical-systems/one-bit/OneBitLimits/Decision.glitnir-observations.json",
+                "research/biochemical-systems/one-bit/OneBit/Decision.glitnir-inputs.json",
+                "research/biochemical-systems/one-bit/MissingBit/.Model.glitnir.json.lock",
+                "research/navier-stokes/html/ThreeWavesNotebook.html",
+                "research/navier-stokes/README.md",
+                "research/navier-stokes/.lake/packages/mathlib/Mathlib.lean",
+                "research/navier-stokes/PeriodicFlow/.ThreeWavesNotebook.glitnir.json.lock",
+                "research/navier-stokes/PeriodicFlow/ThreeWavesNotebook.glitnir-observations.json",
+                "research/navier-stokes/PeriodicFlow/ThreeWavesNotebook.glitnir-inputs.json",
+                "examples/linear-systems/.lake/packages/mathlib/Test.lean",
+                "examples/basics/.lake/build/Example.lean",
+                "examples/linear-systems/examples/basics/.ScalarDecay.glitnir.json.lock",
+                "examples/linear-systems/examples/basics/ScalarDecay.glitnir-inputs.json",
+                "examples/linear-systems/examples/basics/ScalarDecay.glitnir-observations.json",
             ):
                 path = root / name
                 path.parent.mkdir(parents=True, exist_ok=True)
@@ -161,7 +163,7 @@ class GalleryTests(unittest.TestCase):
         """The no-write guard covers more than Lean source alone."""
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            notebook = make_corpus(root)
+            notebook = add_public_corpus(root)
             before = notebook_hashes(root)
             results = notebook.with_suffix(".glitnir.json")
             self.assertIn(results.relative_to(root).as_posix(), before)

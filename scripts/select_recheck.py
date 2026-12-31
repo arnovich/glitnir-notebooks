@@ -29,8 +29,11 @@ from collections.abc import Iterable
 from pathlib import Path
 
 from scripts.check_bundles import (
+    FLOW_PROJECT,
+    LINEAR_PROJECT,
     PUBLIC_NOTEBOOK_PROJECTS,
     RESEARCH_PROJECTS,
+    RESEARCH_ROOTS,
     notebook_project_roots,
 )
 
@@ -102,7 +105,7 @@ def importers(root: Path, sources: dict[str, Path]) -> dict[str, set[str]]:
     research = {
         "PeriodicFlow." + name: name
         for name, source in sources.items()
-        if source.parts[0] == "research"
+        if source.is_relative_to(FLOW_PROJECT)
     }
     for name, source in sources.items():
         path = root / source
@@ -113,6 +116,14 @@ def importers(root: Path, sources: dict[str, Path]) -> dict[str, set[str]]:
             if library in result and library != name:
                 result[library].add(name)
     return result
+
+
+def project_directory(root: Path, path: str) -> str:
+    """Find the Lake project containing a repository-relative path."""
+    for name in PUBLIC_NOTEBOOK_PROJECTS:
+        if path.startswith(name + "/") and (root / name / "lakefile.toml").is_file():
+            return name
+    return "."
 
 
 def select_notebooks(changed: Iterable[str], root: Path) -> str | list[str]:
@@ -128,17 +139,19 @@ def select_notebooks(changed: Iterable[str], root: Path) -> str | list[str]:
     sources = notebook_sources(root)
     by_path = {source.as_posix(): name for name, source in sources.items()}
     selected: set[str] = set()
-    projects = {
-        project: {name for name, source in sources.items() if source.parts[0] == project}
-        for project in PUBLIC_NOTEBOOK_PROJECTS
-    }
+    projects: dict[str, set[str]] = {name: set() for name in PUBLIC_NOTEBOOK_PROJECTS}
+    for name, source in sources.items():
+        project = project_directory(root, source.as_posix())
+        if project in projects:
+            projects[project].add(name)
     pins = {"lean-toolchain", "lake-manifest.json", "lakefile.toml"}
     for path in changed:
         path = path.strip().removeprefix("./")
-        project, _, relative = path.partition("/")
+        project = project_directory(root, path)
+        relative = path.removeprefix(project + "/")
         shared_source = path.endswith(".lean") and path not in by_path and (
             relative.startswith("examples/")
-            or (project in RESEARCH_PROJECTS and not relative.startswith(".lake/"))
+            or (project in RESEARCH_ROOTS and not relative.startswith(".lake/"))
         )
         if project in projects and (relative in pins or shared_source):
             selected.update(projects[project])
@@ -165,14 +178,14 @@ def select_notebooks(changed: Iterable[str], root: Path) -> str | list[str]:
 def recheck_matrix(
     selection: str, root: Path, public_only: bool = False
 ) -> dict[str, list[str]]:
-    """Build the requested matrix. The archived recheck workflow only runs public/."""
+    """Build the requested matrix. The archived recheck workflow only runs the Atlas project."""
     sources = notebook_sources(root)
     known = set(sources)
     names = known if selection == ALL else set(selection.split())
     if unknown := names - known:
         raise ValueError(f"Unknown notebooks: {', '.join(sorted(unknown))}")
     if public_only:
-        names = {name for name in names if sources[name].parts[0] == "public"}
+        names = {name for name in names if sources[name].is_relative_to(LINEAR_PROJECT)}
     return {"notebook": sorted(names)}
 
 
@@ -188,8 +201,7 @@ def main() -> int:
         sources = notebook_sources(Path.cwd())
         if args.project not in sources:
             parser.error(f"Unknown notebook: {args.project}")
-        project = sources[args.project].parts[0]
-        print(project if project in PUBLIC_NOTEBOOK_PROJECTS else ".")
+        print(project_directory(Path.cwd(), sources[args.project].as_posix()))
     elif args.matrix:
         try:
             print(json.dumps(recheck_matrix(args.only, Path.cwd(), args.public_only)))

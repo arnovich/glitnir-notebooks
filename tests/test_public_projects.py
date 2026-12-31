@@ -21,6 +21,12 @@ class PublicProjectTests(unittest.TestCase):
         self.private = make_corpus(self.root)
         self.public = add_public_corpus(self.root)
 
+    def test_linked_project_parent_is_rejected(self) -> None:
+        """A category symlink could otherwise admit sources from outside the checkout."""
+        (self.root / "research").symlink_to(self.root / "examples", target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "Linked public notebook project"):
+            notebook_paths(self.root)
+
     def test_gallery_publishes_only_public_project(self) -> None:
         """Validate both projects while selecting only reproducible gallery pages."""
         self.assertEqual(set(notebook_paths(self.root)), {self.private, self.public})
@@ -32,9 +38,9 @@ class PublicProjectTests(unittest.TestCase):
     def test_public_pins_recheck_only_the_public_project(self) -> None:
         """Changing public dependencies must not launch private builds."""
         for path in (
-            "public/lakefile.toml",
-            "public/lake-manifest.json",
-            "public/lean-toolchain",
+            "examples/linear-systems/lakefile.toml",
+            "examples/linear-systems/lake-manifest.json",
+            "examples/linear-systems/lean-toolchain",
         ):
             with self.subTest(path=path):
                 self.assertEqual(select_notebooks([path], self.root), ["PublicExample"])
@@ -52,7 +58,7 @@ class PublicProjectTests(unittest.TestCase):
 
     def test_names_must_be_unique_across_projects(self) -> None:
         """Shared names would make selection and gallery routes ambiguous."""
-        config = self.root / "public/lakefile.toml"
+        config = self.root / "examples/linear-systems/lakefile.toml"
         config.write_text(config.read_text().replace("PublicExample", "Example"))
         self.public.rename(self.public.with_name("Example.lean"))
         with self.assertRaisesRegex(ValueError, "Duplicate"):
@@ -60,15 +66,15 @@ class PublicProjectTests(unittest.TestCase):
 
     def test_private_dependency_is_rejected_in_public_project(self) -> None:
         """The new project must not inherit the dependency it was split from."""
-        manifest = self.root / "public/lake-manifest.json"
+        manifest = self.root / "examples/linear-systems/lake-manifest.json"
         manifest.write_text(manifest.read_text().replace('"mathlib"', '"forseti"'))
         with self.assertRaisesRegex(ValueError, "public.*depend|Public.*depend"):
             notebook_paths(self.root)
 
     def test_public_project_rejects_the_retired_extension(self) -> None:
         """Neither a direct nor a transitive pin can restore the private extension."""
-        config = self.root / "public/lakefile.toml"
-        manifest = self.root / "public/lake-manifest.json"
+        config = self.root / "examples/linear-systems/lakefile.toml"
+        manifest = self.root / "examples/linear-systems/lake-manifest.json"
         for path, replacement in (
             (config, config.read_text() + '\n[[require]]\nname = "glitnir_extension"\n'),
             (
@@ -98,10 +104,10 @@ class PublicProjectTests(unittest.TestCase):
     def test_biochemical_inventory_requires_reviewed_sources_and_pins(self) -> None:
         """Forbid extra notebooks, stray saved results and changes to either Lake pin."""
         for directory, library, notebook in (
-            ("biochemical", "SAIF", "SAIFResources.lean"),
-            ("missing-bit", "MissingBit", "MissingBitNotebook.lean"),
-            ("one-bit", "OneBit", "OneBitNotebook.lean"),
-            ("palmitate", "Bridge", "PalmitateNotebook.lean"),
+            ("research/biochemical-systems/saif-resources", "SAIF", "SAIFResources.lean"),
+            ("research/biochemical-systems/missing-bit", "MissingBit", "MissingBitNotebook.lean"),
+            ("research/biochemical-systems/one-bit", "OneBit", "OneBitNotebook.lean"),
+            ("research/biochemical-systems/palmitate", "Bridge", "PalmitateNotebook.lean"),
         ):
             with self.subTest(directory=directory):
                 project = add_research_corpus(self.root, directory)
@@ -137,7 +143,7 @@ class PublicProjectTests(unittest.TestCase):
         importer = project / "PeriodicFlow/OrderGapNotebook.lean"
         importer.write_text("import PeriodicFlow.ThreeWavesNotebook\n" + importer.read_text())
         self.assertEqual(
-            select_notebooks(["research/PeriodicFlow/ThreeWavesNotebook.lean"], self.root),
+            select_notebooks(["research/navier-stokes/PeriodicFlow/ThreeWavesNotebook.lean"], self.root),
             ["OrderGapNotebook", "ThreeWavesNotebook"],
         )
 
@@ -193,7 +199,7 @@ class PublicProjectTests(unittest.TestCase):
                 with patch("scripts.build_gallery._figures", return_value=[]):
                     entry = prepare_notebook(self.public, self.root, cache)
         self.assertEqual(entry["html"], "basics/PublicExample.html")
-        self.assertEqual(entry["path"], "public/examples/basics/PublicExample.lean")
+        self.assertEqual(entry["path"], "examples/linear-systems/examples/basics/PublicExample.lean")
 
     def test_public_ci_selects_only_reproducible_notebooks(self) -> None:
         """Public runners never fetch private dependencies for legacy snapshots."""

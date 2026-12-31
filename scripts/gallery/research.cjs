@@ -4,11 +4,12 @@ const {createHash} = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 
+const FLOW = 'research/navier-stokes';
 const RESEARCH = {
-  'biochemical/PalmitateNotebook.html': {slug: 'palmitate', folder: 'palmitate', wrapStatements: true, supplyBounds: true},
-  'biochemical/MissingBitNotebook.html': {slug: 'missing-bit', folder: 'missing-bit', equations: 4, wrapStatements: true},
-  'biochemical/OneBitNotebook.html': {slug: 'one-bit', folder: 'one-bit', equations: 4, wrapStatements: true, pairedBounds: true},
-  'biochemical/SAIFResources.html': {slug: 'saif-resources', folder: 'biochemical', equations: 5},
+  'biochemical/PalmitateNotebook.html': {slug: 'palmitate', folder: 'research/biochemical-systems/palmitate', wrapStatements: true, supplyBounds: true},
+  'biochemical/MissingBitNotebook.html': {slug: 'missing-bit', folder: 'research/biochemical-systems/missing-bit', equations: 4, wrapStatements: true},
+  'biochemical/OneBitNotebook.html': {slug: 'one-bit', folder: 'research/biochemical-systems/one-bit', equations: 4, wrapStatements: true, pairedBounds: true},
+  'biochemical/SAIFResources.html': {slug: 'saif-resources', folder: 'research/biochemical-systems/saif-resources', equations: 5},
   'navier-stokes/ThreeWavesNotebook.html': {slug: 'three-waves'},
   'navier-stokes/OrderGapNotebook.html': {slug: 'verification-orders'},
   'navier-stokes/TransferRatioNotebook.html': {slug: 'transfer-ratio'},
@@ -81,13 +82,14 @@ function showBindings(doc, claims, {wrapStatements = false} = {}) {
 // The detached reader can be opened from disk or under a Research Note.
 // Change the two navigation targets without reserializing the proof panes.
 function portableReader(page, entry, revision) {
-  const {slug, folder = 'research/PeriodicFlow'} = RESEARCH[entry.html];
+  const {slug, folder} = RESEARCH[entry.html];
+  const sourceFolder = folder || FLOW + '/PeriodicFlow';
   const note = `https://gimlelabs.com/research-notes/${slug}/`;
   const repository = 'https://github.com/arnovich/glitnir-notebooks';
-  const project = `${repository}/tree/${revision}/${folder.split('/')[0]}`;
+  const project = `${repository}/tree/${revision}/${folder || FLOW}`;
   const source = path.basename(entry.html, '.html') + '.lean';
   assert.match(revision, /^[a-f0-9]{40}$/);
-  assert.equal(entry.source_url, `${repository}/blob/${revision}/${folder}/${source}`);
+  assert.equal(entry.source_url, `${repository}/blob/${revision}/${sourceFolder}/${source}`);
   assert.ok(page.includes(`href="${entry.source_url}"`));
   assert.ok(page.includes('source SHA-256 ' + entry.source_sha256));
   assert.ok(page.includes(`<summary>Saved check · ${entry.claims} proofs passed</summary>`));
@@ -104,7 +106,8 @@ function portableReader(page, entry, revision) {
 // The biochemical gallery topic contains several independent projects.
 // Refresh one edition without changing the source pin of its neighbour.
 function readerPages(edition) {
-  return Object.keys(RESEARCH).filter(html => (RESEARCH[html].folder || 'navier-stokes') === edition);
+  const name = edition === 'biochemical' ? 'saif-resources' : edition;
+  return Object.keys(RESEARCH).filter(html => path.basename(RESEARCH[html].folder || FLOW) === name);
 }
 
 function exportReaders(root, edition = 'navier-stokes') {
@@ -113,12 +116,12 @@ function exportReaders(root, edition = 'navier-stokes') {
   const pages = readerPages(edition);
   assert.ok(pages.length, 'Unknown edition ' + edition);
   for (const html of pages) {
-    const folder = RESEARCH[html].folder || 'research/PeriodicFlow';
-    const output = path.join(project, folder.split('/')[0], 'html');
+    const {folder} = RESEARCH[html];
+    const output = path.join(project, folder || FLOW, 'html');
     fs.mkdirSync(output, {recursive: true});
     const entry = notebooks.find(book => book.html === html);
     assert.ok(entry, 'Missing export for ' + html);
-    const source = path.join(project, folder, path.basename(html, '.html') + '.lean');
+    const source = path.join(project, folder || FLOW + '/PeriodicFlow', path.basename(html, '.html') + '.lean');
     assert.equal(createHash('sha256').update(fs.readFileSync(source)).digest('hex'), entry.source_sha256);
     const page = fs.readFileSync(path.join(root, html), 'utf8');
     fs.writeFileSync(path.join(output, path.basename(html)), portableReader(page, entry, revision));
