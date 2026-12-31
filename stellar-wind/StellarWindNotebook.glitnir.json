@@ -1,0 +1,297 @@
+{
+  "claims": [
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "1aa11bb8f1107504b2179a1e52b57773f85374f4d78e42b04b0ead417fead0a6",
+      "end_line": 41,
+      "name": "StellarWind.Notebook.solve",
+      "prefix_sha256": "7007eac4cef7fb899e34c376e61d63a8e838caf6411946ae14950d9b037a075b",
+      "proposition_sha256": "5cc014e0f7ef626af7ba2e8ed79050ccab9e44131c4b7546ebbf05166c8e69be",
+      "start_line": 37,
+      "status": "checked",
+      "type": "\u2200 {T F : Real} {q : Real \u2192 Real},\n  Real.instLE.le 0 T \u2192\n    Real.instLT.lt 0 F \u2192\n      OrbitLoss.Capped T F id q \u2192\n        Real.instLT.lt (q T) 1 \u2192\n          Exists fun \u03b8 =>\n            Exists fun r =>\n              Exists fun p =>\n                And (OrbitLoss.Newton T \u03b8 q r p)\n                  (\u2200 (\u03c6 R P : Real \u2192 Real),\n                    OrbitLoss.Newton T \u03c6 q R P \u2192\n                      And (Set.EqOn \u03b8 \u03c6 (Set.Icc 0 T)) (And (Set.EqOn r R (Set.Icc 0 T)) (Set.EqOn p P (Set.Icc 0 T))))",
+      "type_sha256": "ae00fca225928fe720bde5deadfa3425d8c06ca0189f080bbda888596cac6ccb",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "LongWind.Unique",
+          "name": "LongWind.well_posed"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "d96d9d2f7caf95abc375e255ac8261a163cc01d3a570e3b84c02578d26418dce",
+      "end_line": 57,
+      "name": "StellarWind.Notebook.legs",
+      "prefix_sha256": "0d26de82c201ff4c164020a836ae8a5251797c507b54ab94c034de4ffb018c29",
+      "proposition_sha256": "9539ed99c70b8153dd2914b897f8123e572809c4e3369e5a50a72a30da82f036",
+      "start_line": 52,
+      "status": "checked",
+      "type": "\u2200 {F Q a b : Real},\n  Real.instLT.lt 0 F \u2192\n    Set.instMembership.mem (Set.Icc 0 Q) a \u2192\n      Real.instLE.le 0 b \u2192\n        \u2200 (t : Real),\n          And (Real.instLE.le t (instHDiv.hDiv a F) \u2192 Eq (Wind.bursts F Q { fst := a, snd := b } t) (instHMul.hMul F t))\n            (And\n              (Set.instMembership.mem (Set.Icc (instHDiv.hDiv a F) (instHDiv.hDiv (instHAdd.hAdd a b) F)) t \u2192\n                Eq (Wind.bursts F Q { fst := a, snd := b } t) a)\n              (And\n                (Set.instMembership.mem\n                    (Set.Icc (instHDiv.hDiv (instHAdd.hAdd a b) F) (instHDiv.hDiv (instHAdd.hAdd Q b) F)) t \u2192\n                  Eq (Wind.bursts F Q { fst := a, snd := b } t) (instHSub.hSub (instHMul.hMul F t) b))\n                (Real.instLE.le (instHDiv.hDiv (instHAdd.hAdd Q b) F) t \u2192\n                  Eq (Wind.bursts F Q { fst := a, snd := b } t) Q)))",
+      "type_sha256": "d6e0eae1520f839591357ae5b6381d296cceb601c5606e18e98c7c391315a01c",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Wind.Pulses",
+          "name": "Wind.burst_legs"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "c258b34d30732a37b94ad068dd95e23824a30af7060934b5cc0646f952795bf9",
+      "end_line": 84,
+      "name": "StellarWind.Notebook.compress",
+      "prefix_sha256": "8739c0387eb1f4f3031bf2713710c4562ff05488f412d14ce31e4de4857d29e4",
+      "proposition_sha256": "1c1c3c1c70a1cacc3eb5ed28621422e802f0b98e3dec6b1bf7109a4ac4416658",
+      "start_line": 77,
+      "status": "checked",
+      "type": "\u2200 {T F Q : Real} {q \u03b8 r p : Real \u2192 Real},\n  Set.instMembership.mem (Set.Icc 0 Real.pi) T \u2192\n    Real.instLT.lt 0 F \u2192\n      Set.instMembership.mem (Set.Ico 0 1) Q \u2192\n        Real.instLE.le Q (instHMul.hMul F T) \u2192\n          OrbitLoss.Capped T F id q \u2192\n            Eq (q T) Q \u2192\n              OrbitLoss.Newton T \u03b8 q r p \u2192\n                Exists fun z =>\n                  And (Set.instMembership.mem (Wind.parameters T F Q) z)\n                    (And (OrbitLoss.Capped T F id (Wind.pulse F Q z))\n                      (And (Eq (Wind.pulse F Q z T) Q)\n                        (And\n                          (Exists fun angle =>\n                            Exists fun R =>\n                              Exists fun P =>\n                                And (OrbitLoss.Newton T angle (Wind.pulse F Q z) R P)\n                                  (And (Eq (R T) (r T)) (And (Eq (P T) (p T)) (Eq (angle T) (\u03b8 T)))))\n                          (\u2200 (w : Wind.Choice),\n                            Set.instMembership.mem (Wind.parameters T F Q) w \u2192\n                              \u2200 (other S U : Real \u2192 Real),\n                                OrbitLoss.Newton T other (Wind.pulse F Q w) S U \u2192\n                                  Eq (S T) (r T) \u2192\n                                    Eq (U T) (p T) \u2192\n                                      Eq (other T) (\u03b8 T) \u2192\n                                        Set.EqOn (Wind.pulse F Q w) (Wind.pulse F Q z) (Set.Icc 0 T)))))",
+      "type_sha256": "2bd74d633d905e5db95905a422c38e85c58b9adf99b903755ddec7dfcc814f12",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "HalfOrbit",
+          "name": "HalfOrbit.compress"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "31b17dd45bb0e4b5324fc06f55235bd497bc2e6a05fafe19ff28d05346f7fb43",
+      "end_line": 98,
+      "name": "StellarWind.Notebook.schedule",
+      "prefix_sha256": "d31331a0eae89219d7f7880ef06d6d04fdec924138cf10120cae176ba174b492",
+      "proposition_sha256": "4029f8cd8b58c5f834808ceadf26f09fdc4132a420971e5ea8745968db533086",
+      "start_line": 93,
+      "status": "checked",
+      "type": "\u2200 {a : Real},\n  Set.instMembership.mem (Set.Icc 0 (3 / 5)) a \u2192\n    And (OrbitLoss.Capped Real.pi 1 id (Reversal.wind a))\n      (And (Eq (Reversal.wind a Real.pi) (3 / 5))\n        (And (\u2200 (t : Real), Set.instMembership.mem (Set.Icc 0 a) t \u2192 Eq (Reversal.wind a t) t)\n          (And\n            (\u2200 (t : Real),\n              Set.instMembership.mem (Set.Icc a (instHSub.hSub Real.pi (instHSub.hSub (3 / 5) a))) t \u2192\n                Eq (Reversal.wind a t) a)\n            (\u2200 (t : Real),\n              Set.instMembership.mem (Set.Icc (instHSub.hSub Real.pi (instHSub.hSub (3 / 5) a)) Real.pi) t \u2192\n                Eq (Reversal.wind a t) (instHSub.hSub t (instHSub.hSub Real.pi (3 / 5)))))))",
+      "type_sha256": "db6cfe9e0334f58603a1f485cae10ba794c664c3db01a8c03704fedda63b1e12",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Reversal.Model",
+          "name": "Reversal.schedule"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "c63568e6f365ab2c9b3c26f7c6b14137f3979d483537ba0807efc7cf0f5761b0",
+      "end_line": 109,
+      "name": "StellarWind.Notebook.admissible",
+      "prefix_sha256": "86c86c0d981a5fa872c76853e029ddf7a0620a00ff150828d9badfb62f23c2cb",
+      "proposition_sha256": "89d859742233fa58eb77799f7d38459c2848bc9fc065c514510aac23397c7344",
+      "start_line": 105,
+      "status": "checked",
+      "type": "\u2200 {a : Real},\n  Set.instMembership.mem (Set.Icc 0 (3 / 5)) a \u2192\n    And (\u2200 (T : Real), OrbitLoss.Capped T 1 id (Reversal.stopped a))\n      (And (\u2200 (t : Real), Real.instLE.le Real.pi t \u2192 Eq (Reversal.stopped a t) (3 / 5))\n        (Exists fun \u03b8 =>\n          Exists fun r =>\n            Exists fun p => \u2200 (T : Real), Real.instLE.le 0 T \u2192 OrbitLoss.Newton T \u03b8 (Reversal.stopped a) r p))",
+      "type_sha256": "962dc2b5c7b5d56c28c557199af2a4f73d60cf77d71b1b2987c8685fdbfdab74",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Reversal.Future",
+          "name": "Reversal.stopped_cap"
+        },
+        {
+          "in_notebook": false,
+          "module": "Reversal.Future",
+          "name": "Reversal.forever"
+        },
+        {
+          "in_notebook": false,
+          "module": "Reversal.Future",
+          "name": "Reversal.stopped_after"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "7322ebbffdb6650574644972709e20048326776c47d2eaf42ec9a699e05b7bc0",
+      "end_line": 121,
+      "name": "StellarWind.Notebook.short_first",
+      "prefix_sha256": "d85bd570e65f523ac863003ca445195e99f8b5720d0ebcfcea825b68f61ff787",
+      "proposition_sha256": "e2772fd883899bc81bc15aac1eb79f0faba9ab52e88e8637410f689d2eb45df3",
+      "start_line": 119,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 {\u03b8 r p : Real \u2192 Real},\n  OrbitLoss.Newton Real.pi \u03b8 (Reversal.wind (3 / 20)) r p \u2192\n    Real.instLT.1 (OrbitLoss.energy\u2082 (3 / 5) (r Real.pi) (p Real.pi)) 0",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 {\u03b8 r p : Real \u2192 Real},\n  OrbitLoss.Newton Real.pi \u03b8 (Reversal.wind (3 / 20)) r p \u2192\n    Real.instLT.lt (OrbitLoss.energy\u2082 (3 / 5) (r Real.pi) (p Real.pi)) 0",
+      "type_sha256": "2399ed72731aa2131479a85ea20e1c730b5d8f49e06dd01f02ef059c39742c8f",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Reversal.Short",
+          "name": "Reversal.short_first"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "10037053e2ccea9144bf879d138e4ec83a792e123e9fa2607484a61e21450571",
+      "end_line": 130,
+      "name": "StellarWind.Notebook.long_first",
+      "prefix_sha256": "ebe02793183cf763699efeb445812f62d3043212f975f448724ef0a6e84f6025",
+      "proposition_sha256": "6e88f8d12ab1a04264012aca697bec86bbd7808b950c837dd178772144d64cd7",
+      "start_line": 128,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 {\u03b8 r p : Real \u2192 Real},\n  OrbitLoss.Newton Real.pi \u03b8 (Reversal.wind (9 / 20)) r p \u2192\n    Real.instLT.1 0 (OrbitLoss.energy\u2082 (3 / 5) (r Real.pi) (p Real.pi))",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 {\u03b8 r p : Real \u2192 Real},\n  OrbitLoss.Newton Real.pi \u03b8 (Reversal.wind (9 / 20)) r p \u2192\n    Real.instLT.lt 0 (OrbitLoss.energy\u2082 (3 / 5) (r Real.pi) (p Real.pi))",
+      "type_sha256": "eebc75abdb4525956460f0f457fba99c1dc1f995ed5a7c6167cde59942d5db02",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Reversal.Long",
+          "name": "Reversal.long_first"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "5b5f405ed1cfc2bb109c7ca88cca64646abffe355509571b30e5d64d408c0d14",
+      "end_line": 152,
+      "name": "StellarWind.Notebook.reversal",
+      "prefix_sha256": "201d629888cd0f5200fffc6c8d9ab5903938c3aa3bde2ab0aac5ad8675563458",
+      "proposition_sha256": "44a3e69921be86b7f394cd58dbba8b7029dd14a14bbc61623c334d10876eeee2",
+      "start_line": 144,
+      "status": "checked",
+      "type": "And\n  (Exists fun \u03b8 =>\n    Exists fun r =>\n      Exists fun p =>\n        And (OrbitLoss.Newton Real.pi \u03b8 (Reversal.wind (3 / 20)) r p)\n          (Real.instLT.lt (OrbitLoss.energy\u2082 (3 / 5) (r Real.pi) (p Real.pi)) 0))\n  (And\n    (Exists fun \u03b8 =>\n      Exists fun r =>\n        Exists fun p =>\n          And (OrbitLoss.Newton Real.pi \u03b8 (Reversal.wind (9 / 20)) r p)\n            (Real.instLT.lt 0 (OrbitLoss.energy\u2082 (3 / 5) (r Real.pi) (p Real.pi))))\n    (And\n      (\u2200 (\u03b8 r p : Real \u2192 Real),\n        (\u2200 (T : Real), Real.instLE.le 0 T \u2192 OrbitLoss.Newton T \u03b8 (Reversal.stopped (3 / 20)) r p) \u2192\n          Exists fun R => \u2200 (t : Real), Real.instLE.le 0 t \u2192 Real.instLE.le (r t) R)\n      (\u2200 (\u03b8 r p : Real \u2192 Real),\n        (\u2200 (T : Real), Real.instLE.le 0 T \u2192 OrbitLoss.Newton T \u03b8 (Reversal.stopped (9 / 20)) r p) \u2192\n          Filter.Tendsto r Filter.atTop Filter.atTop)))",
+      "type_sha256": "1114ab9e202cdaa1b54ba9834cf8d01b7f6b8c5cb23cbb64d1cac1cf30114892",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Reversal",
+          "name": "Reversal.reversal"
+        },
+        {
+          "in_notebook": false,
+          "module": "Reversal.Coast",
+          "name": "Reversal.remains_bounded"
+        },
+        {
+          "in_notebook": false,
+          "module": "Reversal.Coast",
+          "name": "Reversal.escapes"
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "check": "70d93eeb45b325f276369093c175ec1440edf3afe10be37e41ca4b365d0c0d71",
+    "fingerprint": "4e7a57e98fb3d793fc2255aad14ba5218de1b11b60713576d5d8a55ef304f2b9"
+  },
+  "format": "glitnir.project-checks/v2",
+  "source_sha256": "03a825bdb1060e50a72a9df9abc999c7cac61f7707f5eaaa9b721f05fd82112b",
+  "withheld": null
+}
