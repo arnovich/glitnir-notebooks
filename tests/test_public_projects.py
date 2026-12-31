@@ -161,6 +161,11 @@ class PublicProjectTests(unittest.TestCase):
         project = add_research_corpus(self.root, "research/control-theory/the-next-mode")
         self._check_inventory_guards(project, "SilentMove", "SilentMoveNotebook.lean")
 
+    def test_same_freshwater_inventory_requires_reviewed_sources_and_pins(self) -> None:
+        """Publish only the checked notebook from the salinity project."""
+        project = add_research_corpus(self.root, "research/ocean-circulation/same-freshwater")
+        self._check_inventory_guards(project, "SaltPulse", "SaltNotebook.lean")
+
     def test_full_orbit_inventory_requires_reviewed_sources_and_pins(self) -> None:
         """Publish only the full orbit notebook from the standalone orbital project."""
         project = add_research_corpus(self.root, "research/orbital-mechanics/full-orbit")

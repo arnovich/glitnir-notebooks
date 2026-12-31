@@ -1,0 +1,319 @@
+{
+  "claims": [
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "4df27b090ee1814b542c9dda85834ecfabeac06ca99d427be7b53ecc54cd0c04",
+      "end_line": 53,
+      "name": "SaltPulse.Notebook.equal_histograms",
+      "prefix_sha256": "e43393f9251e1850c5d802d4d3d692823be4d3946b198f1b2190a3a8bfb43086",
+      "proposition_sha256": "74789f74682f039fd07562c55cfddee11b5aaaaed748587127d8767bcb8b93ec",
+      "start_line": 47,
+      "status": "checked",
+      "type": "\u2200 (g : Real \u2192 Real),\n  And\n    (IntervalIntegrable (Function.comp g (Function.comp SaltPulse.forcing SaltPulse.Example.highMiddle))\n      Real.measureSpace.volume 0 SaltPulse.Example.horizon)\n    (And\n      (IntervalIntegrable (Function.comp g (Function.comp SaltPulse.forcing SaltPulse.Example.highEdges))\n        Real.measureSpace.volume 0 SaltPulse.Example.horizon)\n      (Eq\n        (intervalIntegral (fun t => g (SaltPulse.forcing (SaltPulse.Example.highMiddle t))) 0 SaltPulse.Example.horizon\n          Real.measureSpace.volume)\n        (intervalIntegral (fun t => g (SaltPulse.forcing (SaltPulse.Example.highEdges t))) 0 SaltPulse.Example.horizon\n          Real.measureSpace.volume)))",
+      "type_sha256": "299ab51acc28d26f7dc89438b90b27d6a5c82103ace1b0d96eb17c902d614351",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SaltPulse.Phenomenon",
+          "name": "SaltPulse.Example.forcing_histogram"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "3fdaa9960cd5e0f187d6ff49d28ab0f7847cd6a6c7edfff54cde860c9dc25c93",
+      "end_line": 58,
+      "name": "SaltPulse.Notebook.symmetry",
+      "prefix_sha256": "995f1f764413b6befa23836384d796579ef7ab27aad2f7080e3c8c950186a9ed",
+      "proposition_sha256": "4153597dcdaa9a49503cd00babf4b0c2d9149f317191e62bf13b42c69f5961f8",
+      "start_line": 55,
+      "status": "checked",
+      "type": "\u2200 (t : Real),\n  And (Eq (SaltPulse.Example.highMiddle (instHSub.hSub SaltPulse.Example.horizon t)) (SaltPulse.Example.highMiddle t))\n    (Eq (SaltPulse.Example.highEdges (instHSub.hSub SaltPulse.Example.horizon t)) (SaltPulse.Example.highEdges t))",
+      "type_sha256": "60ccac2d9b9caabdb33499d880474f5f063edefe4478e8f4fa84753ae2a1b3e0",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SaltPulse.Phenomenon",
+          "name": "SaltPulse.Example.matched_symmetry"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "04707cf425c6067b6ac85e7c936accdc57ac054e6a9d17ed6c3cf3073d214756",
+      "end_line": 79,
+      "name": "SaltPulse.Notebook.equal_exposures",
+      "prefix_sha256": "3f11c8e6fd0f1b0e96dfb1acc571c65940b13c820fbc5838a7addd679fe56b5a",
+      "proposition_sha256": "dded4064e98570f1b4ea9f600ec2ba4ac6f877a5c5f17c1026ef6fd438e55742",
+      "start_line": 72,
+      "status": "checked",
+      "type": "Exists fun T =>\n  And (Real.instLT.lt 0 T)\n    (Exists fun q =>\n      Exists fun p =>\n        Exists fun x =>\n          Exists fun y =>\n            And (SaltPulse.Solution T q x)\n              (And (SaltPulse.Solution T p y)\n                (And\n                  (Eq (intervalIntegral (fun t => q t) 0 T Real.measureSpace.volume)\n                    (intervalIntegral (fun t => p t) 0 T Real.measureSpace.volume))\n                  (And (Eq (x T) (32 / 13)) (Eq (y T) (23 / 31))))))",
+      "type_sha256": "0147fdf40806fc2a7e1cd3b0c343f9eda6f70c284c0cf9629dd2e1fda825d31f",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SaltPulse.Example",
+          "name": "SaltPulse.Example.pair"
+        },
+        {
+          "in_notebook": false,
+          "module": "SaltPulse.Example",
+          "name": "SaltPulse.Example.horizon_pos"
+        },
+        {
+          "in_notebook": false,
+          "module": "SaltPulse.Example",
+          "name": "SaltPulse.Example.same_histogram"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "534a6e3d35ed55ca61e1c47b26c5eba3858a03136d7ca5caf09d5329a4353fbd",
+      "end_line": 97,
+      "name": "SaltPulse.Notebook.opposite_limits",
+      "prefix_sha256": "816c4f344be8e677131dd699d312ced6e80920f6708a2efde957e5164bb2d949",
+      "proposition_sha256": "83185ec8e2d06128621d5fe7b3b9ccdec23d696f3ea609258204d3f3ecad9006",
+      "start_line": 91,
+      "status": "checked",
+      "type": "Exists fun x =>\n  Exists fun y =>\n    Exists fun u =>\n      Exists fun v =>\n        And (SaltPulse.Run SaltPulse.Example.horizon SaltPulse.Example.highMiddle x y)\n          (And (SaltPulse.Run SaltPulse.Example.horizon SaltPulse.Example.highEdges u v)\n            (And (Eq (SaltPulse.salt (x SaltPulse.Example.horizon)) (21 / 26))\n              (And (Eq (SaltPulse.salt (u SaltPulse.Example.horizon)) (147 / 248))\n                (And (Filter.Tendsto (Function.comp SaltPulse.salt y) Filter.atTop (nhds SaltPulse.reversedSalt))\n                  (Filter.Tendsto (Function.comp SaltPulse.salt v) Filter.atTop (nhds (3 / 8)))))))",
+      "type_sha256": "06b7ba463428e49795082a92f5922851fc3b3a79461263e09713e6ebe67f3d72",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SaltPulse.Phenomenon",
+          "name": "SaltPulse.Example.salt_pair"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "d10cbe2c7752134e5959a0f9a7b6eeae6a534643cc504b573c38e1d7c3b21426",
+      "end_line": 114,
+      "name": "SaltPulse.Notebook.unique_run",
+      "prefix_sha256": "ac162f4f56a0eba728f239dbd85a8884fb2c954af3bd269b968d30443cd9a003",
+      "proposition_sha256": "41ad0cdf31e104da37ec578f45336506220b13fc4790e9fc0615843e2db87d1c",
+      "start_line": 110,
+      "status": "checked",
+      "type": "\u2200 {b k W R : Real} {q : Real \u2192 Real},\n  Real.instLE.le 0 (instHAdd.hAdd W R) \u2192\n    SaltPulse.Admissible b k W R q \u2192\n      Exists fun x =>\n        Exists fun y =>\n          And (SaltPulse.Run (instHAdd.hAdd W R) q x y)\n            (\u2200 (u v : Real \u2192 Real),\n              SaltPulse.Run (instHAdd.hAdd W R) q u v \u2192\n                And (Set.EqOn x u (Set.Icc 0 (instHAdd.hAdd W R))) (Set.EqOn y v (Set.Ici 0)))",
+      "type_sha256": "0a09c9139c9a71ebecd1b2bb9e3c52ece0958046e6d6a4b992d269e713d6df25",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SaltPulse.Outcome",
+          "name": "SaltPulse.run_well_posed"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "c60b0d3885843317158775c15dc121e31ab93f1ad010efd024b09ea5de8914e3",
+      "end_line": 145,
+      "name": "SaltPulse.Notebook.sharp_thresholds",
+      "prefix_sha256": "7104f69cdfd15fc51030fd89df55b38eea8bad34acef730f9cdcd65852789b56",
+      "proposition_sha256": "a0fde342faf3b99edf943ca39cee57c3499da98147a97ad52dbacc02eeaedb33",
+      "start_line": 138,
+      "status": "checked",
+      "type": "\u2200 {b k W R c e : Real},\n  Real.instLT.lt 0 b \u2192\n    Real.instLT.lt b k \u2192\n      Real.instLE.le 0 W \u2192\n        Real.instLE.le 0 R \u2192\n          Set.instMembership.mem (Set.Icc 0 1) c \u2192\n            Set.instMembership.mem (Set.Icc 0 1) e \u2192\n              Eq W (instHMul.hMul 2 (instHSub.hSub (SaltPulse.travel b 1) (SaltPulse.travel b c))) \u2192\n                Eq W (instHMul.hMul 2 (SaltPulse.travel b e)) \u2192\n                  And\n                    (Iff\n                      (Exists fun q => And (SaltPulse.Admissible b k W R q) (SaltPulse.Reversal (instHAdd.hAdd W R) q))\n                      (Real.instLT.lt (instHMul.hMul 2 (SaltPulse.travel k c)) R))\n                    (Iff\n                      (\u2200 (q : Real \u2192 Real), SaltPulse.Admissible b k W R q \u2192 SaltPulse.Reversal (instHAdd.hAdd W R) q)\n                      (Real.instLT.lt (instHMul.hMul 2 (instHSub.hSub (SaltPulse.travel k 1) (SaltPulse.travel k e)))\n                        R))",
+      "type_sha256": "1b71b1676bc7d0927cb41b6d6fdf686e529e49a67fe4c719943da65773c41c45",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SaltPulse.Outcome",
+          "name": "SaltPulse.reversal_thresholds"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "8e22891da58d9d1504c39151ff966d61311aba556b59ceb0c8446f03da64b4bc",
+      "end_line": 154,
+      "name": "SaltPulse.Notebook.nonempty_gap",
+      "prefix_sha256": "e6b87e6c11d9834a165a691fb8ce1d9b748e5b6bf309b916937f1ad2ce0b638b",
+      "proposition_sha256": "19e8f37ad71940e7bc3f9de71115da583ca2391146b38918cfd8eb97ad4c4e6d",
+      "start_line": 147,
+      "status": "checked",
+      "type": "\u2200 {b k W : Real},\n  Real.instLT.lt 0 b \u2192\n    Real.instLT.lt b k \u2192\n      Real.instLT.lt 0 W \u2192\n        Real.instLT.lt W (instHMul.hMul 2 (SaltPulse.travel b 1)) \u2192\n          Exists fun c =>\n            And (Set.instMembership.mem (Set.Icc 0 1) c)\n              (Exists fun e =>\n                And (Set.instMembership.mem (Set.Icc 0 1) e)\n                  (And (Eq W (instHMul.hMul 2 (instHSub.hSub (SaltPulse.travel b 1) (SaltPulse.travel b c))))\n                    (And (Eq W (instHMul.hMul 2 (SaltPulse.travel b e)))\n                      (Real.instLT.lt (instHMul.hMul 2 (SaltPulse.travel k c))\n                        (instHMul.hMul 2 (instHSub.hSub (SaltPulse.travel k 1) (SaltPulse.travel k e)))))))",
+      "type_sha256": "309a306aeaf84b5cb3788960e85b38b6d15927de66c978c0d6615a3d884d2b18",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SaltPulse.Gap",
+          "name": "SaltPulse.positive_gap"
+        },
+        {
+          "in_notebook": false,
+          "module": "SaltPulse.Sharp",
+          "name": "SaltPulse.switches"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "540de95c05dd1387e11461cc6892aa3c54068dd2736e74a708ac9ab143d20f49",
+      "end_line": 165,
+      "name": "SaltPulse.Notebook.different_orders",
+      "prefix_sha256": "3737b96b5ec9c057d905f505df0aef8725cea2d2020976687013f494b73300ba",
+      "proposition_sha256": "d16b0a6a027d9b59f9ec343e2abfa563c7ceb2549066c9b2d68fd4d1215e094c",
+      "start_line": 156,
+      "status": "checked",
+      "type": "\u2200 {b k W R c e : Real},\n  Real.instLT.lt 0 b \u2192\n    Real.instLT.lt b k \u2192\n      Real.instLE.le 0 W \u2192\n        Real.instLE.le 0 R \u2192\n          Set.instMembership.mem (Set.Icc 0 1) c \u2192\n            Set.instMembership.mem (Set.Icc 0 1) e \u2192\n              Eq W (instHMul.hMul 2 (instHSub.hSub (SaltPulse.travel b 1) (SaltPulse.travel b c))) \u2192\n                Eq W (instHMul.hMul 2 (SaltPulse.travel b e)) \u2192\n                  Real.instLT.lt (instHMul.hMul 2 (SaltPulse.travel k c)) R \u2192\n                    Real.instLT.lt R (instHMul.hMul 2 (instHSub.hSub (SaltPulse.travel k 1) (SaltPulse.travel k e))) \u2192\n                      Exists fun x =>\n                        Exists fun y =>\n                          Exists fun u =>\n                            Exists fun v =>\n                              And (SaltPulse.Run (instHAdd.hAdd W R) (SaltPulse.sandwich b k W R) x y)\n                                (And (SaltPulse.Run (instHAdd.hAdd W R) (SaltPulse.sandwich k b R W) u v)\n                                  (And\n                                    (Filter.Tendsto (Function.comp SaltPulse.salt y) Filter.atTop\n                                      (nhds SaltPulse.reversedSalt))\n                                    (Filter.Tendsto (Function.comp SaltPulse.salt v) Filter.atTop (nhds (3 / 8)))))",
+      "type_sha256": "c49a5900037b34c2a7bf925270740a0065bcf176e2f9c89f8b1d5a8ed9a1fa14",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SaltPulse.Phenomenon",
+          "name": "SaltPulse.opposed"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "70982c07dcd3e2a18f97c94c8fc0c6e3fe22858770450489d6d07456ebe6af77",
+      "end_line": 171,
+      "name": "SaltPulse.Notebook.long_exposure",
+      "prefix_sha256": "b92010ad8296eea60628feb5c415a0373ba324e68d1f98fb54ed57eb2672e4ec",
+      "proposition_sha256": "3f06233b2405cc9cc9a149117e708bdd56193b4b977af422a0f0f85442d20319",
+      "start_line": 167,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 {b k W R : Real},\n  Real.instLT.lt 0 b \u2192\n    Real.instLT.lt b k \u2192\n      Real.instLT.lt (instHMul.hMul 2 (SaltPulse.travel b 1)) W \u2192\n        Real.instLE.le 0 R \u2192\n          \u2200 (q : Real \u2192 Real),\n            SaltPulse.Admissible b k W R q \u2192\n              Exists fun x =>\n                Exists fun y =>\n                  And (SaltPulse.Run (instHAdd.hAdd W R) q x y)\n                    (Filter.Tendsto (Function.comp SaltPulse.salt y) Filter.atTop (nhds SaltPulse.reversedSalt))",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 {b k W R : Real},\n  Real.instLT.lt 0 b \u2192\n    Real.instLT.lt b k \u2192\n      Real.instLT.lt (instHMul.hMul 2 (SaltPulse.travel b 1)) W \u2192\n        Real.instLE.le 0 R \u2192\n          \u2200 (q : Real \u2192 Real), SaltPulse.Admissible b k W R q \u2192 SaltPulse.Reversal (instHAdd.hAdd W R) q",
+      "type_sha256": "089dcdea5b4cfa69df14e20a4758b4e784d98f25b005569878525f3ed7c26177",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SaltPulse.Phenomenon",
+          "name": "SaltPulse.always_reverses"
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "check": "bd82f3b2abbe18cc379af96598d7c11cce9a423436991abaab9ddb4738b11db6",
+    "fingerprint": "37316ec9906a520c096a551084a53d721813175c1c5c6564b3a41b3543f450aa"
+  },
+  "format": "glitnir.project-checks/v2",
+  "source_sha256": "c035c324e953104365ee1b3e3d325646c366b2bb17c4f9e483c0c63ae623feca",
+  "withheld": null
+}

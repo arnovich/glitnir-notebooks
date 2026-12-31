@@ -1,6 +1,6 @@
 # Public Glitnir notebooks
 
-This repository contains twenty-two saved notebooks and two unchecked walkthroughs.
+This repository contains twenty-three saved notebooks and two unchecked walkthroughs.
 Keep proprietary examples, certificates, provider packages and their saved
 results in the private notebook repository. Do not copy them into this
 repository, its workflows or release artifacts.
@@ -79,6 +79,13 @@ its 14 claims and release fingerprint. After committing and checking
 the gallery, export the reader with
 `node scripts/gallery/research.cjs .gallery-cache/release the-next-mode`.
 
+The [Freshwater pulses project](research/ocean-circulation/same-freshwater/README.md)
+uses the same build and audit commands. Run
+`python -m scripts.recheck --no-runs --only SaltNotebook` and review
+its 9 claims and release fingerprint. After committing and checking
+the gallery, export the reader with
+`node scripts/gallery/research.cjs .gallery-cache/release same-freshwater`.
+
 Insertion sort includes reviewed display data in `InsertionSort.derivation.json`.
 When its source changes, use **Show proof steps** or **Refresh** on
 `insert_sorted` in Glitnir. Run `scripts.build_gallery` with
@@ -112,7 +119,7 @@ python3 scripts/check_bundles.py
 npm test
 ```
 
-The `Notebook gallery` workflow builds the public pages from the twenty-two saved
+The `Notebook gallery` workflow builds the public pages from the twenty-three saved
 notebook results and two walkthroughs. It must not fetch private dependencies
 or publish a private source. The gallery's custom domain is
 `notebooks.gimlelabs.com`; keep that domain on the public Pages repository.

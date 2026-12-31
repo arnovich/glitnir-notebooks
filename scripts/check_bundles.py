@@ -226,6 +226,16 @@ RESEARCH_PROJECTS = {
         supporting_roots=("TestCurve.lean", "TestDynamics.lean", "TestSharp.lean"),
         library_roots=False,
     ),
+    "same-freshwater": ResearchProject(
+        "SaltPulse",
+        (Path("SaltNotebook.lean"),),
+        {
+            "lakefile.toml": "a7053e2f21dbdda780977788682d29e3d2a666a958dce84ba09ee7b3b16d47b3",
+            "lake-manifest.json": "1d9f574fc884d28706833aa8a92eaf2781a0271cdca1eef66dca1ca4b2c3554c",
+        },
+        checks="SaltChecks.lean",
+        library_roots=False,
+    ),
     "full-orbit": ResearchProject(
         "FullOrbit",
         (Path("FullOrbitNotebook.lean"),),
@@ -338,12 +348,13 @@ LINEAR_PROJECT = "examples/linear-systems"
 FLOW_PROJECT = "research/navier-stokes"
 RESEARCH_ROOTS = (
     FLOW_PROJECT,
+    "research/ocean-circulation/same-freshwater",
     "research/control-theory/the-next-mode",
     "research/control-theory/a-stronger-link",
     "research/orbital-mechanics/stellar-wind",
     "research/orbital-mechanics/full-orbit",
     *(f"research/biochemical-systems/{name}" for name in RESEARCH_PROJECTS
-      if name not in {"navier-stokes", "the-next-mode", "a-stronger-link", "stellar-wind", "full-orbit"}),
+      if name not in {"navier-stokes", "same-freshwater", "the-next-mode", "a-stronger-link", "stellar-wind", "full-orbit"}),
 )
 PUBLIC_NOTEBOOK_PROJECTS = (LINEAR_PROJECT, BASICS_PROJECT, *RESEARCH_ROOTS)
 

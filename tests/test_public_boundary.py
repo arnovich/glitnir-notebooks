@@ -191,6 +191,22 @@ class PublicBoundaryTests(unittest.TestCase):
         }
         self.assertEqual(names, {"SilentMove.Notebook." + n for n in expected})
 
+    def test_same_freshwater_project_is_self_contained(self) -> None:
+        """Check the dependencies and all 9 saved salinity results."""
+        project = ROOT / "research/ocean-circulation/same-freshwater"
+        source = project / "SaltNotebook.lean"
+        self.assertEqual([p for p in inventory(ROOT) if p.is_relative_to(project)], [source])
+        names = self._checked_project(
+            source, "SaltPulse",
+            helpers=("SaltChecks",),
+        )
+        expected = {
+            "equal_histograms", "symmetry", "equal_exposures",
+            "opposite_limits", "unique_run", "sharp_thresholds",
+            "nonempty_gap", "different_orders", "long_exposure",
+        }
+        self.assertEqual(names, {"SaltPulse.Notebook." + n for n in expected})
+
     def test_full_orbit_project_is_self_contained(self) -> None:
         """The threshold and obstruction have eight saved proofs."""
         project = ROOT / "research/orbital-mechanics/full-orbit"
@@ -257,6 +273,19 @@ class PublicBoundaryTests(unittest.TestCase):
         self.assertEqual(
             hashlib.sha256(inputs.encode()).hexdigest(),
             "78b51d4c33dfaa5e80f8a4134927aef6c060744f1ab007c99e183b26efbcf3cb",
+        )
+
+    def test_same_freshwater_release_matches_the_saved_check(self) -> None:
+        """Bind the salinity proof libraries, top-level sources and pins to the saved checks."""
+        inputs = "".join(
+            f"{path.removeprefix('research/ocean-circulation/')} {digest}\n" for path, digest in sorted(notebook_hashes(ROOT).items())
+            if path.startswith("research/ocean-circulation/same-freshwater/")
+        )
+        self.assertEqual(len(inputs.splitlines()), 22)
+        # Refresh only after rebuilding, auditing and rechecking the complete project.
+        self.assertEqual(
+            hashlib.sha256(inputs.encode()).hexdigest(),
+            "86658f76c9e1aed90b46abc0a23a47c72fb1f8432dbcd2250418b41b16bec436",
         )
 
     def test_stellar_release_matches_the_saved_check(self) -> None:
