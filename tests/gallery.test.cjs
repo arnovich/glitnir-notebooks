@@ -383,6 +383,42 @@ test('both proof maps keep their graph, data, and links back to their own walkth
   }
 });
 
+test('the vibration reader separates inline proofs from the exact statements', () => {
+  const {RESEARCH, showBindings} = require('../scripts/gallery/research.cjs');
+  const spec = RESEARCH['control-theory/SilentMoveNotebook.html'];
+  const source = readFileSync(spec.folder + '/SilentMoveNotebook.lean', 'utf8');
+  const {claims} = JSON.parse(readFileSync(spec.folder + '/SilentMoveNotebook.glitnir.json', 'utf8'));
+  const declarations = claims.map(c => source.split('\n').slice(c.start_line - 1, c.end_line).join('\n'));
+  const dom = new JSDOM(claims.map(() => '<div class="project-claim"><article class="claim">' +
+    '<dfn><code></code></dfn><div class="claim-statement"></div>' +
+    '<div class="statement-expansion"><div class="formal-expression"></div></div>' +
+    '<div class="card-source"><pre></pre></div></article></div>').join(''));
+  try {
+    const doc = dom.window.document;
+    doc.querySelectorAll('.claim').forEach((card, i) => {
+      card.querySelector('code').textContent = claims[i].name.split('.').at(-1);
+      card.querySelector('pre').textContent = declarations[i];
+    });
+    showBindings(doc, claims, spec);
+    assert.deepEqual([...doc.querySelectorAll('.claim-statement .signature')].map(el => el.textContent),
+      declarations.map(source => source.split('\n').slice(1).join('\n').split(' :=')[0]));
+  } finally { dom.window.close(); }
+});
+
+test('inline proof terms do not truncate local definitions', () => {
+  const {showBindings} = require('../scripts/gallery/research.cjs');
+  const source = 'theorem demo :\n    let x := 2\n    x = 2 := rfl';
+  const dom = new JSDOM(`<div class="project-claim"><article class="claim">
+    <dfn><code>demo</code></dfn><div class="claim-statement">let x</div>
+    <div class="card-source"><pre>${source}</pre></div></article></div>`);
+  try {
+    const doc = dom.window.document;
+    showBindings(doc, [{name: 'Example.demo'}], {wrapStatements: true, inlineProofs: true});
+    assert.equal(doc.querySelector('.signature').textContent, source.split(' := rfl')[0]);
+    assert.equal(doc.querySelector('.card-source pre').textContent, source);
+  } finally { dom.window.close(); }
+});
+
 test('research cards show the entire statement after a let binding and retain the evidence', () => {
   const {showBindings} = require('../scripts/gallery/research.cjs');
   const source = 'theorem demo :\n    let x := 2\n    x = 2 := by\n  rfl';
@@ -461,6 +497,36 @@ test('control theory publishes the stronger link reader with its current project
     const note = 'https://gimlelabs.com/research-notes/a-stronger-link/';
     assert.ok(portable.includes('href="' + note + '"'));
     assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/main/research/control-theory/a-stronger-link">Lean project</a>`));
+    assert.ok(!portable.includes('.zip'));
+    assert.ok(portable.includes('href="' + source_url + '"'));
+    assert.throws(() => portableReader(page, {...entry, claims: 7}, revision));
+    assert.throws(() => portableReader(page, entry, 'e'.repeat(40)));
+  } finally { index.window.close(); dom.window.close(); }
+});
+
+test('control theory publishes the next mode reader with its current project', () => {
+  const {portableReader, readerPages} = require('../scripts/gallery/research.cjs');
+  const revision = 'd'.repeat(40);
+  const html = 'control-theory/SilentMoveNotebook.html';
+  const file = 'SilentMoveNotebook.lean';
+  const source_url = `https://github.com/arnovich/glitnir-notebooks/blob/${revision}/research/control-theory/the-next-mode/${file}`;
+  const entry = {html, source_url, source_sha256: 'abc', claims: 14, snapshot: {file}};
+  const index = new JSDOM(galleryIndex({repository: 'arnovich/glitnir-notebooks', revision}, [entry]));
+  const dom = new JSDOM('<div class="app"></div><summary>Saved check · 14 proofs passed</summary><p>source SHA-256 abc</p>');
+  try {
+    assert.deepEqual(readerPages('the-next-mode'), [html]);
+    const topic = index.window.document.querySelector('#control-theory');
+    assert.equal(topic?.querySelector('h2').textContent, 'Control theory');
+    const title = topic.querySelector('li a');
+    assert.equal(title.textContent, 'The next mode rings');
+    assert.equal(title.getAttribute('href'), html);
+    assert.match(topic.querySelector('li p').textContent, /third ring/);
+    addNotebookNavigation(dom.window.document, entry);
+    const page = dom.serialize();
+    const portable = portableReader(page, entry, revision);
+    const note = 'https://gimlelabs.com/research-notes/the-next-mode/';
+    assert.ok(portable.includes('href="' + note + '"'));
+    assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/main/research/control-theory/the-next-mode">Lean project</a>`));
     assert.ok(!portable.includes('.zip'));
     assert.ok(portable.includes('href="' + source_url + '"'));
     assert.throws(() => portableReader(page, {...entry, claims: 7}, revision));
