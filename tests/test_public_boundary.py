@@ -162,6 +162,20 @@ class PublicBoundaryTests(unittest.TestCase):
             self.assertEqual(select_notebooks([relative], ROOT), [source.stem])
         return names
 
+    def test_full_orbit_project_is_self_contained(self) -> None:
+        """The threshold and obstruction have eight saved proofs."""
+        project = ROOT / "research/orbital-mechanics/full-orbit"
+        source = project / "FullOrbitNotebook.lean"
+        self.assertEqual([p for p in inventory(ROOT) if p.is_relative_to(project)], [source])
+        names = self._checked_project(
+            source, "OrbitLoss", "Wind", "LongWind", "HalfOrbit", "FullOrbit",
+        )
+        expected = {
+            "solve", "intervals", "angle_bound", "comparison",
+            "compress", "later", "competitors", "sharp",
+        }
+        self.assertEqual(names, {"FullOrbit.Notebook." + n for n in expected})
+
     def test_stellar_project_is_self_contained(self) -> None:
         """The half-period and escape comparisons have eight saved proofs."""
         project = ROOT / "research/orbital-mechanics/stellar-wind"
@@ -176,6 +190,19 @@ class PublicBoundaryTests(unittest.TestCase):
             "short_first", "long_first", "reversal",
         }
         self.assertEqual(names, {"StellarWind.Notebook." + n for n in expected})
+
+    def test_full_orbit_release_matches_the_saved_check(self) -> None:
+        """Bind the orbital proof libraries, top-level sources and pins to the saved checks."""
+        inputs = "".join(
+            f"{path.removeprefix('research/orbital-mechanics/')} {digest}\n" for path, digest in sorted(notebook_hashes(ROOT).items())
+            if path.startswith("research/orbital-mechanics/full-orbit/")
+        )
+        self.assertEqual(len(inputs.splitlines()), 150)
+        # Refresh only after rebuilding, auditing and rechecking the complete project.
+        self.assertEqual(
+            hashlib.sha256(inputs.encode()).hexdigest(),
+            "8c991e0583be0877d1aba19e63a5889d6df9baa3bebf6bd33cb4b5b531efc931",
+        )
 
     def test_stellar_release_matches_the_saved_check(self) -> None:
         """Bind the orbital proof libraries, top-level sources and pins to the saved checks."""

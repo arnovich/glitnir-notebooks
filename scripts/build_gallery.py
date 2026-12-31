@@ -309,7 +309,7 @@ def prepare_notebook(
 ) -> dict[str, Any]:
     """Read saved results and draw diagrams through Glitnir's static export."""
     project = notebook_project_root(root, path)
-    if project.name == "stellar-wind":
+    if project.name in {"stellar-wind", "full-orbit"}:
         page = Path("orbital-mechanics") / path.name
     elif project.name == "navier-stokes":
         page = Path("navier-stokes") / path.name

@@ -149,6 +149,11 @@ class PublicProjectTests(unittest.TestCase):
             inventory(self.root, only=[source.stem])
         source.write_text(original)
 
+    def test_full_orbit_inventory_requires_reviewed_sources_and_pins(self) -> None:
+        """Publish only the full orbit notebook from the standalone orbital project."""
+        project = add_research_corpus(self.root, "research/orbital-mechanics/full-orbit")
+        self._check_inventory_guards(project, "FullOrbit", "FullOrbitNotebook.lean")
+
     def test_stellar_inventory_requires_reviewed_sources_and_pins(self) -> None:
         """Publish only the stellar notebook from the standalone orbital project."""
         project = add_research_corpus(self.root, "research/orbital-mechanics/stellar-wind")

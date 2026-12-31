@@ -207,6 +207,17 @@ class ResearchProject(NamedTuple):
 # These Lean 4.36 projects pin Mathlib v4.36.0 and every transitive Git URL
 # and commit. Review both files together before updating these hashes.
 RESEARCH_PROJECTS = {
+    "full-orbit": ResearchProject(
+        "FullOrbit",
+        (Path("FullOrbitNotebook.lean"),),
+        {
+            "lakefile.toml": "7677f4739e84021ebc75a03d77cdd647c7f2016d7a75a562bcc1eefd571db7d7",
+            "lake-manifest.json": "d212b70fc78db8973d8b6d0c8443bd9ab0a2646f9e5359ce4b147491bb810f20",
+        },
+        supporting_libraries=("HalfOrbit", "LongWind", "OrbitLoss", "Wind"),
+        supporting_roots=("FullOrbit.lean",),
+        library_roots=False,
+    ),
     "stellar-wind": ResearchProject(
         "HalfOrbit",
         (Path("StellarWindNotebook.lean"),),
@@ -287,8 +298,9 @@ FLOW_PROJECT = "research/navier-stokes"
 RESEARCH_ROOTS = (
     FLOW_PROJECT,
     "research/orbital-mechanics/stellar-wind",
+    "research/orbital-mechanics/full-orbit",
     *(f"research/biochemical-systems/{name}" for name in RESEARCH_PROJECTS
-      if name not in {"navier-stokes", "stellar-wind"}),
+      if name not in {"navier-stokes", "stellar-wind", "full-orbit"}),
 )
 PUBLIC_NOTEBOOK_PROJECTS = (LINEAR_PROJECT, BASICS_PROJECT, *RESEARCH_ROOTS)
 
