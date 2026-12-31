@@ -14,7 +14,7 @@ const {addDerivation} = require('./derivation.cjs');
 
 const RECORDED = 'Saved results, shown as recorded';
 const escape = value => String(value).replace(/[&<>"']/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
-const TOPICS = {basics: 'Short proofs', circuits: 'Linear systems', biochemical: 'Biochemical systems', 'navier-stokes': 'Navier–Stokes', 'orbital-mechanics': 'Orbital mechanics', 'control-theory': 'Control theory'};
+const TOPICS = {basics: 'Short proofs', circuits: 'Linear systems', biochemical: 'Biochemical systems', 'navier-stokes': 'Navier–Stokes', 'orbital-mechanics': 'Orbital mechanics', 'control-theory': 'Control theory', 'stochastic-systems': 'Stochastic systems'};
 const {RESEARCH, showBindings, stackBounds, stackDifference, stackEquations, stackSupply, stackTransfer} = require('./research.cjs');
 const TITLES = {
   'basics/Parity.html': 'Why one flipped bit changes parity',
@@ -34,6 +34,7 @@ const TITLES = {
   'navier-stokes/OctaveStaircaseNotebook.html': 'A staircase through Fourier space',
   'navier-stokes/CrowdedTransfersNotebook.html': 'How many outputs can one Fourier mode feed?',
   'control-theory/UnequalNotebook.html': 'When can a stronger middle link make transfer worse?',
+  'stochastic-systems/FirstExitNotebook.html': 'How likely is a noisy system to reach four?',
   'orbital-mechanics/FullOrbitNotebook.html': 'One orbit is the exact limit for two bursts',
   'orbital-mechanics/StellarWindNotebook.html': 'Can reversing two bursts let a planet escape?',
   'walkthroughs/3sum-apsp/ThreeSumApspWalkthrough.html': '3SUM and shortest paths',
@@ -57,6 +58,7 @@ const DESCRIPTIONS = {
   'navier-stokes/OctaveStaircaseNotebook.html': 'Double the frequency in 100 steps while every selected exchange reaches at least 99.99% of its bound.',
   'navier-stokes/CrowdedTransfersNotebook.html': 'Count the active outputs of each wave and see which transfers must survive deletion near a first singularity.',
   'control-theory/UnequalNotebook.html': 'A tenfold increase in coupling costs more than a ninth of the best transfer, even after both pulses are redesigned.',
+  'stochastic-systems/FirstExitNotebook.html': 'An Euler simulation jumps from one to five and falls to zero. Keeping the first crossing helps bound the risk over all future time.',
   'orbital-mechanics/FullOrbitNotebook.html': 'Two bursts always match the final orbit through one initial period. At every later deadline a three-burst wind can defeat every pair.',
   'orbital-mechanics/StellarWindNotebook.html': 'Two bursts eject 15% and 45% of a star’s initial mass. Their order decides whether its planet escapes.',
 };

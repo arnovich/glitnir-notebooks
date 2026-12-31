@@ -96,6 +96,7 @@ class GalleryTests(unittest.TestCase):
         """The public route stays independent of the Lake project layout."""
         root = Path(__file__).resolve().parents[1]
         routes = {
+            "research/stochastic-systems/stopping-the-cubic/FirstExitNotebook.lean": "stochastic-systems/FirstExitNotebook.html",
             "research/orbital-mechanics/stellar-wind/StellarWindNotebook.lean": "orbital-mechanics/StellarWindNotebook.html",
             "research/control-theory/a-stronger-link/UnequalNotebook.lean": "control-theory/UnequalNotebook.html",
             "research/orbital-mechanics/full-orbit/FullOrbitNotebook.lean": "orbital-mechanics/FullOrbitNotebook.html",

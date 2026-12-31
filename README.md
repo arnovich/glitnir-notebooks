@@ -61,6 +61,12 @@ Global regularity for arbitrary smooth data in three dimensions remains open.
 | --- | --- | --- | --- |
 | [When can a stronger middle link make transfer worse?](https://notebooks.gimlelabs.com/control-theory/UnequalNotebook.html) | [UnequalNotebook.lean](research/control-theory/a-stronger-link/UnequalNotebook.lean) | [Stronger link](research/control-theory/a-stronger-link/) | [Read note](https://gimlelabs.com/research-notes/a-stronger-link/) |
 
+## Stochastic systems
+
+| Notebook | Lean file | Project | Research Note |
+| --- | --- | --- | --- |
+| [How likely is a noisy system to reach four?](https://notebooks.gimlelabs.com/stochastic-systems/FirstExitNotebook.html) | [FirstExitNotebook.lean](research/stochastic-systems/stopping-the-cubic/FirstExitNotebook.lean) | [Stopping the cubic](research/stochastic-systems/stopping-the-cubic/) | [Read note](https://gimlelabs.com/research-notes/stopping-the-cubic/) |
+
 ## Walkthroughs
 
 These are **unchecked** readings of Lean projects from `anthropics/formal-math`.

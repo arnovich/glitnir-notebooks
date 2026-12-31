@@ -138,7 +138,13 @@ class PublicProjectTests(unittest.TestCase):
             with self.subTest(name=name):
                 pin = project / name
                 original = pin.read_text()
-                pin.write_text(original.replace("4.36.0", "4.35.0"))
+                # Atlas is pinned by commit in the Lake configuration.
+                if name == "lakefile.toml":
+                    modified = original.replace('rev = "', 'rev = "other-', 1)
+                else:
+                    modified = original.replace("4.36.0", "4.35.0")
+                self.assertNotEqual(modified, original)
+                pin.write_text(modified)
                 with self.assertRaisesRegex(ValueError, "research|Research"):
                     notebook_paths(self.root)
                 pin.write_text(original)
@@ -153,6 +159,11 @@ class PublicProjectTests(unittest.TestCase):
         """Publish only the checked notebook from this control project."""
         project = add_research_corpus(self.root, "research/control-theory/a-stronger-link")
         self._check_inventory_guards(project, "Transfer", "UnequalNotebook.lean")
+
+    def test_first_exit_inventory_requires_reviewed_sources_and_pins(self) -> None:
+        """Only the monitored crossing notebook and its reviewed dependencies may ship."""
+        project = add_research_corpus(self.root, "research/stochastic-systems/stopping-the-cubic")
+        self._check_inventory_guards(project, "Crossing", "FirstExitNotebook.lean")
 
     def test_full_orbit_inventory_requires_reviewed_sources_and_pins(self) -> None:
         """Publish only the full orbit notebook from the standalone orbital project."""

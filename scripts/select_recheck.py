@@ -85,6 +85,8 @@ def imported_modules(text: str) -> set[str]:
     found: set[str] = set()
     for line in text.split("\n"):
         stripped = line.strip()
+        if not found and stripped.startswith("/- ") and stripped.endswith("-/"):
+            continue
         if stripped == "module" and not found:
             continue
         match = _IMPORT.match(stripped)
