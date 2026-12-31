@@ -9,6 +9,7 @@ const RESEARCH = {
   'biochemical/PalmitateNotebook.html': {slug: 'palmitate', folder: 'research/biochemical-systems/palmitate', wrapStatements: true, supplyBounds: true},
   'biochemical/MissingBitNotebook.html': {slug: 'missing-bit', folder: 'research/biochemical-systems/missing-bit', equations: 4, wrapStatements: true},
   'biochemical/OneBitNotebook.html': {slug: 'one-bit', folder: 'research/biochemical-systems/one-bit', equations: 4, wrapStatements: true, pairedBounds: true},
+  'biochemical/SAIFBindingNotebook.html': {slug: 'saif-binding', folder: 'research/biochemical-systems/saif-binding', equations: 5, wrapStatements: true, equilibriumPair: true},
   'biochemical/SAIFResources.html': {slug: 'saif-resources', folder: 'research/biochemical-systems/saif-resources', equations: 5},
   'navier-stokes/ThreeWavesNotebook.html': {slug: 'three-waves'},
   'navier-stokes/OrderGapNotebook.html': {slug: 'verification-orders'},
@@ -28,11 +29,18 @@ function stackEquations(tex) {
   return tex.replace(/, &\s+/g, ',\\\\ ');
 }
 
-// Break only at the horizontal space between the two displayed inequalities.
+// Break only at the horizontal space between the two displayed relations.
 function stackBounds(tex) {
-  const pair = tex.trim().split(/\s+\\qquad\s+/);
-  assert.equal(pair.length, 2, 'Expected two comparison inequalities');
+  const pair = tex.trim().split(/\s*\\qquad\s+/);
+  assert.equal(pair.length, 2, 'Expected two displayed relations');
   return gathered(pair);
+}
+
+// Align the loss term with the right-hand side of the controller equation.
+function stackDifference(tex) {
+  const parts = tex.trim().split('-0.03');
+  assert.equal(parts.length, 2, 'Expected one controller loss term');
+  return '\\begin{aligned}' + parts[0].replace('=', '&=') + '\\\\&{}-0.03' + parts[1] + '\\end{aligned}';
 }
 
 // Insert line breaks only at unique terms of the five supply inequalities.
@@ -134,5 +142,5 @@ function exportReaders(root, edition = 'navier-stokes') {
   }
 }
 
-module.exports = {RESEARCH, showBindings, stackBounds, stackEquations, stackSupply, portableReader, readerPages};
+module.exports = {RESEARCH, showBindings, stackBounds, stackDifference, stackEquations, stackSupply, portableReader, readerPages};
 if (require.main === module) exportReaders(process.argv[2], process.argv[3]);

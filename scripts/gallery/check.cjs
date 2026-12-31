@@ -119,6 +119,7 @@ async function checkReader(page, entry) {
     'MissingBitNotebook.html': 4,
     'OneBitNotebook.html': 8,
     'PalmitateNotebook.html': 13,
+    'SAIFBindingNotebook.html': 15,
     'ThreeWavesNotebook.html': 2,
     'StellarWindNotebook.html': 8,
     'OctaveStaircaseNotebook.html': 4,
@@ -146,6 +147,14 @@ async function checkReader(page, entry) {
       assert.equal(await model.locator('mtr').count(), project.equations, 'Show one model equation per row');
       assert.ok(await model.evaluate(node => node.scrollWidth <= node.clientWidth + 1),
         `All model equations must fit at ${width}px`);
+    }
+    if (entry.html === 'biochemical/SAIFBindingNotebook.html') {
+      const displays = page.locator('.math-display');
+      assert.equal(await displays.count(), 3);
+      assert.equal(await displays.nth(1).locator('mtr').count(), 2);
+      assert.equal(await displays.nth(2).locator('mtr').count(), 2);
+      assert.ok(await displays.evaluateAll(nodes => nodes.every(node =>
+        node.scrollWidth <= node.clientWidth + 1)), 'Clipped binding formula at ' + width + 'px');
     }
     if (project?.supplyBounds) {
       const displays = page.locator('.math-display');

@@ -511,6 +511,7 @@ test('each biochemical notebook links to its own current Lean project', () => {
     ['missing-bit', 'MissingBitNotebook', 'missing-bit', 4],
     ['one-bit', 'OneBitNotebook', 'one-bit', 4],
     ['palmitate', 'PalmitateNotebook', 'palmitate', undefined],
+    ['saif-binding', 'SAIFBindingNotebook', 'saif-binding', 5],
   ];
   const entries = projects.map(([, stem, slug]) => ({
     html: 'biochemical/' + stem + '.html',
@@ -526,6 +527,7 @@ test('each biochemical notebook links to its own current Lean project', () => {
     assert.match(links.find(a => a.getAttribute('href') === entries[1].html).textContent, /missing bit/);
     assert.match(links.find(a => a.getAttribute('href') === entries[2].html).textContent, /one noisy reading/);
     assert.match(links.find(a => a.getAttribute('href') === entries[3].html).textContent, /palmitoyl-CoA/);
+    assert.match(links.find(a => a.getAttribute('href') === entries[4].html).textContent, /How much binding/);
   } finally { index.window.close(); }
   for (const [i, [folder, , slug, equations]] of projects.entries()) {
     const entry = entries[i];
@@ -551,6 +553,20 @@ test('stack the paired enzyme and metabolite bounds without changing either ineq
   const source = String.raw`E'\ge14.4-8.126E, \qquad M'\ge0.99 E-2.066 M.`;
   assert.equal(stackBounds(source), String.raw`\begin{gathered}E'\ge14.4-8.126E,\\M'\ge0.99 E-2.066 M.\end{gathered}`);
   assert.throws(() => stackBounds('a single expression'));
+});
+
+test('the controller difference wraps before its loss term without changing the equation', () => {
+  const {stackDifference} = require('../scripts/gallery/research.cjs');
+  const source = "(z_1-z_2)'=2-y-0.03(z_1-z_2).";
+  const rows = stackDifference(source);
+  assert.equal(rows, String.raw`\begin{aligned}(z_1-z_2)'&=2-y\\&{}-0.03(z_1-z_2).\end{aligned}`);
+  assert.throws(() => stackDifference("d'=2-y"));
+});
+
+test('the equilibrium pair stacks at its TeX space even directly after a comma', () => {
+  const {stackBounds} = require('../scripts/gallery/research.cjs');
+  const source = String.raw`c=\frac{Ly}{y+1.2},\qquad u=y+\frac c5.`;
+  assert.equal(stackBounds(source), String.raw`\begin{gathered}c=\frac{Ly}{y+1.2},\\u=y+\frac c5.\end{gathered}`);
 });
 
 test('model equations stack at both spaces and newlines after an alignment mark', () => {

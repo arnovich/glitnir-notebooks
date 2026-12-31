@@ -15,7 +15,7 @@ const {addDerivation} = require('./derivation.cjs');
 const RECORDED = 'Saved results, shown as recorded';
 const escape = value => String(value).replace(/[&<>"']/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
 const TOPICS = {basics: 'Short proofs', circuits: 'Linear systems', biochemical: 'Biochemical systems', 'navier-stokes': 'Navier–Stokes', 'orbital-mechanics': 'Orbital mechanics'};
-const {RESEARCH, showBindings, stackBounds, stackEquations, stackSupply} = require('./research.cjs');
+const {RESEARCH, showBindings, stackBounds, stackDifference, stackEquations, stackSupply} = require('./research.cjs');
 const TITLES = {
   'basics/Parity.html': 'Why one flipped bit changes parity',
   'basics/Starter.html': 'Reusing a fact',
@@ -258,6 +258,13 @@ async function renderNotebook(manifest, entry) {
         const rows = stackEquations(tex);
         model.innerHTML = window.katex.renderToString(rows, {displayMode: true, strict: 'error'});
         assert.equal(model.querySelectorAll('mtr').length, equations);
+      }
+      if (RESEARCH[entry.html]?.equilibriumPair) {
+        const [, difference, equilibrium] = doc.querySelectorAll('.math-display');
+        const loss = stackDifference(difference.querySelector('annotation').textContent);
+        difference.innerHTML = window.katex.renderToString(loss, {displayMode: true, strict: 'error'});
+        const rows = stackBounds(equilibrium.querySelector('annotation').textContent);
+        equilibrium.innerHTML = window.katex.renderToString(rows, {displayMode: true, strict: 'error'});
       }
       if (RESEARCH[entry.html]?.pairedBounds) {
         const [, bounds, gap] = doc.querySelectorAll('.math-display');
