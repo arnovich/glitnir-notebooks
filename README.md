@@ -12,11 +12,11 @@ Example notebooks and research by Gimle. [Browse the gallery](https://notebooks.
 | [Staying within bounds](https://notebooks.gimlelabs.com/basics/ScalarDecay.html) | [ScalarDecay.lean](examples/linear-systems/examples/basics/ScalarDecay.lean) |
 
 The first three notebooks share the [Basics project](examples/basics/) and use Lean alone.
-ScalarDecay leaves one deliberately false claim unproved to show how it appears in the reader.
+*Staying within bounds* leaves one deliberately false claim unproved to show how it appears in the reader.
 
 ## Linear systems
 
-These two notebooks and ScalarDecay share the [Linear systems project](examples/linear-systems/).
+These two notebooks and *Staying within bounds* share the [Linear systems project](examples/linear-systems/).
 
 | Notebook | Lean file |
 | --- | --- |
