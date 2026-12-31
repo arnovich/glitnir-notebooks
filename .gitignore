@@ -27,3 +27,6 @@ research/**/*.glitnir-observations.json
 public/**/*.glitnir-inputs.json
 public/**/.*.glitnir.json.lock
 public/**/*.glitnir-observations.json
+stellar-wind/**/*.glitnir-inputs.json
+stellar-wind/**/.*.glitnir.json.lock
+stellar-wind/**/*.glitnir-observations.json

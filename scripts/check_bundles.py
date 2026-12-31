@@ -193,6 +193,18 @@ class ResearchProject(NamedTuple):
 # These Lean 4.36 projects pin Mathlib v4.36.0 and every transitive Git URL
 # and commit. Review both files together before updating these hashes.
 RESEARCH_PROJECTS = {
+    "stellar-wind": ResearchProject(
+        "HalfOrbit",
+        (Path("StellarWindNotebook.lean"),),
+        {
+            "lakefile.toml": "79f957de12797fa1d3935901f4521129e8c788ba9e28f730516c533e93f2f0d1",
+            "lake-manifest.json": "57e92765ab275dda470078ac877a7c4bd19dd9e6c29d2a5ef70a7311f4bc26ba",
+        },
+        supporting_libraries=("LongWind", "OrbitLoss", "Reversal", "Wind"),
+        supporting_roots=("HalfOrbit.lean", "Reversal.lean", "HalfChecks.lean", "ReversalChecks.lean"),
+        # Only the two results have umbrella modules. The other libraries supply individual files.
+        library_roots=False,
+    ),
     "research": ResearchProject(
         "PeriodicFlow",
         (

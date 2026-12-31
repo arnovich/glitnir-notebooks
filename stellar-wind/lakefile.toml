@@ -1,0 +1,36 @@
+name = "stellar_wind"
+version = "0.1.0"
+allowNonModules = true
+defaultTargets = ["Checks", "StellarWindNotebook", "HalfChecks", "ReversalChecks"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "HalfChecks"
+
+[[lean_lib]]
+name = "HalfOrbit"
+
+[[lean_lib]]
+name = "LongWind"
+
+[[lean_lib]]
+name = "OrbitLoss"
+
+[[lean_lib]]
+name = "Reversal"
+
+[[lean_lib]]
+name = "ReversalChecks"
+
+[[lean_lib]]
+name = "Wind"
+
+[[lean_lib]]
+name = "StellarWindNotebook"
+
+[[lean_lib]]
+name = "Checks"

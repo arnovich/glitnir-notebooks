@@ -1,13 +1,14 @@
 # Glitnir notebooks
 
 Worked mathematical notebooks in Lean, presented with [Glitnir](https://glitnir.gimlelabs.com/).
-The collection covers parity, proof by cases, insertion sort, scalar decay, linear systems, biochemical feedback, lipid synthesis and the Navier–Stokes equations.
+The collection covers parity, proof by cases, insertion sort, scalar decay, linear systems, biochemical feedback, lipid synthesis, orbital mechanics and the Navier–Stokes equations.
 
 Each notebook is a `.lean` file with Markdown prose in Lean comments. The
-[notebook gallery](https://notebooks.gimlelabs.com/) brings together fifteen
+[notebook gallery](https://notebooks.gimlelabs.com/) brings together sixteen
 notebooks with saved checks and two unchecked walkthroughs. Read the
 explanations, explore the claim graphs or inspect the Lean source without
-installing any software. The [biochemical](#biochemical-systems) and [Navier–Stokes](#navierstokes) notebooks also
+installing any software. The [biochemical](#biochemical-systems), [orbital mechanics](#orbital-mechanics)
+and [Navier–Stokes](#navierstokes) notebooks also
 accompany the [Gimle Research Notes](https://gimlelabs.com/research-notes/).
 
 | Matching Fibonacci streams | Comparing Jordan chains |
@@ -39,7 +40,7 @@ lake exe cache get
 lake build
 ```
 
-Expect one warning for the deliberate `sorry` in ScalarDecay. All fifteen
+Expect one warning for the deliberate `sorry` in ScalarDecay. All sixteen
 notebooks build independently of Glitnir. Glitnir renders the notebooks and
 records the results of proof checks.
 
@@ -87,6 +88,20 @@ follows a five-variable model for 100 time units. The [Glitnir notebook](https:/
 derives two cumulative bounds for every switch time, including both endpoints.
 Open the [Lean source](biochemical/SAIFResources.lean) or follow the
 [standalone project instructions](biochemical/README.md) to check the proof with Lean and Mathlib.
+
+## Orbital mechanics
+
+[Can reversing two bursts let a planet escape?](https://gimlelabs.com/research-notes/stellar-wind/)
+starts with a circular orbit around a star losing mass equally in all directions.
+Over half the original period, losing 15% of the initial mass first and 45%
+last leaves the planet bound. Reversing the bursts lets it escape.
+The [Glitnir notebook](https://gimlelabs.com/research-notes/stellar-wind/notebook.html)
+also proves that every admissible wind lasting at most half a period has
+a unique equivalent history of at most two bursts at the rate limit. At the
+same deadline it gives the same total loss, radius, radial velocity and
+swept angle.
+Read the [Lean source](stellar-wind/StellarWindNotebook.lean) or follow the
+[standalone project instructions](stellar-wind/README.md).
 
 ## Navier–Stokes
 

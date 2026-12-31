@@ -131,6 +131,11 @@ class PublicProjectTests(unittest.TestCase):
             inventory(self.root, only=[source.stem])
         source.write_text(original)
 
+    def test_stellar_inventory_requires_reviewed_sources_and_pins(self) -> None:
+        """Publish only the stellar notebook from the standalone orbital project."""
+        project = add_research_corpus(self.root, "stellar-wind")
+        self._check_inventory_guards(project, "HalfOrbit", "StellarWindNotebook.lean")
+
     def test_research_imports_trigger_rechecks(self) -> None:
         """A fully qualified import follows the source notebook on updates."""
         project = add_research_corpus(self.root)

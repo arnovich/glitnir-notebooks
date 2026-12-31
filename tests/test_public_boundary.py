@@ -144,6 +144,34 @@ class PublicBoundaryTests(unittest.TestCase):
             self.assertEqual(select_notebooks([relative], ROOT), [source.stem])
         return names
 
+    def test_stellar_project_is_self_contained(self) -> None:
+        """The half-period and escape comparisons have eight saved proofs."""
+        project = ROOT / "stellar-wind"
+        source = project / "StellarWindNotebook.lean"
+        self.assertEqual([p for p in inventory(ROOT) if p.is_relative_to(project)], [source])
+        names = self._checked_project(
+            source, "OrbitLoss", "Wind", "LongWind", "HalfOrbit", "Reversal",
+            helpers=("HalfChecks", "ReversalChecks"),
+        )
+        expected = {
+            "solve", "compress", "legs", "schedule", "admissible",
+            "short_first", "long_first", "reversal",
+        }
+        self.assertEqual(names, {"StellarWind.Notebook." + n for n in expected})
+
+    def test_stellar_release_matches_the_saved_check(self) -> None:
+        """Bind the orbital proof libraries, top-level sources and pins to the saved checks."""
+        inputs = "".join(
+            f"{path} {digest}\n" for path, digest in sorted(notebook_hashes(ROOT).items())
+            if path.startswith("stellar-wind/")
+        )
+        self.assertEqual(len(inputs.splitlines()), 80)
+        # Refresh only after rebuilding, auditing and rechecking the complete project.
+        self.assertEqual(
+            hashlib.sha256(inputs.encode()).hexdigest(),
+            "65dec603edb7a37289db707f8c8c4e585f0707ded7e02fef728051475ff4ef5e",
+        )
+
     def test_biochemical_project_is_self_contained(self) -> None:
         """The sAIF project keeps all six checked claims and its own dependencies."""
         names = self._checked_project(ROOT / "biochemical/SAIFResources.lean", "SAIF")
