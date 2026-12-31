@@ -17,6 +17,7 @@ const RESEARCH = {
   'navier-stokes/OctaveStaircaseNotebook.html': {slug: 'octave-staircase'},
   'navier-stokes/CrowdedTransfersNotebook.html': {slug: 'crowded-transfers'},
   'control-theory/UnequalNotebook.html': {slug: 'a-stronger-link', folder: 'research/control-theory/a-stronger-link', equations: 4, wrapStatements: true},
+  'stochastic-systems/FirstExitNotebook.html': {slug: 'stopping-the-cubic', folder: 'research/stochastic-systems/stopping-the-cubic', displayRows: [0, 2, 2, 0, 2, 0, 0], wrapStatements: true},
   'orbital-mechanics/FullOrbitNotebook.html': {slug: 'full-orbit', folder: 'research/orbital-mechanics/full-orbit', displayRows: [3, 2, 3], wrapStatements: true},
   'orbital-mechanics/StellarWindNotebook.html': {slug: 'stellar-wind', folder: 'research/orbital-mechanics/stellar-wind', equations: 3, wrapStatements: true},
 };
