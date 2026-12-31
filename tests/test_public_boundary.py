@@ -214,7 +214,8 @@ class PublicBoundaryTests(unittest.TestCase):
         names = self._checked_project(source, "Crossing", helpers=("MathlibExt",))
         expected = {
             "tick", "crossing_trace", "prefix_safety", "local_moment",
-            "stopped_error", "solution", "continuous_safety", "realized_safety",
+            "stopped_error", "solution", "continuous_safety", "balance",
+            "exact_probability", "chance_of_four", "realized_safety",
         }
         self.assertEqual(names, {"FirstExit.Notebook." + n for n in expected})
         config = tomllib.loads((project / "lakefile.toml").read_text())
@@ -260,11 +261,11 @@ class PublicBoundaryTests(unittest.TestCase):
             for path, digest in sorted(notebook_hashes(ROOT).items())
             if path.startswith("research/stochastic-systems/stopping-the-cubic/")
         )
-        self.assertEqual(len(inputs.splitlines()), 34)
+        self.assertEqual(len(inputs.splitlines()), 38)
         # Refresh only after rebuilding, auditing and rechecking the complete project.
         self.assertEqual(
             hashlib.sha256(inputs.encode()).hexdigest(),
-            "a1df9110d5c5f3b88879b2050fa133bd8a83f28b1c1f962cd4857c6b862b205f",
+            "261900829d842b034b28baa02ffde9d709b4df45ec4981e0364f7a967a60ebf6",
         )
 
     def test_full_orbit_release_matches_the_saved_check(self) -> None:

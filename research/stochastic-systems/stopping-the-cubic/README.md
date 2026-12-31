@@ -10,9 +10,20 @@ $$
 dX_t=-(X_t+X_t^3)\,dt+X_t\,dB_t.
 $$
 
-We construct a solution with probability at least **15/16** of staying
-strictly between zero and four at every nonnegative time. The bound
-counts touching the boundary. It makes no claim of optimality or uniqueness.
+We construct a solution whose probability of ever reaching $b>1$ is
+exactly $S(1)/S(b)$, where
+
+$$
+S(x)=\int_0^x u^2e^{u^2}\,du.
+$$
+
+At four this is about one in 27 million, and the proof places it between
+one in 29 million and **one in 26 million**. Otherwise the solution stays
+strictly between zero and four at every nonnegative time. Touching the
+boundary counts as reaching it. There is no claim of uniqueness.
+
+An earlier version of this project proved only the bound $1/16$. That
+argument is kept as the first step, since it needs less about the equation.
 
 ## Read the argument
 
@@ -34,6 +45,14 @@ counts touching the boundary. It makes no claim of optimality or uniqueness.
    the second gap at all grid marks on compact intervals along almost every
    path. [Continuity and increasing horizons](Crossing/CubicNoiseSafety.lean)
    yield one event over the whole half-line.
+5. [The scale function](Crossing/ScaleStep.lean) has zero drift along the
+   equation. One split step changes its average by at most a constant
+   times $h^{3/2}$, uniformly over starting states between zero and $r$.
+6. [The stopped split chain](Crossing/ScaleCrossing.lean) then bounds the
+   discrete crossing probability from both sides.
+   [The limit](Crossing/ScaleProbability.lean) in the mesh, the horizon and
+   the outer level gives the exact probability.
+   [Derivative comparisons](Crossing/ScaleValue.lean) bound its value at four.
 
 ## Check the project
 
@@ -47,7 +66,7 @@ lake env lean -DwarningAsError=true Audit.lean
 The first build needs the public Atlas and Mathlib dependencies pinned in
 the manifest. [Checks.lean](Checks.lean) includes the step-size endpoints
 and an initial boundary hit. [Audit.lean](Audit.lean) checks every project
-module for extra axioms and reports the dependencies of all eight notebook
+module for extra axioms and reports the dependencies of all eleven notebook
 theorems. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 The supporting mathematics is adapted from Gimle Lean, revision

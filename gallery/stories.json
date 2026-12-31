@@ -121,7 +121,7 @@
   },
   "stopping-the-cubic": {
     "title": "How likely is a noisy system to reach four?",
-    "description": "An Euler simulation reads one, then five, then zero. Keeping the last reading would hide a crossing. How can we bound the risk of a crossing even between readings?",
+    "description": "An Euler simulation reads one, then five, then zero. Keeping the last reading would hide a crossing. How can we find the exact risk of a crossing, even between readings?",
     "pdf": "stopping_the_cubic.pdf",
     "pages": 2,
     "order": -12,

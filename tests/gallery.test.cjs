@@ -586,9 +586,9 @@ test('stochastic systems connects the checked first-exit proof with its note', (
   const html = 'stochastic-systems/FirstExitNotebook.html';
   const file = 'FirstExitNotebook.lean';
   const source_url = `https://github.com/arnovich/glitnir-notebooks/blob/${revision}/research/stochastic-systems/stopping-the-cubic/${file}`;
-  const entry = {html, source_url, source_sha256: 'abc', claims: 8, snapshot: {file}};
+  const entry = {html, source_url, source_sha256: 'abc', claims: 11, snapshot: {file}};
   const index = new JSDOM(galleryIndex({repository: 'arnovich/glitnir-notebooks', revision}, [entry]));
-  const dom = new JSDOM('<div class="app"></div><summary>Saved check · 8 proofs passed</summary><p>source SHA-256 abc</p>');
+  const dom = new JSDOM('<div class="app"></div><summary>Saved check · 11 proofs passed</summary><p>source SHA-256 abc</p>');
   try {
     assert.deepEqual(readerPages('stopping-the-cubic'), [html]);
     const topic = index.window.document.querySelector('#stochastic-systems');
@@ -605,7 +605,7 @@ test('stochastic systems connects the checked first-exit proof with its note', (
     assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/main/research/stochastic-systems/stopping-the-cubic">Lean project</a>`));
     assert.ok(!portable.includes('.zip'));
     assert.ok(portable.includes('href="' + source_url + '"'));
-    assert.throws(() => portableReader(page, {...entry, claims: 7}, revision));
+    assert.throws(() => portableReader(page, {...entry, claims: 10}, revision));
     assert.throws(() => portableReader(page, entry, 'e'.repeat(40)));
   } finally { index.window.close(); dom.window.close(); }
 });
@@ -688,7 +688,7 @@ test('first exit breaks only the paired calculations on small screens', () => {
   const spec = RESEARCH['stochastic-systems/FirstExitNotebook.html'];
   const source = readFileSync(spec.folder + '/FirstExitNotebook.lean', 'utf8');
   const displays = Array.from(source.matchAll(/\$\$([\s\S]*?)\$\$/g), match => match[1]);
-  assert.deepEqual(spec.displayRows, [0, 2, 2, 0, 2, 0, 0]);
+  assert.deepEqual(spec.displayRows, [0, 2, 2, 0, 2, 0, 0, 0, 0]);
   assert.equal(displays.length, spec.displayRows.length);
   for (const [index, tex] of displays.entries()) {
     const stacked = stackEquations(tex);

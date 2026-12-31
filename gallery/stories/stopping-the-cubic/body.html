@@ -1,10 +1,10 @@
 <p>Imagine a quantity that gets pulled back toward zero. At twice the level, the same random shock has twice the effect. The restoring force grows even faster. What is the chance that the quantity ever reaches four, starting from one?</p>
 <div class="statement">
-  <p><strong>At most one chance in sixteen.</strong> For the continuous solution we construct, the probability of staying strictly between zero and four for the entire future is at least <strong>15/16</strong>. Even a momentary touch of four counts as a crossing.</p>
+  <p><strong>About one chance in 27 million.</strong> For the continuous solution we construct, the probability of ever reaching a level \(b\gt1\) is exactly \(S(1)/S(b)\), where \(S(x)=\int_0^x u^2e^{u^2}\,du\). At four it lies between one in 29 million and <strong>one in 26 million</strong>. Even a momentary touch of four counts as a crossing.</p>
 </div>
 <p>Our model is the Itô equation</p>
 <div class="equation">\[dX_t=-(X_t+X_t^3)\,dt+X_t\,dB_t.\]</div>
-<p>Here \(B\) is standard Brownian motion. The term \(-X_t^3\) makes the restoring force steep at large values. Yet we can prove the bound using estimates for numerical updates that start inside a fixed interval.</p>
+<p>Here \(B\) is standard Brownian motion. The term \(-X_t^3\) makes the restoring force steep at large values. We first prove a rough bound of one in sixteen, using estimates for numerical updates that start inside a fixed interval. Then we find what that bound misses and compute the exact chance.</p>
 
 <h2>How a crossing disappears</h2>
 <p>Take one <a href="../../stochastic-systems/FirstExitNotebook.html#cell-FirstExit.Notebook.tick">Euler step</a>. At the current reading \(y\), hold the drift and noise coefficients fixed for a time \(h\). If the Brownian increment is \(d\), the next reading is</p>
@@ -43,7 +43,7 @@
 <div class="equation">\[s'=(s-hs^3)e^{d-3h/2}.\]</div>
 <p>Start both at one. As soon as <em>either</em> magnitude reaches four, freeze both readings together for the comparison. Their difference stays fixed from then on. This allows us to bound the error using only starting values inside the interval. The Euler update itself can still run freely.</p>
 <p>For a concrete margin, suppose Euler stays within 3.6 in magnitude and the stopped gap stays below 0.1. Could the second calculation have reached four? At the first such tick its magnitude would have to be below 3.7. This contradiction shows that the comparison never stopped. Allow another 0.1 for the difference between the second calculation and the continuous solution. The solution then stays below 3.8 in magnitude at the ticks.</p>
-<p>A continuous path that touches four must exceed 3.8 at nearby times. Every sufficiently fine grid will see that. As the mesh shrinks, the probability of a large stopped gap tends to zero. Separately, the second calculation converges along almost every path. We then let the inner radius increase toward four. This gives the <a href="../../stochastic-systems/FirstExitNotebook.html#cell-FirstExit.Notebook.continuous_safety">same crossing bound on every finite time interval</a>.</p>
+<p>A continuous path that touches four must exceed 3.8 at nearby times. Every sufficiently fine grid will see that. As the mesh shrinks, the probability of a large stopped gap tends to zero. Separately, the second calculation converges along almost every path. We then let the inner radius increase toward four. This gives the <a href="../../stochastic-systems/FirstExitNotebook.html#cell-FirstExit.Notebook.continuous_safety">bound of \(1/16\) on every finite time interval</a>.</p>
 
 <details class="contents stellar-proof">
   <summary>Where the two error estimates come from</summary>
@@ -62,8 +62,15 @@
   <p>Since \(Z'=-G^2Z^3\), the term \(G\,dZ\) supplies exactly the cubic drift. Dividing the second calculation by \(G\) leaves ordinary Euler for this equation for \(Z\). On each bounded time interval the error at the grid marks vanishes uniformly along almost every path. The required grid size may depend on the path.</p>
 </details>
 
+<h2>What does the square miss?</h2>
+<p>Near four the square falls steeply on average, so a bound built on it gives away almost everything. We would rather have a function whose average stays <em>constant</em> until exit. Itô's formula says that such a function must satisfy</p>
+<div class="equation">\[\tfrac12x^2S''(x)=(x+x^3)S'(x).\]</div>
+<p>One solution is <a href="../../stochastic-systems/FirstExitNotebook.html#cell-FirstExit.Notebook.balance">\(S(x)=\int_0^x u^2e^{u^2}\,du\)</a>. Now stop on reaching \(b\). The average of \(S\) is still \(S(1)\). A path that has reached \(b\) contributes \(S(b)\). After a long time every other path is close to zero, where \(S\) vanishes. Only one probability fits this balance.</p>
+<div class="equation">\[\mathbb P(X\text{ ever reaches }b)=\frac{S(1)}{S(b)}.\]</div>
+<p>The <a href="../../stochastic-systems/FirstExitNotebook.html#cell-FirstExit.Notebook.exact_probability">checked proof</a> runs this argument on the second calculation above. In one step of length \(h\) the average of \(S\) changes by at most a constant times \(h^{3/2}\). Over a fixed time the total change vanishes as the grid is refined. Comparing \(S(1)\) and \(S(4)\) with explicit functions gives the <a href="../../stochastic-systems/FirstExitNotebook.html#cell-FirstExit.Notebook.chance_of_four">two bounds at four</a>.</p>
+
 <h2>Try a different threshold</h2>
-<p>Raising the threshold \(b\) improves the probability bound. It also brings steeper parts of the cubic into the calculation. The proof bounds the secant by \(3b^2\) and the cubic magnitude by \(b^3\). A larger box therefore calls for smaller steps.</p>
+<p>Raising the threshold \(b\) makes a crossing much rarer. It also brings steeper parts of the cubic into the first calculation. That proof bounds the secant by \(3b^2\) and the cubic magnitude by \(b^3\). A larger box therefore calls for smaller steps.</p>
 <figure class="exit-calculator" id="exit-calculator" hidden>
   <div class="figure-control">
     <label for="exit-radius">Threshold</label>
@@ -71,18 +78,19 @@
     <output id="exit-value" for="exit-radius">4</output>
   </div>
   <dl aria-live="polite" aria-atomic="true">
-    <div><dt>All-time safety at least</dt><dd id="exit-safe">15/16</dd></div>
+    <div><dt>Chance of ever reaching it</dt><dd id="exit-chance">1 in 27 million</dd></div>
+    <div><dt>First bound on that chance</dt><dd id="exit-bound">1/16</dd></div>
     <div><dt>Euler step at most</dt><dd id="exit-prefix">1/49</dd></div>
     <div><dt>Comparison step at most</dt><dd id="exit-step">1/147</dd></div>
     <div><dt>Error constant</dt><dd id="exit-cost">32896</dd></div>
   </dl>
   <button type="button" id="exit-reset" disabled>Reset to four</button>
-  <figcaption>The calculator evaluates the formulas below. The step sizes suffice for the proof and can be conservative. The continuous solution has no step size.</figcaption>
+  <figcaption>The calculator evaluates \(S(1)/S(b)\) numerically and rounds it to two figures. The other entries evaluate the formulas below. The step sizes suffice for the proof and can be conservative. The continuous solution has no step size.</figcaption>
 </figure>
 <script defer src="../assets/first-exit.js"></script>
-<p>The probability of staying strictly between zero and \(b\) is at least \(1-1/b^2\). The Euler argument uses a step of at most \(1/(1+3b^2)\). The comparison uses a third of that and an error constant of \(8(b^2+b^6)\).</p>
+<p>The first bound on the probability of reaching \(b\) is \(1/b^2\). The Euler argument uses a step of at most \(1/(1+3b^2)\). The comparison uses a third of that and an error constant of \(8(b^2+b^6)\).</p>
 
-<h2>Why the bound lasts forever</h2>
-<p>Suppose the first crossing happens after a million time units. It is still a crossing before some integer deadline. These events grow as the deadline increases, and each has probability at most \(1/16\). Their union has the same upper bound.</p>
-<p>The continuous solution is positive because both factors in its formula are positive. Euler can change sign. The <a href="../../stochastic-systems/FirstExitNotebook.html#cell-FirstExit.Notebook.realized_safety">all-time guarantee</a> concerns the constructed continuous solution. The actual probability of staying inside may be higher.</p>
-<p>The <a href="../../stochastic-systems/FirstExitNotebook.html">Glitnir gallery edition</a> of <code>FirstExitNotebook.lean</code> collects the eight proofs. The reusable part of the argument is the first-exit comparison. To use it for another model, we still need a bound on the numerical readings and a second calculation that converges to the intended solution.</p>
+<h2>Why the answer covers the whole future</h2>
+<p>Suppose the first crossing happens after a million time units. It is still a crossing before some integer deadline. These events grow as the deadline increases, and each has probability at most \(S(1)/S(4)\). Their union has the same upper bound. The lower bound approaches the same value as the deadline grows.</p>
+<p>The continuous solution is positive because both factors in its formula are positive. Euler can change sign. The <a href="../../stochastic-systems/FirstExitNotebook.html#cell-FirstExit.Notebook.realized_safety">all-time guarantee</a> concerns the constructed continuous solution. It stays strictly between zero and four forever with probability exactly \(1-S(1)/S(4)\).</p>
+<p>The <a href="../../stochastic-systems/FirstExitNotebook.html">Glitnir gallery edition</a> of <code>FirstExitNotebook.lean</code> collects the eleven proofs. The first-exit comparison needs only the size of the coefficients, so it can be reused for other models. The exact value needs a function like \(S\), which exists for other one-dimensional equations but has to be found again each time.</p>

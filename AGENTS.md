@@ -89,7 +89,7 @@ the gallery, export the reader with
 The [first exit project](research/stochastic-systems/stopping-the-cubic/README.md)
 uses Lean 4.36 and public Atlas. Build and audit it, then use
 `python -m scripts.recheck --no-runs --only FirstExitNotebook` from the root.
-Review the eight claims and release fingerprint. Commit the sources and
+Review the eleven claims and release fingerprint. Commit the sources and
 record before exporting the gallery. Refresh just its portable reader with
 `node scripts/gallery/research.cjs .gallery-cache/release stopping-the-cubic`.
 
