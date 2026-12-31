@@ -382,9 +382,16 @@ def _project_notebook_paths(directory: Path) -> list[Path]:
 
 def notebook_paths(directory: Path) -> list[Path]:
     """Validate every notebook project, preserving globally unique names."""
+    projects = notebook_project_roots(directory)
+    # Each project checks its own contents. Also cover the new grouping folders.
+    for folder, subdirs, files in (directory.resolve() / "research").walk():
+        subdirs[:] = [name for name in subdirs if name != ".lake" and folder / name not in projects]
+        for name in files:
+            if name.endswith((".lean", RESULTS_SUFFIX)):
+                raise ValueError(f"Unexpected input outside a research project: {folder / name}")
     paths = [
         path
-        for project in notebook_project_roots(directory)
+        for project in projects
         for path in _project_notebook_paths(project)
     ]
     names = [path.stem for path in paths]

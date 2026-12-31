@@ -21,6 +21,17 @@ class PublicProjectTests(unittest.TestCase):
         self.private = make_corpus(self.root)
         self.public = add_public_corpus(self.root)
 
+    def test_unregistered_research_inputs_are_rejected(self) -> None:
+        """Moving a project must not leave a gap in the public inventory checks."""
+        for relative in ("research/PeriodicFlow/Other.lean", "research/biochemical-systems/Other.glitnir.json"):
+            with self.subTest(relative=relative):
+                extra = self.root / relative
+                extra.parent.mkdir(parents=True, exist_ok=True)
+                extra.write_text("")
+                with self.assertRaisesRegex(ValueError, "outside a research project"):
+                    notebook_paths(self.root)
+                extra.unlink()
+
     def test_linked_project_parent_is_rejected(self) -> None:
         """A category symlink could otherwise admit sources from outside the checkout."""
         (self.root / "research").symlink_to(self.root / "examples", target_is_directory=True)
