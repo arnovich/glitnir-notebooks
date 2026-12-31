@@ -122,7 +122,7 @@ function portableReader(page, entry, revision) {
   const {slug, folder} = RESEARCH[entry.html];
   const sourceFolder = folder || FLOW + '/PeriodicFlow';
   const note = `https://notebooks.gimlelabs.com/discoveries/${slug}/`;
-  const repository = 'https://github.com/arnovich/glitnir-notebooks';
+  const repository = 'https://github.com/gimlelabs/glitnir-notebooks';
   const project = `${repository}/tree/main/${folder || FLOW}`;
   const source = path.basename(entry.html, '.html') + '.lean';
   assert.match(revision, /^[a-f0-9]{40}$/);
