@@ -38,8 +38,11 @@ from typing import Any
 from urllib.parse import quote
 
 from scripts.check_bundles import (
+    BASICS_PROJECT,
+    LINEAR_PROJECT,
     PUBLIC_NOTEBOOK_PROJECTS,
     RESEARCH_PROJECTS,
+    RESEARCH_ROOTS,
     check_bundles,
     check_results,
     notebook_paths,
@@ -58,86 +61,23 @@ DRAWING_INPUTS = (
     "lean-toolchain",
 )
 TOOLCHAIN_LIBRARIES = {"Init", "Std", "Lean", "Lake"}
-#: Notebook inputs: sources, saved results, figures, maps and the new Lake pins.
-INPUTS = (
-    "examples",
-    "public/examples",
-    "public/lakefile.toml",
-    "public/lake-manifest.json",
-    "public/lean-toolchain",
-    "lean436/examples",
-    "lean436/lakefile.toml",
-    "lean436/lake-manifest.json",
-    "lean436/lean-toolchain",
-    "stellar-wind/HalfOrbit",
-    "stellar-wind/LongWind",
-    "stellar-wind/OrbitLoss",
-    "stellar-wind/Wind",
-    "stellar-wind/Reversal",
-    "stellar-wind/HalfChecks.lean",
-    "stellar-wind/ReversalChecks.lean",
-    "stellar-wind/HalfOrbit.lean",
-    "stellar-wind/Reversal.lean",
-    "stellar-wind/StellarWindNotebook.lean",
-    "stellar-wind/StellarWindNotebook.glitnir.json",
-    "stellar-wind/Checks.lean",
-    "stellar-wind/Audit.lean",
-    "stellar-wind/lakefile.toml",
-    "stellar-wind/lake-manifest.json",
-    "stellar-wind/lean-toolchain",
-    "research/PeriodicFlow",
-    "research/PeriodicFlow.lean",
-    "research/Checks.lean",
-    "research/Audit.lean",
-    "research/lakefile.toml",
-    "research/lake-manifest.json",
-    "research/lean-toolchain",
-    "biochemical/SAIF",
-    "biochemical/SAIF.lean",
-    "biochemical/SAIFResources.lean",
-    "biochemical/SAIFResources.glitnir.json",
-    "biochemical/Checks.lean",
-    "biochemical/Audit.lean",
-    "biochemical/lakefile.toml",
-    "biochemical/lake-manifest.json",
-    "biochemical/lean-toolchain",
-    "missing-bit/MissingBit",
-    "missing-bit/MissingBit.lean",
-    "missing-bit/MissingBitNotebook.lean",
-    "missing-bit/MissingBitNotebook.glitnir.json",
-    "missing-bit/Checks.lean",
-    "missing-bit/Audit.lean",
-    "missing-bit/lakefile.toml",
-    "missing-bit/lake-manifest.json",
-    "missing-bit/lean-toolchain",
-    "palmitate/Bridge",
-    "palmitate/Budget",
-    "palmitate/Turnover",
-    "palmitate/PalmitateNotebook.lean",
-    "palmitate/PalmitateNotebook.glitnir.json",
-    "palmitate/Checks.lean",
-    "palmitate/Audit.lean",
-    "palmitate/lakefile.toml",
-    "palmitate/lake-manifest.json",
-    "palmitate/lean-toolchain",
-    "one-bit/MissingBit",
-    "one-bit/MissingBit.lean",
-    "one-bit/MissingBitNotebook.lean",
-    "one-bit/OneBit",
-    "one-bit/OneBit.lean",
-    "one-bit/OneBitLimits",
-    "one-bit/OneBitLimits.lean",
-    "one-bit/OneBitNotebook.lean",
-    "one-bit/OneBitNotebook.glitnir.json",
-    "one-bit/OneBitChecks.lean",
-    "one-bit/TestLimits.lean",
-    "one-bit/Checks.lean",
-    "one-bit/Audit.lean",
-    "one-bit/lakefile.toml",
-    "one-bit/lake-manifest.json",
-    "one-bit/lean-toolchain",
-    "walkthroughs",
-)
+
+
+def _gallery_inputs() -> tuple[str, ...]:
+    """Track only reviewed sources and pins, excluding builds and exported readers."""
+    inputs = ["walkthroughs", f"{LINEAR_PROJECT}/examples", f"{BASICS_PROJECT}/examples"]
+    for folder in PUBLIC_NOTEBOOK_PROJECTS:
+        inputs.extend(f"{folder}/{pin}" for pin in ("lakefile.toml", "lake-manifest.json", "lean-toolchain"))
+    for folder in RESEARCH_ROOTS:
+        project = RESEARCH_PROJECTS[Path(folder).name]
+        inputs.extend(f"{folder}/{name}" for name in (*project.libraries, *project.root_modules))
+        for notebook in project.notebooks:
+            if notebook.parent == Path("."):
+                inputs.extend((f"{folder}/{notebook}", f"{folder}/{results_path(notebook)}"))
+    return tuple(inputs)
+
+
+INPUTS = _gallery_inputs()
 GLITNIR_TRANSIENT_SUFFIXES = (
     ".glitnir-inputs.json",
     ".glitnir-observations.json",
@@ -145,7 +85,7 @@ GLITNIR_TRANSIENT_SUFFIXES = (
 )
 #: Fetched originals and the helper: inputs of the text check, not of export.
 FETCHED = "walkthroughs/_originals"
-INSERTION_SORT_NOTEBOOK = "lean436/examples/basics/InsertionSort.lean"
+INSERTION_SORT_NOTEBOOK = f"{BASICS_PROJECT}/examples/basics/InsertionSort.lean"
 INSERTION_SORT_CLAIM = "InsertionSort.insert_sorted"
 
 
@@ -201,14 +141,7 @@ def notebook_hashes(root: Path) -> dict[str, str]:
             subdirectories[:] = sorted(
                 name for name in subdirectories if here / name != root / FETCHED
             )
-            if relative in {
-                "stellar-wind/HalfOrbit", "stellar-wind/LongWind", "stellar-wind/OrbitLoss",
-                "stellar-wind/Wind", "stellar-wind/Reversal",
-                "research/PeriodicFlow", "biochemical/SAIF", "missing-bit/MissingBit",
-                "palmitate/Bridge", "palmitate/Budget", "palmitate/Turnover",
-                "one-bit/MissingBit", "one-bit/OneBit", "one-bit/OneBitLimits",
-                "lean436/examples", "public/examples",
-            }:
+            if relative != "walkthroughs":
                 names = [name for name in names if not name.endswith(GLITNIR_TRANSIENT_SUFFIXES)]
             files.extend(here / name for name in names if (here / name).is_file())
     return {
@@ -378,9 +311,9 @@ def prepare_notebook(
     project = notebook_project_root(root, path)
     if project.name == "stellar-wind":
         page = Path("orbital-mechanics") / path.name
-    elif project.name == "research":
+    elif project.name == "navier-stokes":
         page = Path("navier-stokes") / path.name
-    elif project.name in {"biochemical", "missing-bit", "one-bit", "palmitate"}:
+    elif project.name in RESEARCH_PROJECTS:
         page = Path("biochemical") / path.name
     else:
         page = path.resolve().relative_to(project / "examples")

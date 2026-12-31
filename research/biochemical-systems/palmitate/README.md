@@ -23,7 +23,7 @@ All decimals in the theorems are exact. Their digits describe inequalities in th
 
 ## Replay
 
-Install Elan and use a fresh extraction. From the directory containing `lakefile.toml`, run the following commands. Lean 4.36.0 and all package revisions, including Mathlib v4.36.0, are pinned. The first run needs access to the public dependencies unless they are already cached. No external model file is needed to check the proofs.
+Install Elan and run the following commands from this folder. Lean 4.36.0 and all package revisions, including Mathlib v4.36.0, are pinned. The first run needs access to the public dependencies unless they are already cached. No external model file is needed to check the proofs.
 
 ```sh
 export LEAN_NUM_THREADS=1

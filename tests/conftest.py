@@ -93,7 +93,7 @@ def make_corpus(root: Path) -> Path:
 
 def add_public_corpus(root: Path) -> Path:
     """Add an independently pinned public notebook project to a corpus."""
-    public = root / "public"
+    public = root / "examples/linear-systems"
     notebook = make_corpus(public)
     renamed = notebook.with_name("PublicExample.lean")
     notebook.rename(renamed)
@@ -105,7 +105,7 @@ def add_public_corpus(root: Path) -> Path:
     return renamed
 
 
-def add_research_corpus(root: Path, name: str = "research") -> Path:
+def add_research_corpus(root: Path, name: str = "research/navier-stokes") -> Path:
     """Copy a public research project without local builds for mutation tests."""
     project = Path(__file__).resolve().parents[1] / name
     return shutil.copytree(project, root / name, ignore=shutil.ignore_patterns(".lake", "html"))

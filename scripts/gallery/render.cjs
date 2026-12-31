@@ -16,8 +16,8 @@ const RECORDED = 'Saved results, shown as recorded';
 const escape = value => String(value).replace(/[&<>"']/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
 const TOPICS = {basics: 'Short proofs', circuits: 'Linear systems', biochemical: 'Biochemical systems', 'navier-stokes': 'Navier–Stokes', 'orbital-mechanics': 'Orbital mechanics'};
 const {RESEARCH, showBindings, stackBounds, stackEquations, stackSupply} = require('./research.cjs');
-const FEATURED = 'basics/Parity.html';
 const TITLES = {
+  'basics/Parity.html': 'Why one flipped bit changes parity',
   'basics/Starter.html': 'Reusing a fact',
   'basics/InsertionSort.html': 'Why insertion sort works',
   'basics/ScalarDecay.html': 'Staying within bounds',
@@ -37,6 +37,7 @@ const TITLES = {
   'walkthroughs/eth/EthWalkthrough.html': 'A proposed 3-SAT algorithm',
 };
 const DESCRIPTIONS = {
+  'basics/Parity.html': 'A parity check catches one flipped bit but can miss two.',
   'basics/Starter.html': 'See how one fact helps prove two different cases.',
   'basics/InsertionSort.html': 'Prove that sorting keeps every element, including duplicates.',
   'basics/ScalarDecay.html': 'Follow a decaying quantity and spot the claim left unproved.',
@@ -290,13 +291,10 @@ function galleryItem(entry) {
 }
 
 function galleryIndex(manifest, entries) {
-  const featured = entries.some(entry => entry.html === FEATURED)
-    ? `<a class="start notebook-title" href="${FEATURED}">Start with parity <span aria-hidden="true">→</span></a>`
-    : '';
   const order = Object.keys(DESCRIPTIONS);
   const groups = Object.entries(TOPICS).map(([topic, title]) => {
     const notebooks = entries
-      .filter(entry => entry.html !== FEATURED && entry.html.startsWith(topic + '/'))
+      .filter(entry => entry.html.startsWith(topic + '/'))
       .sort((a, b) => order.indexOf(a.html) - order.indexOf(b.html));
     if (!notebooks.length) return '';
     return `<section id="${topic}" class="topic"><h2>${title}</h2><ul role="list">${notebooks.map(galleryItem).join('')}</ul></section>`;
@@ -308,7 +306,6 @@ function galleryIndex(manifest, entries) {
       <ul role="list">${guided.map(galleryItem).join('')}</ul></section>`);
   }
   return readFileSync(path.join(ROOT, 'gallery/index.html'), 'utf8')
-    .replace('{{featured}}', featured)
     .replace('{{topics}}', () => groups.join('\n'))
     .replaceAll('{{repository}}', escape(manifest.repository))
     .replaceAll('{{revision}}', escape(manifest.revision));
@@ -329,7 +326,7 @@ async function main(inputs, output) {
     if (entry.walkthrough) assert.ok(WALKTHROUGHS[entry.walkthrough.name], `Undescribed walkthrough: ${entry.html}`);
     else {
       assert.ok(TOPICS[entry.html.split('/')[0]], `Unknown gallery topic: ${entry.html}`);
-      assert.ok(entry.html === FEATURED || DESCRIPTIONS[entry.html], `Undescribed notebook: ${entry.html}`);
+      assert.ok(DESCRIPTIONS[entry.html], `Undescribed notebook: ${entry.html}`);
     }
     const rendered = await renderNotebook(manifest, entry);
     const destination = path.join(output, entry.html);

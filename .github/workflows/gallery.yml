@@ -65,14 +65,14 @@ jobs:
         uses: actions/cache@v5
         with:
           path: .gallery-cache
-          key: gallery-diagrams-${{ runner.os }}-${{ steps.glitnir.outputs.tag }}-${{ hashFiles('public/lake-manifest.json', 'public/examples/**/*.lean') }}
+          key: gallery-diagrams-${{ runner.os }}-${{ steps.glitnir.outputs.tag }}-${{ hashFiles('examples/linear-systems/lake-manifest.json', 'examples/linear-systems/examples/**/*.lean') }}
           restore-keys: gallery-diagrams-${{ runner.os }}-
       - name: Export saved notebooks and results without checking claims
         run: python -m scripts.build_gallery
       - name: Verify every exported page and create preview images
         run: npm run gallery:check -- _site
       - name: Ensure no source or metadata was changed
-        run: git diff --exit-code -- public/examples lean436 walkthroughs
+        run: git diff --exit-code -- examples research walkthroughs
       - name: Upload browsable preview
         uses: actions/upload-artifact@v6
         with:

@@ -151,7 +151,7 @@ class BundleTests(unittest.TestCase):
     def test_repository_lakefile_names_no_walkthrough(self) -> None:
         """This repository's own Lake configuration leaves walkthroughs out."""
         root = Path(__file__).resolve().parents[1]
-        text = (root / "public/lakefile.toml").read_text()
+        text = (root / "examples/linear-systems/lakefile.toml").read_text()
         self.assertNotIn("walkthroughs", text)
 
     def test_certificate_library_is_not_a_notebook(self) -> None:

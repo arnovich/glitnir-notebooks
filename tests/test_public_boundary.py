@@ -12,6 +12,8 @@ from scripts.select_recheck import imported_modules, recheck_matrix, select_note
 
 
 ROOT = Path(__file__).resolve().parents[1]
+# Preserve the original project-relative release digests across directory moves.
+BIOCHEMICAL = "research/biochemical-systems/"
 
 
 class PublicBoundaryTests(unittest.TestCase):
@@ -19,8 +21,13 @@ class PublicBoundaryTests(unittest.TestCase):
 
     def test_restricted_corpus_is_absent(self) -> None:
         """Private proofs and recorded results cannot reappear in public main."""
+        self.assertEqual(
+            {p.name for p in (ROOT / "examples").iterdir() if not p.name.startswith(".")},
+            {"basics", "linear-systems"},
+        )
         for path in (
-            "examples",
+            "lean436/lakefile.toml", "public/lakefile.toml", "biochemical/lakefile.toml",
+            "one-bit/lakefile.toml", "missing-bit/lakefile.toml", "palmitate/lakefile.toml",
             "certificates",
             "releases",
             "lakefile.toml",
@@ -30,9 +37,20 @@ class PublicBoundaryTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertFalse((ROOT / path).exists(), path)
 
+    def test_public_example_sources_are_restricted(self) -> None:
+        """Reject a private source or record dropped alongside the public projects."""
+        for folder, subdirs, files in (ROOT / "examples").walk():
+            if ".lake" in subdirs:
+                subdirs.remove(".lake")
+            for name in files:
+                if name.endswith((".lean", ".glitnir.json")):
+                    path = (folder / name).relative_to(ROOT)
+                    self.assertEqual(len(path.parts), 5, path)
+                    self.assertEqual(path.parts[2], "examples", path)
+
     def test_public_examples_are_the_only_notebooks(self) -> None:
         """The three approved sources remain available to the gallery."""
-        names = {path.stem for path in ROOT.glob("public/examples/*/*.lean")}
+        names = {path.stem for path in ROOT.glob("examples/linear-systems/examples/*/*.lean")}
         self.assertEqual(
             names,
             {"ScalarDecay", "LinearCircuitFibonacci", "LinearCircuitJordan"},
@@ -40,7 +58,7 @@ class PublicBoundaryTests(unittest.TestCase):
 
     def test_atlas_project_builds_without_the_glitnir_extension(self) -> None:
         """Keep the saved checks and presentation separate from Lean imports."""
-        project = ROOT / "public"
+        project = ROOT / "examples/linear-systems"
         self.assertEqual((project / "lean-toolchain").read_text().strip(), "leanprover/lean4:v4.36.0")
         config = tomllib.loads((project / "lakefile.toml").read_text())
         self.assertEqual({package["name"] for package in config["require"]}, {"atlas"})
@@ -52,7 +70,7 @@ class PublicBoundaryTests(unittest.TestCase):
         self.assertEqual(locked["rev"], atlas["rev"])
         hashes = notebook_hashes(ROOT)
         for pin in ("lakefile.toml", "lake-manifest.json", "lean-toolchain"):
-            self.assertIn(f"public/{pin}", hashes)
+            self.assertIn(f"examples/linear-systems/{pin}", hashes)
         for path in project.glob("examples/*/*.lean"):
             imports = imported_modules(path.read_text())
             self.assertTrue(imports)
@@ -63,7 +81,7 @@ class PublicBoundaryTests(unittest.TestCase):
         expected = {"ScalarDecay": 4, "LinearCircuitFibonacci": 5, "LinearCircuitJordan": 10}
         claims = []
         for name, count in expected.items():
-            (source,) = (ROOT / "public/examples").glob(f"*/{name}.glitnir.json")
+            (source,) = (ROOT / "examples/linear-systems/examples").glob(f"*/{name}.glitnir.json")
             saved = json.loads(source.read_text())["claims"]
             self.assertEqual(len(saved), count)
             self.assertEqual(len({claim["name"] for claim in saved}), count)
@@ -82,7 +100,7 @@ class PublicBoundaryTests(unittest.TestCase):
 
     def test_lean436_examples_are_dependency_free(self) -> None:
         """Only the approved notebooks and their dependency-free pins are public."""
-        project = ROOT / "lean436"
+        project = ROOT / "examples/basics"
         self.assertEqual(
             {path.relative_to(project).as_posix() for path in project.glob("examples/*/*.lean")},
             {
@@ -101,7 +119,7 @@ class PublicBoundaryTests(unittest.TestCase):
         """The saved bundles are exportable without entering the legacy recheck."""
         names = ["InsertionSort", "Parity", "Starter"]
         self.assertEqual([path.stem for path in inventory(ROOT, only=names)], names)
-        self.assertEqual(select_notebooks(["lean436/lean-toolchain"], ROOT), names)
+        self.assertEqual(select_notebooks(["examples/basics/lean-toolchain"], ROOT), names)
         self.assertTrue(set(names).isdisjoint(recheck_matrix("all", ROOT, public_only=True)["notebook"]))
 
     def _checked_project(
@@ -146,7 +164,7 @@ class PublicBoundaryTests(unittest.TestCase):
 
     def test_stellar_project_is_self_contained(self) -> None:
         """The half-period and escape comparisons have eight saved proofs."""
-        project = ROOT / "stellar-wind"
+        project = ROOT / "research/orbital-mechanics/stellar-wind"
         source = project / "StellarWindNotebook.lean"
         self.assertEqual([p for p in inventory(ROOT) if p.is_relative_to(project)], [source])
         names = self._checked_project(
@@ -162,8 +180,8 @@ class PublicBoundaryTests(unittest.TestCase):
     def test_stellar_release_matches_the_saved_check(self) -> None:
         """Bind the orbital proof libraries, top-level sources and pins to the saved checks."""
         inputs = "".join(
-            f"{path} {digest}\n" for path, digest in sorted(notebook_hashes(ROOT).items())
-            if path.startswith("stellar-wind/")
+            f"{path.removeprefix('research/orbital-mechanics/')} {digest}\n" for path, digest in sorted(notebook_hashes(ROOT).items())
+            if path.startswith("research/orbital-mechanics/stellar-wind/")
         )
         self.assertEqual(len(inputs.splitlines()), 80)
         # Refresh only after rebuilding, auditing and rechecking the complete project.
@@ -174,7 +192,7 @@ class PublicBoundaryTests(unittest.TestCase):
 
     def test_biochemical_project_is_self_contained(self) -> None:
         """The sAIF project keeps all six checked claims and its own dependencies."""
-        names = self._checked_project(ROOT / "biochemical/SAIFResources.lean", "SAIF")
+        names = self._checked_project(ROOT / "research/biochemical-systems/saif-resources/SAIFResources.lean", "SAIF")
         expected = {
             "output_balance", "combined_balance", "reduced_supply",
             "synthesis_balance", "loaded_rate", "any_switch",
@@ -183,13 +201,13 @@ class PublicBoundaryTests(unittest.TestCase):
 
     def test_missing_bit_project_is_self_contained(self) -> None:
         """The second biochemical page has a separate checked project and inputs."""
-        names = self._checked_project(ROOT / "missing-bit/MissingBitNotebook.lean", "MissingBit")
+        names = self._checked_project(ROOT / "research/biochemical-systems/missing-bit/MissingBitNotebook.lean", "MissingBit")
         expected = {"cancellation", "gap_budget", "back_to_metabolite", "one_missing_bit"}
         self.assertEqual(names, {"MissingBit.Notebook." + n for n in expected})
 
     def test_one_bit_project_is_self_contained(self) -> None:
         """Only the new notebook gets a page, with all eight proof checks."""
-        project = ROOT / "one-bit"
+        project = ROOT / "research/biochemical-systems/one-bit"
         source = project / "OneBitNotebook.lean"
         self.assertEqual([p for p in inventory(ROOT) if p.is_relative_to(project)], [source])
         names = self._checked_project(
@@ -204,7 +222,7 @@ class PublicBoundaryTests(unittest.TestCase):
 
     def test_palmitate_project_is_self_contained(self) -> None:
         """Only the annotated comparison is shown, with every library included."""
-        project = ROOT / "palmitate"
+        project = ROOT / "research/biochemical-systems/palmitate"
         source = project / "PalmitateNotebook.lean"
         self.assertEqual([p for p in inventory(ROOT) if p.is_relative_to(project)], [source])
         names = self._checked_project(source, "Bridge", "Budget", "Turnover")
@@ -218,8 +236,8 @@ class PublicBoundaryTests(unittest.TestCase):
     def test_missing_bit_release_matches_the_saved_check(self) -> None:
         """Bind every Lean helper and Lake pin to the reviewed saved results."""
         inputs = "".join(
-            f"{path} {digest}\n" for path, digest in sorted(notebook_hashes(ROOT).items())
-            if path.startswith("missing-bit/")
+            f"{path.removeprefix(BIOCHEMICAL)} {digest}\n" for path, digest in sorted(notebook_hashes(ROOT).items())
+            if path.startswith("research/biochemical-systems/missing-bit/")
         )
         self.assertEqual(len(inputs.splitlines()), 19)
         # Refresh only after rebuilding, auditing and rechecking the complete project.
@@ -231,8 +249,8 @@ class PublicBoundaryTests(unittest.TestCase):
     def test_one_bit_release_matches_the_saved_check(self) -> None:
         """Bind all three proof libraries, top-level sources and pins to the eight checks."""
         inputs = "".join(
-            f"{path} {digest}\n" for path, digest in sorted(notebook_hashes(ROOT).items())
-            if path.startswith("one-bit/")
+            f"{path.removeprefix(BIOCHEMICAL)} {digest}\n" for path, digest in sorted(notebook_hashes(ROOT).items())
+            if path.startswith("research/biochemical-systems/one-bit/")
         )
         self.assertEqual(len(inputs.splitlines()), 54)
         # Refresh only after rebuilding, auditing and rechecking the complete project.
@@ -244,8 +262,8 @@ class PublicBoundaryTests(unittest.TestCase):
     def test_palmitate_release_matches_the_saved_check(self) -> None:
         """Bind all three proof libraries, top-level sources and pins to the thirteen checks."""
         inputs = "".join(
-            f"{path} {digest}\n" for path, digest in sorted(notebook_hashes(ROOT).items())
-            if path.startswith("palmitate/")
+            f"{path.removeprefix(BIOCHEMICAL)} {digest}\n" for path, digest in sorted(notebook_hashes(ROOT).items())
+            if path.startswith("research/biochemical-systems/palmitate/")
         )
         self.assertEqual(len(inputs.splitlines()), 93)
         # Refresh only after rebuilding, auditing and rechecking the complete project.
@@ -263,13 +281,13 @@ class PublicBoundaryTests(unittest.TestCase):
             "ThreeWavesNotebook",
             "TransferRatioNotebook",
         ]
-        paths = [ROOT / f"research/PeriodicFlow/{name}.lean" for name in names]
-        project = ROOT / "research"
+        paths = [ROOT / f"research/navier-stokes/PeriodicFlow/{name}.lean" for name in names]
+        project = ROOT / "research/navier-stokes"
         self.assertEqual([p for p in inventory(ROOT) if p.is_relative_to(project)], paths)
         self.assertEqual(check_bundles(ROOT, only=names), (5, 31))
         hashes = notebook_hashes(ROOT)
         for pin in ("lakefile.toml", "lake-manifest.json", "lean-toolchain"):
-            self.assertIn(f"research/{pin}", hashes)
+            self.assertIn(f"research/navier-stokes/{pin}", hashes)
         modules = set(project.glob("PeriodicFlow/*.lean"))
         imports = set()
         for path in modules | set(project.glob("*.lean")):
@@ -280,23 +298,23 @@ class PublicBoundaryTests(unittest.TestCase):
                     imports.add(project / (module.replace(".", "/") + ".lean"))
         self.assertEqual(modules, imports)
         for name in names:
-            self.assertIn(f"research/PeriodicFlow/{name}.glitnir.json", hashes)
-        self.assertFalse(any(path.startswith("research/.lake/") for path in hashes))
+            self.assertIn(f"research/navier-stokes/PeriodicFlow/{name}.glitnir.json", hashes)
+        self.assertFalse(any(path.startswith("research/navier-stokes/.lake/") for path in hashes))
 
     def test_research_rechecks_are_separate_from_atlas_notebooks(self) -> None:
         """Shared Lean modules and pins invalidate only the research notebooks."""
-        names = sorted(p.stem for p in ROOT.glob("research/PeriodicFlow/*Notebook.lean"))
+        names = sorted(p.stem for p in ROOT.glob("research/navier-stokes/PeriodicFlow/*Notebook.lean"))
         for path in (
-            "research/lakefile.toml",
-            "research/lake-manifest.json",
-            "research/lean-toolchain",
-            "research/PeriodicFlow.lean",
-            "research/Checks.lean",
-            "research/PeriodicFlow/AxisSynthesis.lean",
+            "research/navier-stokes/lakefile.toml",
+            "research/navier-stokes/lake-manifest.json",
+            "research/navier-stokes/lean-toolchain",
+            "research/navier-stokes/PeriodicFlow.lean",
+            "research/navier-stokes/Checks.lean",
+            "research/navier-stokes/PeriodicFlow/AxisSynthesis.lean",
         ):
             with self.subTest(path=path):
                 self.assertEqual(select_notebooks([path], ROOT), names)
-        source = "research/PeriodicFlow/ThreeWavesNotebook"
+        source = "research/navier-stokes/PeriodicFlow/ThreeWavesNotebook"
         self.assertEqual(select_notebooks([source + ".lean"], ROOT), ["ThreeWavesNotebook"])
         self.assertEqual(select_notebooks([source + ".glitnir.json"], ROOT), [])
         self.assertTrue(set(names).issubset(recheck_matrix("all", ROOT)["notebook"]))

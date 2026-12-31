@@ -80,17 +80,22 @@ test('gallery provides related-product navigation without losing notebook entry 
     const doc = dom.window.document;
     assert.ok(doc.querySelector('nav[aria-label="Main navigation"] a[href="https://glitnir.gimlelabs.com/ide/"]'));
     assert.ok(doc.querySelector('a[href="https://gimlelabs.com/"]'));
-    assert.ok(doc.querySelector('a.start[href="basics/Parity.html"]'));
+    assert.equal(doc.querySelector('#basics a[href="basics/Parity.html"]').textContent, 'Why one flipped bit changes parity');
     assert.equal(doc.querySelector('footer a.setup').href, 'https://github.com/gimlelabs/glitnir/tree/main/examples/starter');
     assert.ok(doc.querySelector('a[href="circuits/LinearCircuitFibonacci.html"]'));
     assert.ok(doc.querySelector('a[href="circuits/LinearCircuitJordan.html"]'));
+    assert.equal(doc.querySelector('.hero button'), null);
+    assert.equal(doc.querySelector('.hero h1 + p')?.textContent, 'Example notebooks and selected research from Gimle.');
     assert.equal(doc.querySelectorAll('.hero a').length, 1);
+    const source = doc.querySelector('.hero p + a');
+    assert.equal(source.href, 'https://github.com/owner/examples');
+    assert.match(source.textContent, /Notebook sources on GitHub/);
+    assert.ok(doc.querySelector(`footer a[href="https://github.com/owner/examples/tree/${'a'.repeat(40)}"]`));
     assert.ok(doc.querySelector('.hero img[src="assets/glitnir.webp"]'));
     assert.equal(doc.querySelector('.previews, .byline, nav[aria-label="Topics"]'), null);
     assert.ok(doc.querySelector('link[rel="icon"][href="assets/favicon.svg"]'));
     assert.equal(doc.querySelectorAll('h1').length, 1);
     assert.equal(doc.querySelector('h1').textContent, 'Glitnir notebooks.');
-    assert.match(doc.querySelector('.hero p').textContent, /No installation needed/);
     assert.equal(doc.querySelectorAll('script').length, 2);
     assert.ok(doc.querySelector('script[src="assets/page-analytics.js"][defer]'));
   } finally { dom.window.close(); }
@@ -191,7 +196,7 @@ test('the gallery index has no walkthrough section when none was exported', () =
     const doc = dom.window.document;
     assert.equal(doc.getElementById('walkthroughs'), null);
     assert.equal(doc.querySelector('nav[aria-label="Topics"] a[href="#walkthroughs"]'), null);
-    assert.equal(doc.querySelector('.start, #circuits'), null);
+    assert.equal(doc.querySelector('#circuits'), null);
     assert.ok(!doc.documentElement.outerHTML.includes('{{'));
   } finally { dom.window.close(); }
 });
@@ -215,7 +220,7 @@ test('the fluid notebooks form a topic with research and exact source links', ()
     const dom = new JSDOM('<div class="app"></div>');
     try {
       const file = name + 'Notebook.lean';
-      const source = 'https://github.com/owner/examples/blob/' + 'a'.repeat(40) + '/research/PeriodicFlow/' + file;
+      const source = 'https://github.com/owner/examples/blob/' + 'a'.repeat(40) + '/research/navier-stokes/PeriodicFlow/' + file;
       addNotebookNavigation(dom.window.document, {...entries[i], source_url: source, snapshot: {file}});
       const links = [...dom.window.document.querySelectorAll('.gallery-nav a')].map(a => a.getAttribute('href'));
       assert.deepEqual(links, ['../index.html', 'https://gimlelabs.com/research-notes/' + slug + '/', source]);
@@ -223,9 +228,9 @@ test('the fluid notebooks form a topic with research and exact source links', ()
   }
 });
 
-test('each published notebook appears once, with parity featured separately', () => {
+test('each published notebook appears once, with parity first under Short proofs', () => {
   const {readdirSync} = require('node:fs');
-  const entries = ['public/examples', 'lean436/examples'].flatMap(folder =>
+  const entries = ['examples/linear-systems/examples', 'examples/basics/examples'].flatMap(folder =>
     readdirSync(path.join(__dirname, '..', folder), {withFileTypes: true})
       .filter(item => item.isDirectory()).flatMap(item =>
         readdirSync(path.join(__dirname, '..', folder, item.name))
@@ -237,7 +242,7 @@ test('each published notebook appears once, with parity featured separately', ()
     assert.equal(d.querySelectorAll('.notebook-title').length, entries.length);
     assert.equal(d.querySelectorAll('a[href="basics/Parity.html"]').length, 1);
     assert.deepEqual([...d.querySelectorAll('#basics .notebook-title')].map(a => a.getAttribute('href')),
-      ['basics/Starter.html', 'basics/InsertionSort.html', 'basics/ScalarDecay.html']);
+      ['basics/Parity.html', 'basics/Starter.html', 'basics/InsertionSort.html', 'basics/ScalarDecay.html']);
     for (const item of d.querySelectorAll('.topic li')) {
       assert.ok(item.querySelector('p')?.textContent.length > 30, item.textContent);
     }
@@ -412,18 +417,20 @@ test('the missing bit reader wraps the exact Lean statement even without a let b
   } finally { dom.window.close(); }
 });
 
-test('the portable research reader has pinned source and absolute note and archive links', () => {
+test('the portable research reader links the shared Lake project and source at the same revision', () => {
   const {portableReader} = require('../scripts/gallery/research.cjs');
   const revision = 'a'.repeat(40);
   const html = 'navier-stokes/ThreeWavesNotebook.html';
-  const source_url = `https://github.com/arnovich/glitnir-notebooks/blob/${revision}/research/PeriodicFlow/ThreeWavesNotebook.lean`;
+  const source_url = `https://github.com/arnovich/glitnir-notebooks/blob/${revision}/research/navier-stokes/PeriodicFlow/ThreeWavesNotebook.lean`;
   const entry = {html, source_url, source_sha256: 'abc', claims: 6};
-  const page = `<html><head></head><body><nav class="gallery-nav"><a class="gallery-back" href="../index.html" aria-label="Back to notebook gallery"><span>Notebooks</span></a><a href="https://gimlelabs.com/research-notes/three-waves/">Research note</a><a href="${source_url}">GitHub ↗</a></nav><summary>Saved check · 6 proofs passed</summary><p class="snapshot">source SHA-256 abc</p></body></html>`;
+  const page = `<html><head></head><body><nav class="gallery-nav"><a class="gallery-back" href="../index.html" aria-label="Back to notebook gallery"><span>Notebooks</span></a><a href="https://gimlelabs.com/research-notes/three-waves/">Research note</a><a href="${source_url}"><span>GitHub ↗</span></a></nav><summary>Saved check · 6 proofs passed</summary><p class="snapshot">source SHA-256 abc</p></body></html>`;
   const portable = portableReader(page, entry, revision);
   assert.ok(portable.includes('name="robots" content="noindex"'));
-  assert.ok(portable.includes('href="https://gimlelabs.com/research-notes/three-waves/PeriodicFlow_example.zip"'));
+  assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/${revision}/research/navier-stokes">Lean project</a>`));
+  assert.ok(!portable.includes('.zip'));
   assert.ok(portable.includes('href="https://gimlelabs.com/research-notes/three-waves/"'));
   assert.ok(portable.includes(source_url));
+  assert.ok(portable.includes('>Lean file ↗</span>'));
   assert.ok(portable.endsWith(page.slice(page.indexOf('<summary>'))));
   assert.ok(!portable.includes('../index.html'));
   assert.throws(() => portableReader(page, entry, 'main'));
@@ -431,12 +438,12 @@ test('the portable research reader has pinned source and absolute note and archi
   assert.throws(() => portableReader(page, {...entry, claims: 7}, revision));
 });
 
-test('orbital mechanics publishes one checked stellar wind reader with its own ZIP', () => {
+test('orbital mechanics publishes one checked stellar wind reader with its pinned project', () => {
   const {portableReader, readerPages} = require('../scripts/gallery/research.cjs');
   const revision = 'd'.repeat(40);
   const html = 'orbital-mechanics/StellarWindNotebook.html';
   const file = 'StellarWindNotebook.lean';
-  const source_url = `https://github.com/arnovich/glitnir-notebooks/blob/${revision}/stellar-wind/${file}`;
+  const source_url = `https://github.com/arnovich/glitnir-notebooks/blob/${revision}/research/orbital-mechanics/stellar-wind/${file}`;
   const entry = {html, source_url, source_sha256: 'abc', claims: 8, snapshot: {file}};
   const index = new JSDOM(galleryIndex({repository: 'arnovich/glitnir-notebooks', revision}, [entry]));
   const dom = new JSDOM('<div class="app"></div><summary>Saved check · 8 proofs passed</summary><p>source SHA-256 abc</p>');
@@ -453,7 +460,8 @@ test('orbital mechanics publishes one checked stellar wind reader with its own Z
     const portable = portableReader(page, entry, revision);
     const note = 'https://gimlelabs.com/research-notes/stellar-wind/';
     assert.ok(portable.includes('href="' + note + '"'));
-    assert.ok(portable.includes('href="' + note + 'StellarWind.zip"'));
+    assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/${revision}/research/orbital-mechanics/stellar-wind">Lean project</a>`));
+    assert.ok(!portable.includes('.zip'));
     assert.ok(portable.includes('href="' + source_url + '"'));
     assert.throws(() => portableReader(page, {...entry, claims: 7}, revision));
     assert.throws(() => portableReader(page, entry, 'e'.repeat(40)));
@@ -475,7 +483,7 @@ test('the biochemical result links the exact source, research note and standalon
   const revision = 'a'.repeat(40);
   const html = 'biochemical/SAIFResources.html';
   const file = 'SAIFResources.lean';
-  const source_url = `https://github.com/arnovich/glitnir-notebooks/blob/${revision}/biochemical/${file}`;
+  const source_url = `https://github.com/arnovich/glitnir-notebooks/blob/${revision}/research/biochemical-systems/saif-resources/${file}`;
   const entry = {html, source_url, source_sha256: 'abc', claims: 6, snapshot: {file}};
   const index = new JSDOM(galleryIndex({repository: 'arnovich/glitnir-notebooks', revision}, [entry]));
   const dom = new JSDOM('<div class="app"></div><summary>Saved check · 6 proofs passed</summary><p>source SHA-256 abc</p>');
@@ -489,24 +497,24 @@ test('the biochemical result links the exact source, research note and standalon
     const portable = portableReader(page, entry, revision);
     const note = 'https://gimlelabs.com/research-notes/saif-resources/';
     assert.ok(portable.includes('href="' + note + '"'));
-    assert.ok(portable.includes('href="' + note + 'SAIFResources.zip"'));
+    assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/${revision}/research/biochemical-systems/saif-resources">Lean project</a>`));
     assert.ok(portable.includes('href="' + source_url + '"'));
-    assert.throws(() => portableReader(page, {...entry, source_url: source_url.replace('biochemical/', 'research/')}, revision));
+    assert.throws(() => portableReader(page, {...entry, source_url: source_url.replace('biochemical-systems/', 'research/')}, revision));
   } finally { index.window.close(); dom.window.close(); }
 });
 
-test('all biochemical notebooks retain their own source projects and downloads', () => {
+test('each biochemical notebook links to its own pinned Lean project', () => {
   const {portableReader, readerPages, RESEARCH} = require('../scripts/gallery/research.cjs');
   const revision = 'a'.repeat(40);
   const projects = [
-    ['biochemical', 'SAIFResources', 'saif-resources', 'SAIFResources.zip', 5],
-    ['missing-bit', 'MissingBitNotebook', 'missing-bit', 'MissingBit.zip', 4],
-    ['one-bit', 'OneBitNotebook', 'one-bit', 'OneBit.zip', 4],
-    ['palmitate', 'PalmitateNotebook', 'palmitate', 'Palmitate.zip', undefined],
+    ['biochemical', 'SAIFResources', 'saif-resources', 5],
+    ['missing-bit', 'MissingBitNotebook', 'missing-bit', 4],
+    ['one-bit', 'OneBitNotebook', 'one-bit', 4],
+    ['palmitate', 'PalmitateNotebook', 'palmitate', undefined],
   ];
-  const entries = projects.map(([folder, stem]) => ({
+  const entries = projects.map(([, stem, slug]) => ({
     html: 'biochemical/' + stem + '.html',
-    source_url: `https://github.com/arnovich/glitnir-notebooks/blob/${revision}/${folder}/${stem}.lean`,
+    source_url: `https://github.com/arnovich/glitnir-notebooks/blob/${revision}/research/biochemical-systems/${slug}/${stem}.lean`,
     snapshot: {file: stem + '.lean'},
     source_sha256: 'abc',
     claims: 2,
@@ -519,7 +527,7 @@ test('all biochemical notebooks retain their own source projects and downloads',
     assert.match(links.find(a => a.getAttribute('href') === entries[2].html).textContent, /one noisy reading/);
     assert.match(links.find(a => a.getAttribute('href') === entries[3].html).textContent, /palmitoyl-CoA/);
   } finally { index.window.close(); }
-  for (const [i, [folder, , slug, archive, equations]] of projects.entries()) {
+  for (const [i, [folder, , slug, equations]] of projects.entries()) {
     const entry = entries[i];
     assert.deepEqual(readerPages(folder), [entry.html]);
     assert.equal(RESEARCH[entry.html].equations, equations);
@@ -528,12 +536,12 @@ test('all biochemical notebooks retain their own source projects and downloads',
       addNotebookNavigation(dom.window.document, entry);
       const html = portableReader(dom.serialize(), entry, revision);
       const note = 'https://gimlelabs.com/research-notes/' + slug + '/';
-      assert.ok(html.includes('href="' + note + '"'));
-      assert.ok(html.includes('href="' + note + archive + '"'));
-      assert.ok(html.includes('href="' + entry.source_url + '"'));
-      for (const other of projects) {
-        if (other[0] !== folder) assert.ok(!html.includes(other[3]));
-      }
+      const links = JSDOM.fragment(html).querySelectorAll('.gallery-nav a');
+      assert.deepEqual([...links].map(a => a.href), [
+        note, `https://github.com/arnovich/glitnir-notebooks/tree/${revision}/research/biochemical-systems/${slug}`, entry.source_url,
+      ]);
+      assert.equal(links[1].textContent, 'Lean project');
+      assert.equal(links[2].textContent, 'Lean file ↗');
     } finally { dom.window.close(); }
   }
 });
@@ -558,7 +566,7 @@ E'&=v-(d_E+g)E,\\ M'&=aE-(b+g)M-\frac{\ell M}{1+kM}.`;
 
 test('stack the five palmitoyl-CoA displays without changing any symbol', () => {
   const {stackSupply} = require('../scripts/gallery/research.cjs');
-  const source = readFileSync(path.join(__dirname, '../palmitate/PalmitateNotebook.lean'), 'utf8');
+  const source = readFileSync(path.join(__dirname, '../research/biochemical-systems/palmitate/PalmitateNotebook.lean'), 'utf8');
   const displays = source.split('$$').filter((_, i) => i % 2);
   assert.equal(displays.length, 5);
   for (const [i, tex] of displays.entries()) {
@@ -568,4 +576,35 @@ test('stack the five palmitoyl-CoA displays without changing any symbol', () => 
     assert.equal(rows.split('\\\\').length, [2, 3, 3, 3, 3][i]);
   }
   assert.throws(() => stackSupply('unknown expression', 2));
+});
+
+test('the catalogue pairs every gallery route with its Lean file and project guide', () => {
+  const {RESEARCH} = require('../scripts/gallery/research.cjs');
+  const root = path.join(__dirname, '..');
+  const catalogue = readFileSync(path.join(root, 'README.md'), 'utf8').split('\n');
+  const projects = {
+    'examples/basics': ['examples/basics/Parity', 'examples/basics/Starter', 'examples/basics/InsertionSort'],
+    'examples/linear-systems': ['examples/basics/ScalarDecay', 'examples/circuits/LinearCircuitFibonacci', 'examples/circuits/LinearCircuitJordan'],
+  };
+  function checkRow(route, source, project) {
+    const rows = catalogue.filter(line => line.includes('(https://notebooks.gimlelabs.com/' + route + ')'));
+    assert.equal(rows.length, 1, route);
+    for (const file of [source, project + '/']) {
+      assert.ok(rows[0].includes('](' + file + ')'), file);
+      assert.ok(readFileSync(path.join(root, file.endsWith('/') ? file + 'README.md' : file)).length);
+    }
+  }
+  for (const [project, files] of Object.entries(projects)) {
+    for (const file of files) checkRow(file.slice('examples/'.length) + '.html', project + '/' + file + '.lean', project);
+  }
+  for (const [route, {folder}] of Object.entries(RESEARCH)) {
+    const project = folder || 'research/navier-stokes';
+    const source = (folder || project + '/PeriodicFlow') + '/' + path.basename(route, '.html') + '.lean';
+    checkRow(route, source, project);
+  }
+  for (const [name, stem] of [['eth', 'EthWalkthrough'], ['3sum-apsp', 'ThreeSumApspWalkthrough']]) {
+    const source = 'walkthroughs/' + name + '/' + stem;
+    assert.ok(catalogue.some(line => line.includes('(https://notebooks.gimlelabs.com/' + source + '.html)') &&
+      line.includes('](' + source + '.lean)') && line.includes('](https://notebooks.gimlelabs.com/' + path.dirname(source) + '/map.html)')));
+  }
 });

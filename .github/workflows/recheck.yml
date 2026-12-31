@@ -31,10 +31,10 @@ on:
         default: ''
   pull_request:
     paths:
-      - 'public/examples/**/*.lean'
-      - public/lean-toolchain
-      - public/lake-manifest.json
-      - public/lakefile.toml
+      - 'examples/linear-systems/examples/**/*.lean'
+      - examples/linear-systems/lean-toolchain
+      - examples/linear-systems/lake-manifest.json
+      - examples/linear-systems/lakefile.toml
       - scripts/check_bundles.py
       - scripts/select_recheck.py
       - scripts/recheck.py
@@ -163,7 +163,7 @@ jobs:
         with:
           path: ${{ steps.project.outputs.directory }}/.lake
           # Independent cache for the selected notebook project.
-          key: notebook-lake-${{ runner.os }}-${{ steps.project.outputs.directory }}-${{ hashFiles('public/lean-toolchain', 'public/lake-manifest.json', 'public/lakefile.toml') }}-v3
+          key: notebook-lake-${{ runner.os }}-${{ steps.project.outputs.directory }}-${{ hashFiles('examples/linear-systems/lean-toolchain', 'examples/linear-systems/lake-manifest.json', 'examples/linear-systems/lakefile.toml') }}-v3
       - name: Build the selected notebook and its providers
         env:
           PROJECT: ${{ steps.project.outputs.directory }}
@@ -189,7 +189,7 @@ jobs:
         uses: actions/cache/save@v5
         with:
           path: ${{ steps.project.outputs.directory }}/.lake
-          key: notebook-lake-${{ runner.os }}-${{ steps.project.outputs.directory }}-${{ hashFiles('public/lean-toolchain', 'public/lake-manifest.json', 'public/lakefile.toml') }}-v3
+          key: notebook-lake-${{ runner.os }}-${{ steps.project.outputs.directory }}-${{ hashFiles('examples/linear-systems/lean-toolchain', 'examples/linear-systems/lake-manifest.json', 'examples/linear-systems/lakefile.toml') }}-v3
       - name: Recheck the notebooks
         env:
           # Glitnir caps one check at 30 minutes; the first check also replays
@@ -218,8 +218,8 @@ jobs:
             cat recheck-report/report.md >> "$GITHUB_STEP_SUMMARY"
           fi
           mkdir -p recheck-report
-          git diff --binary -- public/examples > recheck-report/recheck.patch
-          git status --short -- public/examples
+          git diff --binary -- examples/linear-systems/examples > recheck-report/recheck.patch
+          git status --short -- examples/linear-systems/examples
       - name: Upload the recorded results
         if: always()
         uses: actions/upload-artifact@v6
@@ -227,6 +227,6 @@ jobs:
           name: notebook-recheck-${{ matrix.notebook }}
           path: |
             recheck-report
-            public/examples/**/*.glitnir.json
-            public/examples/**/*.lean
+            examples/linear-systems/examples/**/*.glitnir.json
+            examples/linear-systems/examples/**/*.lean
           retention-days: 14

@@ -189,6 +189,19 @@ class ResearchProject(NamedTuple):
     supporting_roots: tuple[str, ...] = ()
     library_roots: bool = True
 
+    @property
+    def libraries(self) -> tuple[str, ...]:
+        """Source directories included in the reviewed project."""
+        return (self.library, *self.supporting_libraries)
+
+    @property
+    def root_modules(self) -> tuple[str, ...]:
+        """Lean sources outside the libraries, excluding the notebooks."""
+        roots = ("Checks.lean", "Audit.lean", *self.supporting_roots)
+        if self.library_roots:
+            roots += tuple(f"{name}.lean" for name in self.libraries)
+        return roots
+
 
 # These Lean 4.36 projects pin Mathlib v4.36.0 and every transitive Git URL
 # and commit. Review both files together before updating these hashes.
@@ -205,7 +218,7 @@ RESEARCH_PROJECTS = {
         # Only the two results have umbrella modules. The other libraries supply individual files.
         library_roots=False,
     ),
-    "research": ResearchProject(
+    "navier-stokes": ResearchProject(
         "PeriodicFlow",
         (
             Path("PeriodicFlow/ThreeWavesNotebook.lean"),
@@ -219,7 +232,7 @@ RESEARCH_PROJECTS = {
             "lake-manifest.json": "cdb4c7b128c6f6fb21ff83477ca4c0abd3995d5f14f253b687cece097e7d7634",
         },
     ),
-    "biochemical": ResearchProject(
+    "saif-resources": ResearchProject(
         "SAIF",
         (Path("SAIFResources.lean"),),
         {
@@ -257,16 +270,25 @@ RESEARCH_PROJECTS = {
         supporting_roots=("MissingBitNotebook.lean", "OneBitChecks.lean", "TestLimits.lean"),
     ),
 }
-PUBLIC_NOTEBOOK_PROJECTS = ("public", "lean436", *RESEARCH_PROJECTS)
+BASICS_PROJECT = "examples/basics"
+LINEAR_PROJECT = "examples/linear-systems"
+FLOW_PROJECT = "research/navier-stokes"
+RESEARCH_ROOTS = (
+    FLOW_PROJECT,
+    "research/orbital-mechanics/stellar-wind",
+    *(f"research/biochemical-systems/{name}" for name in RESEARCH_PROJECTS
+      if name not in {"navier-stokes", "stellar-wind"}),
+)
+PUBLIC_NOTEBOOK_PROJECTS = (LINEAR_PROJECT, BASICS_PROJECT, *RESEARCH_ROOTS)
 
 
 def notebook_project_roots(directory: Path) -> list[Path]:
     """Return each configured notebook project in this checkout."""
     root = directory.resolve()
     candidates = [root, *(root / name for name in PUBLIC_NOTEBOOK_PROJECTS)]
-    if any(project.is_symlink() for project in candidates):
+    if any(project.resolve() != project for project in candidates):
         raise ValueError("Linked public notebook project")
-    for name in RESEARCH_PROJECTS:
+    for name in RESEARCH_ROOTS:
         if (root / name).exists() and not (root / name / "lakefile.toml").is_file():
             raise ValueError(f"Missing {name} Lake configuration")
     projects = [project for project in candidates if (project / "lakefile.toml").is_file()]
@@ -295,11 +317,8 @@ def _research_notebook_paths(root: Path) -> list[Path]:
             raise ValueError(f"Unreviewed research dependency pins in {name}")
     if _file(root, Path("lean-toolchain")).read_text().strip() != "leanprover/lean4:v4.36.0":
         raise ValueError("Research notebooks require Lean 4.36.0")
-    libraries = (project.library, *project.supporting_libraries)
-    directories = {root / name for name in libraries}
-    roots = {"Checks.lean", "Audit.lean", *project.supporting_roots}
-    if project.library_roots:
-        roots.update(f"{name}.lean" for name in libraries)
+    directories = {root / name for name in project.libraries}
+    roots = project.root_modules
     for name in roots:
         _file(root, Path(name))
     notebooks = [_file(root, path) for path in project.notebooks]
@@ -360,9 +379,9 @@ def _project_notebook_paths(directory: Path) -> list[Path]:
         for package in manifest["packages"]
     ):
         raise ValueError("Dependencies must use portable Git pins")
-    if root.name == "lean436" and (config.get("require") or manifest["packages"]):
+    if root.name == "basics" and (config.get("require") or manifest["packages"]):
         raise ValueError("The Lean 4.36 notebook project must remain dependency-free")
-    if root.name == "public":
+    if root.name == "linear-systems":
         for package in [*config.get("require", []), *manifest["packages"]]:
             url = package.get("url", package.get("git", "")).rstrip("/").removesuffix(".git")
             if (
@@ -377,9 +396,16 @@ def _project_notebook_paths(directory: Path) -> list[Path]:
 
 def notebook_paths(directory: Path) -> list[Path]:
     """Validate every notebook project, preserving globally unique names."""
+    projects = notebook_project_roots(directory)
+    # Each project checks its own contents. Also cover the new grouping folders.
+    for folder, subdirs, files in (directory.resolve() / "research").walk():
+        subdirs[:] = [name for name in subdirs if name != ".lake" and folder / name not in projects]
+        for name in files:
+            if name.endswith((".lean", RESULTS_SUFFIX)):
+                raise ValueError(f"Unexpected input outside a research project: {folder / name}")
     paths = [
         path
-        for project in notebook_project_roots(directory)
+        for project in projects
         for path in _project_notebook_paths(project)
     ]
     names = [path.stem for path in paths]

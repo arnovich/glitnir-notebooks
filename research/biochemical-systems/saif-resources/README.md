@@ -10,7 +10,7 @@ The endpoints are included. These estimates give no settling time.
 ## Check the proof
 
 Use Lean 4.36.0. The manifest pins Mathlib and its dependencies.
-In the extracted directory, run
+From this folder, run
 
 ```sh
 lake exe cache get
