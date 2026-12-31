@@ -1,5 +1,8 @@
 # Discovery publishing
 
+The public repository is [gimlelabs/glitnir-notebooks](https://github.com/gimlelabs/glitnir-notebooks).
+The DNS-only CNAME for `notebooks.gimlelabs.com` points to `gimlelabs.github.io`.
+
 Use the Notebook gallery workflow for a complete edition. Publish it before
 the main site links to the new collection. The navigation-only workflow
 cannot upgrade the older release artifact.

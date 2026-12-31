@@ -5,7 +5,7 @@
     "pdf": "palmitate.pdf",
     "pages": 2,
     "order": -4,
-    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/biochemical-systems/palmitate"
+    "proof": "https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/biochemical-systems/palmitate"
   },
   "missing-bit": {
     "title": "Can one missing bit defeat every production schedule?",
@@ -13,7 +13,7 @@
     "pdf": "missing_bit.pdf",
     "pages": 2,
     "order": -2,
-    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/biochemical-systems/missing-bit"
+    "proof": "https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/biochemical-systems/missing-bit"
   },
   "one-bit": {
     "title": "How late can one noisy reading still help?",
@@ -21,7 +21,7 @@
     "pdf": "one_bit.pdf",
     "pages": 2,
     "order": -3,
-    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/biochemical-systems/one-bit"
+    "proof": "https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/biochemical-systems/one-bit"
   },
   "saif-binding": {
     "title": "How much binding can a feedback loop tolerate?",
@@ -29,7 +29,7 @@
     "pdf": "saif-binding.pdf",
     "pages": 2,
     "order": -6,
-    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/biochemical-systems/saif-binding"
+    "proof": "https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/biochemical-systems/saif-binding"
   },
   "saif-population": {
     "title": "One in eight or seven in eight?",
@@ -37,7 +37,7 @@
     "pdf": "saif-population.pdf",
     "pages": 2,
     "order": -11,
-    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/biochemical-systems/saif-population"
+    "proof": "https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/biochemical-systems/saif-population"
   },
   "lipid-turnover": {
     "title": "Do different lipid trajectories mean different turnover?",
@@ -45,7 +45,7 @@
     "pdf": "lipid-turnover.pdf",
     "pages": 2,
     "order": -10,
-    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/biochemical-systems/lipid-turnover"
+    "proof": "https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/biochemical-systems/lipid-turnover"
   },
   "saif-resources": {
     "title": "Can a feedback loop stay within budget no matter when the load arrives?",
@@ -53,7 +53,7 @@
     "pdf": "saif_resources.pdf",
     "pages": 2,
     "order": -1,
-    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/biochemical-systems/saif-resources"
+    "proof": "https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/biochemical-systems/saif-resources"
   },
   "three-waves": {
     "title": "Gimle proves global smoothness for a family of large 3D flows",
@@ -61,7 +61,7 @@
     "pdf": "navier_stokes_example.pdf",
     "pages": 2,
     "order": 2,
-    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/navier-stokes"
+    "proof": "https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/navier-stokes"
   },
   "verification-orders": {
     "title": "Gimle proves an exponential gap between two ways to certify a flow",
@@ -69,7 +69,7 @@
     "pdf": "verification_orders.pdf",
     "pages": 2,
     "order": 3,
-    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/navier-stokes"
+    "proof": "https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/navier-stokes"
   },
   "transfer-ratio": {
     "title": "Gimle proves a necessary condition for Navier–Stokes blowup",
@@ -77,7 +77,7 @@
     "pdf": "transfer_ratio.pdf",
     "pages": 2,
     "order": 4,
-    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/navier-stokes"
+    "proof": "https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/navier-stokes"
   },
   "octave-staircase": {
     "title": "Gimle proves a sharp law for Fourier transfer efficiency",
@@ -85,7 +85,7 @@
     "pdf": "octave_staircase.pdf",
     "pages": 2,
     "order": 1,
-    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/navier-stokes"
+    "proof": "https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/navier-stokes"
   },
   "crowded-transfers": {
     "title": "How many Fourier transfers would a singularity require?",
@@ -93,7 +93,7 @@
     "pdf": "crowded_transfers.pdf",
     "pages": 2,
     "order": 0,
-    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/navier-stokes"
+    "proof": "https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/navier-stokes"
   },
   "a-stronger-link": {
     "title": "When can a stronger middle link make transfer worse?",
@@ -101,7 +101,7 @@
     "pdf": "stronger_link.pdf",
     "pages": 2,
     "order": -8,
-    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/control-theory/a-stronger-link"
+    "proof": "https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/control-theory/a-stronger-link"
   },
   "the-next-mode": {
     "title": "The next mode rings",
@@ -109,7 +109,7 @@
     "pdf": "next_mode.pdf",
     "pages": 2,
     "order": -9,
-    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/control-theory/the-next-mode"
+    "proof": "https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/control-theory/the-next-mode"
   },
   "same-freshwater": {
     "title": "The same freshwater, in a different order",
@@ -117,7 +117,7 @@
     "pdf": "same_freshwater.pdf",
     "pages": 2,
     "order": -13,
-    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/ocean-circulation/same-freshwater"
+    "proof": "https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/ocean-circulation/same-freshwater"
   },
   "stopping-the-cubic": {
     "title": "How likely is a noisy system to reach four?",
@@ -125,7 +125,7 @@
     "pdf": "stopping_the_cubic.pdf",
     "pages": 2,
     "order": -12,
-    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/stochastic-systems/stopping-the-cubic"
+    "proof": "https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/stochastic-systems/stopping-the-cubic"
   },
   "full-orbit": {
     "title": "One orbit is the exact limit for two bursts",
@@ -133,7 +133,7 @@
     "pdf": "full_orbit.pdf",
     "pages": 2,
     "order": -7,
-    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/orbital-mechanics/full-orbit"
+    "proof": "https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/orbital-mechanics/full-orbit"
   },
   "stellar-wind": {
     "title": "Can reversing two bursts let a planet escape?",
@@ -141,6 +141,6 @@
     "pdf": "stellar_wind.pdf",
     "pages": 2,
     "order": -5,
-    "proof": "https://github.com/arnovich/glitnir-notebooks/tree/main/research/orbital-mechanics/stellar-wind"
+    "proof": "https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/orbital-mechanics/stellar-wind"
   }
 }
