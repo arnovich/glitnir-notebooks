@@ -85,7 +85,10 @@ test('gallery provides related-product navigation without losing notebook entry 
     assert.ok(doc.querySelector('a[href="circuits/LinearCircuitFibonacci.html"]'));
     assert.ok(doc.querySelector('a[href="circuits/LinearCircuitJordan.html"]'));
     assert.equal(doc.querySelector('.hero button'), null);
-    assert.match(doc.querySelector('.hero h1 + p').textContent, /Gimle API/);
+    const intro = 'As we develop Gimle, we put it to work on interesting questions in dynamical systems. ' +
+      'These are some of the discoveries it has made along the way.';
+    assert.equal(doc.querySelector('.hero h1 + p').textContent, intro);
+    assert.equal(doc.querySelector('meta[name="description"]').content, intro);
     assert.equal(doc.querySelector('.tabs a').hash, '#examples');
     const source = doc.querySelector('footer a');
     assert.equal(source.href, 'https://github.com/owner/examples');
