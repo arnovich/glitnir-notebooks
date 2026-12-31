@@ -20,6 +20,7 @@ const RESEARCH = {
   'navier-stokes/CrowdedTransfersNotebook.html': {slug: 'crowded-transfers'},
   'control-theory/UnequalNotebook.html': {slug: 'a-stronger-link', folder: 'research/control-theory/a-stronger-link', equations: 4, wrapStatements: true},
   'control-theory/SilentMoveNotebook.html': {slug: 'the-next-mode', folder: 'research/control-theory/the-next-mode', equations: 3, wrapStatements: true, inlineProofs: true},
+  'ocean-circulation/SaltNotebook.html': {slug: 'same-freshwater', folder: 'research/ocean-circulation/same-freshwater', displayRows: [0, 2, 2, 0, 0], shortArrows: true, wrapStatements: true},
   'stochastic-systems/FirstExitNotebook.html': {slug: 'stopping-the-cubic', folder: 'research/stochastic-systems/stopping-the-cubic', displayRows: [0, 2, 2, 0, 2, 0, 0], wrapStatements: true},
   'orbital-mechanics/FullOrbitNotebook.html': {slug: 'full-orbit', folder: 'research/orbital-mechanics/full-orbit', displayRows: [3, 2, 3], wrapStatements: true},
   'orbital-mechanics/StellarWindNotebook.html': {slug: 'stellar-wind', folder: 'research/orbital-mechanics/stellar-wind', equations: 3, wrapStatements: true},
@@ -30,7 +31,9 @@ function gathered(rows) {
 }
 
 // The renderer may collapse line breaks between adjacent equations.
-function stackEquations(tex) {
+function stackEquations(tex, {shortArrows = false} = {}) {
+  // Use the short arrow so each salinity trajectory fits on one phone line.
+  if (shortArrows) tex = tex.replaceAll('\\longrightarrow ', '\\to ');
   if (tex.includes('\\qquad')) return gathered(tex.trim().split(/\s*\\qquad\s+/));
   return tex.replace(/, &\s+/g, ',\\\\ ');
 }

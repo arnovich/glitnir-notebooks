@@ -64,6 +64,12 @@ Global regularity for arbitrary smooth data in three dimensions remains open.
 | [The next mode rings](https://notebooks.gimlelabs.com/control-theory/SilentMoveNotebook.html) | [SilentMoveNotebook.lean](research/control-theory/the-next-mode/SilentMoveNotebook.lean) | [The next mode](research/control-theory/the-next-mode/) | [Read note](https://gimlelabs.com/research-notes/the-next-mode/) |
 | [When can a stronger middle link make transfer worse?](https://notebooks.gimlelabs.com/control-theory/UnequalNotebook.html) | [UnequalNotebook.lean](research/control-theory/a-stronger-link/UnequalNotebook.lean) | [Stronger link](research/control-theory/a-stronger-link/) | [Read note](https://gimlelabs.com/research-notes/a-stronger-link/) |
 
+## Ocean circulation
+
+| Notebook | Lean file | Project | Research Note |
+| --- | --- | --- | --- |
+| [The same freshwater, in a different order](https://notebooks.gimlelabs.com/ocean-circulation/SaltNotebook.html) | [SaltNotebook.lean](research/ocean-circulation/same-freshwater/SaltNotebook.lean) | [Freshwater pulses](research/ocean-circulation/same-freshwater/) | [Read note](https://gimlelabs.com/research-notes/same-freshwater/) |
+
 ## Stochastic systems
 
 | Notebook | Lean file | Project | Research Note |
