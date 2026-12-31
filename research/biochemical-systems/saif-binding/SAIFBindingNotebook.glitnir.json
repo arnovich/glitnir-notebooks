@@ -1,0 +1,616 @@
+{
+  "claims": [
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "8f7598e2c9b9d8fd66fccf31f32d31e5282756a7df4be5bb06714af0718acaf3",
+      "end_line": 61,
+      "name": "SAIF.Notebook.binding",
+      "prefix_sha256": "754a15e30a65e93b82dd69d99cb524d71b03eb94a014e6bd30638c080c4e95df",
+      "proposition_sha256": "0d21555d009517f2a50f48e6313a208ce56eddb32a946dd916fce065f2880d4c",
+      "start_line": 57,
+      "status": "checked",
+      "type": "\u2200 (p : SAIF.State) (L : Real),\n  And (Eq (instHSub.hSub (SAIF.field L p 1) (SAIF.field 0 p 1)) (instHMul.hMul (Real.instNeg.neg L) (p 1)))\n    (Eq (instHAdd.hAdd (SAIF.field L p 1) (SAIF.field L p 4))\n      (instHSub.hSub (instHSub.hSub (p 0) (p 1)) (instHDiv.hDiv (p 4) 5)))",
+      "type_sha256": "b2cf68dd27320259ff8360e6dab5e41b8205424995ae50a2c91e4adf9c34da30",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SAIF.Signals",
+          "name": "SAIF.binding_balance"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "5270c01450fb97bb2b82f8765e7e364bed10d486638d57aa710530c95e757ca3",
+      "end_line": 90,
+      "name": "SAIF.Notebook.capacity_limit",
+      "prefix_sha256": "bbe5a0d605102d5a6bf4ae5dcf6d66af42526241c7be42f812b5a9762f44f14f",
+      "proposition_sha256": "92ae3e364680806f8078e74b1b17e076ba17a502ea947eaadcf6b3c52d3301b5",
+      "start_line": 77,
+      "status": "checked",
+      "type": "\u2200 (\u03c4 L : Real),\n  Set.instMembership.mem (Set.Icc 14 87) \u03c4 \u2192\n    Real.instLE.le 0 L \u2192\n      Exists fun X =>\n        And (SAIF.LoadBounds \u03c4 L X)\n          (And (Set.instMembership.mem (Set.Ioo (192 / 100) (193 / 100)) (X \u03c4 1))\n            (And (Eq (X \u03c4 4) 0)\n              (And\n                (Iff\n                  (\u2200 (t : Real),\n                    Set.instMembership.mem (Set.Icc \u03c4 100) t \u2192\n                      Set.instMembership.mem (Set.Icc (9 / 5) (11 / 5)) (X t 1))\n                  (Real.instLE.le L (SAIF.boundary \u03c4)))\n                (And\n                  (Eq L (SAIF.boundary \u03c4) \u2192\n                    Exists fun m =>\n                      And (Set.instMembership.mem (Set.Ioo (instHAdd.hAdd \u03c4 (1 / 2)) (instHAdd.hAdd \u03c4 (3 / 5))) m)\n                        (And (Eq (X m 1) (9 / 5))\n                          (And (Eq (SAIF.field L (X m) 1) 0)\n                            (\u2200 (t : Real),\n                              Set.instMembership.mem (Set.Icc \u03c4 100) t \u2192 Ne t m \u2192 Real.instLT.lt (9 / 5) (X t 1)))))\n                  (Real.instLT.lt (SAIF.boundary \u03c4) L \u2192\n                    Exists fun t =>\n                      And (Set.instMembership.mem (Set.Icc \u03c4 (instHAdd.hAdd \u03c4 (9 / 10))) t)\n                        (Real.instLT.lt (X t 1) (9 / 5)))))))",
+      "type_sha256": "2d33e71e77ab2b7d9bc4913cdec6bb47f9173cb20bb65af0ce8ac9e3879dd002",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SAIF.Boundary",
+          "name": "SAIF.boundary_spec"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.Signals",
+          "name": "SAIF.before_loading"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.Contact",
+          "name": "SAIF.boundary_touch"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.Boundary",
+          "name": "SAIF.safe_iff"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.Capacity",
+          "name": "SAIF.load_exists"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "5d2ac206c50cfdec3265ee42630ef7ff36a59fca64cee5a033555280dac7f4ed",
+      "end_line": 102,
+      "name": "SAIF.Notebook.unique_limit",
+      "prefix_sha256": "7820b811d840a3569ee500fe31a00061831c49be94016c74137271e22c10ea8f",
+      "proposition_sha256": "e133a8995d329175d456e3e3813f0e15ab9746588c499f503ab2e60eca53a2e5",
+      "start_line": 92,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 (\u03c4 : Real),\n  Set.instMembership.mem (Set.Icc 14 87) \u03c4 \u2192\n    Exists fun x =>\n      And\n        ((fun c =>\n            And (Real.instLE.le 0 c)\n              (\u2200 (L : Real),\n                GE.ge L 0 \u2192\n                  \u2200 (X : Real \u2192 SAIF.State),\n                    SAIF.LoadBounds \u03c4 L X \u2192\n                      Iff\n                        (\u2200 (t : Real),\n                          Set.instMembership.mem (Set.Icc \u03c4 100) t \u2192\n                            Set.instMembership.mem (Set.Icc (9 / 5) (11 / 5)) (X t 1))\n                        (Real.instLE.le L c)))\n          x)\n        (\u2200 (y : Real),\n          (fun c =>\n                And (Real.instLE.le 0 c)\n                  (\u2200 (L : Real),\n                    GE.ge L 0 \u2192\n                      \u2200 (X : Real \u2192 SAIF.State),\n                        SAIF.LoadBounds \u03c4 L X \u2192\n                          Iff\n                            (\u2200 (t : Real),\n                              Set.instMembership.mem (Set.Icc \u03c4 100) t \u2192\n                                Set.instMembership.mem (Set.Icc (9 / 5) (11 / 5)) (X t 1))\n                            (Real.instLE.le L c)))\n              y \u2192\n            Eq y x)",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 (\u03c4 : Real),\n  Set.instMembership.mem (Set.Icc 14 87) \u03c4 \u2192\n    ExistsUnique fun c =>\n      And (Real.instLE.le 0 c)\n        (\u2200 (L : Real),\n          GE.ge L 0 \u2192\n            \u2200 (X : Real \u2192 SAIF.State),\n              SAIF.LoadBounds \u03c4 L X \u2192\n                Iff\n                  (\u2200 (t : Real),\n                    Set.instMembership.mem (Set.Icc \u03c4 100) t \u2192\n                      Set.instMembership.mem (Set.Icc (9 / 5) (11 / 5)) (X t 1))\n                  (Real.instLE.le L c))",
+      "type_sha256": "50dafd5a121ce06906edcdc67820324a2435fec2e9eef5f7c2dfc8f323a7c319",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SAIF.Boundary",
+          "name": "SAIF.boundary_range"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.Boundary",
+          "name": "SAIF.safe_iff"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.Capacity",
+          "name": "SAIF.load_exists"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "c2002890cbc79ee658fc14c7f04034135419539b4a78fe5b2cbef8d8a5c19314",
+      "end_line": 114,
+      "name": "SAIF.Notebook.after_startup",
+      "prefix_sha256": "ddfa4e458caf202846fcc68e2673edc0f4674c29c8896fdf8f5327f93b6fa2b8",
+      "proposition_sha256": "b8072e3502fb1f0dbe6277c61219b14216efae840dd7e00276a641fd8b2e5123",
+      "start_line": 110,
+      "status": "checked",
+      "type": "\u2200 (\u03c4 L : Real),\n  Set.instMembership.mem (Set.Icc 14 87) \u03c4 \u2192\n    Real.instLE.le 0 L \u2192\n      \u2200 {X : Real \u2192 SAIF.State},\n        SAIF.LoadBounds \u03c4 L X \u2192\n          Iff\n            (\u2200 (t : Real),\n              Set.instMembership.mem (Set.Icc 3 100) t \u2192 Set.instMembership.mem (Set.Icc (9 / 5) (11 / 5)) (X t 1))\n            (Real.instLE.le L (SAIF.boundary \u03c4))",
+      "type_sha256": "5284eefa45c7a4ca67eaea935a399b6d2c4f9e3b94d5807fae51aa9998d53d19",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SAIF.Boundary",
+          "name": "SAIF.from_three"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "18e036b28a7948a6a6421178d27b6f3ca3ff1316e35344609bf76152bd576732",
+      "end_line": 135,
+      "name": "SAIF.Notebook.moving_edge",
+      "prefix_sha256": "cbe44424d1cdb8b4e7e6499fda0ac070b87260f5de57dbbc9352add15a906900",
+      "proposition_sha256": "db52d75d73dfaa0146cdfd5fe1711857cb602ece2b00c5e517e94721ce4b6160",
+      "start_line": 129,
+      "status": "checked",
+      "type": "And (ContinuousOn SAIF.boundary (Set.Icc 14 87))\n  (And (StrictAntiOn SAIF.boundary (Set.Icc 14 87))\n    (And (Set.instMembership.mem (Set.Ioo (3467 / 10000) (3468 / 10000)) (SAIF.boundary 14))\n      (Set.instMembership.mem (Set.Ioo (3435 / 10000) (3436 / 10000)) (SAIF.boundary 87))))",
+      "type_sha256": "7d5ab0e9abcf958feecc33c137ed21c2b25948f98e4e4f275756780d93b46f29",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SAIF.Boundary",
+          "name": "SAIF.endpoint_brackets"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.Chronology",
+          "name": "SAIF.boundary_continuous"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.Chronology",
+          "name": "SAIF.boundary_decreases"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "6263b70e845e660671ee4f05f0049690c95519657d79a1361e5b1d7d97d59ca0",
+      "end_line": 148,
+      "name": "SAIF.Notebook.all_load_times",
+      "prefix_sha256": "f0fa296e2102042fb6523927ca4063fd9df525fd5113ccce458d248a89b986ca",
+      "proposition_sha256": "527c684523db334d0365dee67f47957ed0ef14e4e8399121aaa12447f421dd11",
+      "start_line": 137,
+      "status": "checked",
+      "type": "\u2200 (L : Real),\n  Real.instLE.le 0 L \u2192\n    Iff\n      (\u2200 (\u03c4 : Real),\n        Set.instMembership.mem (Set.Icc 14 87) \u03c4 \u2192\n          Exists fun X =>\n            And (SAIF.LoadBounds \u03c4 L X)\n              (\u2200 (t : Real),\n                Set.instMembership.mem (Set.Icc \u03c4 100) t \u2192 Set.instMembership.mem (Set.Icc (9 / 5) (11 / 5)) (X t 1)))\n      (Real.instLE.le L (SAIF.boundary 87))",
+      "type_sha256": "fe7c674282628c295360b84afaecf47f63f7113c3170f8c108899cf08daa47b3",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SAIF.Boundary",
+          "name": "SAIF.safe_iff"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.Chronology",
+          "name": "SAIF.boundary_decreases"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.Capacity",
+          "name": "SAIF.load_exists"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "7abeb12fcf0323270ccda8651790c5d56fc41eba510bf789423b606968389293",
+      "end_line": 167,
+      "name": "SAIF.Notebook.worked_example",
+      "prefix_sha256": "17a393237ba5b7b0399e74d10c072ce9c959d29b51f9f529b8c1409217524d14",
+      "proposition_sha256": "b5324a8418b9e5d495fad76b36803c592b00d5a2374375d46096a1aa090ec33c",
+      "start_line": 158,
+      "status": "checked",
+      "type": "Exists fun t =>\n  And (Set.instMembership.mem (Set.Ioo (156 / 10) (158 / 10)) t)\n    (\u2200 (\u03c4 : Real),\n      Set.instMembership.mem (Set.Icc 14 87) \u03c4 \u2192\n        Exists fun X =>\n          And (SAIF.LoadBounds \u03c4 (345 / 1000) X)\n            (Iff\n              (\u2200 (s : Real),\n                Set.instMembership.mem (Set.Icc \u03c4 100) s \u2192 Set.instMembership.mem (Set.Icc (9 / 5) (11 / 5)) (X s 1))\n              (Real.instLE.le \u03c4 t)))",
+      "type_sha256": "7a7748ebaf8b7aef4eee2b35118c194268873a8eafaf1124a50683549508f7e7",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SAIF.LastSwitch",
+          "name": "SAIF.safe_until"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.LastSwitch",
+          "name": "SAIF.last_switch"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.Capacity",
+          "name": "SAIF.load_exists"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "517b769f5a33f1806e43ae2e7cb727d49319503dd3805a1f69141af0747e4d53",
+      "end_line": 178,
+      "name": "SAIF.Notebook.switch_pair",
+      "prefix_sha256": "447cc30b6c9c342f1fcf9376f29e68c5f339f9ba7e698070b8b4170747abbcb5",
+      "proposition_sha256": "da308268e444d08535dfe1e92c42ce5454f9b5b7f9af678fc31402773cbdad51",
+      "start_line": 169,
+      "status": "checked",
+      "type": "And\n  (Exists fun X =>\n    And (SAIF.LoadBounds (156 / 10) (345 / 1000) X)\n      (\u2200 (t : Real),\n        Set.instMembership.mem (Set.Icc (156 / 10) 100) t \u2192 Set.instMembership.mem (Set.Icc (9 / 5) (11 / 5)) (X t 1)))\n  (Exists fun Y =>\n    And (SAIF.LoadBounds (158 / 10) (345 / 1000) Y)\n      (Exists fun s =>\n        And (Set.instMembership.mem (Set.Icc 0 (9 / 10)) s)\n          (Real.instLT.lt (Y (instHAdd.hAdd (158 / 10) s) 1) (9 / 5))))",
+      "type_sha256": "27b2f4b802eacb093b5a78dc4d0b609715915db2b0787998481ed9f2cd172908",
+      "uses": [
+        {
+          "in_notebook": true,
+          "module": "SAIFBindingNotebook",
+          "name": "SAIF.Notebook.worked_example"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.LastSwitch",
+          "name": "SAIF.at_158"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "b4d368244e3672dc5a7f9ff8ac180223f550a64bffb1adfdbae66e638e792bbd",
+      "end_line": 218,
+      "name": "SAIF.Notebook.near_onset",
+      "prefix_sha256": "f83231ceb3074fe7fa8ecf2d99b0fd777f80c3b561ac50b45a995fda6426c4b7",
+      "proposition_sha256": "874787d3c370f1ac74e59d894032b04c20bf50518b1b8c3d4fa7879ede176bfb",
+      "start_line": 193,
+      "status": "checked",
+      "type": "\u2200 (\u03c4 L : Real),\n  Set.instMembership.mem (Set.Icc 14 87) \u03c4 \u2192\n    Set.instMembership.mem (Set.Ioc (SAIF.boundary \u03c4) (36 / 100)) L \u2192\n      Exists fun X =>\n        And (SAIF.LoadBounds \u03c4 L X)\n          (And\n            (\u2200 (t : Real),\n              Set.instMembership.mem (Set.Icc \u03c4 100) t \u2192\n                Set.instMembership.mem (Set.Ioo (19 / 10) (11 / 5)) (instHAdd.hAdd (X t 1) (X t 4)))\n            (Exists fun m =>\n              And (Set.instMembership.mem (Set.Ioo (instHAdd.hAdd \u03c4 (52 / 100)) (instHAdd.hAdd \u03c4 (595 / 1000))) m)\n                (And (\u2200 (t : Real), Set.instMembership.mem (Set.Icc \u03c4 100) t \u2192 Ne t m \u2192 Real.instLT.lt (X m 1) (X t 1))\n                  (And\n                    (And\n                      (Real.instLE.le (instHMul.hMul (28 / 100) (instHSub.hSub L (SAIF.boundary \u03c4)))\n                        (instHSub.hSub (9 / 5) (X m 1)))\n                      (Real.instLE.le (instHSub.hSub (9 / 5) (X m 1))\n                        (instHMul.hMul (42 / 100) (instHSub.hSub L (SAIF.boundary \u03c4)))))\n                    (Exists fun a =>\n                      And (Set.instMembership.mem (Set.Ioo (instHAdd.hAdd \u03c4 (3 / 10)) m) a)\n                        (Exists fun b =>\n                          And (Set.instMembership.mem (Set.Ioo m (instHAdd.hAdd \u03c4 (9 / 10))) b)\n                            (And (Eq (X a 1) (9 / 5))\n                              (And (Eq (X b 1) (9 / 5))\n                                (And\n                                  (\u2200 (t : Real),\n                                    Set.instMembership.mem (Set.Icc \u03c4 100) t \u2192\n                                      Iff (Real.instLT.lt (X t 1) (9 / 5)) (Set.instMembership.mem (Set.Ioo a b) t))\n                                  (And (StrictMonoOn (fun t => instHAdd.hAdd (X t 1) (X t 4)) (Set.Icc a b))\n                                    (And\n                                      (Real.instLE.le (instHMul.hMul 3 (instHSub.hSub L (SAIF.boundary \u03c4)))\n                                        (instHPow.hPow (instHSub.hSub b a) 2))\n                                      (Real.instLE.le (instHPow.hPow (instHSub.hSub b a) 2)\n                                        (instHMul.hMul 24 (instHSub.hSub L (SAIF.boundary \u03c4)))))))))))))))",
+      "type_sha256": "95c51d85f9d114712cb6e69b5bc0128b2e17530159f9d0047890882270ceba7a",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SAIF.Capacity",
+          "name": "SAIF.LoadBounds.after"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.Boundary",
+          "name": "SAIF.boundary_range"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.Total",
+          "name": "SAIF.rising_total"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.SmallLoad",
+          "name": "SAIF.total_small"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.Onset",
+          "name": "SAIF.onset"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.Capacity",
+          "name": "SAIF.load_exists"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "b5f20eaff7f99e3ec9b8fde1db2ea17bfcc304e8c1fde7757921ed17735cc4c9",
+      "end_line": 227,
+      "name": "SAIF.Notebook.above_switch",
+      "prefix_sha256": "96f036ecbd107860e39561d8593dd25d4bcc19e5ce9a4cb3c0e7ca3f6100fac2",
+      "proposition_sha256": "c06972b0e50379fd490c0a57072b7013df00e4bf8f5d9b9bbf4ddb4e0b8d0fc5",
+      "start_line": 220,
+      "status": "checked",
+      "type": "\u2200 (\u03c4 L : Real),\n  Set.instMembership.mem (Set.Icc 14 87) \u03c4 \u2192\n    Set.instMembership.mem (Set.Ioc (SAIF.boundary \u03c4) (36 / 100)) L \u2192\n      \u2200 {X : Real \u2192 SAIF.State},\n        SAIF.LoadBounds \u03c4 L X \u2192\n          Exists fun a =>\n            Exists fun b =>\n              And (Real.instLT.lt (instHAdd.hAdd \u03c4 (3 / 10)) a)\n                (And (Real.instLT.lt a b)\n                  (And (Real.instLT.lt b (instHAdd.hAdd \u03c4 (9 / 10)))\n                    (And\n                      (\u2200 (t : Real),\n                        Set.instMembership.mem (Set.Icc \u03c4 100) t \u2192\n                          Iff (Real.instLT.lt (X t 1) (9 / 5)) (Set.instMembership.mem (Set.Ioo a b) t))\n                      (And (StrictMonoOn (fun t => instHAdd.hAdd (X t 1) (X t 4)) (Set.Icc a b))\n                        (\u2200 (t : Real),\n                          Set.instMembership.mem (Set.Icc a b) t \u2192\n                            Real.instLT.lt (instHAdd.hAdd (X \u03c4 1) (X \u03c4 4)) (instHAdd.hAdd (X t 1) (X t 4)))))))",
+      "type_sha256": "e9d83fb55d4cbd69729d8e2a3505cffe44a8ea82f013012b28120029d84006f0",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SAIF.Total",
+          "name": "SAIF.hidden_interval"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "b9fd1c6d4c28353b3d6d0ba77e7d0bc4f0c83ad381ce32572879ee3bcef2ada5",
+      "end_line": 244,
+      "name": "SAIF.Notebook.five_percent_load",
+      "prefix_sha256": "3a6ef983d8ace1ff995c2cfde9d4465ee4613b006c8b768e67a9203f9f58c712",
+      "proposition_sha256": "ebc9f5387a98d060c640a7e8a3e8488fb4cc0ab7d92363b2c80d0e8e783a20a6",
+      "start_line": 239,
+      "status": "checked",
+      "type": "\u2200 (\u03c4 L : Real),\n  Set.instMembership.mem (Set.Icc 14 87) \u03c4 \u2192\n    Set.instMembership.mem (Set.Icc (19 / 10) (21 / 10)) L \u2192\n      Exists fun X => And (SAIF.LoadBounds \u03c4 L X) (And (SAIF.DeepDip \u03c4 L X) (SAIF.Opposed \u03c4 X (29 / 100) (6 / 100)))",
+      "type_sha256": "dd39e661868b083e8b23b41197f30c5b1ccd3ab90dfca4a0ed8c7b6d1a2e1356",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SAIF.Signals",
+          "name": "SAIF.opposed_large"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.Robust",
+          "name": "SAIF.five_percent"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.Capacity",
+          "name": "SAIF.load_exists"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "b72c0c0ebbc0440716c5660a8c11bd972fff2933de9b46effaa5fec06ecdc7d6",
+      "end_line": 262,
+      "name": "SAIF.Notebook.opposed_at_two",
+      "prefix_sha256": "501f0e9586d02cc1dea66df9cb62fab088bf6f763c6b220f6a9faabc451a8a91",
+      "proposition_sha256": "cc480cca13ca4622e96773746b73beb9da0b269967f5b872f767b3c1b2e1cf0c",
+      "start_line": 254,
+      "status": "checked",
+      "type": "\u2200 (\u03c4 : Real),\n  Set.instMembership.mem (Set.Icc 14 87) \u03c4 \u2192\n    \u2200 {X : Real \u2192 SAIF.State},\n      SAIF.LoadBounds \u03c4 2 X \u2192\n        Exists fun m =>\n          And (Set.instMembership.mem (Set.Ioo (instHAdd.hAdd \u03c4 (1 / 2)) (instHAdd.hAdd \u03c4 (3 / 5))) m)\n            (And (\u2200 (t : Real), Set.instMembership.mem (Set.Icc \u03c4 100) t \u2192 Ne t m \u2192 Real.instLT.lt (X m 1) (X t 1))\n              (And (Set.instMembership.mem (Set.Ioo (13 / 10) (33 / 25)) (X m 1))\n                (And (Set.instMembership.mem (Set.Ioo (205 / 100) (11 / 5)) (instHAdd.hAdd (X m 1) (X m 4)))\n                  (And\n                    (Set.instMembership.mem (Set.Ioo (5 / 16) (1 / 3))\n                      (instHDiv.hDiv (instHSub.hSub (X \u03c4 1) (X m 1)) (X \u03c4 1)))\n                    (Real.instLT.lt (instHMul.hMul (6 / 100) (instHAdd.hAdd (X \u03c4 1) (X \u03c4 4)))\n                      (instHSub.hSub (instHAdd.hAdd (X m 1) (X m 4)) (instHAdd.hAdd (X \u03c4 1) (X \u03c4 4))))))))",
+      "type_sha256": "f61f78096a788e8125501b532daf090200f8466400bd3343ac1a4288a65b8503",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SAIF.ExactRecovery",
+          "name": "SAIF.trough_at_two"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "154db332ad4dafadb6eee4b0413b8b624a6460deaf5b1f08998743e25e9d0426",
+      "end_line": 290,
+      "name": "SAIF.Notebook.fixed_recovery",
+      "prefix_sha256": "cbdccc5d50ef8293f8b4cd5deac3ad1ca1ceec7a142f6068309f54aa40cb00fb",
+      "proposition_sha256": "67c11dd6a5c0652d6f0da1a74726d02e6a1f2d8312409c9608a62624098623b2",
+      "start_line": 274,
+      "status": "checked",
+      "type": "\u2200 (\u03c4 : Real),\n  Set.instMembership.mem (Set.Icc 14 87) \u03c4 \u2192\n    \u2200 {X : Real \u2192 SAIF.State},\n      SAIF.LoadBounds \u03c4 2 X \u2192\n        Exists fun d =>\n          And (Set.instMembership.mem (Set.Ioo \u03c4 (instHAdd.hAdd \u03c4 (1 / 10))) d)\n            (Exists fun r =>\n              And (Set.instMembership.mem (Set.Ioo (instHAdd.hAdd \u03c4 (27 / 10)) (instHAdd.hAdd \u03c4 (29 / 10))) r)\n                (And (Set.instMembership.mem (Set.Ioo (13 / 5) (29 / 10)) (instHSub.hSub r d))\n                  (And (Eq (X d 1) (9 / 5))\n                    (And (Eq (X r 1) (9 / 5))\n                      (And (IsLeast (SAIF.stays \u03c4 X) r)\n                        (\u2200 (t : Real),\n                          Set.instMembership.mem (Set.Icc \u03c4 100) t \u2192\n                            Iff (Real.instLT.lt (X t 1) (9 / 5)) (Set.instMembership.mem (Set.Ioo d r) t)))))))",
+      "type_sha256": "2f0d0723fccdf048c991c3c1198823da0d8ac9938e6f4d61a0540116de126f23",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SAIF.ExactRecovery",
+          "name": "SAIF.return_at_two"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.Robust",
+          "name": "SAIF.five_percent"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "306d2fc00359c5e2cf3d74d36f0c3e32f9d8c4231e9d8c14569d549a0ac1a830",
+      "end_line": 310,
+      "name": "SAIF.Notebook.stationary_reading",
+      "prefix_sha256": "286661a678a87ef8ce6daf94e76ffc810b5381a7896e94c6083ac3e5f470bc0c",
+      "proposition_sha256": "1b90631427fcd3961879017036988883050dffff221b81a6ff7728a2c3c36c52",
+      "start_line": 306,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 (L : Real),\n  Set.instMembership.mem (Set.Icc 0.3435 0.3468) L \u2192\n    \u2200 (p : SAIF.State), SAIF.physical L p \u2192 Eq (SAIF.field L p) 0 \u2192 Set.instMembership.1 (Set.Ioo 1.92238 1.92243) (p 1)",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 (L : Real),\n  Set.instMembership.mem (Set.Icc 0.3435 0.3468) L \u2192\n    \u2200 (p : SAIF.State),\n      SAIF.physical L p \u2192 Eq (SAIF.field L p) 0 \u2192 Set.instMembership.mem (Set.Ioo 1.92238 1.92243) (p 1)",
+      "type_sha256": "e96545720059fc92a6c22553fff059bbeefd59786dbc93da08213e1197e32895",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SAIF.Equilibrium",
+          "name": "SAIF.equilibrium_near_transition"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "4b105b599c1425a90273075a1df015fd5cfe38bd98b4da57b630383cff3c46a7",
+      "end_line": 341,
+      "name": "SAIF.Notebook.stationary_capacity",
+      "prefix_sha256": "73fe8193dab65b1cbdb96f317140df5dc0339741400f48ad339370fccf18be88",
+      "proposition_sha256": "75eaef78ead0c2beb04592467341c87e617a9c122f5c3cba063d7a039cb173eb",
+      "start_line": 319,
+      "status": "checked",
+      "type": "Exists fun E =>\n  And (Set.instMembership.mem (Set.Ioo 6.454420 6.454421) E)\n    (And\n      (\u2200 (\u03c4 : Real),\n        Set.instMembership.mem (Set.Icc 14 87) \u03c4 \u2192\n          And (Real.instLT.lt (instHMul.hMul 18.6 (SAIF.boundary \u03c4)) E)\n            (Real.instLT.lt E (instHMul.hMul 18.8 (SAIF.boundary \u03c4))))\n      (\u2200 (L : Real),\n        GE.ge L 0 \u2192\n          And (ExistsUnique fun p => And (SAIF.physical L p) (Eq (SAIF.field L p) 0))\n            (\u2200 (p : SAIF.State),\n              SAIF.physical L p \u2192\n                Eq (SAIF.field L p) 0 \u2192\n                  Iff (Set.instMembership.mem (Set.Icc (9 / 5) (11 / 5)) (p 1)) (Real.instLE.le L E))))",
+      "type_sha256": "7e4f1aa4a8efd74616c4dd4127863a504b04938918b328603d6af6f8be488ade",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "SAIF.Boundary",
+          "name": "SAIF.boundary_spec"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.Equilibrium",
+          "name": "SAIF.equilibrium_threshold"
+        },
+        {
+          "in_notebook": false,
+          "module": "SAIF.Equilibrium",
+          "name": "SAIF.equilibrium_unique"
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "check": "3b95caf48a7115c61c7bdf82ad204b975f438f888762e36f89558c51cbeb43e9",
+    "fingerprint": "0e3427b9a4f11c49965bceebc0eee52ad04235aa15a8cf5a34d7527d35ecf568"
+  },
+  "format": "glitnir.project-checks/v2",
+  "source_sha256": "4fe05f7738c5e449ea66f6fa95b49193352b7043d18971e78c232de3a25f6ceb",
+  "withheld": null
+}

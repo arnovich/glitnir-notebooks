@@ -15,7 +15,7 @@ const {addDerivation} = require('./derivation.cjs');
 const RECORDED = 'Saved results, shown as recorded';
 const escape = value => String(value).replace(/[&<>"']/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
 const TOPICS = {basics: 'Short proofs', circuits: 'Linear systems', biochemical: 'Biochemical systems', 'navier-stokes': 'Navier–Stokes', 'orbital-mechanics': 'Orbital mechanics'};
-const {RESEARCH, showBindings, stackBounds, stackEquations, stackSupply} = require('./research.cjs');
+const {RESEARCH, showBindings, stackBounds, stackDifference, stackEquations, stackSupply} = require('./research.cjs');
 const TITLES = {
   'basics/Parity.html': 'Why one flipped bit changes parity',
   'basics/Starter.html': 'Reusing a fact',
@@ -26,6 +26,7 @@ const TITLES = {
   'biochemical/PalmitateNotebook.html': 'How much supply does a fixed palmitoyl-CoA concentration hide?',
   'biochemical/MissingBitNotebook.html': 'Can one missing bit defeat every production schedule?',
   'biochemical/OneBitNotebook.html': 'How late can one noisy reading still help?',
+  'biochemical/SAIFBindingNotebook.html': 'How much binding can a feedback loop tolerate?',
   'biochemical/SAIFResources.html': 'Can a feedback loop stay within budget?',
   'navier-stokes/ThreeWavesNotebook.html': 'Large flows that stay smooth',
   'navier-stokes/OrderGapNotebook.html': 'How many corrections does a proof need?',
@@ -46,6 +47,7 @@ const DESCRIPTIONS = {
   'biochemical/PalmitateNotebook.html': 'Compare a finite reserve with a fixed concentration. How much donor must arrive, and how soon, to make 90% as much phospholipid?',
   'biochemical/MissingBitNotebook.html': 'Compare two possible demands on a metabolite. Why does one fixed schedule fail where feedback succeeds?',
   'biochemical/OneBitNotebook.html': 'Choose an enzyme production schedule with one yes-or-no answer. How much measurement error can it tolerate?',
+  'biochemical/SAIFBindingNotebook.html': 'Compare the binding limits at equilibrium and during the response. Can the total rise while free output falls below its target range?',
   'biochemical/SAIFResources.html': 'Bound both inputs over 100 time units, no matter when new binding sites become available.',
   'navier-stokes/ThreeWavesNotebook.html': 'Build large flows from widely separated waves and prove smoothness under a fixed disturbance bound.',
   'navier-stokes/OrderGapNotebook.html': 'Compare two tests for smoothness and see why one needs exponentially more terms.',
@@ -256,6 +258,13 @@ async function renderNotebook(manifest, entry) {
         const rows = stackEquations(tex);
         model.innerHTML = window.katex.renderToString(rows, {displayMode: true, strict: 'error'});
         assert.equal(model.querySelectorAll('mtr').length, equations);
+      }
+      if (RESEARCH[entry.html]?.equilibriumPair) {
+        const [, difference, equilibrium] = doc.querySelectorAll('.math-display');
+        const loss = stackDifference(difference.querySelector('annotation').textContent);
+        difference.innerHTML = window.katex.renderToString(loss, {displayMode: true, strict: 'error'});
+        const rows = stackBounds(equilibrium.querySelector('annotation').textContent);
+        equilibrium.innerHTML = window.katex.renderToString(rows, {displayMode: true, strict: 'error'});
       }
       if (RESEARCH[entry.html]?.pairedBounds) {
         const [, bounds, gap] = doc.querySelectorAll('.math-display');

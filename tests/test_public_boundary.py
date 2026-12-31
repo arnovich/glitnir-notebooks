@@ -199,6 +199,20 @@ class PublicBoundaryTests(unittest.TestCase):
         }
         self.assertEqual(names, {"SAIF.Notebook." + n for n in expected})
 
+    def test_binding_project_is_self_contained(self) -> None:
+        """Both SAIF libraries must recheck only their own notebook."""
+        project = ROOT / "research/biochemical-systems/saif-binding"
+        source = project / "SAIFBindingNotebook.lean"
+        self.assertEqual([p for p in inventory(ROOT) if p.is_relative_to(project)], [source])
+        names = self._checked_project(source, "SAIF", helpers=("SAIFBindingChecks",))
+        expected = {
+            "binding", "capacity_limit", "unique_limit", "after_startup", "moving_edge",
+            "all_load_times", "worked_example", "switch_pair", "near_onset", "above_switch",
+            "five_percent_load", "opposed_at_two", "fixed_recovery", "stationary_reading",
+            "stationary_capacity",
+        }
+        self.assertEqual(names, {"SAIF.Notebook." + n for n in expected})
+
     def test_missing_bit_project_is_self_contained(self) -> None:
         """The second biochemical page has a separate checked project and inputs."""
         names = self._checked_project(ROOT / "research/biochemical-systems/missing-bit/MissingBitNotebook.lean", "MissingBit")
@@ -257,6 +271,19 @@ class PublicBoundaryTests(unittest.TestCase):
         self.assertEqual(
             hashlib.sha256(inputs.encode()).hexdigest(),
             "055b8a8cfbbbc828b582311daff19bdb35c8b3d821f7f2ff4cd5d239466f5ca1",
+        )
+
+    def test_binding_release_matches_the_saved_check(self) -> None:
+        """Bind the model, proof modules, top-level sources and pins to the fifteen checks."""
+        inputs = "".join(
+            f"{path} {digest}\n" for path, digest in sorted(notebook_hashes(ROOT).items())
+            if path.startswith("research/biochemical-systems/saif-binding/")
+        )
+        self.assertEqual(len(inputs.splitlines()), 81)
+        # Refresh only after rebuilding, auditing and rechecking the complete project.
+        self.assertEqual(
+            hashlib.sha256(inputs.encode()).hexdigest(),
+            "5a961d5e5508148e5b61f708e368ff4ee055fd84bd3ba029b9c618147548a23f",
         )
 
     def test_palmitate_release_matches_the_saved_check(self) -> None:

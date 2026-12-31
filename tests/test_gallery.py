@@ -99,6 +99,7 @@ class GalleryTests(unittest.TestCase):
             "research/orbital-mechanics/stellar-wind/StellarWindNotebook.lean": "orbital-mechanics/StellarWindNotebook.html",
             "research/navier-stokes/PeriodicFlow/ThreeWavesNotebook.lean": "navier-stokes/ThreeWavesNotebook.html",
             "research/biochemical-systems/saif-resources/SAIFResources.lean": "biochemical/SAIFResources.html",
+            "research/biochemical-systems/saif-binding/SAIFBindingNotebook.lean": "biochemical/SAIFBindingNotebook.html",
             "research/biochemical-systems/palmitate/PalmitateNotebook.lean": "biochemical/PalmitateNotebook.html",
             "research/biochemical-systems/one-bit/OneBitNotebook.lean": "biochemical/OneBitNotebook.html",
             "research/biochemical-systems/missing-bit/MissingBitNotebook.lean": "biochemical/MissingBitNotebook.html",
@@ -111,6 +112,35 @@ class GalleryTests(unittest.TestCase):
                 entry = prepare_notebook(root / source, root, Path(cache))
                 self.assertEqual(entry["path"], source)
                 self.assertEqual(entry["html"], html)
+
+    def test_binding_reader_preserves_the_saved_proofs_and_source(self) -> None:
+        """Show all three displays without changing a source line or saved result."""
+        root = Path(__file__).resolve().parents[1]
+        path = root / "research/biochemical-systems/saif-binding/SAIFBindingNotebook.lean"
+        with tempfile.TemporaryDirectory() as cache:
+            snapshot = prepare_notebook(path, root, Path(cache))["snapshot"]
+        cells = snapshot["cells"]
+        prose = [cell["markdown"] for cell in cells if cell["kind"] == "prose"]
+        self.assertFalse(snapshot["project_withheld"])
+        self.assertEqual(len(snapshot["project_claims"]), 15)
+        for claim in snapshot["project_claims"]:
+            self.assertEqual(claim["status"], "checked")
+            self.assertIs(claim["current"], True, claim["name"])
+            self.assertFalse(claim.get("not_rechecked"))
+        self.assertEqual(len(prose), 12)
+        self.assertEqual(sum(block.count("$$") for block in prose), 6)
+        self.assertTrue(prose[0].startswith("# How much binding can free output tolerate?"))
+        self.assertEqual("".join(c["text"] for c in cells).encode(), path.read_bytes())
+        self.assertIn("shown as recorded", snapshot["preview"]["notice"])
+        self.assertNotIn("without its prose", snapshot["preview"]["notice"])
+        lines = path.read_text().splitlines(keepends=True)
+        for index, cell in enumerate(cells):
+            self.assertEqual((cell["id"], cell["index"]), (f"cell-{index}", index))
+            self.assertEqual(cell["text"], "".join(lines[cell["start"] - 1:cell["end"]]))
+        self.assertEqual(
+            [(c["claim"], c["start"], c["end"]) for c in cells if c.get("claim")],
+            [(c["name"], c["start_line"], c["end_line"]) for c in snapshot["project_claims"]],
+        )
 
     def test_research_exports_and_local_artifacts_are_not_inputs(self) -> None:
         """A later commit of generated HTML can still reference the source revision."""
@@ -130,6 +160,13 @@ class GalleryTests(unittest.TestCase):
                 "research/biochemical-systems/saif-resources/.SAIFResources.glitnir.json.lock",
                 "research/biochemical-systems/saif-resources/SAIFResources.glitnir-observations.json",
                 "research/biochemical-systems/saif-resources/SAIFResources.glitnir-inputs.json",
+                "research/biochemical-systems/saif-binding/html/SAIFBindingNotebook.html",
+                "research/biochemical-systems/saif-binding/.lake/packages/mathlib/Mathlib.lean",
+                "research/biochemical-systems/saif-binding/.SAIFBindingNotebook.glitnir.json.lock",
+                "research/biochemical-systems/saif-binding/SAIFBindingNotebook.glitnir-inputs.json",
+                "research/biochemical-systems/saif-binding/SAIFBindingNotebook.glitnir-observations.json",
+                "research/biochemical-systems/saif-binding/SAIF/Model.glitnir-observations.json",
+                "research/biochemical-systems/saif-binding/SAIF/.Model.glitnir.json.lock",
                 "research/biochemical-systems/missing-bit/html/MissingBitNotebook.html",
                 "research/biochemical-systems/missing-bit/.lake/packages/mathlib/Mathlib.lean",
                 "research/biochemical-systems/missing-bit/.MissingBitNotebook.glitnir.json.lock",

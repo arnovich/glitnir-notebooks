@@ -30,9 +30,10 @@ These two notebooks and ScalarDecay share the [Linear systems project](examples/
 | [How much supply does a fixed palmitoyl-CoA concentration hide?](https://notebooks.gimlelabs.com/biochemical/PalmitateNotebook.html) | [PalmitateNotebook.lean](research/biochemical-systems/palmitate/PalmitateNotebook.lean) | [Palmitate](research/biochemical-systems/palmitate/) | [Read note](https://gimlelabs.com/research-notes/palmitate/) |
 | [Can one missing bit defeat every production schedule?](https://notebooks.gimlelabs.com/biochemical/MissingBitNotebook.html) | [MissingBitNotebook.lean](research/biochemical-systems/missing-bit/MissingBitNotebook.lean) | [Missing bit](research/biochemical-systems/missing-bit/) | [Read note](https://gimlelabs.com/research-notes/missing-bit/) |
 | [How late can one noisy reading still help?](https://notebooks.gimlelabs.com/biochemical/OneBitNotebook.html) | [OneBitNotebook.lean](research/biochemical-systems/one-bit/OneBitNotebook.lean) | [One bit](research/biochemical-systems/one-bit/) | [Read note](https://gimlelabs.com/research-notes/one-bit/) |
+| [How much binding can a feedback loop tolerate?](https://notebooks.gimlelabs.com/biochemical/SAIFBindingNotebook.html) | [SAIFBindingNotebook.lean](research/biochemical-systems/saif-binding/SAIFBindingNotebook.lean) | [sAIF binding](research/biochemical-systems/saif-binding/) | [Read note](https://gimlelabs.com/research-notes/saif-binding/) |
 | [Can a feedback loop stay within budget?](https://notebooks.gimlelabs.com/biochemical/SAIFResources.html) | [SAIFResources.lean](research/biochemical-systems/saif-resources/SAIFResources.lean) | [sAIF resources](research/biochemical-systems/saif-resources/) | [Read note](https://gimlelabs.com/research-notes/saif-resources/) |
 
-Each notebook builds independently. [How the projects share proofs](research/biochemical-systems/README.md) explains why two contain the same model.
+Each notebook builds independently. [How the projects share proofs](research/biochemical-systems/README.md) explains how the models relate.
 
 ## Navier–Stokes
 

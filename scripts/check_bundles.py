@@ -188,6 +188,7 @@ class ResearchProject(NamedTuple):
     supporting_libraries: tuple[str, ...] = ()
     supporting_roots: tuple[str, ...] = ()
     library_roots: bool = True
+    checks: str = "Checks.lean"
 
     @property
     def libraries(self) -> tuple[str, ...]:
@@ -197,7 +198,7 @@ class ResearchProject(NamedTuple):
     @property
     def root_modules(self) -> tuple[str, ...]:
         """Lean sources outside the libraries, excluding the notebooks."""
-        roots = ("Checks.lean", "Audit.lean", *self.supporting_roots)
+        roots = (self.checks, "Audit.lean", *self.supporting_roots)
         if self.library_roots:
             roots += tuple(f"{name}.lean" for name in self.libraries)
         return roots
@@ -239,6 +240,16 @@ RESEARCH_PROJECTS = {
             "lakefile.toml": "e0832f9e0e3bac58582e916d8116d2ceed054fadaed98b83e042df334e5e4352",
             "lake-manifest.json": "34fe9f790242095c757bc9b0f66a0408e1f430968d06bf619adc95210675d470",
         },
+    ),
+    "saif-binding": ResearchProject(
+        "SAIF",
+        (Path("SAIFBindingNotebook.lean"),),
+        {
+            "lakefile.toml": "a7434bbddc20cc86c546252b0e533891d2f87f8ea83c4103843ed3c69456e50b",
+            "lake-manifest.json": "4b111443b2affde8ebe4998855c5c8cf11091102bb774b07d76498e56fe39221",
+        },
+        library_roots=False,
+        checks="SAIFBindingChecks.lean",
     ),
     "missing-bit": ResearchProject(
         "MissingBit",
