@@ -160,6 +160,11 @@ class PublicProjectTests(unittest.TestCase):
         project = add_research_corpus(self.root, "research/control-theory/a-stronger-link")
         self._check_inventory_guards(project, "Transfer", "UnequalNotebook.lean")
 
+    def test_next_mode_inventory_requires_reviewed_sources_and_pins(self) -> None:
+        """Publish only the checked notebook from this control project."""
+        project = add_research_corpus(self.root, "research/control-theory/the-next-mode")
+        self._check_inventory_guards(project, "SilentMove", "SilentMoveNotebook.lean")
+
     def test_first_exit_inventory_requires_reviewed_sources_and_pins(self) -> None:
         """Only the monitored crossing notebook and its reviewed dependencies may ship."""
         project = add_research_corpus(self.root, "research/stochastic-systems/stopping-the-cubic")

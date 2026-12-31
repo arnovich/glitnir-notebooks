@@ -34,6 +34,7 @@ const TITLES = {
   'navier-stokes/OctaveStaircaseNotebook.html': 'A staircase through Fourier space',
   'navier-stokes/CrowdedTransfersNotebook.html': 'How many outputs can one Fourier mode feed?',
   'control-theory/UnequalNotebook.html': 'When can a stronger middle link make transfer worse?',
+  'control-theory/SilentMoveNotebook.html': 'The next mode rings',
   'stochastic-systems/FirstExitNotebook.html': 'How likely is a noisy system to reach four?',
   'orbital-mechanics/FullOrbitNotebook.html': 'One orbit is the exact limit for two bursts',
   'orbital-mechanics/StellarWindNotebook.html': 'Can reversing two bursts let a planet escape?',
@@ -58,6 +59,7 @@ const DESCRIPTIONS = {
   'navier-stokes/OctaveStaircaseNotebook.html': 'Double the frequency in 100 steps while every selected exchange reaches at least 99.99% of its bound.',
   'navier-stokes/CrowdedTransfersNotebook.html': 'Count the active outputs of each wave and see which transfers must survive deletion near a first singularity.',
   'control-theory/UnequalNotebook.html': 'A tenfold increase in coupling costs more than a ninth of the best transfer, even after both pulses are redesigned.',
+  'control-theory/SilentMoveNotebook.html': 'The fastest move that quiets the first two harmonics makes the third ring as loudly as possible. For a distance of π at speed at most one, 5% more time can silence all three.',
   'stochastic-systems/FirstExitNotebook.html': 'An Euler simulation jumps from one to five and falls to zero. Keeping the first crossing helps bound the risk over all future time.',
   'orbital-mechanics/FullOrbitNotebook.html': 'Two bursts always match the final orbit through one initial period. At every later deadline a three-burst wind can defeat every pair.',
   'orbital-mechanics/StellarWindNotebook.html': 'Two bursts eject 15% and 45% of a star’s initial mass. Their order decides whether its planet escapes.',
@@ -269,6 +271,11 @@ async function renderNotebook(manifest, entry) {
           const rows = stackEquations(model.querySelector('annotation').textContent);
           model.innerHTML = window.katex.renderToString(rows, {displayMode: true, strict: 'error'});
           assert.equal(model.querySelectorAll('mtr').length, count);
+        });
+      }
+      if (entry.html === 'control-theory/SilentMoveNotebook.html') {
+        doc.querySelectorAll('.math-display').forEach(display => {
+          display.style.fontSize = 'clamp(16px, 5vw, 21px)';
         });
       }
       if (entry.html === 'control-theory/UnequalNotebook.html') {

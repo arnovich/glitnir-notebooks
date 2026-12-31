@@ -216,6 +216,16 @@ RESEARCH_PROJECTS = {
         },
         supporting_libraries=("Band", "Contrast", "Coupling", "Fast", "Pair", "Rigidity", "Strip", "Tilt"),
     ),
+    "the-next-mode": ResearchProject(
+        "SilentMove",
+        (Path("SilentMoveNotebook.lean"),),
+        {
+            "lakefile.toml": "6e8051834443fe8e05fb4407ef4c68228ca3bbeb3a05af4761d932ae4de4b9a2",
+            "lake-manifest.json": "9387c45c4cbcf99561032802ba1d46caa648254db6205761fb2325d5ede5107d",
+        },
+        supporting_roots=("TestCurve.lean", "TestDynamics.lean", "TestSharp.lean"),
+        library_roots=False,
+    ),
     "stopping-the-cubic": ResearchProject(
         "Crossing",
         (Path("FirstExitNotebook.lean"),),
@@ -315,12 +325,13 @@ LINEAR_PROJECT = "examples/linear-systems"
 FLOW_PROJECT = "research/navier-stokes"
 RESEARCH_ROOTS = (
     FLOW_PROJECT,
+    "research/control-theory/the-next-mode",
     "research/control-theory/a-stronger-link",
     "research/orbital-mechanics/stellar-wind",
     "research/orbital-mechanics/full-orbit",
     "research/stochastic-systems/stopping-the-cubic",
     *(f"research/biochemical-systems/{name}" for name in RESEARCH_PROJECTS
-      if name not in {"navier-stokes", "a-stronger-link", "stellar-wind", "full-orbit", "stopping-the-cubic"}),
+      if name not in {"navier-stokes", "the-next-mode", "a-stronger-link", "stellar-wind", "full-orbit", "stopping-the-cubic"}),
 )
 PUBLIC_NOTEBOOK_PROJECTS = (LINEAR_PROJECT, BASICS_PROJECT, *RESEARCH_ROOTS)
 
