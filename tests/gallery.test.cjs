@@ -438,6 +438,46 @@ test('the portable research reader links the shared Lake project and source at t
   assert.throws(() => portableReader(page, {...entry, claims: 7}, revision));
 });
 
+test('orbital mechanics publishes one checked stellar wind reader with its pinned project', () => {
+  const {portableReader, readerPages} = require('../scripts/gallery/research.cjs');
+  const revision = 'd'.repeat(40);
+  const html = 'orbital-mechanics/StellarWindNotebook.html';
+  const file = 'StellarWindNotebook.lean';
+  const source_url = `https://github.com/arnovich/glitnir-notebooks/blob/${revision}/research/orbital-mechanics/stellar-wind/${file}`;
+  const entry = {html, source_url, source_sha256: 'abc', claims: 8, snapshot: {file}};
+  const index = new JSDOM(galleryIndex({repository: 'arnovich/glitnir-notebooks', revision}, [entry]));
+  const dom = new JSDOM('<div class="app"></div><summary>Saved check · 8 proofs passed</summary><p>source SHA-256 abc</p>');
+  try {
+    assert.deepEqual(readerPages('stellar-wind'), [html]);
+    const topic = index.window.document.querySelector('#orbital-mechanics');
+    assert.equal(topic?.querySelector('h2').textContent, 'Orbital mechanics');
+    const title = topic.querySelector('li a');
+    assert.equal(title.textContent, 'Can reversing two bursts let a planet escape?');
+    assert.equal(title.getAttribute('href'), html);
+    assert.match(topic.querySelector('li p').textContent, /15%.*45%/);
+    addNotebookNavigation(dom.window.document, entry);
+    const page = dom.serialize();
+    const portable = portableReader(page, entry, revision);
+    const note = 'https://gimlelabs.com/research-notes/stellar-wind/';
+    assert.ok(portable.includes('href="' + note + '"'));
+    assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/${revision}/research/orbital-mechanics/stellar-wind">Lean project</a>`));
+    assert.ok(!portable.includes('.zip'));
+    assert.ok(portable.includes('href="' + source_url + '"'));
+    assert.throws(() => portableReader(page, {...entry, claims: 7}, revision));
+    assert.throws(() => portableReader(page, entry, 'e'.repeat(40)));
+  } finally { index.window.close(); dom.window.close(); }
+});
+
+test('stack the three stellar equations without changing the model', () => {
+  const {RESEARCH, stackEquations} = require('../scripts/gallery/research.cjs');
+  const model = String.raw`\theta'=r^{-2},\qquad r'=p,\qquad
+p'=r^{-3}-(1-q)r^{-2}`;
+  const stacked = String.raw`\begin{gathered}\theta'=r^{-2},\\r'=p,\\p'=r^{-3}-(1-q)r^{-2}\end{gathered}`;
+  assert.equal(stackEquations(model), stacked);
+  assert.equal(stackEquations(model.replace('\n', ' ')), stacked);
+  assert.equal(RESEARCH['orbital-mechanics/StellarWindNotebook.html'].equations, 3);
+});
+
 test('the biochemical result links the exact source, research note and standalone project', () => {
   const {portableReader} = require('../scripts/gallery/research.cjs');
   const revision = 'a'.repeat(40);

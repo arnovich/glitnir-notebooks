@@ -1,7 +1,7 @@
 # Glitnir Notebooks
 
 Example notebooks and research by Gimle. The [gallery](https://notebooks.gimlelabs.com/)
-has 15 notebooks with saved proof checks and two unchecked walkthroughs.
+has 16 notebooks with saved proof checks and two unchecked walkthroughs.
 Each notebook’s Lean file contains the explanation and the proofs. The project
 folder contains the build instructions and pins the dependency versions.
 
@@ -47,6 +47,12 @@ Global regularity for arbitrary smooth data in three dimensions remains open.
 | [A necessary condition for blowup](https://notebooks.gimlelabs.com/navier-stokes/TransferRatioNotebook.html) | [TransferRatioNotebook.lean](research/navier-stokes/PeriodicFlow/TransferRatioNotebook.lean) | [Periodic flow](research/navier-stokes/) | [Read note](https://gimlelabs.com/research-notes/transfer-ratio/) |
 | [A staircase through Fourier space](https://notebooks.gimlelabs.com/navier-stokes/OctaveStaircaseNotebook.html) | [OctaveStaircaseNotebook.lean](research/navier-stokes/PeriodicFlow/OctaveStaircaseNotebook.lean) | [Periodic flow](research/navier-stokes/) | [Read note](https://gimlelabs.com/research-notes/octave-staircase/) |
 | [How many outputs can one Fourier mode feed?](https://notebooks.gimlelabs.com/navier-stokes/CrowdedTransfersNotebook.html) | [CrowdedTransfersNotebook.lean](research/navier-stokes/PeriodicFlow/CrowdedTransfersNotebook.lean) | [Periodic flow](research/navier-stokes/) | [Read note](https://gimlelabs.com/research-notes/crowded-transfers/) |
+
+## Orbital mechanics
+
+| Notebook | Lean file | Project | Research Note |
+| --- | --- | --- | --- |
+| [Can reversing two bursts let a planet escape?](https://notebooks.gimlelabs.com/orbital-mechanics/StellarWindNotebook.html) | [StellarWindNotebook.lean](research/orbital-mechanics/stellar-wind/StellarWindNotebook.lean) | [Stellar wind](research/orbital-mechanics/stellar-wind/) | [Read note](https://gimlelabs.com/research-notes/stellar-wind/) |
 
 ## Walkthroughs
 

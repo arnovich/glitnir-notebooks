@@ -15,10 +15,16 @@ const RESEARCH = {
   'navier-stokes/TransferRatioNotebook.html': {slug: 'transfer-ratio'},
   'navier-stokes/OctaveStaircaseNotebook.html': {slug: 'octave-staircase'},
   'navier-stokes/CrowdedTransfersNotebook.html': {slug: 'crowded-transfers'},
+  'orbital-mechanics/StellarWindNotebook.html': {slug: 'stellar-wind', folder: 'research/orbital-mechanics/stellar-wind', equations: 3, wrapStatements: true},
 };
+
+function gathered(rows) {
+  return '\\begin{gathered}' + rows.join('\\\\') + '\\end{gathered}';
+}
 
 // The renderer may collapse line breaks between adjacent equations.
 function stackEquations(tex) {
+  if (tex.includes('\\qquad')) return gathered(tex.trim().split(/\s*\\qquad\s+/));
   return tex.replace(/, &\s+/g, ',\\\\ ');
 }
 
@@ -26,7 +32,7 @@ function stackEquations(tex) {
 function stackBounds(tex) {
   const pair = tex.trim().split(/\s+\\qquad\s+/);
   assert.equal(pair.length, 2, 'Expected two comparison inequalities');
-  return '\\begin{gathered}' + pair.join('\\\\') + '\\end{gathered}';
+  return gathered(pair);
 }
 
 // Insert line breaks only at unique terms of the five supply inequalities.

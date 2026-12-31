@@ -96,6 +96,7 @@ class GalleryTests(unittest.TestCase):
         """The public route stays independent of the Lake project layout."""
         root = Path(__file__).resolve().parents[1]
         routes = {
+            "research/orbital-mechanics/stellar-wind/StellarWindNotebook.lean": "orbital-mechanics/StellarWindNotebook.html",
             "research/navier-stokes/PeriodicFlow/ThreeWavesNotebook.lean": "navier-stokes/ThreeWavesNotebook.html",
             "research/biochemical-systems/saif-resources/SAIFResources.lean": "biochemical/SAIFResources.html",
             "research/biochemical-systems/palmitate/PalmitateNotebook.lean": "biochemical/PalmitateNotebook.html",
@@ -116,6 +117,14 @@ class GalleryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             for name in (
+                "research/orbital-mechanics/stellar-wind/html/StellarWindNotebook.html",
+                "research/orbital-mechanics/stellar-wind/.lake/packages/mathlib/Mathlib.lean",
+                "research/orbital-mechanics/stellar-wind/.StellarWindNotebook.glitnir.json.lock",
+                "research/orbital-mechanics/stellar-wind/StellarWindNotebook.glitnir-observations.json",
+                "research/orbital-mechanics/stellar-wind/StellarWindNotebook.glitnir-inputs.json",
+                "research/orbital-mechanics/stellar-wind/HalfOrbit/Sign.glitnir-observations.json",
+                "research/orbital-mechanics/stellar-wind/Wind/Model.glitnir-inputs.json",
+                "research/orbital-mechanics/stellar-wind/Reversal/.Work.glitnir.json.lock",
                 "research/biochemical-systems/saif-resources/html/SAIFResources.html",
                 "research/biochemical-systems/saif-resources/.lake/packages/mathlib/Mathlib.lean",
                 "research/biochemical-systems/saif-resources/.SAIFResources.glitnir.json.lock",
