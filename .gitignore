@@ -9,6 +9,9 @@ walkthroughs/_originals/
 missing-bit/**/*.glitnir-inputs.json
 missing-bit/**/.*.glitnir.json.lock
 missing-bit/**/*.glitnir-observations.json
+palmitate/**/*.glitnir-inputs.json
+palmitate/**/.*.glitnir.json.lock
+palmitate/**/*.glitnir-observations.json
 one-bit/**/*.glitnir-inputs.json
 one-bit/**/.*.glitnir.json.lock
 one-bit/**/*.glitnir-observations.json

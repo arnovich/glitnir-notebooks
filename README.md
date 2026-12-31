@@ -1,10 +1,10 @@
 # Glitnir notebooks
 
 Worked mathematical notebooks in Lean, presented with [Glitnir](https://glitnir.gimlelabs.com/).
-The collection covers parity, proof by cases, insertion sort, scalar decay, linear systems, biochemical feedback and the Navier–Stokes equations.
+The collection covers parity, proof by cases, insertion sort, scalar decay, linear systems, biochemical feedback, lipid synthesis and the Navier–Stokes equations.
 
 Each notebook is a `.lean` file with Markdown prose in Lean comments. The
-[notebook gallery](https://notebooks.gimlelabs.com/) brings together fourteen
+[notebook gallery](https://notebooks.gimlelabs.com/) brings together fifteen
 notebooks with saved checks and two unchecked walkthroughs. Read the
 explanations, explore the claim graphs or inspect the Lean source without
 installing any software. The [biochemical](#biochemical-systems) and [Navier–Stokes](#navierstokes) notebooks also
@@ -39,7 +39,7 @@ lake exe cache get
 lake build
 ```
 
-Expect one warning for the deliberate `sorry` in ScalarDecay. All fourteen
+Expect one warning for the deliberate `sorry` in ScalarDecay. All fifteen
 notebooks build independently of Glitnir. Glitnir renders the notebooks and
 records the results of proof checks.
 
@@ -60,6 +60,13 @@ Each [gallery entry](https://notebooks.gimlelabs.com/) links
 to its rendered notebook and exact Lean source revision.
 
 ## Biochemical systems
+
+[How much supply does a fixed palmitoyl-CoA concentration hide?](https://gimlelabs.com/research-notes/palmitate/)
+compares a fixed donor concentration with a reserve that can run down.
+The [Glitnir notebook](https://notebooks.gimlelabs.com/biochemical/PalmitateNotebook.html)
+derives necessary bounds on replenishment and timing for 90% of the fixed model’s
+ten-minute phospholipid production. Read the [Lean source](palmitate/PalmitateNotebook.lean)
+or follow the [standalone project instructions](palmitate/README.md).
 
 [Can one missing bit defeat every production schedule?](https://gimlelabs.com/research-notes/missing-bit/)
 compares a fixed production schedule and a rule that reads the current metabolite level.

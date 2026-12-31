@@ -1,0 +1,23 @@
+name = "palmitate_response"
+version = "1.0.0"
+defaultTargets = ["PalmitateNotebook", "Checks"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Turnover"
+
+[[lean_lib]]
+name = "Bridge"
+
+[[lean_lib]]
+name = "Budget"
+
+[[lean_lib]]
+name = "PalmitateNotebook"
+
+[[lean_lib]]
+name = "Checks"

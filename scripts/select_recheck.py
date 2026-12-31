@@ -54,7 +54,7 @@ EVERYTHING = frozenset(
     }
 )
 
-_IMPORT = re.compile(r"^import\s+(.+)$")
+_IMPORT = re.compile(r"^(?:public\s+)?import\s+(.+)$")
 
 
 def notebook_sources(root: Path) -> dict[str, Path]:
@@ -82,6 +82,8 @@ def imported_modules(text: str) -> set[str]:
     found: set[str] = set()
     for line in text.split("\n"):
         stripped = line.strip()
+        if stripped == "module" and not found:
+            continue
         match = _IMPORT.match(stripped)
         if match:
             found.update(match.group(1).split("--")[0].split())

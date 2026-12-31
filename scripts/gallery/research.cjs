@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const RESEARCH = {
+  'biochemical/PalmitateNotebook.html': {slug: 'palmitate', archive: 'Palmitate', folder: 'palmitate', wrapStatements: true, supplyBounds: true},
   'biochemical/MissingBitNotebook.html': {slug: 'missing-bit', archive: 'MissingBit', folder: 'missing-bit', equations: 4, wrapStatements: true},
   'biochemical/OneBitNotebook.html': {slug: 'one-bit', archive: 'OneBit', folder: 'one-bit', equations: 4, wrapStatements: true, pairedBounds: true},
   'biochemical/SAIFResources.html': {slug: 'saif-resources', archive: 'SAIFResources', folder: 'biochemical', equations: 5},
@@ -25,6 +26,24 @@ function stackBounds(tex) {
   const pair = tex.trim().split(/\s+\\qquad\s+/);
   assert.equal(pair.length, 2, 'Expected two comparison inequalities');
   return '\\begin{gathered}' + pair.join('\\\\') + '\\end{gathered}';
+}
+
+// Insert line breaks only at unique terms of the five supply inequalities.
+// Leave the checked source intact and fail if its layout changes.
+function stackSupply(tex, index) {
+  const starts = [
+    ['+L'],
+    ['+\\frac{415.52}', '\\ge438.52'],
+    ['-50.00001', '\\ge2351.04'],
+    ['\\le50.00001', '\\qquad'],
+    ['+A(0)', '+20.6'],
+  ];
+  let rows = tex.trim();
+  for (const term of starts[index]) {
+    assert.equal(rows.split(term).length, 2, 'Expected one ' + term);
+    rows = rows.replace(term, term === '\\qquad' ? '\\\\' : '\\\\{}' + term);
+  }
+  return '\\begin{gathered}' + rows + '\\end{gathered}';
 }
 
 // Glitnir 1.1 stops its preview at the first :=, including a local definition.
@@ -103,5 +122,5 @@ function exportReaders(root, edition = 'navier-stokes') {
   }
 }
 
-module.exports = {RESEARCH, showBindings, stackBounds, stackEquations, portableReader, readerPages};
+module.exports = {RESEARCH, showBindings, stackBounds, stackEquations, stackSupply, portableReader, readerPages};
 if (require.main === module) exportReaders(process.argv[2], process.argv[3]);

@@ -187,6 +187,7 @@ class ResearchProject(NamedTuple):
     pins: dict[str, str]
     supporting_libraries: tuple[str, ...] = ()
     supporting_roots: tuple[str, ...] = ()
+    library_roots: bool = True
 
 
 # These Lean 4.36 projects pin Mathlib v4.36.0 and every transitive Git URL
@@ -221,6 +222,17 @@ RESEARCH_PROJECTS = {
             "lakefile.toml": "58bdfb2f8f77553fe5d71cad28e51d038cc43964e26ee6dc9a68a9cbfecb6519",
             "lake-manifest.json": "f534a95d7c4cba587a0523a491cdfd3c06b061801b3b5a6f14877d0d8b651e73",
         },
+    ),
+    "palmitate": ResearchProject(
+        "Bridge",
+        (Path("PalmitateNotebook.lean"),),
+        {
+            "lakefile.toml": "3b07683572a9fdd4786234aac877e1802c5a76cf2eeff2d0e866ec49e97805c1",
+            "lake-manifest.json": "a603648937cad4615f8c9581300f22986ffcb9a271b0a6259d4f4d08fbcf694a",
+        },
+        supporting_libraries=("Budget", "Turnover"),
+        # The notebook imports individual modules directly.
+        library_roots=False,
     ),
     "one-bit": ResearchProject(
         "OneBit",
@@ -273,8 +285,9 @@ def _research_notebook_paths(root: Path) -> list[Path]:
         raise ValueError("Research notebooks require Lean 4.36.0")
     libraries = (project.library, *project.supporting_libraries)
     directories = {root / name for name in libraries}
-    roots = {f"{name}.lean" for name in libraries}
-    roots.update(("Checks.lean", "Audit.lean", *project.supporting_roots))
+    roots = {"Checks.lean", "Audit.lean", *project.supporting_roots}
+    if project.library_roots:
+        roots.update(f"{name}.lean" for name in libraries)
     for name in roots:
         _file(root, Path(name))
     notebooks = [_file(root, path) for path in project.notebooks]
