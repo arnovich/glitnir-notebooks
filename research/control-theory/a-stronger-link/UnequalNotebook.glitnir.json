@@ -1,0 +1,196 @@
+{
+  "claims": [
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "357231b8769283cc5e2b8f71526ee04564b65e82e7c1e11a352a47b23656ac65",
+      "end_line": 46,
+      "name": "Chain.UnequalNotebook.drop",
+      "prefix_sha256": "357b9b13f3a7a1ec3c97aa4bde839743d6b533862847d54dadbc43c66c1519c8",
+      "proposition_sha256": "5acb81238e11b39bd3f3134b7891cf2223737aa7c9024321f2b3380c1f6dca95",
+      "start_line": 43,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 {K : Real},\n  Real.instLE.le 25 K \u2192\n    Real.instLT.1 (Real.instSupSet.sSup (Chain.joint 1 K (1 / 5) (269 / 50)))\n      (instHMul.hMul (8 / 9) (Real.instSupSet.sSup (Chain.joint 1 (5 / 2) (1 / 5) (269 / 50))))",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 {K : Real},\n  Real.instLE.le 25 K \u2192\n    Real.instLT.lt (Real.instSupSet.sSup (Chain.joint 1 K (1 / 5) (269 / 50)))\n      (instHMul.hMul (8 / 9) (Real.instSupSet.sSup (Chain.joint 1 (5 / 2) (1 / 5) (269 / 50))))",
+      "type_sha256": "fe614ca23ad0aec7f9415eb112a9784edb9097578cd330c866c2b81b7b57522c",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Contrast.Example",
+          "name": "Chain.beyond"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "2ee7482cc2867d2a30f95d0a6652974b3a97f6169d109724aa8ec1e3987213f8",
+      "end_line": 92,
+      "name": "Chain.UnequalNotebook.matching",
+      "prefix_sha256": "aa24eb7fa02bcbcf2a41b05b16548a01d7f84dcc36ec7ac3cbe34c92bf7a8d2a",
+      "proposition_sha256": "49f5a336b9fd1c377aa73fb8f2623f76769f681c068688b1fe8ab6c2823170ba",
+      "start_line": 88,
+      "status": "checked",
+      "type": "\u2200 {g K P S : Real},\n  Real.instLT.lt 0 g \u2192\n    Real.instLT.lt 0 K \u2192\n      Real.instLT.lt 0 P \u2192\n        Real.instLT.lt 0 S \u2192\n          Real.instLT.lt (instHPow.hPow P 2) (instHMul.hMul 4 (instHAdd.hAdd (instHPow.hPow g 2) (instHPow.hPow K 2))) \u2192\n            Real.instLT.lt (instHPow.hPow S 2)\n                (instHMul.hMul 4 (instHAdd.hAdd (instHPow.hPow g 2) (instHPow.hPow K 2))) \u2192\n              Real.instLE.le (instHMul.hMul 4 (instHPow.hPow K 2))\n                  (instHMul.hMul (instHAdd.hAdd P (instHMul.hMul 2 g)) (instHAdd.hAdd S (instHMul.hMul 2 g))) \u2192\n                Iff (IsLUB (Chain.joint g K P S) (Chain.envelope g K P S)) (Eq P S)",
+      "type_sha256": "0d14b813e0dc68dd5b7ff62dd5a181ee0083745fe6a7dbfb27a4f4ccf54cd0f8",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Rigidity.High",
+          "name": "Chain.high_iff"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "5020e4793ef1ba7531b2e60e486572b4dfd794fec9c5977d945014a770caf0c9",
+      "end_line": 125,
+      "name": "Chain.UnequalNotebook.window",
+      "prefix_sha256": "66fca2bac7e431dd7505a089ea54698e9071259bd7f529cb8010efe9a949f3d0",
+      "proposition_sha256": "0d8a4496fe3f1d4a6d9d1f7866b7a0d60e2ac2093312a910f1ff7cc8d0d69b3a",
+      "start_line": 121,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 {g K P S : Real},\n  Real.instLT.lt 0 g \u2192\n    Real.instLT.lt 0 P \u2192\n      Real.instLT.lt 0 S \u2192\n        Ne P S \u2192\n          Set.instMembership.mem (Chain.optimal_couplings g P S) K \u2192\n            Set.instMembership.1\n              (Set.Ioo 1\n                (instHAdd.hAdd 1\n                  (instHDiv.hDiv (instHPow.hPow (instHAdd.hAdd P S) 2)\n                    (instHMul.hMul 3 (instHPow.hPow (instHSub.hSub S P) 2)))))\n              (instHDiv.hDiv (instHMul.hMul 4 (instHPow.hPow K 2))\n                (instHMul.hMul (instHAdd.hAdd P (instHMul.hMul 2 g)) (instHAdd.hAdd S (instHMul.hMul 2 g))))",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 {g K P S : Real},\n  Real.instLT.lt 0 g \u2192\n    Real.instLT.lt 0 P \u2192\n      Real.instLT.lt 0 S \u2192\n        Ne P S \u2192\n          Set.instMembership.mem (Chain.optimal_couplings g P S) K \u2192\n            Set.instMembership.mem\n              (Set.Ioo 1\n                (instHAdd.hAdd 1\n                  (instHDiv.hDiv (instHPow.hPow (instHAdd.hAdd P S) 2)\n                    (instHMul.hMul 3 (instHPow.hPow (instHSub.hSub S P) 2)))))\n              (instHDiv.hDiv (instHMul.hMul 4 (instHPow.hPow K 2))\n                (instHMul.hMul (instHAdd.hAdd P (instHMul.hMul 2 g)) (instHAdd.hAdd S (instHMul.hMul 2 g))))",
+      "type_sha256": "4644ebe7bc5c977d8e76370936a37bc81b2b4c4fe4f11ab654db054800b7cf49",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Band.Window",
+          "name": "Chain.optimal_below"
+        },
+        {
+          "in_notebook": false,
+          "module": "Coupling.Location",
+          "name": "Chain.optimal_above"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "52eab370df92566bd35358f80fb71423730dbdf548d21edf07c60f3ddc1e8ee6",
+      "end_line": 156,
+      "name": "Chain.UnequalNotebook.interval",
+      "prefix_sha256": "2ad47fe9f2575e77af70a3b2f30515f191a19e3d00f29f757662ef4023e79316",
+      "proposition_sha256": "a1bcf223213e1d6ab3bd606d3c06795fb6e4e6fdf38d14f838dd78a24bcf7c0e",
+      "start_line": 153,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "Set.instLE.1 (Set.Icc (1999999 / 1000000) (2000001 / 1000000))\n  (Chain.optimal_couplings 1 (1999972 / 1000000) (1999976 / 1000000))",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "Set.instLE.le (Set.Icc (1999999 / 1000000) (2000001 / 1000000))\n  (Chain.optimal_couplings 1 (1999972 / 1000000) (1999976 / 1000000))",
+      "type_sha256": "e90784c21f3d3ed13fc63811ecc448be0bc8be01557cfe7f8622a26dffd53eef",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Coupling.Interval",
+          "name": "Chain.exact_interval"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "fd933fc42e0003fd2c51962e9a3b1fed753ffe925d3622de967b922323acc4db",
+      "end_line": 176,
+      "name": "Chain.UnequalNotebook.limit_value",
+      "prefix_sha256": "010fe031ed2327a26fad3de8886c9047069ecc6e6a7325c25983d0e159fc52f6",
+      "proposition_sha256": "74563eebe418cba9d81b25f009cdb7219dcd1d747ddba30b4cbe2d2ccbad01b2",
+      "start_line": 174,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 {g P S : Real},\n  Real.instLT.lt 0 g \u2192\n    Real.instLT.lt 0 P \u2192\n      Real.instLT.lt 0 S \u2192\n        Filter.instPartialOrder.le (Filter.map (fun J => Real.instSupSet.sSup (Chain.joint g J P S)) Filter.atTop)\n          (nhds (Chain.fast_value g P S))",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 {g P S : Real},\n  Real.instLT.lt 0 g \u2192\n    Real.instLT.lt 0 P \u2192\n      Real.instLT.lt 0 S \u2192\n        Filter.Tendsto (fun J => Real.instSupSet.sSup (Chain.joint g J P S)) Filter.atTop\n          (nhds (Chain.fast_value g P S))",
+      "type_sha256": "26d90f1d33f10ecedfb119a7dcfbd2b7af7cc7a5d1fc00d889f555c0dc202e68",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Fast.Limit",
+          "name": "Chain.fast_limit"
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "check": "17803c766e83b1a13ee4df190a8867b33e89c616b7f7fc868e6a5f616f8beb73",
+    "fingerprint": "e6a4358adc33b0704f8b54e822219301c96967fcb214cb9b0775467984357d6a"
+  },
+  "format": "glitnir.project-checks/v2",
+  "source_sha256": "30e85fa6617d574da0b8b40912bb3860541c38360b7b05f6ce4e2f51ba164dc8",
+  "withheld": null
+}
