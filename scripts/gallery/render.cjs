@@ -14,8 +14,8 @@ const {addDerivation} = require('./derivation.cjs');
 
 const RECORDED = 'Saved results, shown as recorded';
 const escape = value => String(value).replace(/[&<>"']/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
-const TOPICS = {basics: 'Short proofs', circuits: 'Linear systems', biochemical: 'Biochemical systems', 'navier-stokes': 'Navier–Stokes', 'orbital-mechanics': 'Orbital mechanics'};
-const {RESEARCH, showBindings, stackBounds, stackDifference, stackEquations, stackSupply} = require('./research.cjs');
+const TOPICS = {basics: 'Short proofs', circuits: 'Linear systems', biochemical: 'Biochemical systems', 'navier-stokes': 'Navier–Stokes', 'orbital-mechanics': 'Orbital mechanics', 'control-theory': 'Control theory'};
+const {RESEARCH, showBindings, stackBounds, stackDifference, stackEquations, stackSupply, stackTransfer} = require('./research.cjs');
 const TITLES = {
   'basics/Parity.html': 'Why one flipped bit changes parity',
   'basics/Starter.html': 'Reusing a fact',
@@ -33,6 +33,7 @@ const TITLES = {
   'navier-stokes/TransferRatioNotebook.html': 'A necessary condition for blowup',
   'navier-stokes/OctaveStaircaseNotebook.html': 'A staircase through Fourier space',
   'navier-stokes/CrowdedTransfersNotebook.html': 'How many outputs can one Fourier mode feed?',
+  'control-theory/UnequalNotebook.html': 'When can a stronger middle link make transfer worse?',
   'orbital-mechanics/FullOrbitNotebook.html': 'One orbit is the exact limit for two bursts',
   'orbital-mechanics/StellarWindNotebook.html': 'Can reversing two bursts let a planet escape?',
   'walkthroughs/3sum-apsp/ThreeSumApspWalkthrough.html': '3SUM and shortest paths',
@@ -55,6 +56,7 @@ const DESCRIPTIONS = {
   'navier-stokes/TransferRatioNotebook.html': 'See why the transfer ratio for exact Galerkin solutions cannot tend to one half as the Fourier cutoff grows.',
   'navier-stokes/OctaveStaircaseNotebook.html': 'Double the frequency in 100 steps while every selected exchange reaches at least 99.99% of its bound.',
   'navier-stokes/CrowdedTransfersNotebook.html': 'Count the active outputs of each wave and see which transfers must survive deletion near a first singularity.',
+  'control-theory/UnequalNotebook.html': 'A tenfold increase in coupling costs more than a ninth of the best transfer, even after both pulses are redesigned.',
   'orbital-mechanics/FullOrbitNotebook.html': 'Two bursts always match the final orbit through one initial period. At every later deadline a three-burst wind can defeat every pair.',
   'orbital-mechanics/StellarWindNotebook.html': 'Two bursts eject 15% and 45% of a star’s initial mass. Their order decides whether its planet escapes.',
 };
@@ -75,7 +77,7 @@ function rewriteReferences(content, notebooks) {
 
 // Glitnir's renderer shows a Markdown link to another site as its source text.
 // On pages with external references, turn such text outside code and mathematics into links.
-const MARKDOWN_LINK = /\[([^\]\n]+)\]\((https:\/\/[^)\s]+)\)/g;
+const MARKDOWN_LINK = /\[([^\]\n]+)\]\(\s*(https:\/\/[^)\s]+)\)/g;
 function linkMarkdown(doc, root) {
   const walker = doc.createTreeWalker(root, doc.defaultView.NodeFilter.SHOW_TEXT);
   const nodes = [];
@@ -242,7 +244,9 @@ async function renderNotebook(manifest, entry) {
         const target = new URL(link.href).pathname.slice(1);
         link.href = path.posix.relative(path.posix.dirname(entry.html), target);
       }
-      if (entry.walkthrough || RESEARCH[entry.html]?.supplyBounds) linkMarkdown(doc, doc.querySelector('main'));
+      if (entry.walkthrough || RESEARCH[entry.html]?.supplyBounds || entry.html.startsWith('control-theory/')) {
+        linkMarkdown(doc, doc.querySelector('main'));
+      }
       if (RESEARCH[entry.html]?.supplyBounds) {
         const displays = doc.querySelectorAll('.math-display');
         assert.equal(displays.length, 5);
@@ -263,6 +267,14 @@ async function renderNotebook(manifest, entry) {
           const rows = stackEquations(model.querySelector('annotation').textContent);
           model.innerHTML = window.katex.renderToString(rows, {displayMode: true, strict: 'error'});
           assert.equal(model.querySelectorAll('mtr').length, count);
+        });
+      }
+      if (entry.html === 'control-theory/UnequalNotebook.html') {
+        doc.querySelectorAll('.math-display').forEach((display, index) => {
+          if (!index) return;
+          const rows = stackTransfer(display.querySelector('annotation').textContent, index);
+          display.style.fontSize = 'clamp(16px, 5vw, 21px)';
+          display.innerHTML = window.katex.renderToString(rows, {displayMode: true, strict: 'error'});
         });
       }
       if (RESEARCH[entry.html]?.equilibriumPair) {

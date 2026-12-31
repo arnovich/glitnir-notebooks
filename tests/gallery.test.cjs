@@ -153,7 +153,7 @@ test('walkthrough pages link back two levels and to their map beside them', () =
 });
 
 test('Markdown links to other sites become links outside code and mathematics', () => {
-  const dom = new JSDOM('<main><p>See [`LICENSE`](https://example.invalid/LICENSE) and [the index](https://example.invalid/i#L3)\'s entry.</p><p><code>[x](https://example.invalid/c)</code> <span class="math">[y](https://example.invalid/m)</span> [z](map.html)</p></main>');
+  const dom = new JSDOM('<main><p>See [`LICENSE`](https://example.invalid/LICENSE) and [the index]( https://example.invalid/i#L3)\'s entry.</p><p><code>[x](https://example.invalid/c)</code> <span class="math">[y](https://example.invalid/m)</span> [z](map.html)</p></main>');
   try {
     const doc = dom.window.document;
     linkMarkdown(doc, doc.querySelector('main'));
@@ -438,6 +438,36 @@ test('the portable research reader links the current Lake project and the checke
   assert.throws(() => portableReader(page, {...entry, claims: 7}, revision));
 });
 
+test('control theory publishes the stronger link reader with its current project', () => {
+  const {portableReader, readerPages} = require('../scripts/gallery/research.cjs');
+  const revision = 'd'.repeat(40);
+  const html = 'control-theory/UnequalNotebook.html';
+  const file = 'UnequalNotebook.lean';
+  const source_url = `https://github.com/arnovich/glitnir-notebooks/blob/${revision}/research/control-theory/a-stronger-link/${file}`;
+  const entry = {html, source_url, source_sha256: 'abc', claims: 5, snapshot: {file}};
+  const index = new JSDOM(galleryIndex({repository: 'arnovich/glitnir-notebooks', revision}, [entry]));
+  const dom = new JSDOM('<div class="app"></div><summary>Saved check · 5 proofs passed</summary><p>source SHA-256 abc</p>');
+  try {
+    assert.deepEqual(readerPages('a-stronger-link'), [html]);
+    const topic = index.window.document.querySelector('#control-theory');
+    assert.equal(topic?.querySelector('h2').textContent, 'Control theory');
+    const title = topic.querySelector('li a');
+    assert.equal(title.textContent, 'When can a stronger middle link make transfer worse?');
+    assert.equal(title.getAttribute('href'), html);
+    assert.match(topic.querySelector('li p').textContent, /both pulses/);
+    addNotebookNavigation(dom.window.document, entry);
+    const page = dom.serialize();
+    const portable = portableReader(page, entry, revision);
+    const note = 'https://gimlelabs.com/research-notes/a-stronger-link/';
+    assert.ok(portable.includes('href="' + note + '"'));
+    assert.ok(portable.includes(`href="https://github.com/arnovich/glitnir-notebooks/tree/main/research/control-theory/a-stronger-link">Lean project</a>`));
+    assert.ok(!portable.includes('.zip'));
+    assert.ok(portable.includes('href="' + source_url + '"'));
+    assert.throws(() => portableReader(page, {...entry, claims: 7}, revision));
+    assert.throws(() => portableReader(page, entry, 'e'.repeat(40)));
+  } finally { index.window.close(); dom.window.close(); }
+});
+
 test('orbital mechanics publishes one checked full period reader with its current project', () => {
   const {portableReader, readerPages} = require('../scripts/gallery/research.cjs');
   const revision = 'd'.repeat(40);
@@ -496,6 +526,19 @@ test('orbital mechanics publishes one checked stellar wind reader with its curre
     assert.throws(() => portableReader(page, {...entry, claims: 7}, revision));
     assert.throws(() => portableReader(page, entry, 'e'.repeat(40)));
   } finally { index.window.close(); dom.window.close(); }
+});
+
+test('long transfer estimates break at operators without losing a term', () => {
+  const {RESEARCH, stackTransfer} = require('../scripts/gallery/research.cjs');
+  const spec = RESEARCH['control-theory/UnequalNotebook.html'];
+  const source = readFileSync(spec.folder + '/UnequalNotebook.lean', 'utf8');
+  const displays = Array.from(source.matchAll(/\$\$([\s\S]*?)\$\$/g), match => match[1]);
+  for (const [index, rows] of [[1, 3], [5, 2], [6, 2]]) {
+    const stacked = stackTransfer(displays[index], index);
+    assert.equal(stacked.split('\\\\').length, rows);
+    const joined = stacked.replace('\\begin{gathered}', '').replace('\\end{gathered}', '').replaceAll('\\\\{}', '');
+    assert.equal(joined, displays[index]);
+  }
 });
 
 test('full orbit stacks both clocks and keeps the bound on physical time', () => {

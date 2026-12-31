@@ -121,6 +121,7 @@ async function checkReader(page, entry) {
     'PalmitateNotebook.html': 13,
     'SAIFBindingNotebook.html': 15,
     'ThreeWavesNotebook.html': 2,
+    'UnequalNotebook.html': 5,
     'FullOrbitNotebook.html': 8,
     'StellarWindNotebook.html': 8,
     'OctaveStaircaseNotebook.html': 4,
@@ -140,6 +141,9 @@ async function checkReader(page, entry) {
     assert.equal(await page.locator('.statement-expansion .signature').count(), 3);
   }
   assert.equal(await page.locator('.project-claim article.claim').count(), entry.claims);
+  if (entry.html === 'control-theory/UnequalNotebook.html') {
+    assert.equal(await page.locator('.prose a[href="https://arxiv.org/pdf/2202.06960"]').count(), 1);
+  }
   const project = RESEARCH[entry.html];
   for (const width of [1100, 860, 820, 390, 320]) {
     await page.setViewportSize({width, height: 760});
@@ -153,6 +157,10 @@ async function checkReader(page, entry) {
         assert.ok(await model.evaluate(node => node.scrollWidth <= node.clientWidth + 1),
           `Model display ${index + 1} must fit at ${width}px`);
       }
+    }
+    if (entry.html.startsWith('control-theory/')) {
+      assert.ok(await page.locator('.math-display').evaluateAll(nodes =>
+        nodes.every(node => node.scrollWidth <= node.clientWidth + 1)), 'Control equations fit at ' + width);
     }
     if (entry.html === 'biochemical/SAIFBindingNotebook.html') {
       const displays = page.locator('.math-display');
