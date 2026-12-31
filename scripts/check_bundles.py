@@ -271,6 +271,28 @@ RESEARCH_PROJECTS = {
         library_roots=False,
         checks="SAIFBindingChecks.lean",
     ),
+    "saif-population": ResearchProject(
+        "Population",
+        (Path("PopulationNotebook.lean"),),
+        {
+            "lakefile.toml": "7935edb1e873bafe2da8678d35227fc89cb9ee8e8aefc5398c81b027e72137ca",
+            "lake-manifest.json": "247267e45b03394a9a746ae25795b7c3cfca82b3e3d7da21a952cfc97a2e9739",
+        },
+        supporting_libraries=("SAIF", "Readout", "Sampling"),
+        supporting_roots=("SAIF.lean", "Replay.lean"),
+        library_roots=False,
+        checks="PopulationChecks.lean",
+    ),
+    "lipid-turnover": ResearchProject(
+        "LipidTiming",
+        (Path("LipidTurnoverNotebook.lean"),),
+        {
+            "lakefile.toml": "9b279c7128fa1c3e777be2c7d816b6365972aecd59527b3f18b80642d2f5f114",
+            "lake-manifest.json": "0578c7df26da0d91a607a6bb0c33e9aab724a4d6b9f7c14db5495400f7d4079e",
+        },
+        supporting_libraries=("LipidPanel",),
+        checks="LipidTurnoverChecks.lean",
+    ),
     "missing-bit": ResearchProject(
         "MissingBit",
         (Path("MissingBitNotebook.lean"),),

@@ -1,0 +1,511 @@
+{
+  "claims": [
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "39d74026eda180cb310d68a8e3f271a9f79318fac898c7c8e631b32fef76a1b2",
+      "end_line": 54,
+      "name": "Population.offset_moments",
+      "prefix_sha256": "5ebb7d2131d338608527bc2fecd8c58fe3537c40675575f1641e134677266999",
+      "proposition_sha256": "b6b76d3cbc65435ed6f8916dd97e01a52128ae8aefd0af506892c29753113d43",
+      "start_line": 49,
+      "status": "checked",
+      "type": "\u2200 (d : Real),\n  And (Eq (instHDiv.hDiv (instHAdd.hAdd (instHMul.hMul 7 d) (instHMul.hMul (-7) d)) 8) 0)\n    (And (Eq (instHDiv.hDiv (instHAdd.hAdd (instHMul.hMul 7 d) (instHMul.hMul 7 (Real.instNeg.neg d))) 8) 0)\n      (And\n        (Eq\n          (instHDiv.hDiv (instHAdd.hAdd (instHMul.hMul 7 (instHPow.hPow d 2)) (instHPow.hPow (instHMul.hMul (-7) d) 2))\n            8)\n          (instHMul.hMul 7 (instHPow.hPow d 2)))\n        (Eq\n          (instHDiv.hDiv\n            (instHAdd.hAdd (instHPow.hPow (instHMul.hMul 7 d) 2)\n              (instHMul.hMul 7 (instHPow.hPow (Real.instNeg.neg d) 2)))\n            8)\n          (instHMul.hMul 7 (instHPow.hPow d 2)))))",
+      "type_sha256": "46a704a8312a37d62906224506290a42af093e6f8abdc9497401da3e7f89d5d4",
+      "uses": []
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "87c52b4f0cfa530c204297299fd56513e29dd0692d2683f2b527ac9f2a8e9f29",
+      "end_line": 79,
+      "name": "Population.switched_model",
+      "prefix_sha256": "2c654d627e15cf8fc2ffffb6a1cef12d14ce14d7f501f7a109d49d60c67f6099",
+      "proposition_sha256": "665620a45d051b8918d13c4b3e73dbe62f22cd03f332cc53a5fc4c196332769d",
+      "start_line": 77,
+      "statement_expansion": {
+        "kind": "constructor",
+        "text": "\u2200 (a : Real),\n  Set.instMembership.mem (Set.Icc 0 100) a \u2192\n    SAIF.Run a (Population.path a) \u2192\n      (\u2200 (t : Real), Set.instMembership.mem (Set.Icc 0 a) t \u2192 SAIF.physical 0 (Population.path a t)) \u2192\n        (\u2200 (t : Real), Set.instMembership.mem (Set.Icc a 100) t \u2192 SAIF.physical 2 (Population.path a t)) \u2192\n          (\u2200 (t : Real),\n              Set.instMembership.mem (Set.Icc 0 100) t \u2192 \u2200 (i : Fin 5), Real.instLE.le 0 (Population.path a t i)) \u2192\n            (\u2200 (t : Real),\n                Set.instMembership.mem (Set.Icc 0 100) t \u2192\n                  Real.instLE.le SAIF.kappa (instHAdd.hAdd SAIF.kappa (Population.path a t 3))) \u2192\n              (\u2200 (t : Real), Set.instMembership.mem (Set.Icc 0 100) t \u2192 SAIF.bounded (Population.path a t)) \u2192\n                (\u2200 (t : Real), Set.instMembership.mem (Set.Icc 0 100) t \u2192 SAIF.pool (Population.path a t)) \u2192\n                  (\u2200 (t : Real),\n                      Set.instMembership.mem (Set.Icc 0 100) t \u2192\n                        Real.instLE.le (SAIF.control (Population.path a t)) 4) \u2192\n                    Real.instLE.le\n                        (intervalIntegral (fun t => SAIF.control (Population.path a t)) 0 100 Real.measureSpace.volume)\n                        (1306 / 5) \u2192\n                      Real.instLE.le\n                          (intervalIntegral (fun t => instHAdd.hAdd 2 (Population.path a t 1)) 0 100\n                            Real.measureSpace.volume)\n                          420 \u2192\n                        (\u2200 (Y : Real \u2192 SAIF.State),\n                            SAIF.Run a Y \u2192\n                              (\u2200 (t : Real),\n                                  Set.instMembership.mem (Set.Icc 0 100) t \u2192\n                                    Real.instLT.lt 0 (instHAdd.hAdd SAIF.kappa (Y t 3))) \u2192\n                                Set.EqOn (Population.path a) Y (Set.Icc 0 100)) \u2192\n                          SAIF.ResourceBounds a (Population.path a)",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 (a : Real), Set.instMembership.mem (Set.Icc 0 100) a \u2192 SAIF.ResourceBounds a (Population.path a)",
+      "type_sha256": "0c647827cd39bfb31d662745a2b9840af75792c0270e433c672f4b9b5b9c7159",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Population.Crossing",
+          "name": "Population.path_valid"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "0d2eddd03c6493bbae9379d4bdea81fc12d5822c615b865d3f30ec572e036b9a",
+      "end_line": 99,
+      "name": "Population.decision_window",
+      "prefix_sha256": "40b53856918acb2b98765cb7c63daacc9919ae58e4aba583ef8d800d1bb902c0",
+      "proposition_sha256": "9dbdd7176cf0396eb5ab1036680ff0fc2585e147ff749d8078fdf8f68cf4af21",
+      "start_line": 94,
+      "status": "checked",
+      "type": "Exists fun l =>\n  Exists fun c =>\n    Exists fun T =>\n      And (Population.Crossing l c T)\n        (And (StrictMonoOn (Population.free T) (Set.Icc l T))\n          (And (\u2200 (a : Real), Set.instMembership.mem (Set.Icc l T) a \u2192 Real.instLE.le (Population.free T a) (11 / 5))\n            (StrictMonoOn (Population.score (1 / 2) c T) (Set.Icc l T))))",
+      "type_sha256": "e2f5f4db32af1ff06a304bf34e998b05c549638d7a72fa3e167e5dc9944106ad",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Population.Family",
+          "name": "Population.Crossing.cap"
+        },
+        {
+          "in_notebook": false,
+          "module": "Population.Crossing",
+          "name": "Population.Window.strict"
+        },
+        {
+          "in_notebook": false,
+          "module": "Population.Signal",
+          "name": "Population.Crossing.score_order"
+        },
+        {
+          "in_notebook": false,
+          "module": "Population.Family",
+          "name": "Population.crossing_exists"
+        },
+        {
+          "in_notebook": false,
+          "module": "Population.Family",
+          "name": "Population.Crossing.toWindow"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "90e4ca92c0c539bcf0646d76e9045e885451c438ee5b9bad01d7f9aeeb1d73b2",
+      "end_line": 113,
+      "name": "Population.classify",
+      "prefix_sha256": "11e78438a3f255deb3aead9f6675d753a4dffaaa23025dddc316685fc87e49e8",
+      "proposition_sha256": "8a7f44331881531168ee3f9df50761ddf2da94f27b438d55b2695e106e5d841d",
+      "start_line": 110,
+      "status": "checked",
+      "type": "\u2200 {l c T a : Real},\n  Population.Crossing l c T \u2192\n    Set.instMembership.mem (Set.Icc l T) a \u2192\n      Eq (Population.tracking T a)\n        (ite (Real.instLE.le (Population.report (3 / 2) T a) (Population.report (3 / 2) T c)) 1 0)",
+      "type_sha256": "e34bd2345ff686569e6d8f9e85e63a142706c984530cc5c0282f7fcddd73e757",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Population.Signal",
+          "name": "Population.Crossing.score_label"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "852a8109464071ae1cfbc00089f7faf3d2b3387974e0af0c96e244aa35ef3b46",
+      "end_line": 130,
+      "name": "Population.attainable_offset",
+      "prefix_sha256": "6dfdac8f39f23f74276bb21b3635552c6a6d948ed81efecc86bc6f1bf2f5fdf0",
+      "proposition_sha256": "6354350955ee70dd49a351cad8c74d78a827618e8f46df0911765fb60bd3e143",
+      "start_line": 122,
+      "status": "checked",
+      "type": "\u2200 {l c T : Real},\n  Population.Crossing l c T \u2192\n    \u2200 (u : Real),\n      Real.instLE.le (abs u) (7 / 400) \u2192\n        Exists fun a =>\n          And (Set.instMembership.mem (Set.Icc l T) a)\n            (Eq (instHSub.hSub (Population.report (3 / 2) T a) (Population.report (3 / 2) T c)) u)",
+      "type_sha256": "e33ed368919a2ff462e04d5fb7e3c7b95b5f53b4d77a3fe45f445e97f0fbf75a",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Population.Signal",
+          "name": "Population.Crossing.score_span"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "f2aff2ee684429db803b50c1f2d0bd8486c7123d438892a4a41e36fc0708f5d7",
+      "end_line": 164,
+      "name": "Population.one_or_seven",
+      "prefix_sha256": "e694827b96521e47f7ab08cfc90757d1ea631f75fb38f6a47a9fd8565e78d3ce",
+      "proposition_sha256": "e96d8adff4186c6c23966e3f842a637b159ef77eb8f9b91e6a0c2916e7afc19e",
+      "start_line": 145,
+      "status": "checked",
+      "type": "Exists fun l =>\n  Exists fun c =>\n    Exists fun T =>\n      And (Population.Crossing l c T)\n        (Exists fun p =>\n          Exists fun q =>\n            And (Population.Empirical 8 p)\n              (And (Population.Empirical 8 q)\n                (And (p.Supported (Set.Icc l T))\n                  (And (q.Supported (Set.Icc l T))\n                    (And (Population.ReporterData (1 / 2) c T (1 / 400) p)\n                      (And (Population.ReporterData (1 / 2) c T (1 / 400) q)\n                        (And (Eq (p.mean (Population.report (3 / 2) T)) (Population.report (3 / 2) T c))\n                          (And (Eq (p.mean (Population.report (3 / 2) T)) (q.mean (Population.report (3 / 2) T)))\n                            (And\n                              (Eq (p.variance (Population.report (3 / 2) T))\n                                (instHMul.hMul 7 (instHPow.hPow (1 / 400) 2)))\n                              (And\n                                (Eq (p.variance (Population.report (3 / 2) T))\n                                  (q.variance (Population.report (3 / 2) T)))\n                                (And (Eq (p.mean (Population.tracking T)) (1 / 8))\n                                  (Eq (q.mean (Population.tracking T)) (7 / 8)))))))))))))",
+      "type_sha256": "486ab701f7128652ef36d8ab8c6fc2bfd078ac7efb762ed6fd6799229d69e9bf",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Population.Reporter",
+          "name": "Population.ReporterData.avg"
+        },
+        {
+          "in_notebook": false,
+          "module": "Population.Family",
+          "name": "Population.crossing_exists"
+        },
+        {
+          "in_notebook": false,
+          "module": "Population.Reporter",
+          "name": "Population.ReporterData.var"
+        },
+        {
+          "in_notebook": false,
+          "module": "Population.Reporter",
+          "name": "Population.Crossing.exact_reporter"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "aa1652feb10c9a594ddc7ce53fd0d6f443ff466e4f6eda7fefe9e644f459b60c",
+      "end_line": 188,
+      "name": "Population.reporter_extremes",
+      "prefix_sha256": "ac453aa28ec72648145f26949705280a729286e719de4f482f191074632204a1",
+      "proposition_sha256": "07673ec0c2305f0464f8c5dc67283d06ac91dc817b761ac2331ff66c1ef130e0",
+      "start_line": 182,
+      "status": "checked",
+      "type": "\u2200 {l c T : Real},\n  Population.Crossing l c T \u2192\n    \u2200 {p : Population.Mix},\n      p.Supported (Set.Icc l T) \u2192\n        Population.ReporterData (1 / 2) c T (1 / 400) p \u2192\n          And (Set.instMembership.mem (Set.Icc (1 / 8) (7 / 8)) (p.mean (Population.tracking T)))\n            (\u2200 (i : Fin p.size), Real.instLE.le (1 / 350) (abs (instHSub.hSub (Population.free T (p.time i)) (9 / 5))))",
+      "type_sha256": "12217eb25529578b9defc08fedad79a4b3d1d6fb13c3ac2e315c0ab6647e2549",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Population.Reporter",
+          "name": "Population.Crossing.reporter_bounds"
+        },
+        {
+          "in_notebook": false,
+          "module": "Population.Reporter",
+          "name": "Population.Crossing.clearance"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "57c60dba79cb9ee7d3e758258ead78e23edd00b5f7fe65456055667134e8c854",
+      "end_line": 207,
+      "name": "Population.noisy_scores",
+      "prefix_sha256": "8d123dc184f8baa5fbf56c1ec66ddb827055ff089f1b36f08df0302978d1306d",
+      "proposition_sha256": "f01469589d4b18e5914ea3c4fd2d19b4c790bde096280cf3ecc9cd7e5e7beb69",
+      "start_line": 201,
+      "status": "checked",
+      "type": "\u2200 {l c T : Real},\n  Population.Crossing l c T \u2192\n    \u2200 {p : Population.Mix},\n      p.Supported (Set.Icc l T) \u2192\n        (\u2200 (i : Fin p.size), Real.instLE.le (1 / 400) (abs (Population.score (1 / 2) c T (p.time i)))) \u2192\n          \u2200 (z : Population.Probe),\n            (\u2200 (i : Fin p.size),\n                Real.instLE.le (abs (instHSub.hSub (z (p.time i)) (Population.score (1 / 2) c T (p.time i))))\n                  (1 / 2000)) \u2192\n              Eq (p.mean fun a => Population.ramp (1 / 500) (z a)) (p.mean (Population.tracking T))",
+      "type_sha256": "535c43fe0b2af333b71b8d623df04ba84155e43b954d1079dccf4e17cae1361e",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Population.Calibration",
+          "name": "Population.Crossing.ramp_signal"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "fdad79ae07c825378f92a65b6b8d92c5ef197f27277cd554ddc9c70df3d14909",
+      "end_line": 226,
+      "name": "Population.direct_free",
+      "prefix_sha256": "9a05b25b32c51d9afc8009906c338693131628d1c6d651e6bbc5305777095153",
+      "proposition_sha256": "97dbd7f70923433cd3a64041c5df07cbffb2a5fe286c732cb851ba7e78bafd03",
+      "start_line": 219,
+      "status": "checked",
+      "type": "\u2200 {l c T : Real},\n  Population.Crossing l c T \u2192\n    And\n      (\u2200 (p : Population.Mix),\n        p.Supported (Set.Icc l T) \u2192\n          Population.FreeData T p \u2192 Set.instMembership.mem (Set.Icc (1 / 5) (9 / 10)) (p.mean (Population.tracking T)))\n      (And\n        (Exists fun p =>\n          And (Population.Empirical 10 p)\n            (And (p.Supported (Set.Icc l T))\n              (And (Population.FreeData T p) (Eq (p.mean (Population.tracking T)) (1 / 5)))))\n        (Exists fun p =>\n          And (Population.Empirical 10 p)\n            (And (p.Supported (Set.Icc l T))\n              (And (Population.FreeData T p) (Eq (p.mean (Population.tracking T)) (9 / 10))))))",
+      "type_sha256": "9e8b5d657efe8d3e3f0e3a2060e2efa4edc076c3d72ad9ab45527cff896f7444",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Population.FreeBounds",
+          "name": "Population.Crossing.exact_free_interval"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "0e7d3cb82bfa91852d47186b19b5c438e47f08e61ca6a3ef5c2ec2e9623db415",
+      "end_line": 252,
+      "name": "Population.reference_test",
+      "prefix_sha256": "79c4d4bf41bdac3a581a5e343c53f159f06f91ba932c07b847cf1f40bdc8ef0d",
+      "proposition_sha256": "e60efc10f6dbb87e856a207e2b64aa4a4574589edaadcb010f1d713b8f3030ab",
+      "start_line": 246,
+      "status": "checked",
+      "type": "\u2200 {l T k F M : Real},\n  Population.Window l T \u2192\n    \u2200 {p : Population.Mix},\n      p.Supported (Set.Icc l T) \u2192\n        Real.instLE.le (1 / 2) k \u2192\n          Real.instLE.le (abs (instHSub.hSub F (Population.base T))) (1 / 5000) \u2192\n            Real.instLE.le (abs (instHSub.hSub M (p.mean (Population.report (instHAdd.hAdd 1 k) T)))) (1 / 5000) \u2192\n              Set.instMembership.mem (Set.Icc (183 / 100) (219 / 100)) F \u2192\n                Real.instLE.le (instHSub.hSub M F) (1 / 1000) \u2192\n                  And (Real.instLE.le (Real.instNeg.neg (1 / 2500)) (instHSub.hSub M F))\n                    (Real.instLE.le (9 / 10) (p.mean (Population.tracking T)))",
+      "type_sha256": "443fe6947a393e1ac595e5ad2c48fc38c0c7e46c51c80fa34469eb97def7ed15",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Population.Reference",
+          "name": "Population.mean_test"
+        },
+        {
+          "in_notebook": false,
+          "module": "Population.ReferenceEdge",
+          "name": "Population.consistent"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "777b77dc2e945064218808ca4fac7bf58e55e8927a1e867712d15a423c78ae42",
+      "end_line": 296,
+      "name": "Population.population_limit",
+      "prefix_sha256": "80efe93b39d4bb747994b0aedf0be5a53794565a5df578c54d2754cd6dec19e4",
+      "proposition_sha256": "d8540bf476c658407cc1d33e19ed706705f3f7a6572e4a1e330487f431ff7e99",
+      "start_line": 275,
+      "status": "checked",
+      "type": "Exists fun l =>\n  Exists fun c =>\n    Exists fun T =>\n      And (Population.Crossing l c T)\n        (\u2200 (n : Nat) (a : Population.Survey n),\n          Population.Survey.Admissible (Set.Icc l T) a \u2192\n            \u2200 (\u03b5 : Real),\n              Real.instLT.lt 0 \u03b5 \u2192\n                And\n                  (Exists fun p =>\n                    Exists fun q =>\n                      And (Population.OnSides l c T n p q)\n                        (And (Eq (a.answers p.mean) (a.answers q.mean))\n                          (Real.instLT.lt (instHSub.hSub 1 \u03b5)\n                            (instHSub.hSub (q.mean (Population.tracking T)) (p.mean (Population.tracking T))))))\n                  (Exists fun p =>\n                    Exists fun q =>\n                      And (Population.OnSides l c T n p q)\n                        (And (Population.Atomless (Population.spread c p))\n                          (And (Population.Atomless (Population.spread c q))\n                            (And (Eq (a.answers (Population.spread c p)) (a.answers (Population.spread c q)))\n                              (Real.instLT.lt (instHSub.hSub 1 \u03b5)\n                                (instHSub.hSub (Population.spread c q (Population.tracking T))\n                                  (Population.spread c p (Population.tracking T)))))))))",
+      "type_sha256": "b3fb847e6f6e8cc0c9f2e50236249711d18ee40dd124dac627f7969d54d558ef",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Population.Intervals",
+          "name": "Population.continuous_populations"
+        },
+        {
+          "in_notebook": false,
+          "module": "Population.Mixture",
+          "name": "Population.Survey.regular_ask"
+        },
+        {
+          "in_notebook": false,
+          "module": "Population.Mixture",
+          "name": "Population.Survey.unpack"
+        },
+        {
+          "in_notebook": false,
+          "module": "Population.Family",
+          "name": "Population.crossing_exists"
+        },
+        {
+          "in_notebook": false,
+          "module": "Population.Family",
+          "name": "Population.Crossing.left"
+        },
+        {
+          "in_notebook": false,
+          "module": "Population.Family",
+          "name": "Population.Crossing.right"
+        },
+        {
+          "in_notebook": false,
+          "module": "Population.Intervals",
+          "name": "Population.Survey.admissible_ask"
+        },
+        {
+          "in_notebook": false,
+          "module": "Population.Family",
+          "name": "Population.Crossing.ambiguity"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "a9562217d52e5b14bebae67c80b490b484f24802428f9e37719b3b80fa9231ee",
+      "end_line": 310,
+      "name": "Population.stopping_rule",
+      "prefix_sha256": "3652810fe8008d18df25b5a482903fbc815d45da33c9ec50b390a65df7f7670a",
+      "proposition_sha256": "15ec89e32fa15916d9a488c6309a584243c5f3cec4afd5abfc671070442416a6",
+      "start_line": 307,
+      "status": "checked",
+      "type": "\u2200 {l c T k : Real},\n  Population.Crossing l c T \u2192\n    Real.instLE.le 0 k \u2192\n      \u2200 {p : Population.Mix},\n        p.Supported (Population.sides l c T) \u2192\n          And (Population.Settles c T k p.mean) (Population.Settles c T k (Population.spread c p))",
+      "type_sha256": "8ab26b83b741aaefc0de1d9b0940d8b1e053ccf33b7d0e86ca467432aee25672",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Population.Stopping",
+          "name": "Population.stop_both"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "81beb5a73d810799008e9772bfb436f9a85fa6600c715b2aa225f12cd4c74a1b",
+      "end_line": 336,
+      "name": "Population.moment_threshold",
+      "prefix_sha256": "2f9f11a414ef31db63bd2178d187aaeab6936cee773a9680f8852c20f6361c5d",
+      "proposition_sha256": "6bd86006a14d6bf5d94a8cbb0268b447381ee9a5f95e2af8bdd1138d7f2ffcce",
+      "start_line": 327,
+      "status": "checked",
+      "type": "\u2200 {l c T k : Real},\n  Population.Crossing l c T \u2192\n    Real.instLE.le 0 k \u2192\n      \u2200 (n : Nat),\n        And\n          (\u2200 (p q : Population.Mix),\n            p.Supported (Set.Icc l T) \u2192\n              q.Supported (Set.Icc l T) \u2192\n                instLENat.le p.size (instHAdd.hAdd n 1) \u2192\n                  instLENat.le q.size (instHAdd.hAdd n 1) \u2192\n                    Population.Powers p q (Population.report (instHAdd.hAdd 1 k) T)\n                        (instHAdd.hAdd (instHMul.hMul 2 n) 1) \u2192\n                      \u2200 (f : Population.Probe), Eq (p.mean f) (q.mean f))\n          (\u2200 (\u03b5 : Real),\n            Real.instLT.lt 0 \u03b5 \u2192\n              Exists fun p =>\n                Exists fun q =>\n                  And (p.Supported (Population.sides l c T))\n                    (And (q.Supported (Population.sides l c T))\n                      (And (Eq p.size (instHAdd.hAdd n 1))\n                        (And (Eq q.size (instHAdd.hAdd n 1))\n                          (And (Population.Powers p q (Population.report (instHAdd.hAdd 1 k) T) (instHMul.hMul 2 n))\n                            (Real.instLT.lt (instHSub.hSub 1 \u03b5)\n                              (instHSub.hSub (q.mean (Population.tracking T)) (p.mean (Population.tracking T)))))))))",
+      "type_sha256": "d0895618218f94c8818f801f24924fec0190499d672dee2ffcd136bc038544f3",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Population.Missing",
+          "name": "Population.missing_moment"
+        },
+        {
+          "in_notebook": false,
+          "module": "Population.Powers",
+          "name": "Population.bounded_support"
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "check": "6d646f6a995bf5009caeeb6a4e138609f136d769b9c3720aa0eccb34bc7065f8",
+    "fingerprint": "caa27848ff1c23c822dc8482d785d263678ad5ce2ffa5185ad294f63536e6d2f"
+  },
+  "format": "glitnir.project-checks/v2",
+  "source_sha256": "4192850be0ceba4d814bb09950206ad4140a0c2350c93724b3f6b3490d5ed82a",
+  "withheld": null
+}
