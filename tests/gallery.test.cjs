@@ -537,3 +537,34 @@ test('stack the five palmitoyl-CoA displays without changing any symbol', () => 
   }
   assert.throws(() => stackSupply('unknown expression', 2));
 });
+
+test('the catalogue pairs every gallery route with its Lean file and project guide', () => {
+  const {RESEARCH} = require('../scripts/gallery/research.cjs');
+  const root = path.join(__dirname, '..');
+  const catalogue = readFileSync(path.join(root, 'README.md'), 'utf8').split('\n');
+  const projects = {
+    'examples/basics': ['examples/basics/Parity', 'examples/basics/Starter', 'examples/basics/InsertionSort'],
+    'examples/linear-systems': ['examples/basics/ScalarDecay', 'examples/circuits/LinearCircuitFibonacci', 'examples/circuits/LinearCircuitJordan'],
+  };
+  function checkRow(route, source, project) {
+    const rows = catalogue.filter(line => line.includes('(https://notebooks.gimlelabs.com/' + route + ')'));
+    assert.equal(rows.length, 1, route);
+    for (const file of [source, project + '/']) {
+      assert.ok(rows[0].includes('](' + file + ')'), file);
+      assert.ok(readFileSync(path.join(root, file.endsWith('/') ? file + 'README.md' : file)).length);
+    }
+  }
+  for (const [project, files] of Object.entries(projects)) {
+    for (const file of files) checkRow(file.slice('examples/'.length) + '.html', project + '/' + file + '.lean', project);
+  }
+  for (const [route, {folder}] of Object.entries(RESEARCH)) {
+    const project = folder || 'research/navier-stokes';
+    const source = (folder || project + '/PeriodicFlow') + '/' + path.basename(route, '.html') + '.lean';
+    checkRow(route, source, project);
+  }
+  for (const [name, stem] of [['eth', 'EthWalkthrough'], ['3sum-apsp', 'ThreeSumApspWalkthrough']]) {
+    const source = 'walkthroughs/' + name + '/' + stem;
+    assert.ok(catalogue.some(line => line.includes('(https://notebooks.gimlelabs.com/' + source + '.html)') &&
+      line.includes('](' + source + '.lean)') && line.includes('](https://notebooks.gimlelabs.com/' + path.dirname(source) + '/map.html)')));
+  }
+});

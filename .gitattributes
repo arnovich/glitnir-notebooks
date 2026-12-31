@@ -4,3 +4,7 @@ certificates/AIFSafety/CompleteSafety*.lean -linguist-generated
 certificates/AIFSafety/NotebookStatements.lean -linguist-generated
 certificates/AIFSafety/SafetyComposition.lean -linguist-generated
 certificates/AIFSafety/TrajectoryContract*.lean -linguist-generated
+
+# Portable research readers and walkthrough maps are generated exports.
+research/**/html/*.html linguist-generated=true
+walkthroughs/*/map.html linguist-generated=true

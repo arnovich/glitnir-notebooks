@@ -1,11 +1,29 @@
-# Periodic flow
+# Navier–Stokes on periodic flows
 
-Open this folder as its own Lean project. The five `PeriodicFlow/*Notebook.lean`
-files are the starting points. Each imports the supporting proofs it needs.
-`Checks.lean` collects regression examples and `Audit.lean` prints the axioms
-used by the main results. See the [notebook list and build commands](../../README.md#navierstokes).
+Each row links a notebook to the result to look for and the modules it imports.
+The five notebooks share one Lean project. The full library is in [PeriodicFlow](PeriodicFlow/).
 
-## Counting Fourier transfers
+| Notebook | Main result | Supporting modules |
+| --- | --- | --- |
+| [Large flows that stay smooth](PeriodicFlow/ThreeWavesNotebook.lean) | `waves_global` | [MultiMargin](PeriodicFlow/MultiMargin.lean), [AxisSynthesis](PeriodicFlow/AxisSynthesis.lean) |
+| [How many corrections does a proof need?](PeriodicFlow/OrderGapNotebook.lean) | `orders_exceed` | [OrderGain](PeriodicFlow/OrderGain.lean), [FullPhysical](PeriodicFlow/FullPhysical.lean), [ExactEstimator](PeriodicFlow/ExactEstimator.lean) |
+| [A necessary condition for blowup](PeriodicFlow/TransferRatioNotebook.lean) | `ratio_no_middle` | [TransferFraction](PeriodicFlow/TransferFraction.lean), [LogExist](PeriodicFlow/LogExist.lean) |
+| [A staircase through Fourier space](PeriodicFlow/OctaveStaircaseNotebook.lean) | `stair_hundred` | [TriadFixedStep](PeriodicFlow/TriadFixedStep.lean), [TriadStairWork](PeriodicFlow/TriadStairWork.lean), [TriadStairTime](PeriodicFlow/TriadStairTime.lean) |
+| [Counting Fourier transfers](PeriodicFlow/CrowdedTransfersNotebook.lean) | `transfers_after_deletion` | [CrowdBarrier](PeriodicFlow/CrowdBarrier.lean), [CrowdLedger](PeriodicFlow/CrowdLedger.lean) |
+
+[Checks.lean](Checks.lean) collects regression examples. [Audit.lean](Audit.lean)
+prints the axioms used by the main results. The [offline readers](html/) pair
+each notebook with the saved checks for its published revision.
+
+## Check the project
+
+Run these commands from this folder with Lean installed through Elan.
+
+```sh
+lake exe cache get
+lake --wfail build
+lake env lean -DwarningAsError=true Audit.lean
+```
 
 [The counting notebook](PeriodicFlow/CrowdedTransfersNotebook.lean) follows the
 proof from the work estimate through the continuation criterion and the
