@@ -96,6 +96,7 @@ class GalleryTests(unittest.TestCase):
         """The public route stays independent of the Lake project layout."""
         root = Path(__file__).resolve().parents[1]
         routes = {
+            "stellar-wind/StellarWindNotebook.lean": "orbital-mechanics/StellarWindNotebook.html",
             "research/PeriodicFlow/ThreeWavesNotebook.lean": "navier-stokes/ThreeWavesNotebook.html",
             "biochemical/SAIFResources.lean": "biochemical/SAIFResources.html",
             "palmitate/PalmitateNotebook.lean": "biochemical/PalmitateNotebook.html",
@@ -141,6 +142,14 @@ class GalleryTests(unittest.TestCase):
                 "one-bit/OneBitLimits/Decision.glitnir-observations.json",
                 "one-bit/OneBit/Decision.glitnir-inputs.json",
                 "one-bit/MissingBit/.Model.glitnir.json.lock",
+                "stellar-wind/html/StellarWindNotebook.html",
+                "stellar-wind/.lake/packages/mathlib/Mathlib.lean",
+                "stellar-wind/.StellarWindNotebook.glitnir.json.lock",
+                "stellar-wind/StellarWindNotebook.glitnir-observations.json",
+                "stellar-wind/StellarWindNotebook.glitnir-inputs.json",
+                "stellar-wind/HalfOrbit/Sign.glitnir-observations.json",
+                "stellar-wind/Wind/Model.glitnir-inputs.json",
+                "stellar-wind/Reversal/.Work.glitnir.json.lock",
                 "research/html/ThreeWavesNotebook.html",
                 "research/README.md",
                 "research/.lake/packages/mathlib/Mathlib.lean",

@@ -120,6 +120,7 @@ async function checkReader(page, entry) {
     'OneBitNotebook.html': 8,
     'PalmitateNotebook.html': 13,
     'ThreeWavesNotebook.html': 2,
+    'StellarWindNotebook.html': 8,
     'OctaveStaircaseNotebook.html': 4,
     'CrowdedTransfersNotebook.html': 2,
   };
@@ -252,6 +253,12 @@ async function main() {
           .evaluateAll(items => items.map(item => item.getBoundingClientRect()));
         assert.equal(feedback.left, systems.left);
         assert.ok(feedback.top > systems.bottom, 'Each subject needs its own row in the middle column');
+      }
+      if (width > 850 && await page.locator('#navier-stokes:nth-child(4) + #orbital-mechanics').count()) {
+        const [proofs, orbit] = await page.locator('#basics, #orbital-mechanics')
+          .evaluateAll(items => items.map(item => item.getBoundingClientRect()));
+        assert.equal(orbit.left, proofs.left);
+        assert.ok(orbit.top > proofs.bottom, 'Orbital mechanics should follow the short proofs');
       }
       const galleryImagesOK = await page.locator('img').evaluateAll(images => images.every(image => image.complete && image.naturalWidth > 0));
       assert.ok(galleryImagesOK, 'Gallery image failed to load');

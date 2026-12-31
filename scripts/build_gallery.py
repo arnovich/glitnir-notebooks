@@ -69,6 +69,22 @@ INPUTS = (
     "lean436/lakefile.toml",
     "lean436/lake-manifest.json",
     "lean436/lean-toolchain",
+    "stellar-wind/HalfOrbit",
+    "stellar-wind/LongWind",
+    "stellar-wind/OrbitLoss",
+    "stellar-wind/Wind",
+    "stellar-wind/Reversal",
+    "stellar-wind/HalfChecks.lean",
+    "stellar-wind/ReversalChecks.lean",
+    "stellar-wind/HalfOrbit.lean",
+    "stellar-wind/Reversal.lean",
+    "stellar-wind/StellarWindNotebook.lean",
+    "stellar-wind/StellarWindNotebook.glitnir.json",
+    "stellar-wind/Checks.lean",
+    "stellar-wind/Audit.lean",
+    "stellar-wind/lakefile.toml",
+    "stellar-wind/lake-manifest.json",
+    "stellar-wind/lean-toolchain",
     "research/PeriodicFlow",
     "research/PeriodicFlow.lean",
     "research/Checks.lean",
@@ -186,6 +202,8 @@ def notebook_hashes(root: Path) -> dict[str, str]:
                 name for name in subdirectories if here / name != root / FETCHED
             )
             if relative in {
+                "stellar-wind/HalfOrbit", "stellar-wind/LongWind", "stellar-wind/OrbitLoss",
+                "stellar-wind/Wind", "stellar-wind/Reversal",
                 "research/PeriodicFlow", "biochemical/SAIF", "missing-bit/MissingBit",
                 "palmitate/Bridge", "palmitate/Budget", "palmitate/Turnover",
                 "one-bit/MissingBit", "one-bit/OneBit", "one-bit/OneBitLimits",
@@ -358,7 +376,9 @@ def prepare_notebook(
 ) -> dict[str, Any]:
     """Read saved results and draw diagrams through Glitnir's static export."""
     project = notebook_project_root(root, path)
-    if project.name == "research":
+    if project.name == "stellar-wind":
+        page = Path("orbital-mechanics") / path.name
+    elif project.name == "research":
         page = Path("navier-stokes") / path.name
     elif project.name in {"biochemical", "missing-bit", "one-bit", "palmitate"}:
         page = Path("biochemical") / path.name
