@@ -121,6 +121,7 @@ async function checkReader(page, entry) {
     'PalmitateNotebook.html': 13,
     'SAIFBindingNotebook.html': 15,
     'ThreeWavesNotebook.html': 2,
+    'FullOrbitNotebook.html': 8,
     'StellarWindNotebook.html': 8,
     'OctaveStaircaseNotebook.html': 4,
     'CrowdedTransfersNotebook.html': 2,
@@ -142,11 +143,16 @@ async function checkReader(page, entry) {
   const project = RESEARCH[entry.html];
   for (const width of [1100, 860, 820, 390, 320]) {
     await page.setViewportSize({width, height: 760});
-    if (project?.equations) {
-      const model = page.locator('.math-display').first();
-      assert.equal(await model.locator('mtr').count(), project.equations, 'Show one model equation per row');
-      assert.ok(await model.evaluate(node => node.scrollWidth <= node.clientWidth + 1),
-        `All model equations must fit at ${width}px`);
+    if (project?.equations || project?.displayRows) {
+      const displays = page.locator('.math-display');
+      const counts = project.displayRows || [project.equations];
+      if (project.displayRows) assert.equal(await displays.count(), counts.length);
+      for (const [index, count] of counts.entries()) {
+        const model = displays.nth(index);
+        assert.equal(await model.locator('mtr').count(), count, 'Show one model equation per row');
+        assert.ok(await model.evaluate(node => node.scrollWidth <= node.clientWidth + 1),
+          `Model display ${index + 1} must fit at ${width}px`);
+      }
     }
     if (entry.html === 'biochemical/SAIFBindingNotebook.html') {
       const displays = page.locator('.math-display');

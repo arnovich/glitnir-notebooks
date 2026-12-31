@@ -33,6 +33,7 @@ const TITLES = {
   'navier-stokes/TransferRatioNotebook.html': 'A necessary condition for blowup',
   'navier-stokes/OctaveStaircaseNotebook.html': 'A staircase through Fourier space',
   'navier-stokes/CrowdedTransfersNotebook.html': 'How many outputs can one Fourier mode feed?',
+  'orbital-mechanics/FullOrbitNotebook.html': 'One orbit is the exact limit for two bursts',
   'orbital-mechanics/StellarWindNotebook.html': 'Can reversing two bursts let a planet escape?',
   'walkthroughs/3sum-apsp/ThreeSumApspWalkthrough.html': '3SUM and shortest paths',
   'walkthroughs/eth/EthWalkthrough.html': 'A proposed 3-SAT algorithm',
@@ -54,6 +55,7 @@ const DESCRIPTIONS = {
   'navier-stokes/TransferRatioNotebook.html': 'See why the transfer ratio for exact Galerkin solutions cannot tend to one half as the Fourier cutoff grows.',
   'navier-stokes/OctaveStaircaseNotebook.html': 'Double the frequency in 100 steps while every selected exchange reaches at least 99.99% of its bound.',
   'navier-stokes/CrowdedTransfersNotebook.html': 'Count the active outputs of each wave and see which transfers must survive deletion near a first singularity.',
+  'orbital-mechanics/FullOrbitNotebook.html': 'Two bursts always match the final orbit through one initial period. At every later deadline a three-burst wind can defeat every pair.',
   'orbital-mechanics/StellarWindNotebook.html': 'Two bursts eject 15% and 45% of a star’s initial mass. Their order decides whether its planet escapes.',
 };
 const WALKTHROUGHS = {
@@ -250,14 +252,18 @@ async function renderNotebook(manifest, entry) {
           display.innerHTML = window.katex.renderToString(rows, {displayMode: true, strict: 'error'});
         });
       }
-      const equations = RESEARCH[entry.html]?.equations;
-      if (equations) {
-        // Stack each model's equations for narrow screens without editing the saved Lean source.
-        const model = doc.querySelector('.math-display');
-        const tex = model.querySelector('annotation').textContent;
-        const rows = stackEquations(tex);
-        model.innerHTML = window.katex.renderToString(rows, {displayMode: true, strict: 'error'});
-        assert.equal(model.querySelectorAll('mtr').length, equations);
+      const {equations, displayRows} = RESEARCH[entry.html] || {};
+      if (equations || displayRows) {
+        // Most projects stack the first model. A full list checks every display.
+        const displays = doc.querySelectorAll('.math-display');
+        if (displayRows) assert.equal(displays.length, displayRows.length);
+        const counts = displayRows || [equations];
+        counts.forEach((count, index) => {
+          const model = displays[index];
+          const rows = stackEquations(model.querySelector('annotation').textContent);
+          model.innerHTML = window.katex.renderToString(rows, {displayMode: true, strict: 'error'});
+          assert.equal(model.querySelectorAll('mtr').length, count);
+        });
       }
       if (RESEARCH[entry.html]?.equilibriumPair) {
         const [, difference, equilibrium] = doc.querySelectorAll('.math-display');
