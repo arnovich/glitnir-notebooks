@@ -291,7 +291,7 @@ class PublicBoundaryTests(unittest.TestCase):
         # Refresh only after rebuilding, auditing and rechecking the complete project.
         self.assertEqual(
             hashlib.sha256(inputs.encode()).hexdigest(),
-            "0d17ec66c21fa24895212c09e8a01dbfe5234079a3ab943ef4c7d6abb59c0631",
+            "19d0dbf8bba0397770b9f2f16056990c6efbcc0e521d4e87f9139d984bcabdfa",
         )
 
     def test_next_mode_release_matches_the_saved_check(self) -> None:
