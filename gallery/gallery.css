@@ -56,10 +56,25 @@ h1 {
   font-size: clamp(42px, 5vw, 68px);
   letter-spacing: -.06em;
 }
-h1 span, .catalog .notebook-title::after, .walkthrough-map {
+h1 span, .hero a, .catalog .notebook-title::after, .walkthrough-map {
   color: #0066c9;
 }
+.hero p {
+  margin: 14px 0 4px;
+  color: #535d6a;
+  font-size: 19px;
+  text-wrap: balance;
+}
+.hero a {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 550;
+}
 .hero img {
+  grid-area: 1/2/4/3;
   width: 112px;
   margin-right: 32px;
   filter: grayscale(0.06) brightness(1.05);
@@ -107,7 +122,7 @@ h2 {
   font-size: 15px;
   min-height: 44px;
 }
-.walkthrough-map:hover {
+.hero a:hover, .walkthrough-map:hover {
   text-decoration: underline;
 }
 .note {
@@ -162,9 +177,14 @@ footer a:first-child {
     max-width: 620px;
   }
   .hero {
-    padding: 36px 0 40px;
+    padding: 36px 0 30px;
+  }
+  .hero p {
+    grid-column: 1/-1;
+    font-size: 17px;
   }
   .hero img {
+    grid-area: 1/2;
     margin: 0;
     width: clamp(32px, 10vw, 52px);
   }

@@ -84,7 +84,13 @@ test('gallery provides related-product navigation without losing notebook entry 
     assert.equal(doc.querySelector('footer a.setup').href, 'https://github.com/gimlelabs/glitnir/tree/main/examples/starter');
     assert.ok(doc.querySelector('a[href="circuits/LinearCircuitFibonacci.html"]'));
     assert.ok(doc.querySelector('a[href="circuits/LinearCircuitJordan.html"]'));
-    assert.equal(doc.querySelector('.hero a, .hero p'), null);
+    assert.equal(doc.querySelector('.hero button'), null);
+    assert.equal(doc.querySelector('.hero h1 + p')?.textContent, 'Example notebooks and selected research from Gimle.');
+    assert.equal(doc.querySelectorAll('.hero a').length, 1);
+    const source = doc.querySelector('.hero p + a');
+    assert.equal(source.href, 'https://github.com/owner/examples');
+    assert.match(source.textContent, /Notebook sources on GitHub/);
+    assert.ok(doc.querySelector(`footer a[href="https://github.com/owner/examples/tree/${'a'.repeat(40)}"]`));
     assert.ok(doc.querySelector('.hero img[src="assets/glitnir.webp"]'));
     assert.equal(doc.querySelector('.previews, .byline, nav[aria-label="Topics"]'), null);
     assert.ok(doc.querySelector('link[rel="icon"][href="assets/favicon.svg"]'));
