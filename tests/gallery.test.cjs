@@ -80,17 +80,16 @@ test('gallery provides related-product navigation without losing notebook entry 
     const doc = dom.window.document;
     assert.ok(doc.querySelector('nav[aria-label="Main navigation"] a[href="https://glitnir.gimlelabs.com/ide/"]'));
     assert.ok(doc.querySelector('a[href="https://gimlelabs.com/"]'));
-    assert.ok(doc.querySelector('a.start[href="basics/Parity.html"]'));
+    assert.equal(doc.querySelector('#basics a[href="basics/Parity.html"]').textContent, 'Why one flipped bit changes parity');
     assert.equal(doc.querySelector('footer a.setup').href, 'https://github.com/gimlelabs/glitnir/tree/main/examples/starter');
     assert.ok(doc.querySelector('a[href="circuits/LinearCircuitFibonacci.html"]'));
     assert.ok(doc.querySelector('a[href="circuits/LinearCircuitJordan.html"]'));
-    assert.equal(doc.querySelectorAll('.hero a').length, 1);
+    assert.equal(doc.querySelector('.hero a, .hero p'), null);
     assert.ok(doc.querySelector('.hero img[src="assets/glitnir.webp"]'));
     assert.equal(doc.querySelector('.previews, .byline, nav[aria-label="Topics"]'), null);
     assert.ok(doc.querySelector('link[rel="icon"][href="assets/favicon.svg"]'));
     assert.equal(doc.querySelectorAll('h1').length, 1);
     assert.equal(doc.querySelector('h1').textContent, 'Glitnir notebooks.');
-    assert.match(doc.querySelector('.hero p').textContent, /No installation needed/);
     assert.equal(doc.querySelectorAll('script').length, 2);
     assert.ok(doc.querySelector('script[src="assets/page-analytics.js"][defer]'));
   } finally { dom.window.close(); }
@@ -191,7 +190,7 @@ test('the gallery index has no walkthrough section when none was exported', () =
     const doc = dom.window.document;
     assert.equal(doc.getElementById('walkthroughs'), null);
     assert.equal(doc.querySelector('nav[aria-label="Topics"] a[href="#walkthroughs"]'), null);
-    assert.equal(doc.querySelector('.start, #circuits'), null);
+    assert.equal(doc.querySelector('#circuits'), null);
     assert.ok(!doc.documentElement.outerHTML.includes('{{'));
   } finally { dom.window.close(); }
 });
@@ -223,7 +222,7 @@ test('the fluid notebooks form a topic with research and exact source links', ()
   }
 });
 
-test('each published notebook appears once, with parity featured separately', () => {
+test('each published notebook appears once, with parity first under Short proofs', () => {
   const {readdirSync} = require('node:fs');
   const entries = ['public/examples', 'lean436/examples'].flatMap(folder =>
     readdirSync(path.join(__dirname, '..', folder), {withFileTypes: true})
@@ -237,7 +236,7 @@ test('each published notebook appears once, with parity featured separately', ()
     assert.equal(d.querySelectorAll('.notebook-title').length, entries.length);
     assert.equal(d.querySelectorAll('a[href="basics/Parity.html"]').length, 1);
     assert.deepEqual([...d.querySelectorAll('#basics .notebook-title')].map(a => a.getAttribute('href')),
-      ['basics/Starter.html', 'basics/InsertionSort.html', 'basics/ScalarDecay.html']);
+      ['basics/Parity.html', 'basics/Starter.html', 'basics/InsertionSort.html', 'basics/ScalarDecay.html']);
     for (const item of d.querySelectorAll('.topic li')) {
       assert.ok(item.querySelector('p')?.textContent.length > 30, item.textContent);
     }
