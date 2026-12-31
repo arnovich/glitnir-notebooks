@@ -94,6 +94,16 @@ INPUTS = (
     "missing-bit/lakefile.toml",
     "missing-bit/lake-manifest.json",
     "missing-bit/lean-toolchain",
+    "palmitate/Bridge",
+    "palmitate/Budget",
+    "palmitate/Turnover",
+    "palmitate/PalmitateNotebook.lean",
+    "palmitate/PalmitateNotebook.glitnir.json",
+    "palmitate/Checks.lean",
+    "palmitate/Audit.lean",
+    "palmitate/lakefile.toml",
+    "palmitate/lake-manifest.json",
+    "palmitate/lean-toolchain",
     "one-bit/MissingBit",
     "one-bit/MissingBit.lean",
     "one-bit/MissingBitNotebook.lean",
@@ -177,6 +187,7 @@ def notebook_hashes(root: Path) -> dict[str, str]:
             )
             if relative in {
                 "research/PeriodicFlow", "biochemical/SAIF", "missing-bit/MissingBit",
+                "palmitate/Bridge", "palmitate/Budget", "palmitate/Turnover",
                 "one-bit/MissingBit", "one-bit/OneBit", "one-bit/OneBitLimits",
                 "lean436/examples", "public/examples",
             }:
@@ -349,7 +360,7 @@ def prepare_notebook(
     project = notebook_project_root(root, path)
     if project.name == "research":
         page = Path("navier-stokes") / path.name
-    elif project.name in {"biochemical", "missing-bit", "one-bit"}:
+    elif project.name in {"biochemical", "missing-bit", "one-bit", "palmitate"}:
         page = Path("biochemical") / path.name
     else:
         page = path.resolve().relative_to(project / "examples")

@@ -1,0 +1,597 @@
+{
+  "claims": [
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "e0c111a8d087e551a116ddcdd459877c6bf2b0c81269bf666a81f6b16ed35736",
+      "end_line": 55,
+      "name": "Palmitate.Notebook.solutions",
+      "prefix_sha256": "2f2de5ad37edcc6b8a4e7b036ac55047b7413081df51e1903b4102d1cf84903d",
+      "proposition_sha256": "06cca4afe163ff49dff9290ccd932d18315a612155d5a1066faa42a4d0195a9c",
+      "start_line": 49,
+      "status": "checked",
+      "type": "\u2200 (B : Real \u2192 Real) (D T : Real),\n  Budget.InputPlan B T \u2192\n    Real.instLE.le 0 D \u2192\n      Exists fun pre =>\n        Exists fun z =>\n          Exists fun y =>\n            And (Bridge.Change 0 pre z)\n              (And (Budget.Run B D (pre 8000) T y)\n                (And\n                  (\u2200 (p v : Real \u2192 Bridge.X),\n                    Bridge.Change 0 p v \u2192 And (Set.EqOn pre p (Set.Icc 0 8000)) (Set.EqOn z v (Set.Icc 0 600)))\n                  (\u2200 (u : Real \u2192 Bridge.Reserve.Y), Budget.Run B D (pre 8000) T u \u2192 Set.EqOn y u (Set.Icc 0 T))))",
+      "type_sha256": "e706a526edf342454a19b07a9d3fe4cb29f1307df476a3cf9a8e0505dc519de2",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Budget.Inflow",
+          "name": "Budget.realized"
+        },
+        {
+          "in_notebook": false,
+          "module": "Bridge.Transient",
+          "name": "Bridge.Change.unique"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "a2111c760f4955fb06a9f585a9ebeaa41ef0b0e6beb970dcd7972113869b2dc0",
+      "end_line": 71,
+      "name": "Palmitate.Notebook.stock_balance",
+      "prefix_sha256": "8e4a65300c7eb49d834b239975b8526328086915d1b7adb1be69e1ba98885a98",
+      "proposition_sha256": "326324dc3be6da1d5cb4e7652e20cd71770645541b5194bc972f19f1ce8a0465",
+      "start_line": 66,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 (pre z : Real \u2192 Bridge.X),\n  Bridge.Change 0 pre z \u2192\n    \u2200 (t : Real),\n      Set.instMembership.mem (Set.Icc 0 600) t \u2192\n        HasDerivAtFilter (fun s => Bridge.stock (z s))\n          (instHSub.hSub (Bridge.gross (z t)) (instHMul.hMul Turnover.growth (Bridge.stock (z t))))\n          (Filter.instSProd.sprod (nhdsWithin t (Set.Icc 0 600)) (Filter.instPure.pure t))",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 (pre z : Real \u2192 Bridge.X),\n  Bridge.Change 0 pre z \u2192\n    \u2200 (t : Real),\n      Set.instMembership.mem (Set.Icc 0 600) t \u2192\n        HasDerivWithinAt (fun s => Bridge.stock (z s))\n          (instHSub.hSub (Bridge.gross (z t)) (instHMul.hMul Turnover.growth (Bridge.stock (z t)))) (Set.Icc 0 600) t",
+      "type_sha256": "9088a8a71a33ae498a5138aefa58c6800a36893e2c4e4e532d62f191eff20cf5",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Turnover.Model",
+          "name": "Turnover.Balance.dW"
+        },
+        {
+          "in_notebook": false,
+          "module": "Bridge.PeakClose",
+          "name": "Bridge.Change.balance"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "7bd4c6c00eb243c4dff2e3dc0ed20484633f0833f0855de2355867ab699383e2",
+      "end_line": 87,
+      "name": "Palmitate.Notebook.fixed_output",
+      "prefix_sha256": "9246504661caa9e5550467b70cdc7e3ec2ad44b6b2ba31f169536bd5d2f29cf1",
+      "proposition_sha256": "43d39aefec5d0301c352cc88268585824e143057258d76ecff9820cfec821845",
+      "start_line": 82,
+      "status": "checked",
+      "type": "\u2200 (pre z : Real \u2192 Bridge.X),\n  Bridge.Change 0 pre z \u2192\n    And (Real.instLE.le 796.69 (Bridge.produced z 600))\n      (Real.instLT.lt 1560 (intervalIntegral (fun s => Bridge.net16 5 (z s)) 0 600 Real.measureSpace.volume))",
+      "type_sha256": "821c45019910503386541ce6d304947d57b5cf2c134a72ecd5ab252e11ed6bf4",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Bridge.Transient",
+          "name": "Bridge.Change.event"
+        },
+        {
+          "in_notebook": false,
+          "module": "Bridge.Through",
+          "name": "Bridge.post_net16"
+        },
+        {
+          "in_notebook": false,
+          "module": "Bridge.Transient",
+          "name": "Bridge.Change.after"
+        },
+        {
+          "in_notebook": false,
+          "module": "Bridge.Transient",
+          "name": "Bridge.Change.production"
+        },
+        {
+          "in_notebook": false,
+          "module": "Bridge.Transient",
+          "name": "Bridge.Change.before"
+        },
+        {
+          "in_notebook": false,
+          "module": "Bridge.Transient",
+          "name": "Bridge.Change.initial"
+        },
+        {
+          "in_notebook": false,
+          "module": "Bridge.Transient",
+          "name": "Bridge.Change.event_bound"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "05ade58fe766610a60cea6c7b466f9a6809f6a75c3a275a8945addde20b80aaf",
+      "end_line": 107,
+      "name": "Palmitate.Notebook.finite_gap",
+      "prefix_sha256": "4627cd298219ee2699335a2ba10ad21fe1a189d1940e39b9b1e6e005b2e26770",
+      "proposition_sha256": "303756dcf2a899aa34740de4eb0b4b31d4b978d1e78af7fa55919490b52e64be",
+      "start_line": 98,
+      "status": "checked",
+      "type": "\u2200 (pre z x : Real \u2192 Bridge.X) (d : Real \u2192 Real) (T : Real),\n  Bridge.Change 0 pre z \u2192\n    Bridge.Reserve 0 T d x \u2192\n      Real.instLE.le 0 T \u2192\n        Eq (d 0) 5 \u2192\n          Eq (x 0) (pre 8000) \u2192\n            And (Real.instLE.le (Bridge.produced x T) 764.500005)\n              (And (Real.instLT.lt (instHAdd.hAdd (Bridge.produced x T) 400) (Bridge.produced z 600))\n                (Real.instLT.lt (Bridge.produced x T) (instHMul.hMul 0.6551 (Bridge.produced z 600))))",
+      "type_sha256": "cc2e07a82ffc8fd8e6b2fc068f4332ff56430dcb6d5262d8dbdce2bc5b575cad",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Bridge.Transient",
+          "name": "Bridge.Change.event"
+        },
+        {
+          "in_notebook": false,
+          "module": "Bridge.Transient",
+          "name": "Bridge.Change.after"
+        },
+        {
+          "in_notebook": false,
+          "module": "Bridge.Transient",
+          "name": "Bridge.Change.production"
+        },
+        {
+          "in_notebook": false,
+          "module": "Budget.SupplyReader",
+          "name": "SupplyReader.share"
+        },
+        {
+          "in_notebook": false,
+          "module": "Bridge.Finite",
+          "name": "Bridge.Reserve.finite_ceiling"
+        },
+        {
+          "in_notebook": false,
+          "module": "Bridge.FiniteContrast",
+          "name": "Bridge.Reserve.contrast"
+        },
+        {
+          "in_notebook": false,
+          "module": "Bridge.Transient",
+          "name": "Bridge.Change.before"
+        },
+        {
+          "in_notebook": false,
+          "module": "Bridge.Transient",
+          "name": "Bridge.Change.initial"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "5395750afd6ba949de09daac8e48595ffed76ddc9eb19b49d8b6deab504a22f1",
+      "end_line": 120,
+      "name": "Palmitate.Notebook.no_additions",
+      "prefix_sha256": "3e6a1e80374dce07376637b7014d7630e1ddcb2a63ae11e609947d30944b59b6",
+      "proposition_sha256": "f56a2006f1bea505712e91cc7e96246e0940fc97df1cadf7b7fcd64d71280cea",
+      "start_line": 109,
+      "status": "checked",
+      "type": "\u2200 (pre z : Real \u2192 Bridge.X),\n  Bridge.Change 0 pre z \u2192\n    \u2200 (T : Real),\n      Real.instLE.le 0 T \u2192\n        Exists fun y =>\n          Exists fun d =>\n            Exists fun x =>\n              And (Budget.Run (fun x => 0) 5 (pre 8000) T y)\n                (And (Bridge.Reserve 0 T d x)\n                  (And (Eq (d 0) 5)\n                    (And (Eq (x 0) (pre 8000))\n                      (And (Set.EqOn (Budget.free (fun x => 0) y) d (Set.Icc 0 T))\n                        (Set.EqOn (Budget.pools y) x (Set.Icc 0 T))))))",
+      "type_sha256": "59c4a6edae0c1bc4c1e15414eb0064cab03066a9112650460136dbdd3ef55929",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Budget.Unique",
+          "name": "Budget.InputPlan.exists_run"
+        },
+        {
+          "in_notebook": false,
+          "module": "Bridge.Cost",
+          "name": "Bridge.reserve_exists"
+        },
+        {
+          "in_notebook": false,
+          "module": "Budget.Reduction",
+          "name": "Budget.Run.matches_reserve"
+        },
+        {
+          "in_notebook": false,
+          "module": "Bridge.Transient",
+          "name": "Bridge.Change.before"
+        },
+        {
+          "in_notebook": false,
+          "module": "Budget.Plans",
+          "name": "Budget.zero_plan"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "d3aa9c5def8a3017c0d4558a7cca126663cb0770398a80bf364281703eda238b",
+      "end_line": 135,
+      "name": "Palmitate.Notebook.net_binding",
+      "prefix_sha256": "0d13442c8b6aaae3be735518861e25fb23426c6d97a1df773a2e76377b02d64a",
+      "proposition_sha256": "90e6224e3d7bb7a3ebdbd5a68baef1ac61ea42c5b3b56e101127c740e6076b42",
+      "start_line": 130,
+      "status": "checked",
+      "type": "\u2200 (B : Real \u2192 Real) (D T t : Real) (x : Bridge.X) (y : Real \u2192 Bridge.Reserve.Y),\n  Budget.Run B D x T y \u2192\n    Set.instMembership.mem (Set.Icc 0 T) t \u2192\n      Eq (intervalIntegral (fun s => Bridge.net16 (Budget.free B y s) (Budget.pools y s)) 0 t Real.measureSpace.volume)\n        (instHSub.hSub (instHAdd.hAdd D (B t)) (Budget.free B y t))",
+      "type_sha256": "e8c21ad9d2e809e9107fac60f161dae2c4212d368339975b8c579f0549c5d6ac",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Budget.Accounting",
+          "name": "Budget.Run.net_integral"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "5f25ea4175892298d2bf2f39ed2dfbd68f19e39748475dfb38a6fcc3f39540ea",
+      "end_line": 165,
+      "name": "Palmitate.Notebook.shared_precursors",
+      "prefix_sha256": "d02a75a89dba2670f71fd627469774de5019ed0258acc4e7b5724dcaca1a1ead",
+      "proposition_sha256": "a152412b1dd91e167eb59642030ab540eee46a8082a82b34fed5d93703a6f206",
+      "start_line": 156,
+      "status": "checked",
+      "type": "\u2200 (pre z : Real \u2192 Bridge.X),\n  Bridge.Change 0 pre z \u2192\n    And (Real.instLE.le (Budget.waiting (pre 8000)) 1474)\n      (Real.instLE.le (instHAdd.hAdd 877.04 (Budget.waiting (pre 8000))) (instHMul.hMul 2 (Bridge.produced z 600)))",
+      "type_sha256": "88ca2bc0ddad0cd267c6836e82b2155c3a68868fe371d40fa07f355dc8da8477",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Budget.Credit",
+          "name": "Credit.reference"
+        },
+        {
+          "in_notebook": false,
+          "module": "Bridge.Finite",
+          "name": "Bridge.Phase.precursor_bound"
+        },
+        {
+          "in_notebook": false,
+          "module": "Bridge.Backlog",
+          "name": "Bridge.Phase.feasible"
+        },
+        {
+          "in_notebook": false,
+          "module": "Turnover.Model",
+          "name": "Turnover.State.L_nonneg"
+        },
+        {
+          "in_notebook": false,
+          "module": "Bridge.Transient",
+          "name": "Bridge.Change.before"
+        },
+        {
+          "in_notebook": false,
+          "module": "Bridge.Transient",
+          "name": "Bridge.Change.initial"
+        },
+        {
+          "in_notebook": false,
+          "module": "Bridge.Backlog",
+          "name": "Bridge.Feasible.physical"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "9349d84dbdbd68af13238a007acc393de9748c81ef3b4e0221f052a21bc34595",
+      "end_line": 189,
+      "name": "Palmitate.Notebook.required_use",
+      "prefix_sha256": "a125529612f2ded205b616f1bb746ff8a1e4bf4fdfecb162bc3bb5363db0d449",
+      "proposition_sha256": "d31523ce9b57bd2d1cfa257d28818778fd650c33382d55ee39960d0aebe20de7",
+      "start_line": 178,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 (pre z : Real \u2192 Bridge.X) (B : Real \u2192 Real) (D T \u03b7 : Real) (y : Real \u2192 Bridge.Reserve.Y),\n  Bridge.Change 0 pre z \u2192\n    Budget.Run B D (pre 8000) T y \u2192\n      Real.instLE.le 0 \u03b7 \u2192\n        Real.instLE.le \u03b7 1 \u2192\n          Real.instLE.le (instHMul.hMul \u03b7 (Bridge.produced z 600)) (Bridge.produced (Budget.pools y) T) \u2192\n            Real.instLE.1 (Real.instMax.max 0 (instHSub.hSub (instHMul.hMul 2351.04 \u03b7) 1524.00001))\n              (instHSub.hSub (instHAdd.hAdd D (B T)) (Budget.free B y T))",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 (pre z : Real \u2192 Bridge.X) (B : Real \u2192 Real) (D T \u03b7 : Real) (y : Real \u2192 Bridge.Reserve.Y),\n  Bridge.Change 0 pre z \u2192\n    Budget.Run B D (pre 8000) T y \u2192\n      Real.instLE.le 0 \u03b7 \u2192\n        Real.instLE.le \u03b7 1 \u2192\n          Real.instLE.le (instHMul.hMul \u03b7 (Bridge.produced z 600)) (Bridge.produced (Budget.pools y) T) \u2192\n            Real.instLE.le (Real.instMax.max 0 (instHSub.hSub (instHMul.hMul 2351.04 \u03b7) 1524.00001))\n              (instHSub.hSub (instHAdd.hAdd D (B T)) (Budget.free B y T))",
+      "type_sha256": "24c5890eda177adc166a163fad49aae3da78b7eeca4293b58f6611f420797eed",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Budget.Ledger",
+          "name": "Budget.Run.net_nonneg"
+        },
+        {
+          "in_notebook": true,
+          "module": "PalmitateNotebook",
+          "name": "Palmitate.Notebook.shared_precursors"
+        },
+        {
+          "in_notebook": false,
+          "module": "Budget.Ledger",
+          "name": "Budget.Run.cost"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "0886b50c8543e0760488c8f44ca6af2abb55ba0f977a990fd18ffc199f68ab50",
+      "end_line": 204,
+      "name": "Palmitate.Notebook.ninety_percent",
+      "prefix_sha256": "bcd3197001fcc5d789a18838eeb71d1b6b6960d907a8a123d4a83179d8ba92ac",
+      "proposition_sha256": "953970d81201149255771327a60e2fe93d2966b8f1fdb5624697219c68e31df5",
+      "start_line": 197,
+      "status": "checked",
+      "type": "\u2200 (pre z : Real \u2192 Bridge.X) (B : Real \u2192 Real) (T : Real) (y : Real \u2192 Bridge.Reserve.Y),\n  Bridge.Change 0 pre z \u2192\n    Budget.Run B 5 (pre 8000) T y \u2192\n      Real.instLE.le (instHMul.hMul 0.9 (Bridge.produced z 600)) (Bridge.produced (Budget.pools y) T) \u2192\n        And (Real.instLE.le 591.93599 (instHSub.hSub (instHAdd.hAdd 5 (B T)) (Budget.free B y T)))\n          (Real.instLE.le (instHAdd.hAdd 586.93599 (Budget.free B y T)) (B T))",
+      "type_sha256": "da4a4955b615518d211ded7a9e695625907410736272401c6998ddd81679da89",
+      "uses": [
+        {
+          "in_notebook": true,
+          "module": "PalmitateNotebook",
+          "name": "Palmitate.Notebook.required_use"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "1c7b95dc310f7f68325d195835a785fbd158601df010df4adb97d779e6c60823",
+      "end_line": 213,
+      "name": "Palmitate.Notebook.parity",
+      "prefix_sha256": "7c51811386d8fb153379a5886272a87643cfb7d6cbdc9eb6f498ec0c6e336d43",
+      "proposition_sha256": "17e623827c5e302415a1223dc2ad48d6e651ee9e1da7282bb997eaa0ef2856ab",
+      "start_line": 206,
+      "status": "checked",
+      "type": "\u2200 (pre z : Real \u2192 Bridge.X) (B : Real \u2192 Real) (T : Real) (y : Real \u2192 Bridge.Reserve.Y),\n  Bridge.Change 0 pre z \u2192\n    Budget.Run B 5 (pre 8000) T y \u2192\n      Real.instLE.le (Bridge.produced z 600) (Bridge.produced (Budget.pools y) T) \u2192\n        And (Real.instLE.le 827.03999 (instHSub.hSub (instHAdd.hAdd 5 (B T)) (Budget.free B y T)))\n          (Real.instLE.le (instHAdd.hAdd 822.03999 (Budget.free B y T)) (B T))",
+      "type_sha256": "f050d0fa6cab80eec18b4e77045b2721689da2bead4c07e1d247109e8d5d6aee",
+      "uses": [
+        {
+          "in_notebook": true,
+          "module": "PalmitateNotebook",
+          "name": "Palmitate.Notebook.required_use"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "ae715bc210dfcb0b00b00bf0c1d3785cf73f1acfc6804f58b6f28c56493174ab",
+      "end_line": 248,
+      "name": "Palmitate.Notebook.by_second_575",
+      "prefix_sha256": "313e1ac8639ddd2a66887cf0ffe1c67c0ab7e0dfa52f3727941e60f23591d1be",
+      "proposition_sha256": "d7e70fb35f75a6291ceaf6d2b30f606af44982ccab7ca501cb86d2cc6dd86e9b",
+      "start_line": 242,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 (pre z : Real \u2192 Bridge.X) (B : Real \u2192 Real) (y : Real \u2192 Bridge.Reserve.Y),\n  Bridge.Change 0 pre z \u2192\n    Budget.Run B 5 (pre 8000) 600 y \u2192\n      Real.instLE.le (instHMul.hMul 0.9 (Bridge.produced z 600)) (Bridge.produced (Budget.pools y) 600) \u2192\n        Real.instLE.1 (instHAdd.hAdd 71.93599 (Budget.free B y 575)) (B 575)",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 (pre z : Real \u2192 Bridge.X) (B : Real \u2192 Real) (y : Real \u2192 Bridge.Reserve.Y),\n  Bridge.Change 0 pre z \u2192\n    Budget.Run B 5 (pre 8000) 600 y \u2192\n      Real.instLE.le (instHMul.hMul 0.9 (Bridge.produced z 600)) (Bridge.produced (Budget.pools y) 600) \u2192\n        Real.instLE.le (instHAdd.hAdd 71.93599 (Budget.free B y 575)) (B 575)",
+      "type_sha256": "abd3a351734c3004f3834b28969bd9fa7e15e0d994120672578c0c629bebfea4",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Budget.Capacity",
+          "name": "Budget.Run.by_time"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "be73295c43e20d244ec782eabb60e8b1d572cf65fe8d39caee0e5ca3a777951e",
+      "end_line": 256,
+      "name": "Palmitate.Notebook.quiet_prefix",
+      "prefix_sha256": "f181c177c23067159ab71d2f56c6bc9a70ecc7ee6db7812b3a2b0adee9997424",
+      "proposition_sha256": "e445dc16938845e17ac4422455902106fdb44723b5de782332b2731b9bca1111",
+      "start_line": 250,
+      "statement_expansion": {
+        "kind": "definition",
+        "text": "\u2200 (pre z : Real \u2192 Bridge.X) (B : Real \u2192 Real) (y : Real \u2192 Bridge.Reserve.Y),\n  Bridge.Change 0 pre z \u2192\n    Budget.Run B 5 (pre 8000) 600 y \u2192\n      Eq (B 575) 0 \u2192 Real.instLT.1 (Bridge.produced (Budget.pools y) 600) (instHMul.hMul 0.9 (Bridge.produced z 600))",
+        "truncated": false
+      },
+      "status": "checked",
+      "type": "\u2200 (pre z : Real \u2192 Bridge.X) (B : Real \u2192 Real) (y : Real \u2192 Bridge.Reserve.Y),\n  Bridge.Change 0 pre z \u2192\n    Budget.Run B 5 (pre 8000) 600 y \u2192\n      Eq (B 575) 0 \u2192 Real.instLT.lt (Bridge.produced (Budget.pools y) 600) (instHMul.hMul 0.9 (Bridge.produced z 600))",
+      "type_sha256": "b7613cd6b462f2999e39c38350a270114434bc321ab689ecdd9fcdf28d1b262d",
+      "uses": [
+        {
+          "in_notebook": true,
+          "module": "PalmitateNotebook",
+          "name": "Palmitate.Notebook.by_second_575"
+        },
+        {
+          "in_notebook": false,
+          "module": "Budget.Inlet",
+          "name": "Budget.Run.free_nonneg"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "d74f71bee9c230175de6559859dc49d7ad124907ebb94000e426deb7db4e505b",
+      "end_line": 277,
+      "name": "Palmitate.Notebook.terminal_only",
+      "prefix_sha256": "5c6b3ea7a09cec74d99baa3a6ca00c17dd3aaed488dec886017eb0ec4a068d9b",
+      "proposition_sha256": "e16fb1cf985298bcc369686911abcff530212623e8637240a8b6e302218d4bb1",
+      "start_line": 264,
+      "status": "checked",
+      "type": "\u2200 (pre z : Real \u2192 Bridge.X),\n  Bridge.Change 0 pre z \u2192\n    \u2200 (q : Real),\n      Real.instLE.le 0 q \u2192\n        Exists fun y =>\n          And (Budget.Run (Budget.stepAt 600 q) 5 (pre 8000) 600 y)\n            (Real.instLT.lt (Bridge.produced (Budget.pools y) 600) (instHMul.hMul 0.6551 (Bridge.produced z 600)))",
+      "type_sha256": "9a925f6ee211120d268ee7f84956e9ddfbe592216634347fc3dd15b08211695c",
+      "uses": [
+        {
+          "in_notebook": true,
+          "module": "PalmitateNotebook",
+          "name": "Palmitate.Notebook.finite_gap"
+        },
+        {
+          "in_notebook": false,
+          "module": "Budget.Timing",
+          "name": "Budget.Run.terminal_addition"
+        },
+        {
+          "in_notebook": true,
+          "module": "PalmitateNotebook",
+          "name": "Palmitate.Notebook.no_additions"
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "check": "add5fc86c60a1a696f44499e1b928e9e993a78fd478e71c3e63ff42c861ff390",
+    "fingerprint": "8de500aa516b51c6a530d916d42dd7b933742968b81da5b32ae8a05b92ca276c"
+  },
+  "format": "glitnir.project-checks/v2",
+  "source_sha256": "a6213fec0174a3113c1c40ca6f82a716b9a7d40f7ca97c077793737fa17f967c",
+  "withheld": null
+}

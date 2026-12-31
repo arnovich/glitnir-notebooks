@@ -118,6 +118,7 @@ async function checkReader(page, entry) {
   const count = {
     'MissingBitNotebook.html': 4,
     'OneBitNotebook.html': 8,
+    'PalmitateNotebook.html': 13,
     'ThreeWavesNotebook.html': 2,
     'OctaveStaircaseNotebook.html': 4,
     'CrowdedTransfersNotebook.html': 2,
@@ -144,6 +145,13 @@ async function checkReader(page, entry) {
       assert.equal(await model.locator('mtr').count(), project.equations, 'Show one model equation per row');
       assert.ok(await model.evaluate(node => node.scrollWidth <= node.clientWidth + 1),
         `All model equations must fit at ${width}px`);
+    }
+    if (project?.supplyBounds) {
+      const displays = page.locator('.math-display');
+      assert.equal(await displays.count(), 5);
+      assert.equal(await page.locator('main a[href^="https://doi.org/"]').count(), 2);
+      assert.ok(await displays.evaluateAll(nodes => nodes.every(node =>
+        node.scrollWidth <= node.clientWidth + 1)), 'Clipped donor inequality at ' + width + 'px');
     }
     if (project?.pairedBounds) {
       const displays = page.locator('.math-display');

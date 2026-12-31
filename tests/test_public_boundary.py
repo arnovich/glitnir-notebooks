@@ -174,6 +174,19 @@ class PublicBoundaryTests(unittest.TestCase):
         }
         self.assertEqual(names, {"OneBit.Notebook." + n for n in expected})
 
+    def test_palmitate_project_is_self_contained(self) -> None:
+        """Only the annotated comparison is shown, with every library included."""
+        project = ROOT / "palmitate"
+        source = project / "PalmitateNotebook.lean"
+        self.assertEqual([p for p in inventory(ROOT) if p.is_relative_to(project)], [source])
+        names = self._checked_project(source, "Bridge", "Budget", "Turnover")
+        expected = {
+            "solutions", "stock_balance", "fixed_output", "finite_gap", "no_additions",
+            "net_binding", "shared_precursors", "required_use", "ninety_percent", "parity",
+            "by_second_575", "quiet_prefix", "terminal_only",
+        }
+        self.assertEqual(names, {"Palmitate.Notebook." + n for n in expected})
+
     def test_missing_bit_release_matches_the_saved_check(self) -> None:
         """Bind every Lean helper and Lake pin to the reviewed saved results."""
         inputs = "".join(
@@ -198,6 +211,19 @@ class PublicBoundaryTests(unittest.TestCase):
         self.assertEqual(
             hashlib.sha256(inputs.encode()).hexdigest(),
             "055b8a8cfbbbc828b582311daff19bdb35c8b3d821f7f2ff4cd5d239466f5ca1",
+        )
+
+    def test_palmitate_release_matches_the_saved_check(self) -> None:
+        """Bind all three proof libraries, top-level sources and pins to the thirteen checks."""
+        inputs = "".join(
+            f"{path} {digest}\n" for path, digest in sorted(notebook_hashes(ROOT).items())
+            if path.startswith("palmitate/")
+        )
+        self.assertEqual(len(inputs.splitlines()), 93)
+        # Refresh only after rebuilding, auditing and rechecking the complete project.
+        self.assertEqual(
+            hashlib.sha256(inputs.encode()).hexdigest(),
+            "41f3a5d7b1f23f3dd26aa7b9aa83422e79c59b1074f8273f87ac984f156ca062",
         )
 
     def test_research_notebooks_share_one_library(self) -> None:

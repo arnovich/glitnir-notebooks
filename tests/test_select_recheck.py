@@ -101,6 +101,13 @@ class SelectTests(unittest.TestCase):
             self.select(".github/workflows/gallery.yml", "scripts/build_gallery.py"), []
         )
 
+    def test_public_imports_under_module(self) -> None:
+        """A Lean module can export imported declarations to the next file."""
+        self.assertEqual(
+            imported_modules("module\n\npublic import Budget.Inflow\nimport Bridge.Fixed\n"),
+            {"Budget.Inflow", "Bridge.Fixed"},
+        )
+
     def test_import_parsing(self) -> None:
         """Imports are read from the header, with comments and several per line."""
         self.assertEqual(

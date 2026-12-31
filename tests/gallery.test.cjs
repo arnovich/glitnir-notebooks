@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const {test} = require('node:test');
 const {JSDOM} = require('jsdom');
 const {copyGalleryAssets, addNotebookNavigation, validateExport, galleryIndex, linkMarkdown, rendererScripts, rewriteReferences, WALKTHROUGHS} = require('../scripts/gallery/render.cjs');
-const {mkdtempSync, writeFileSync} = require('node:fs');
+const {mkdtempSync, readFileSync, writeFileSync} = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 
@@ -463,6 +463,7 @@ test('all biochemical notebooks retain their own source projects and downloads',
     ['biochemical', 'SAIFResources', 'saif-resources', 'SAIFResources.zip', 5],
     ['missing-bit', 'MissingBitNotebook', 'missing-bit', 'MissingBit.zip', 4],
     ['one-bit', 'OneBitNotebook', 'one-bit', 'OneBit.zip', 4],
+    ['palmitate', 'PalmitateNotebook', 'palmitate', 'Palmitate.zip', undefined],
   ];
   const entries = projects.map(([folder, stem]) => ({
     html: 'biochemical/' + stem + '.html',
@@ -477,6 +478,7 @@ test('all biochemical notebooks retain their own source projects and downloads',
     assert.deepEqual(links.map(a => a.getAttribute('href')).sort(), entries.map(e => e.html).sort());
     assert.match(links.find(a => a.getAttribute('href') === entries[1].html).textContent, /missing bit/);
     assert.match(links.find(a => a.getAttribute('href') === entries[2].html).textContent, /one noisy reading/);
+    assert.match(links.find(a => a.getAttribute('href') === entries[3].html).textContent, /palmitoyl-CoA/);
   } finally { index.window.close(); }
   for (const [i, [folder, , slug, archive, equations]] of projects.entries()) {
     const entry = entries[i];
@@ -513,4 +515,18 @@ M'&=aE-(b+g)M-\frac{\ell M}{1+kM}.`;
 E'&=v-(d_E+g)E,\\ M'&=aE-(b+g)M-\frac{\ell M}{1+kM}.`;
   assert.equal(stackEquations(model), stacked);
   assert.equal(stackEquations(model.replace('&\n', '& ')), stacked);
+});
+
+test('stack the five palmitoyl-CoA displays without changing any symbol', () => {
+  const {stackSupply} = require('../scripts/gallery/research.cjs');
+  const source = readFileSync(path.join(__dirname, '../palmitate/PalmitateNotebook.lean'), 'utf8');
+  const displays = source.split('$$').filter((_, i) => i % 2);
+  assert.equal(displays.length, 5);
+  for (const [i, tex] of displays.entries()) {
+    const rows = stackSupply(tex, i);
+    const plain = rows.replace(/\\(?:begin|end)\{gathered\}|\\\\|\{\}|\s/g, '');
+    assert.equal(plain, tex.replace(/\\qquad|\s/g, ''));
+    assert.equal(rows.split('\\\\').length, [2, 3, 3, 3, 3][i]);
+  }
+  assert.throws(() => stackSupply('unknown expression', 2));
 });

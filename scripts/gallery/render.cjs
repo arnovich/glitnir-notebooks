@@ -15,7 +15,7 @@ const {addDerivation} = require('./derivation.cjs');
 const RECORDED = 'Saved results, shown as recorded';
 const escape = value => String(value).replace(/[&<>"']/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
 const TOPICS = {basics: 'Short proofs', circuits: 'Linear systems', biochemical: 'Biochemical systems', 'navier-stokes': 'Navier–Stokes'};
-const {RESEARCH, showBindings, stackBounds, stackEquations} = require('./research.cjs');
+const {RESEARCH, showBindings, stackBounds, stackEquations, stackSupply} = require('./research.cjs');
 const FEATURED = 'basics/Parity.html';
 const TITLES = {
   'basics/Starter.html': 'Reusing a fact',
@@ -23,6 +23,7 @@ const TITLES = {
   'basics/ScalarDecay.html': 'Staying within bounds',
   'circuits/LinearCircuitFibonacci.html': 'Two ways to get Fibonacci',
   'circuits/LinearCircuitJordan.html': 'Comparing Jordan chains',
+  'biochemical/PalmitateNotebook.html': 'How much supply does a fixed palmitoyl-CoA concentration hide?',
   'biochemical/MissingBitNotebook.html': 'Can one missing bit defeat every production schedule?',
   'biochemical/OneBitNotebook.html': 'How late can one noisy reading still help?',
   'biochemical/SAIFResources.html': 'Can a feedback loop stay within budget?',
@@ -40,6 +41,7 @@ const DESCRIPTIONS = {
   'basics/ScalarDecay.html': 'Follow a decaying quantity and spot the claim left unproved.',
   'circuits/LinearCircuitFibonacci.html': 'Why do two different systems produce the same sequence forever?',
   'circuits/LinearCircuitJordan.html': 'See how two damped systems can give identical observations.',
+  'biochemical/PalmitateNotebook.html': 'Compare a finite reserve with a fixed concentration. How much donor must arrive, and how soon, to make 90% as much phospholipid?',
   'biochemical/MissingBitNotebook.html': 'Compare two possible demands on a metabolite. Why does one fixed schedule fail where feedback succeeds?',
   'biochemical/OneBitNotebook.html': 'Choose an enzyme production schedule with one yes-or-no answer. How much measurement error can it tolerate?',
   'biochemical/SAIFResources.html': 'Bound both inputs over 100 time units, no matter when new binding sites become available.',
@@ -65,7 +67,7 @@ function rewriteReferences(content, notebooks) {
 }
 
 // Glitnir's renderer shows a Markdown link to another site as its source text.
-// On walkthrough pages, turn such text outside code and mathematics into links.
+// On pages with external references, turn such text outside code and mathematics into links.
 const MARKDOWN_LINK = /\[([^\]\n]+)\]\((https:\/\/[^)\s]+)\)/g;
 function linkMarkdown(doc, root) {
   const walker = doc.createTreeWalker(root, doc.defaultView.NodeFilter.SHOW_TEXT);
@@ -233,7 +235,16 @@ async function renderNotebook(manifest, entry) {
         const target = new URL(link.href).pathname.slice(1);
         link.href = path.posix.relative(path.posix.dirname(entry.html), target);
       }
-      if (entry.walkthrough) linkMarkdown(doc, doc.querySelector('main'));
+      if (entry.walkthrough || RESEARCH[entry.html]?.supplyBounds) linkMarkdown(doc, doc.querySelector('main'));
+      if (RESEARCH[entry.html]?.supplyBounds) {
+        const displays = doc.querySelectorAll('.math-display');
+        assert.equal(displays.length, 5);
+        displays.forEach((display, index) => {
+          const rows = stackSupply(display.querySelector('annotation').textContent, index);
+          display.style.fontSize = 'clamp(16px, 5vw, 21px)';
+          display.innerHTML = window.katex.renderToString(rows, {displayMode: true, strict: 'error'});
+        });
+      }
       const equations = RESEARCH[entry.html]?.equations;
       if (equations) {
         // Stack each model's equations for narrow screens without editing the saved Lean source.
