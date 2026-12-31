@@ -55,6 +55,12 @@ Global regularity for arbitrary smooth data in three dimensions remains open.
 | [One orbit is the exact limit for two bursts](https://notebooks.gimlelabs.com/orbital-mechanics/FullOrbitNotebook.html) | [FullOrbitNotebook.lean](research/orbital-mechanics/full-orbit/FullOrbitNotebook.lean) | [Full orbit](research/orbital-mechanics/full-orbit/) | [Read note](https://gimlelabs.com/research-notes/full-orbit/) |
 | [Can reversing two bursts let a planet escape?](https://notebooks.gimlelabs.com/orbital-mechanics/StellarWindNotebook.html) | [StellarWindNotebook.lean](research/orbital-mechanics/stellar-wind/StellarWindNotebook.lean) | [Stellar wind](research/orbital-mechanics/stellar-wind/) | [Read note](https://gimlelabs.com/research-notes/stellar-wind/) |
 
+## Control theory
+
+| Notebook | Lean file | Project | Research Note |
+| --- | --- | --- | --- |
+| [When can a stronger middle link make transfer worse?](https://notebooks.gimlelabs.com/control-theory/UnequalNotebook.html) | [UnequalNotebook.lean](research/control-theory/a-stronger-link/UnequalNotebook.lean) | [Stronger link](research/control-theory/a-stronger-link/) | [Read note](https://gimlelabs.com/research-notes/a-stronger-link/) |
+
 ## Walkthroughs
 
 These are **unchecked** readings of Lean projects from `anthropics/formal-math`.

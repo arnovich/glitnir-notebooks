@@ -1,0 +1,42 @@
+name = "unequal_drives"
+version = "0.1.0"
+allowNonModules = true
+defaultTargets = ["Transfer", "Pair", "Rigidity", "Tilt", "Strip", "Fast", "Coupling", "Contrast", "Band", "UnequalNotebook", "Checks"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Transfer"
+
+[[lean_lib]]
+name = "Pair"
+
+[[lean_lib]]
+name = "Rigidity"
+
+[[lean_lib]]
+name = "Tilt"
+
+[[lean_lib]]
+name = "Strip"
+
+[[lean_lib]]
+name = "Fast"
+
+[[lean_lib]]
+name = "Coupling"
+
+[[lean_lib]]
+name = "Contrast"
+
+[[lean_lib]]
+name = "Band"
+
+[[lean_lib]]
+name = "UnequalNotebook"
+
+[[lean_lib]]
+name = "Checks"

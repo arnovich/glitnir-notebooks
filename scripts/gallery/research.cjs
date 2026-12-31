@@ -16,6 +16,7 @@ const RESEARCH = {
   'navier-stokes/TransferRatioNotebook.html': {slug: 'transfer-ratio'},
   'navier-stokes/OctaveStaircaseNotebook.html': {slug: 'octave-staircase'},
   'navier-stokes/CrowdedTransfersNotebook.html': {slug: 'crowded-transfers'},
+  'control-theory/UnequalNotebook.html': {slug: 'a-stronger-link', folder: 'research/control-theory/a-stronger-link', equations: 4, wrapStatements: true},
   'orbital-mechanics/FullOrbitNotebook.html': {slug: 'full-orbit', folder: 'research/orbital-mechanics/full-orbit', displayRows: [3, 2, 3], wrapStatements: true},
   'orbital-mechanics/StellarWindNotebook.html': {slug: 'stellar-wind', folder: 'research/orbital-mechanics/stellar-wind', equations: 3, wrapStatements: true},
 };
@@ -28,6 +29,18 @@ function gathered(rows) {
 function stackEquations(tex) {
   if (tex.includes('\\qquad')) return gathered(tex.trim().split(/\s*\\qquad\s+/));
   return tex.replace(/, &\s+/g, ',\\\\ ');
+}
+
+// Keep the signed terms of the long comparison estimates on separate lines.
+function stackTransfer(tex, index) {
+  if (index === 2) return tex.replace('4R/(1+R)^2', '\\frac{4R}{(1+R)^2}');
+  const breaks = {1: ['- (79/', '+ (1+q'], 5: ['-(P+S)'], 6: ['\\le']};
+  if (!breaks[index]) return tex;
+  for (const term of breaks[index]) {
+    assert.ok(tex.includes(term), term);
+    tex = tex.replace(term, '\\\\{}' + term);
+  }
+  return gathered([tex]);
 }
 
 // Break only at the horizontal space between the two displayed relations.
@@ -143,5 +156,5 @@ function exportReaders(root, edition = 'navier-stokes') {
   }
 }
 
-module.exports = {RESEARCH, showBindings, stackBounds, stackDifference, stackEquations, stackSupply, portableReader, readerPages};
+module.exports = {RESEARCH, showBindings, stackBounds, stackDifference, stackEquations, stackSupply, stackTransfer, portableReader, readerPages};
 if (require.main === module) exportReaders(process.argv[2], process.argv[3]);
