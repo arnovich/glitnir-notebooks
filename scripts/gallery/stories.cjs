@@ -51,6 +51,7 @@ async function writeStories(output, entries, research, topics) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${title} — Discoveries — Gimle</title>
+  <meta name="description" content="${description}">
   <link rel="canonical" href="https://notebooks.gimlelabs.com/discoveries/${slug}/">
   <link rel="stylesheet" href="../assets/story.css">
   <link rel="stylesheet" href="../assets/katex.min.css">
