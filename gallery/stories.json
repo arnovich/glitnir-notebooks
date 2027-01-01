@@ -158,5 +158,13 @@
     "pages": 2,
     "order": -14,
     "proof": "https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/control-theory/when-to-switch"
+  },
+  "the-overshoot": {
+    "title": "Can feedback make up a shortage without overshooting?",
+    "description": "New binding sites use up part of a regulated molecule. A feedback loop restores it, but no tuning can stop the amount from rising past its target.",
+    "pdf": "the_overshoot.pdf",
+    "pages": 2,
+    "order": -16,
+    "proof": "https://github.com/gimlelabs/glitnir-notebooks/tree/main/research/biochemical-systems/the-overshoot"
   }
 }

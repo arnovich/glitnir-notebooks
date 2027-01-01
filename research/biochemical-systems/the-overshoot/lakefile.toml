@@ -1,0 +1,19 @@
+name = "the_overshoot"
+version = "1.0.0"
+allowNonModules = true
+defaultTargets = ["OvershootNotebook", "Checks"]
+
+[[require]]
+name = "atlas"
+git = "https://github.com/facebookresearch/atlas-lean.git"
+rev = "ee898eed9195eb2914e8f75f888e27f1e9c66fed"
+
+[[lean_lib]]
+name = "Rebound"
+globs = ["Rebound.*"]
+
+[[lean_lib]]
+name = "OvershootNotebook"
+
+[[lean_lib]]
+name = "Checks"

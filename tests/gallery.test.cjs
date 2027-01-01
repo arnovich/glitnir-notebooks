@@ -822,6 +822,7 @@ test('each biochemical notebook links to its own current Lean project', () => {
     ['saif-binding', 'SAIFBindingNotebook', 'saif-binding', 5],
     ['saif-population', 'PopulationNotebook', 'saif-population', undefined],
     ['lipid-turnover', 'LipidTurnoverNotebook', 'lipid-turnover', undefined],
+    ['the-overshoot', 'OvershootNotebook', 'the-overshoot', undefined],
   ];
   const entries = projects.map(([, stem, slug]) => ({
     html: 'biochemical/' + stem + '.html',
@@ -840,6 +841,7 @@ test('each biochemical notebook links to its own current Lean project', () => {
     assert.match(links.find(a => a.getAttribute('href') === entries[4].html).closest('li').querySelector('h3').textContent, /How much binding/);
     assert.match(links.find(a => a.getAttribute('href') === entries[5].html).closest('li').querySelector('h3').textContent, /One in eight/);
     assert.match(links.find(a => a.getAttribute('href') === entries[6].html).closest('li').querySelector('h3').textContent, /different turnover/);
+    assert.match(links.find(a => a.getAttribute('href') === entries[7].html).closest('li').querySelector('h3').textContent, /without overshooting/);
   } finally { index.window.close(); }
   for (const [i, [folder, , slug, equations]] of projects.entries()) {
     const entry = entries[i];
@@ -979,7 +981,7 @@ test('each discovery links to its story, notebook and pinned source in both dire
   const entries = Object.keys(RESEARCH).map(html => ({html}));
   const index = new JSDOM(galleryIndex({repository: 'owner/examples', revision: 'abc'}, entries));
   const doc = index.window.document;
-  assert.equal(doc.querySelectorAll('#discoveries li').length, 20);
+  assert.equal(doc.querySelectorAll('#discoveries li').length, 21);
   assert.equal(doc.querySelectorAll('#discoveries .topic').length, 6);
   for (const {html} of entries) {
     const url = 'discoveries/' + RESEARCH[html].slug + '/index.html';

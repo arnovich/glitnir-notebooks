@@ -199,6 +199,17 @@ class PublicBoundaryTests(unittest.TestCase):
         }
         self.assertEqual(names, {"Upgrade.Notebook." + n for n in expected})
 
+    def test_overshoot_project_is_self_contained(self) -> None:
+        """Check the dependencies and all 6 saved overshoot results."""
+        project = ROOT / "research/biochemical-systems/the-overshoot"
+        source = project / "OvershootNotebook.lean"
+        self.assertEqual([p for p in inventory(ROOT) if p.is_relative_to(project)], [source])
+        names = self._checked_project(source, "Rebound", helpers=("MathlibExt",))
+        expected = {
+            "motion", "overshoots", "any_demand", "limited", "catches_up", "constant_supply",
+        }
+        self.assertEqual(names, {"Rebound.Notebook." + n for n in expected})
+
     def test_next_mode_project_is_self_contained(self) -> None:
         """Check the dependencies and all 14 saved control results."""
         project = ROOT / "research/control-theory/the-next-mode"
@@ -355,6 +366,19 @@ class PublicBoundaryTests(unittest.TestCase):
         self.assertEqual(
             hashlib.sha256(inputs.encode()).hexdigest(),
             "e4379b333f2d1b73ef77d397cb2614f2dc3355ca062e3d7260383e7a3396f06c",
+        )
+
+    def test_overshoot_release_matches_the_saved_check(self) -> None:
+        """Bind the overshoot proof library, top-level sources and pins to the saved checks."""
+        inputs = "".join(
+            f"{path.removeprefix('research/biochemical-systems/')} {digest}\n" for path, digest in sorted(notebook_hashes(ROOT).items())
+            if path.startswith("research/biochemical-systems/the-overshoot/")
+        )
+        self.assertEqual(len(inputs.splitlines()), 13)
+        # Refresh only after rebuilding, auditing and rechecking the complete project.
+        self.assertEqual(
+            hashlib.sha256(inputs.encode()).hexdigest(),
+            "6d6acaf6a793672635ab4a41238afca9a2ce5978fe7acae6e86374a7418a227c",
         )
 
     def test_same_freshwater_release_matches_the_saved_check(self) -> None:

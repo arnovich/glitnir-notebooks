@@ -27,6 +27,7 @@ These two notebooks and *Staying within bounds* share the [Linear systems projec
 
 | Notebook | Lean file | Project | Research Note |
 | --- | --- | --- | --- |
+| [Can feedback make up a shortage without overshooting?](https://notebooks.gimlelabs.com/biochemical/OvershootNotebook.html) | [OvershootNotebook.lean](research/biochemical-systems/the-overshoot/OvershootNotebook.lean) | [Overshoot](research/biochemical-systems/the-overshoot/) | [Read note](https://notebooks.gimlelabs.com/discoveries/the-overshoot/) |
 | [How much supply does a fixed palmitoyl-CoA concentration hide?](https://notebooks.gimlelabs.com/biochemical/PalmitateNotebook.html) | [PalmitateNotebook.lean](research/biochemical-systems/palmitate/PalmitateNotebook.lean) | [Palmitate](research/biochemical-systems/palmitate/) | [Read note](https://gimlelabs.com/research-notes/palmitate/) |
 | [Can one missing bit defeat every production schedule?](https://notebooks.gimlelabs.com/biochemical/MissingBitNotebook.html) | [MissingBitNotebook.lean](research/biochemical-systems/missing-bit/MissingBitNotebook.lean) | [Missing bit](research/biochemical-systems/missing-bit/) | [Read note](https://gimlelabs.com/research-notes/missing-bit/) |
 | [How late can one noisy reading still help?](https://notebooks.gimlelabs.com/biochemical/OneBitNotebook.html) | [OneBitNotebook.lean](research/biochemical-systems/one-bit/OneBitNotebook.lean) | [One bit](research/biochemical-systems/one-bit/) | [Read note](https://gimlelabs.com/research-notes/one-bit/) |

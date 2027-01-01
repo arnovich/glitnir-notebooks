@@ -1,0 +1,213 @@
+{
+  "claims": [
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "413acc94e3f6f129899243cac3fa50b9ee73a313f16e683057e6794f6fc78d5b",
+      "end_line": 44,
+      "name": "Rebound.Notebook.motion",
+      "prefix_sha256": "1fd200264fb21defe9e433deb5b1725fead855e1933ee0657bf3a5d5a7712545",
+      "proposition_sha256": "a2b5e5625d29ed50082a92e9a883569fd552ccb5b7e01503212bc57737178c73",
+      "start_line": 37,
+      "status": "checked",
+      "type": "\u2200 {r : Rebound.Rates} {a b k : Real},\n  Real.instLT.lt 0 k \u2192\n    Rebound.Rest r (Rebound.gain k) a b \u2192\n      \u2200 (s : Rebound.Sites),\n        Exists fun x =>\n          Exists fun y =>\n            Exists fun c =>\n              Exists fun z\u2081 =>\n                Exists fun z\u2082 =>\n                  And (Rebound.Loaded r (Rebound.gain k) s a b x y c z\u2081 z\u2082)\n                    (And (Rebound.Physical s x y c z\u2081 z\u2082)\n                      (\u2200 (x' y' c' z\u2081' z\u2082' : Real \u2192 Real),\n                        Rebound.Loaded r (Rebound.gain k) s a b x' y' c' z\u2081' z\u2082' \u2192\n                          \u2200 (t : Real),\n                            GE.ge t 0 \u2192\n                              And (Eq (x' t) (x t))\n                                (And (Eq (y' t) (y t))\n                                  (And (Eq (c' t) (c t)) (And (Eq (z\u2081' t) (z\u2081 t)) (Eq (z\u2082' t) (z\u2082 t)))))))",
+      "type_sha256": "f51eaed75f236244d85a332a21a021f4f7c280efb83653e93c016ebb7d12f1c5",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Rebound.Laws",
+          "name": "Rebound.gain_regular"
+        },
+        {
+          "in_notebook": false,
+          "module": "Rebound.Laws",
+          "name": "Rebound.gain_unique"
+        },
+        {
+          "in_notebook": false,
+          "module": "Rebound.Binding",
+          "name": "Rebound.loaded_exists"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "a7aaff4d63d09b9f5c3e96a2e24217dbb8fee8c4cc8b7933a29a47c5f61b739b",
+      "end_line": 64,
+      "name": "Rebound.Notebook.overshoots",
+      "prefix_sha256": "265b63a31745d052b96e6442252769c62bd234b26b750644587d65135d5e159a",
+      "proposition_sha256": "cadb382b5066a000887371ff85b8f91e7318da8bf2a6d03cbc06acc79d0a99fb",
+      "start_line": 60,
+      "status": "checked",
+      "type": "\u2200 {r : Rebound.Rates} {s : Rebound.Sites} {a b k : Real} {x y c z\u2081 z\u2082 : Real \u2192 Real},\n  Real.instLT.lt 0 k \u2192\n    Rebound.Rest r (Rebound.gain k) a b \u2192\n      Rebound.Loaded r (Rebound.gain k) s a b x y c z\u2081 z\u2082 \u2192\n        And (Exists fun t => And (GE.ge t 0) (Real.instLT.lt (y t) r.target))\n          (Exists fun t => And (GE.ge t 0) (Real.instLT.lt r.target (y t)))",
+      "type_sha256": "443cc95a9e016a13d80529dffa3dff3d414cff525b40ebd28bcfc689db14008e",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Rebound.Statements",
+          "name": "Rebound.plain_overshoots"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "87c604d4070eeb62009eeb6cf135b0391d65c9874c3a1385ebeb3b05422455a9",
+      "end_line": 74,
+      "name": "Rebound.Notebook.any_demand",
+      "prefix_sha256": "629da7adf14d8764c95c477d3904bb16fc1dd5ef950887c6a751c8277419457f",
+      "proposition_sha256": "13f5a7535346cf3bc15f245eba889ef3c1d1e084c0e7cbc8ead7c53374a0261e",
+      "start_line": 66,
+      "status": "checked",
+      "type": "\u2200 {r : Rebound.Rates} {x y c z\u2081 z\u2082 : Real \u2192 Real} {F : Real \u2192 Real \u2192 Real} {w : Real \u2192 Real},\n  Rebound.Law F \u2192\n    Rebound.Rest r F (z\u2081 0) (z\u2082 0) \u2192\n      Rebound.Loop r F x y c w z\u2081 z\u2082 \u2192\n        (\u2200 (t : Real), GE.ge t 0 \u2192 Real.instLE.le 0 (z\u2082 t)) \u2192\n          \u2200 {B : Real},\n            (\u2200 (t : Real), GE.ge t 0 \u2192 Real.instLE.le (c t) B) \u2192\n              (Exists fun t => And (GE.ge t 0) (Real.instLT.lt (y t) r.target)) \u2192\n                Exists fun t => And (GE.ge t 0) (Real.instLT.lt r.target (y t))",
+      "type_sha256": "258ca4568479debbef3d8e82c159117efd947594301af9b0af35f90d5fa89790",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Rebound.Overshoot",
+          "name": "Rebound.Loop.overshoot"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "e5aaf4c6bf032e735c09e3c04b6789d1f59af41247d19062177e9c8a46d9f10e",
+      "end_line": 84,
+      "name": "Rebound.Notebook.limited",
+      "prefix_sha256": "c78ec50dd9e065ad1944954f2bab968665092ae277a39b906574505f6383219f",
+      "proposition_sha256": "75e64a94cde1e51951db3873498566ca3b847412c562fdd9d586062f12ace733",
+      "start_line": 76,
+      "status": "checked",
+      "type": "\u2200 {\u03b1 \u03ba : Real} (r : Rebound.Rates) (s : Rebound.Sites),\n  Real.instLT.lt 0 \u03ba \u2192\n    Real.instLT.lt (instHMul.hMul r.\u03b3 (instHMul.hMul r.\u03b4 r.target)) \u03b1 \u2192\n      Exists fun a =>\n        Exists fun b =>\n          And (Rebound.Rest r (Rebound.saturating \u03b1 \u03ba) a b)\n            (And\n              (Exists fun x =>\n                Exists fun y =>\n                  Exists fun c =>\n                    Exists fun z\u2081 =>\n                      Exists fun z\u2082 =>\n                        And (Rebound.Loaded r (Rebound.saturating \u03b1 \u03ba) s a b x y c z\u2081 z\u2082)\n                          (\u2200 (t : Real), GE.ge t 0 \u2192 Ne (instHAdd.hAdd \u03ba (z\u2082 t)) 0))\n              (\u2200 (x y c z\u2081 z\u2082 : Real \u2192 Real),\n                Rebound.Loaded r (Rebound.saturating \u03b1 \u03ba) s a b x y c z\u2081 z\u2082 \u2192\n                  (\u2200 (t : Real), GE.ge t 0 \u2192 Ne (instHAdd.hAdd \u03ba (z\u2082 t)) 0) \u2192\n                    And (Exists fun t => And (GE.ge t 0) (Real.instLT.lt (y t) r.target))\n                      (Exists fun t => And (GE.ge t 0) (Real.instLT.lt r.target (y t)))))",
+      "type_sha256": "8803fa6e9e4ccc78c7011fcd9ed68d81b2648755162d772989dd44538bde0a60",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Rebound.Statements",
+          "name": "Rebound.saturating_overshoots"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "b929ed60d40ff02f01e810b5a67492a9e7dbb9a99ac163fd202053cbfdb3546a",
+      "end_line": 100,
+      "name": "Rebound.Notebook.catches_up",
+      "prefix_sha256": "e1d53e4da3e25b87dd047d6df0c977d32e3c12c1230ad5154794ef9cc2f7ac26",
+      "proposition_sha256": "f3ff2136cda2c317d956adb8de6ccc1b7eff5c85af39edabb7a06eb7be35735f",
+      "start_line": 94,
+      "status": "checked",
+      "type": "\u2200 {r : Rebound.Rates} {s : Rebound.Sites} {a b k : Real} {x y c z\u2081 z\u2082 : Real \u2192 Real},\n  Real.instLT.lt 0 k \u2192\n    Rebound.Rest r (Rebound.gain k) a b \u2192\n      Rebound.Loaded r (Rebound.gain k) s a b x y c z\u2081 z\u2082 \u2192\n        \u2200 {\u03b5 : Real},\n          Real.instLT.lt 0 \u03b5 \u2192\n            \u2200 (T : Real),\n              Exists fun t =>\n                And (GE.ge t T)\n                  (Real.instLE.le\n                    (instHSub.hSub\n                      (intervalIntegral (fun u => Real.instMax.max (instHSub.hSub r.target (y u)) 0) 0 t\n                        Real.measureSpace.volume)\n                      \u03b5)\n                    (intervalIntegral (fun u => Real.instMax.max (instHSub.hSub (y u) r.target) 0) 0 t\n                      Real.measureSpace.volume))",
+      "type_sha256": "24e690fc302adc6032a53936a16200278338ed56761aafe0b88e433b93be56e0",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Rebound.Statements",
+          "name": "Rebound.excess_catches_up"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "module": "Init.Core",
+          "name": "propext"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Classical.choice"
+        },
+        {
+          "module": "Init.Prelude",
+          "name": "Quot.sound"
+        }
+      ],
+      "declaration_sha256": "3aea9402cdc27f761558d937837a8835bf59c6d102af9825f909d5ce87650747",
+      "end_line": 119,
+      "name": "Rebound.Notebook.constant_supply",
+      "prefix_sha256": "455631389ce8e163416e98b512a46b9043dade1f40b6f7c6a12aeb69eea97905",
+      "proposition_sha256": "dbae38ab43dba46a7b44ff2dbede2cd4869ce76dafc0969547bf8daca4ea93d3",
+      "start_line": 114,
+      "status": "checked",
+      "type": "\u2200 {r : Rebound.Rates} {s : Rebound.Sites} {a b : Real} {x y c z\u2081 z\u2082 : Real \u2192 Real},\n  Rebound.Rest r (fun x x_1 => instHMul.hMul r.\u03b3 (instHMul.hMul r.\u03b4 r.target)) a b \u2192\n    Rebound.Loaded r (fun x x_1 => instHMul.hMul r.\u03b3 (instHMul.hMul r.\u03b4 r.target)) s a b x y c z\u2081 z\u2082 \u2192\n      \u2200 (t : Real),\n        GE.ge t 0 \u2192\n          And (Real.instLE.le (y t) r.target)\n            (Real.instLE.le (intervalIntegral (fun u => instHSub.hSub r.target (y u)) 0 t Real.measureSpace.volume)\n              (instHDiv.hDiv (s.held r) r.\u03b4))",
+      "type_sha256": "6e119d33f5d29869019976dab3fc7fe1cf6dd2646bcbc9bbaf7654b6a0ba13e2",
+      "uses": [
+        {
+          "in_notebook": false,
+          "module": "Rebound.Statements",
+          "name": "Rebound.constant_supply"
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "check": "262af1bd23b6191946f6dc110821c82f32a7da5cccd826830647af752dcfdaa9",
+    "fingerprint": "4aeb1a840ae66de8e7375cc4efca02adadfe130487694ff6caec65c942ecabb9"
+  },
+  "format": "glitnir.project-checks/v2",
+  "source_sha256": "aa9bf9f2489daddf7128be915f943e88b49fc945c3e833b304861514a0b51b39",
+  "withheld": null
+}
