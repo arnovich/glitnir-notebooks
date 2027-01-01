@@ -1,6 +1,6 @@
 # Public Glitnir notebooks
 
-This repository contains twenty-six saved notebooks and two unchecked walkthroughs.
+This repository contains twenty-seven saved notebooks and two unchecked walkthroughs.
 Keep proprietary examples, certificates, provider packages and their saved
 results in the private notebook repository. Do not copy them into this
 repository, its workflows or release artifacts.
@@ -93,6 +93,13 @@ its 7 claims and release fingerprint. After committing and checking
 the gallery, export the reader with
 `node scripts/gallery/research.cjs .gallery-cache/release the-heavier-line`.
 
+The [Overshoot project](research/biochemical-systems/the-overshoot/README.md)
+uses Lean 4.36 and public Atlas. Build it without `--wfail`. Run
+`python -m scripts.recheck --no-runs --only OvershootNotebook` and review
+its 6 claims and release fingerprint. After committing and checking
+the gallery, export the reader with
+`node scripts/gallery/research.cjs .gallery-cache/release the-overshoot`.
+
 The [Freshwater pulses project](research/ocean-circulation/same-freshwater/README.md)
 uses the same build and audit commands. Run
 `python -m scripts.recheck --no-runs --only SaltNotebook` and review
@@ -140,7 +147,7 @@ python3 scripts/check_bundles.py
 npm test
 ```
 
-The `Notebook gallery` workflow builds the public pages from the twenty-six saved
+The `Notebook gallery` workflow builds the public pages from the twenty-seven saved
 notebook results and two walkthroughs. It must not fetch private dependencies
 or publish a private source. The gallery's custom domain is
 `notebooks.gimlelabs.com`; keep that domain on the public Pages repository.

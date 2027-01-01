@@ -171,6 +171,11 @@ class PublicProjectTests(unittest.TestCase):
         project = add_research_corpus(self.root, "research/control-theory/the-heavier-line")
         self._check_inventory_guards(project, "Upgrade", "GridNotebook.lean")
 
+    def test_overshoot_inventory_requires_reviewed_sources_and_pins(self) -> None:
+        """Publish only the checked notebook from this biochemical project."""
+        project = add_research_corpus(self.root, "research/biochemical-systems/the-overshoot")
+        self._check_inventory_guards(project, "Rebound", "OvershootNotebook.lean")
+
     def test_next_mode_inventory_requires_reviewed_sources_and_pins(self) -> None:
         """Publish only the checked notebook from this control project."""
         project = add_research_corpus(self.root, "research/control-theory/the-next-mode")

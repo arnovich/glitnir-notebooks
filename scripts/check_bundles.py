@@ -207,6 +207,15 @@ class ResearchProject(NamedTuple):
 # These Lean 4.36 projects pin Mathlib or Atlas and every transitive Git URL
 # and commit. Review both files together before updating these hashes.
 RESEARCH_PROJECTS = {
+    "the-overshoot": ResearchProject(
+        "Rebound",
+        (Path("OvershootNotebook.lean"),),
+        {
+            "lakefile.toml": "a2af94a68aeaf450b0685e2733bd9456cb83a9e0b163feb3be4a1d0c6acd8267",
+            "lake-manifest.json": "2aacfdbd1f0eeca530e73ad5bd0bf89a919ce79dafe2c6e290d484be28a6b803",
+        },
+        library_roots=False,
+    ),
     "when-to-switch": ResearchProject(
         "Switching",
         (Path("SwitchNotebook.lean"),),

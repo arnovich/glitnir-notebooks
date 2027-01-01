@@ -127,6 +127,7 @@ async function checkReader(page, entry) {
     'SilentMoveNotebook.html': 14,
     'SwitchNotebook.html': 7,
     'GridNotebook.html': 7,
+    'OvershootNotebook.html': 6,
     'SaltNotebook.html': 9,
     'FirstExitNotebook.html': 11,
     'FullOrbitNotebook.html': 8,

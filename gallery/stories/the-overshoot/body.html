@@ -1,0 +1,54 @@
+<p>A feedback loop keeps the free amount of a molecule at a target. Then new binding sites appear and take some of it up. The loop notices the shortage and makes more. Could we tune it so gently that the amount climbs back to the target and never passes it?</p>
+<div class="statement">
+  <p><strong>No tuning can do it.</strong> Whatever the rates, the gain and the number of sites, the free amount falls below the target and at some time rises above it.</p>
+  <p>Hold production constant instead, and the same sites never push the amount above target.</p>
+</div>
+
+<h2>The loop remembers the shortage</h2>
+<p>A precursor \(x\) makes the output \(y\). The new sites hold an amount \(c\) and take up output at a net rate \(w\), so \(c'=w\). With loss rates \(\gamma\) and \(\delta\),</p>
+<div class="equation">\[x'=F-\gamma x,\qquad y'=x-\delta y-w.\]</div>
+<p>Two controller species set the production \(F\). One is made at a fixed rate \(\mu\), the other in proportion to the output. They remove each other in pairs.</p>
+<div class="equation">\[z_1'=\mu-\eta z_1z_2,\qquad z_2'=\theta y-\eta z_1z_2.\]</div>
+<p>Subtract the two equations and the pairing cancels. With \(y^*=\mu/\theta\),</p>
+<div class="equation">\[(z_2-z_1)'=\theta(y-y^*).\]</div>
+<p>The difference \(z_2-z_1\) adds up every past error, so the loop can rest only at the target \(y^*\). In the simplest case production is \(F=kz_1\), where \(k\) is the gain. We start at rest and add empty sites at time zero.</p>
+<figure class="control-plot" id="overshoot-demo" hidden>
+  <div class="figure-control">
+    <label for="overshoot-input">Gain</label>
+    <output aria-live="off" id="overshoot-value" for="overshoot-input"></output>
+  </div>
+  <input id="overshoot-input" type="range" min="0.1" max="4" value="1" step="0.1" aria-describedby="overshoot-caption">
+  <div class="plot-reading"><span>Lowest <strong id="overshoot-low"></strong></span><span>Highest <strong id="overshoot-high"></strong></span></div>
+  <div class="plot-area" aria-hidden="true">
+    <span class="plot-top">4</span><span class="plot-middle">2</span><span class="plot-zero">0</span>
+    <svg viewBox="0 0 400 180" preserveAspectRatio="none">
+      <path class="plot-grid" d="M0 0H400 M0 90H400 M0 180H400"/>
+      <path class="plot-guide" id="overshoot-constant"/>
+      <path class="plot-line" id="overshoot-curve"/>
+    </svg>
+    <div class="plot-axis"><span>0</span><span>Time</span><span>30</span></div>
+  </div>
+  <figcaption id="overshoot-caption">Free output when two sites per unit volume appear at time zero. The target is 2. The dashed curve shows a constant supply, which never passes it. The lowest and highest values are for the time shown. This is a numerical simulation with \(\gamma=\delta=\theta=1\), \(\mu=2\), \(\eta=10\) and binding and release at rate one. The proof does not depend on it.</figcaption>
+  <span id="overshoot-status" class="preset-status" role="status"></span>
+  <div class="stellar-actions"><button type="button" id="overshoot-gentle">Gain 0.2</button><button type="button" id="overshoot-middle">1</button><button type="button" id="overshoot-strong">4</button></div>
+</figure>
+<script defer src="../assets/the-overshoot.js"></script>
+
+<h2>Why it must overshoot</h2>
+<p>Suppose the output never passed the target. It does fall below it, because the empty sites draw it down. So \(z_2-z_1\) drops, and it can never climb back. That leaves \(z_1\) above its resting level for good and \(z_2\) below. Production stays above what the target needs, and soon so does \(x\).</p>
+<p>Where could the extra output go? Loss takes no more than \(\delta y^*\), and binding only moves output to the sites. So the total \(y+c\) keeps growing at some fixed rate or faster.</p>
+<div class="equation">\[(y+c)'=x-\delta y\ge x-\delta y^*.\]</div>
+<p>But \(y\) is at most \(y^*\), and the sites can only hold so much. This is a contradiction, so the output <a href="../../biochemical/OvershootNotebook.html#cell-Rebound.Notebook.overshoots">must pass the target</a>.</p>
+<p>The sites matter only because they fill up. <a href="../../biochemical/OvershootNotebook.html#cell-Rebound.Notebook.any_demand">Any demand</a> that takes a limited amount in total has the same effect. Nor does it help to <a href="../../biochemical/OvershootNotebook.html#cell-Rebound.Notebook.limited">cap production</a>. The law \(F=\alpha\kappa/(\kappa+z_2)\) never makes more than \(\alpha\), and it overshoots whenever \(\alpha\) is enough to hold the target.</p>
+
+<h2>The excess catches up with the shortage</h2>
+<p>In the simulation a lower gain gives a lower peak, but it lasts longer. For \(F=kz_1\) we can compare the area below the target with the area above it. At arbitrarily late times the excess is <a href="../../biochemical/OvershootNotebook.html#cell-Rebound.Notebook.catches_up">at least as large as the shortage</a>, up to any error we choose. This holds even if the loop never settles.</p>
+
+<h2>A constant supply does not overshoot</h2>
+<p>Now switch the feedback off and hold production at its resting value. If \(L\) sites bind at rate \(\beta\) and release at rate \(\rho\), then at the target they hold</p>
+<div class="equation">\[H=\frac{\beta y^*L}{\beta y^*+\rho}.\]</div>
+<p>The output still falls when the sites appear, but it <a href="../../biochemical/OvershootNotebook.html#cell-Rebound.Notebook.constant_supply">never passes the target</a>, and the area below it is at most \(H/\delta\). In the figure this bound is \(4/3\). The price is that nothing corrects a lasting change, such as a faster loss.</p>
+
+<h2>Scope and related work</h2>
+<p>The loop starts at rest, and the controller species are lost only by removing each other. Our <a href="../saif-binding/index.html">earlier study of binding</a> also let them decay slowly, and this argument does not cover that. We give neither the height of the overshoot nor its time. The comparison of areas is proved only for production that depends on \(z_1\) alone.</p>
+<p>The controller is due to <a href="https://arxiv.org/abs/1410.6064">Briat, Gupta and Khammash</a>. In linear control it is well known that a loop that stores the error and then settles must overshoot after a shortage. <a href="https://arxiv.org/abs/1910.05531">Cappelletti, Gupta and Khammash</a> study how related nonlinear networks behave in the long run under disturbances. We have not found an earlier proof that every tuning of this loop overshoots from rest without assuming that it settles.</p>

@@ -108,6 +108,7 @@ class GalleryTests(unittest.TestCase):
             "research/biochemical-systems/saif-resources/SAIFResources.lean": "biochemical/SAIFResources.html",
             "research/biochemical-systems/saif-population/PopulationNotebook.lean": "biochemical/PopulationNotebook.html",
             "research/biochemical-systems/lipid-turnover/LipidTurnoverNotebook.lean": "biochemical/LipidTurnoverNotebook.html",
+            "research/biochemical-systems/the-overshoot/OvershootNotebook.lean": "biochemical/OvershootNotebook.html",
             "research/biochemical-systems/saif-binding/SAIFBindingNotebook.lean": "biochemical/SAIFBindingNotebook.html",
             "research/biochemical-systems/palmitate/PalmitateNotebook.lean": "biochemical/PalmitateNotebook.html",
             "research/biochemical-systems/one-bit/OneBitNotebook.lean": "biochemical/OneBitNotebook.html",
